@@ -25,6 +25,7 @@
 #   --user NAME      the account the app runs as (default: mashal on Linux, the admin who
 #                    ran sudo on a Mac)
 #   --port N         web port for the school Wi-Fi (default 8000)
+#   --https          also make the hub's own HTTPS certificate (docs/operations/HTTPS.md)
 #   --no-service     do not set up start-at-boot or the nightly job (for tests)
 set -euo pipefail
 
@@ -38,6 +39,7 @@ if [ "$os" = Darwin ]; then home=/usr/local/mashal; else home=/opt/mashal; fi
 user=""
 port=8000
 service=1
+https=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --kit) kit="$2"; shift 2 ;;
@@ -45,6 +47,7 @@ while [ $# -gt 0 ]; do
     --user) user="$2"; shift 2 ;;
     --port) port="$2"; shift 2 ;;
     --no-service) service=0; shift ;;
+    --https) https=1; shift ;;
     -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
     *) die "unknown option $1 (see --help)" ;;
   esac
@@ -125,12 +128,25 @@ ENV
   umask 022
 fi
 
+if [ "$https" = 1 ]; then
+  say "HTTPS"
+  if [ -f "$home/tls/ca.crt" ]; then
+    echo "The hub already has its certificate; keeping it (tablets stay set up)."
+  else
+    MASHAL_HOME="$home" MASHAL_DATA_DIR="$home/data" "$release/venv/bin/mashal-ops" tls init
+  fi
+fi
+
 if [ "$service" = 1 ]; then
   chown -R "$user" "$home/data"
+  if [ -d "$home/tls" ]; then chown -R "$user" "$home/tls"; fi
   chmod 700 "$home/data"
   chown "$user" "$env_file"
   say "Start at boot and the nightly job"
   if [ "$os" = Darwin ]; then
+    # A hub must come back by itself: never sleep, and power on again after a power cut.
+    pmset -a sleep 0 disksleep 0 autorestart 1 womp 1 || echo "Note: could not set power options."
+    mkdir -p "$home/data/logs" && chown "$user" "$home/data/logs"
     for name in org.mashal.hub org.mashal.nightly; do
       sed -e "s#@HOME@#$home#g" -e "s#@USER@#$user#g" -e "s#@PORT@#$port#g" \
         "$here/service/$name.plist" > "/Library/LaunchDaemons/$name.plist"
@@ -156,8 +172,12 @@ cat > "$home/bin/mashal-ops" <<WRAP
 set -a; . "$env_file"; set +a
 status=0
 "$home/current/venv/bin/mashal-ops" "\$@" || status=\$?
-# Run as root (to stop and start the app), but leave the data owned by the app's account.
-if [ "\$(id -u)" = 0 ] && id "$user" >/dev/null 2>&1; then chown -R "$user" "$home/data"; fi
+# Run as root (to stop and start the app), but leave the data and certificates owned by the
+# app's account.
+if [ "\$(id -u)" = 0 ] && id "$user" >/dev/null 2>&1; then
+  chown -R "$user" "$home/data"
+  if [ -d "$home/tls" ]; then chown -R "$user" "$home/tls"; fi
+fi
 exit \$status
 WRAP
 chmod 755 "$home/bin/mashal-ops"
@@ -170,6 +190,7 @@ cat <<DONE
 Installed Masha'l $version in $home.
   School website:  http://$(hostname):$port/
   Health page:     http://$(hostname):$port/ops/health
+  Tablet set-up:   http://$(hostname):$port/ops/enrol (when HTTPS is on)
   Hub care:        sudo mashal-ops --help
 Next: take the first USB backup (docs/operations/OPERATOR_GUIDE.md).
 DONE
