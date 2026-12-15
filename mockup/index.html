@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masha'l mockup</title>
+<style>
+  :root { --ink:#1d232b; --quiet:#5b6573; --line:#d9dee5; --bg:#f4f6f8; --card:#fff; --accent:#b45309; --ok:#15803d; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .brand { font-weight:700; font-size:20px; }
+  .brand span { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; color:var(--accent); margin-left:6px; }
+  .note { font-size:13px; color:var(--quiet); }
+  nav { display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; }
+  nav button { border:1px solid var(--line); background:var(--card); padding:8px 12px; border-radius:8px; cursor:pointer; font:inherit; }
+  nav button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { max-width:900px; margin:24px auto; padding:0 16px; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  h2 { margin:0 0 4px; font-size:20px; } h3 { margin:0 0 6px; font-size:16px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--quiet); }
+  .tag.ai { border-color:var(--accent); color:var(--accent); }
+  .btn { border:1px solid var(--line); background:var(--card); padding:7px 12px; border-radius:8px; cursor:pointer; font:inherit; }
+  .btn.primary { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .btn.warn { color:var(--bad); }
+  .ps { direction:rtl; text-align:right; font-family:"Noto Naskh Arabic","Geeza Pro",serif; font-size:24px; line-height:2; }
+  .word { cursor:pointer; padding:0 4px; border-radius:6px; }
+  .word.miss { background:#fde2e2; color:var(--bad); text-decoration:line-through; }
+  .stat { font-size:28px; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .muted { color:var(--quiet); font-size:14px; }
+  input[type=number] { width:80px; font:inherit; padding:4px 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Masha'l<span>مشعل</span></div>
+  <div class="note">Clickable mockup. Sample text only, no real data, no AI.</div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-t="approve">Teacher: approve</button>
+    <button role="tab" aria-selected="false" data-t="check">Teacher: reading check</button>
+    <button role="tab" aria-selected="false" data-t="library">Pupil: library</button>
+    <button role="tab" aria-selected="false" data-t="hub">Operator: hub</button>
+  </nav>
+</header>
+<main>
+
+<section id="approve" class="on">
+  <h2>Waiting for approval</h2>
+  <p class="muted">Nothing reaches a pupil until it is approved. Anything an AI drafted needs two teachers.</p>
+  <div id="queue"></div>
+</section>
+
+<section id="check">
+  <h2>One-minute reading check</h2>
+  <p class="muted">The pupil reads aloud. Tap each word read wrongly or skipped. Fixed rules, not AI, work out the score.</p>
+  <div class="card">
+    <div class="row"><strong>Pupil:</strong> <select id="pupil"><option>Pupil 07, Grade 5</option><option>Pupil 12, Grade 5</option><option>Pupil 03, Grade 6</option></select></div>
+    <p class="ps" id="passage"></p>
+    <div class="row">
+      <label>Seconds taken <input id="secs" type="number" value="60" min="5" max="300"></label>
+      <label>Last word reached <input id="last" type="number" min="1"></label>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="muted">Words attempted</div><div class="stat" id="att">0</div></div>
+    <div class="card"><div class="muted">Errors marked</div><div class="stat" id="err">0</div></div>
+    <div class="card"><div class="muted">Words correct per minute</div><div class="stat" id="wcpm">0</div></div>
+  </div>
+  <p class="muted">Scoring rule v1: (words attempted minus errors) × 60 ÷ seconds. The rule's version is saved with every result.</p>
+</section>
+
+<section id="library">
+  <h2>Library</h2>
+  <p class="muted">Approved stories only. Audio is recorded by teachers. Right-to-left first.</p>
+  <div id="books" class="grid"></div>
+</section>
+
+<section id="hub">
+  <h2>Hub care</h2>
+  <div class="grid">
+    <div class="card"><div class="muted">Internet</div><div class="stat">Not needed</div></div>
+    <div class="card"><div class="muted">Devices connected</div><div class="stat">8 / 8</div></div>
+    <div class="card"><div class="muted">Last backup</div><div class="stat">Today</div></div>
+    <div class="card"><div class="muted">AI features on</div><div class="stat">0 of 4</div><div class="muted">Each switches on only after it passes its test.</div></div>
+  </div>
+  <div class="card">
+    <h3>Updates</h3>
+    <p class="muted">Updates arrive by USB and install only if signed by the district hub. Every update can be rolled back.</p>
+    <div class="row"><button class="btn" onclick="alertBox('Checking USB for a signed update… (mockup)')">Check USB for update</button><button class="btn" onclick="alertBox('Rolled back to the previous version. (mockup)')">Roll back</button><button class="btn" onclick="alertBox('Backup written to the backup drive. (mockup)')">Back up now</button></div>
+    <p class="muted" id="msg"></p>
+  </div>
+  <div class="card">
+    <h3>Device time this week, by class</h3>
+    <p class="muted">Logged so equal access for girls and boys can be checked.</p>
+    <div class="row"><span class="tag">Grade 5A girls: 3h 10m</span><span class="tag">Grade 5A boys: 3h 05m</span><span class="tag">Grade 6B girls: 2h 50m</span><span class="tag">Grade 6B boys: 2h 55m</span></div>
+  </div>
+</section>
+
+</main>
+<script>
+  // Tabs
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+  }));
+  function alertBox(t) { document.getElementById('msg').textContent = t; }
+
+  // Approval queue (sample items)
+  const items = [
+    { title: 'Story: Our village (Grade 5)', by: 'Teacher, School A', ai: false, need: 1, got: 0 },
+    { title: 'Practice: 12 word-reading items', by: 'Drafted by AI', ai: true, need: 2, got: 1 },
+    { title: 'Money story: Saving for a bicycle', by: 'Teacher, School B', ai: false, need: 1, got: 0 },
+  ];
+  function drawQueue() {
+    const q = document.getElementById('queue'); q.innerHTML = '';
+    items.forEach((it, i) => {
+      const done = it.got >= it.need;
+      const d = document.createElement('div'); d.className = 'card';
+      d.innerHTML = `<div class="row"><h3 style="margin:0">${it.title}</h3>${it.ai ? '<span class="tag ai">AI draft</span>' : ''}<span class="tag">${done ? 'Published' : 'Approvals ' + it.got + ' of ' + it.need}</span></div>
+        <p class="muted">${it.by}</p>
+        ${done ? '' : `<div class="row"><button class="btn primary" data-i="${i}" data-a="ok">Approve</button><button class="btn warn" data-i="${i}" data-a="no">Send back</button></div>`}`;
+      q.appendChild(d);
+    });
+    q.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const it = items[b.dataset.i];
+      if (b.dataset.a === 'ok') it.got++; else { it.title += ' (sent back for changes)'; it.need = it.got = 0; it.by += '; returned to author'; }
+      drawQueue();
+    });
+  }
+  drawQueue();
+
+  // Reading check (sample Pashto sentences; real passages are written and approved by teachers)
+  const text = 'زه ښوونځي ته ځم . زما نوم احمد دی . زموږ کلی ښکلی دی . ماشومان کتابونه لولي .';
+  const words = text.split(' ').filter(w => w !== '.');
+  const miss = new Set();
+  const p = document.getElementById('passage');
+  words.forEach((w, i) => {
+    const s = document.createElement('span'); s.className = 'word'; s.textContent = w;
+    s.onclick = () => { miss.has(i) ? miss.delete(i) : miss.add(i); s.classList.toggle('miss'); score(); };
+    p.appendChild(s); p.appendChild(document.createTextNode(' '));
+  });
+  const last = document.getElementById('last'); last.value = words.length; last.max = words.length;
+  function score() {
+    const secs = Math.max(5, Number(document.getElementById('secs').value) || 60);
+    const att = Math.min(words.length, Math.max(0, Number(last.value) || 0));
+    const err = [...miss].filter(i => i < att).length;
+    document.getElementById('att').textContent = att;
+    document.getElementById('err').textContent = err;
+    document.getElementById('wcpm').textContent = Math.round((att - err) * 60 / secs);
+  }
+  document.getElementById('secs').oninput = score; last.oninput = score; score();
+
+  // Library
+  const books = [
+    { t: 'زموږ کلی', e: 'Our village', lvl: 'Grade 5' },
+    { t: 'زه ښوونځي ته ځم', e: 'I go to school', lvl: 'Grade 5' },
+    { t: 'Money story: saving', e: 'Approved, with teacher audio', lvl: 'Grade 6' },
+  ];
+  const bk = document.getElementById('books');
+  books.forEach(b => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = `<div class="ps" style="font-size:22px">${b.t}</div><div class="muted">${b.e} · ${b.lvl}</div><div class="row" style="margin-top:8px"><button class="btn">Read</button><button class="btn">Listen</button></div>`;
+    bk.appendChild(d);
+  });
+</script>
+</body>
+</html>
