@@ -10,6 +10,7 @@ pupils who used the device earlier, so the hub accepts any pupil in the device's
 """
 
 import hashlib
+from dataclasses import replace
 from datetime import UTC, datetime
 from functools import cache
 from typing import Annotated, Literal
@@ -26,7 +27,7 @@ from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, practice, strings
+from mashal.library import content, language, practice, strings
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -71,7 +72,12 @@ def _stories_for(db: Session, pupil: Pupil) -> list[content.Story]:
     versions = [
         v for kind in content.KINDS for v in wf.published(db, school_id=cls.school_id, kind=kind)
     ]
-    stories = [content.story_from_version(v) for v in versions]
+    states = language.version_states(db, versions)
+    stories = [
+        replace(content.story_from_version(v), native_speaker_checked=states[v.id] == "ok")
+        for v in versions
+        if states[v.id] != "needs_fix"  # a native speaker said it needs a fix: hide it
+    ]
     return sorted(stories, key=lambda s: (s.grade != cls.grade, s.grade or 0, s.id))
 
 
@@ -100,7 +106,11 @@ def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
     v = wf.get_published(db, version_id)
     if not _visible(v, pupil.school_class.school_id):
         raise HTTPException(404, "No such story")
-    return _page(request, "read.html", pupil, story=content.story_from_version(v))
+    state = language.version_states(db, [v])[v.id]
+    if state == "needs_fix":
+        raise HTTPException(404, "No such story")
+    story = replace(content.story_from_version(v), native_speaker_checked=state == "ok")
+    return _page(request, "read.html", pupil, story=story)
 
 
 @router.get("/letters", response_class=HTMLResponse)
@@ -160,15 +170,17 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         s.item_id: s
         for s in db.scalars(select(PracticeState).where(PracticeState.pupil_id == pupil.id))
     }
+    hidden = language.hidden_practice(db)
     due = sorted((s for s in states.values() if s.due_at <= now), key=lambda s: s.due_at)
-    ids = [s.item_id for s in due][:limit]
+    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden) is not None]
+    ids = due_ids[:limit]
     if len(ids) < limit:
-        fresh = [i for i in practice.curriculum() if i not in states]
+        fresh = [i for i in practice.curriculum(hidden) if i not in states]
         ids += fresh[: min(NEW_PER_DECK, limit - len(ids))]
     items = [
         it.as_dict() | {"box": states[i].box if i in states else 0}
         for i in ids
-        if (it := practice.item(i)) is not None
+        if (it := practice.item(i, hidden)) is not None
     ]
     return {
         "pupil": pupil.id,
@@ -284,3 +296,9 @@ def sync(body: SyncIn, db: Db, cls: Annotated[SchoolClass | None, Depends(auth.d
         out[e.key] = {"status": _apply_event(db, e, pupils, cls.school_id, now)}
     db.commit()
     return {"results": out}
+
+
+# Teacher pages (Pashto checks, class progress) live in their own module.
+from mashal.library.teacher_routes import router as _teacher_router  # noqa: E402
+
+router.include_router(_teacher_router)

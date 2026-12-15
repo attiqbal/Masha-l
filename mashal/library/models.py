@@ -6,7 +6,7 @@ resend after a dropped connection is stored once.
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from mashal.db import Base
@@ -54,3 +54,23 @@ class ReadingEvent(Base):
     kind: Mapped[str] = mapped_column(String(16))  # open | listen | finish
     seconds: Mapped[float] = mapped_column(Float, default=0)
     received_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class LanguageCheck(Base):
+    """A native Pashto speaker's check of one piece of text. Append-only: the latest row for a
+    target counts, and only while the text still matches ``text_hash``, so editing the text
+    makes it unchecked again.
+
+    Targets: ``version:<content version id>`` (a story), ``word:<id>``, ``letter:<letter>``
+    (the letter and its example word) and ``ui:<key>`` (a screen label)."""
+
+    __tablename__ = "library_language_check"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    target: Mapped[str] = mapped_column(String(80), index=True)
+    text_hash: Mapped[str] = mapped_column(String(64))
+    verdict: Mapped[str] = mapped_column(String(12))  # ok | needs_fix
+    suggestion: Mapped[str] = mapped_column(Text, default="")
+    note: Mapped[str] = mapped_column(Text, default="")
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
+    checked_at: Mapped[datetime] = mapped_column(DateTime)

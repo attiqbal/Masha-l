@@ -1,0 +1,23 @@
+/* Library teacher pages (English, left-to-right, with Pashto shown right-to-left). */
+.lib-teacher-nav { display: inline-flex; gap: 1rem; margin-inline-start: 1rem; flex-wrap: wrap; }
+.lib-teacher-nav a { color: #fff; }
+.cards { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.cards li { background: #fff; border: 1px solid #e5ddd0; border-radius: .5rem; padding: .75rem 1rem; display: grid; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filters a[aria-current] { font-weight: 700; }
+table.checks, table.progress { width: 100%; border-collapse: collapse; background: #fff; }
+table.checks td, table.progress td, table.progress th { border-block-end: 1px solid #eee; padding: .4rem .5rem; text-align: start; }
+.ps { font-family: "Noto Naskh Arabic", serif; }
+td.ps { font-size: 1.2rem; }
+.text { font-size: 1.5rem; line-height: 2; background: #fff; border: 1px solid #e5ddd0; border-radius: .5rem; padding: .5rem 1rem; }
+.state { font-size: .85rem; border-radius: 1rem; padding: 0 .5rem; border: 1px solid #ccc; white-space: nowrap; }
+.state-ok { border-color: #15803d; color: #15803d; }
+.state-needs_fix { border-color: #b91c1c; color: #b91c1c; }
+.state-changed { border-color: #b45309; color: #b45309; }
+.fix { background: #fef2f2; border: 1px solid #fecaca; border-radius: .5rem; padding: .5rem 1rem; }
+.error { color: #b91c1c; font-weight: 700; }
+form.stack { display: grid; gap: .75rem; max-width: 40rem; }
+form.stack label { display: grid; gap: .25rem; }
+form.stack textarea, form.stack input[type=text] { font: inherit; padding: .4rem; }
+.row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+button.secondary { background: #fff; color: #1f2933; border: 1px solid #ccc; }

@@ -183,6 +183,222 @@
    "word": "کب",
    "en": "fish",
    "picture": "🐟"
+  },
+  {
+   "id": "bird",
+   "word": "مرغۍ",
+   "en": "bird",
+   "picture": "🐦"
+  },
+  {
+   "id": "cow",
+   "word": "غوا",
+   "en": "cow",
+   "picture": "🐄"
+  },
+  {
+   "id": "goat",
+   "word": "وزه",
+   "en": "goat",
+   "picture": "🐐"
+  },
+  {
+   "id": "sheep",
+   "word": "پسه",
+   "en": "sheep",
+   "picture": "🐑"
+  },
+  {
+   "id": "mouse",
+   "word": "موږک",
+   "en": "mouse",
+   "picture": "🐭"
+  },
+  {
+   "id": "onion",
+   "word": "پیاز",
+   "en": "onion",
+   "picture": "🧅"
+  },
+  {
+   "id": "grapes",
+   "word": "انګور",
+   "en": "grapes",
+   "picture": "🍇"
+  },
+  {
+   "id": "watermelon",
+   "word": "هندواڼه",
+   "en": "watermelon",
+   "picture": "🍉"
+  },
+  {
+   "id": "tea",
+   "word": "چای",
+   "en": "tea",
+   "picture": "🍵"
+  },
+  {
+   "id": "key",
+   "word": "کیلي",
+   "en": "key",
+   "picture": "🔑"
+  },
+  {
+   "id": "star",
+   "word": "ستوری",
+   "en": "star",
+   "picture": "⭐"
+  },
+  {
+   "id": "cloud",
+   "word": "ورېځ",
+   "en": "cloud",
+   "picture": "☁️"
+  },
+  {
+   "id": "snow",
+   "word": "واوره",
+   "en": "snow",
+   "picture": "❄️"
+  },
+  {
+   "id": "fire",
+   "word": "اور",
+   "en": "fire",
+   "picture": "🔥"
+  },
+  {
+   "id": "bag",
+   "word": "بکس",
+   "en": "bag",
+   "picture": "🎒"
+  },
+  {
+   "id": "shoe",
+   "word": "بوټ",
+   "en": "shoe",
+   "picture": "👞"
+  },
+  {
+   "id": "hat",
+   "word": "خولۍ",
+   "en": "hat",
+   "picture": "🧢"
+  },
+  {
+   "id": "ball",
+   "word": "توپ",
+   "en": "ball",
+   "picture": "⚽"
+  },
+  {
+   "id": "bicycle",
+   "word": "بایسکل",
+   "en": "bicycle",
+   "picture": "🚲"
+  },
+  {
+   "id": "bus",
+   "word": "بس",
+   "en": "bus",
+   "picture": "🚌"
+  },
+  {
+   "id": "ear",
+   "word": "غوږ",
+   "en": "ear",
+   "picture": "👂"
+  },
+  {
+   "id": "nose",
+   "word": "پوزه",
+   "en": "nose",
+   "picture": "👃"
+  },
+  {
+   "id": "tooth",
+   "word": "غاښ",
+   "en": "tooth",
+   "picture": "🦷"
+  },
+  {
+   "id": "foot",
+   "word": "پښه",
+   "en": "foot",
+   "picture": "🦶"
+  },
+  {
+   "id": "heart",
+   "word": "زړه",
+   "en": "heart",
+   "picture": "❤️"
+  },
+  {
+   "id": "mother",
+   "word": "مور",
+   "en": "mother",
+   "picture": "👩"
+  },
+  {
+   "id": "father",
+   "word": "پلار",
+   "en": "father",
+   "picture": "👨"
+  },
+  {
+   "id": "baby",
+   "word": "ماشوم",
+   "en": "baby",
+   "picture": "👶"
+  },
+  {
+   "id": "mosque",
+   "word": "جومات",
+   "en": "mosque",
+   "picture": "🕌"
+  },
+  {
+   "id": "orange",
+   "word": "مالټه",
+   "en": "orange",
+   "picture": "🍊"
+  },
+  {
+   "id": "carrot",
+   "word": "ګازره",
+   "en": "carrot",
+   "picture": "🥕"
+  },
+  {
+   "id": "potato",
+   "word": "کچالو",
+   "en": "potato",
+   "picture": "🥔"
+  },
+  {
+   "id": "butterfly",
+   "word": "پتنګ",
+   "en": "butterfly",
+   "picture": "🦋"
+  },
+  {
+   "id": "snake",
+   "word": "مار",
+   "en": "snake",
+   "picture": "🐍"
+  },
+  {
+   "id": "camel",
+   "word": "اوښ",
+   "en": "camel",
+   "picture": "🐫"
+  },
+  {
+   "id": "bear",
+   "word": "یږ",
+   "en": "bear",
+   "picture": "🐻"
   }
  ]
 }

@@ -1,0 +1,29 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Pashto checks · Masha'l{% endblock %}
+{% block content %}
+<h1>Pashto checks</h1>
+<p class="muted">Read each piece of Pashto as a native speaker. Mark it as reading correctly, or say what
+needs fixing. A story that needs a fix is hidden from pupils until a corrected version is published and
+checked. A practice word that needs a fix is taken out of practice. You cannot check text you wrote.</p>
+<p class="filters">
+  <a href="?state=todo" {% if state == "todo" %}aria-current="true"{% endif %}>To check ({{ counts.unchecked + counts.changed }})</a>
+  <a href="?state=needs_fix" {% if state == "needs_fix" %}aria-current="true"{% endif %}>Needs a fix ({{ counts.needs_fix }})</a>
+  <a href="?state=ok" {% if state == "ok" %}aria-current="true"{% endif %}>Reads correctly ({{ counts.ok }})</a>
+  <a href="?state=all" {% if state == "all" %}aria-current="true"{% endif %}>All ({{ total }})</a>
+  {% if counts.needs_fix %}<a href="/library/teacher/language/fixes.json">Download suggested fixes</a>{% endif %}
+</p>
+{% for g, label in GROUPS.items() %}{% if grouped[g] %}
+<h2>{{ label }} <span class="muted">({{ grouped[g] | length }})</span></h2>
+<table class="checks">
+  {% for s in grouped[g] %}
+  <tr>
+    <td class="ps" dir="rtl" lang="ps">{{ s.target.text | truncate(60) }}</td>
+    <td>{{ s.target.label }}</td>
+    <td><span class="state state-{{ s.state }}">{{ STATE_LABELS[s.state] }}</span></td>
+    <td><a href="/library/teacher/language/item?key={{ s.target.key | urlencode }}">Check</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}{% else %}{% endfor %}
+{% if not (grouped.values() | select | list) %}<p>Nothing here.</p>{% endif %}
+{% endblock %}

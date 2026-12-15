@@ -96,13 +96,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = el("div", "item item-" + item.kind);
     stage.append(box);
 
-    if (item.kind === "picture") {
-      box.append(el("p", "q", T.tWhichWord), el("div", "picture", item.prompt));
-    } else if (item.kind === "first") {
-      box.append(el("p", "q", T.tFirstLetter), el("div", "word-prompt", item.prompt));
-    } else {
-      box.append(el("p", "q", T.tBuildWord));
-    }
+    // Question, and how the prompt is shown, for each kind of item.
+    const KIND = {
+      picture: [T.tWhichWord, "picture"],
+      match: [T.tWhichPicture, "word-prompt"],
+      first: [T.tFirstLetter, "word-prompt"],
+      missing: [T.tMissingLetter, "word-prompt"],
+      shape: [T.tWhichLetter, "word-prompt letter-prompt"],
+      build: [T.tBuildWord, ""],
+    };
+    const [question, promptClass] = KIND[item.kind] || ["", "word-prompt"];
+    box.append(el("p", "q", question));
+    if (item.prompt) box.append(el("div", promptClass, item.prompt));
 
     if (item.kind === "build") {
       const built = el("div", "built", " ");
@@ -135,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const choices = el("div", "choices");
+    const choices = el("div", item.kind === "match" ? "choices pictures" : "choices");
     const buttons = item.choices.map((c) => {
       const b = el("button", "choice", c);
       b.type = "button";

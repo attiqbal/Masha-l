@@ -13,6 +13,7 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+| `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 
 Pupils sign in by picking their name on a device a teacher opened for the class
 (`mashal.core.auth`). Only versions teachers have **published** are shown
@@ -20,7 +21,7 @@ Pupils sign in by picking their name on a device a teacher opened for the class
 
 ## Rules it keeps
 
-- Practice is marked by a fixed rule (exact match, `practice-rules-v1`), never by AI, and it
+- Practice is marked by a fixed rule (exact match, `practice-rules-v2`), never by AI, and it
   is a study aid: it is not a reading score and never ranks a child.
 - Review times follow a fixed five-box schedule (`leitner-v1`). Both versions are stored with
   every answer and state, so any result can be explained later.
@@ -53,12 +54,32 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
   start time per word (make them with `/library/timing/<version>`). If the text is edited and
   the timings no longer fit, the recording is left out rather than highlighting wrong words.
-- `content/letters.json`, `content/words.json`: the letter chart and the 30 practice words.
+- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words.
 - Font: Noto Naskh Arabic (SIL OFL), cut down to Arabic-script and Pashto letters, in
   `mashal/web/static/fonts/` (47 KB per weight) and linked from `base.html` for every page.
 
 Content checks refuse look-alike letters pasted from Arabic or Urdu keyboards (Arabic kaf,
 Persian gaf, Urdu heh) and text that is not NFC-normalised.
+
+## Practice
+
+Six kinds of item: picture to word, word to picture, first letter, missing letter (shown as a
+joining stroke so the word stays joined), build the word, and letter shape (a joined shape to
+the letter on its own). Wrong choices are mostly look-alike letters. The ye letters (ی ي ې ۍ
+ئ) look the same except at the end of a word, so they are never offered against each other
+where they would look alike, and their shape items use the end shape.
+
+## Pashto checks
+
+Every story version, practice word, letter example and screen label starts "not yet checked".
+At `/library/teacher/language` a teacher who is a native speaker reads each one and marks it
+"reads correctly" or "needs a fix" with a suggested correction. A check is tied to the exact
+text (a hash), so editing the text makes it unchecked again. Nobody checks their own text.
+
+- A story that needs a fix is hidden from pupils until a corrected version is published (core
+  content workflow) and checked.
+- A practice word or letter that needs a fix leaves practice.
+- Suggested fixes to bundled words, letters and labels download as JSON for the developers.
 
 ## Needs a native Pashto speaker
 
@@ -67,7 +88,7 @@ Everything in Pashto here was written by the developer and is **unchecked**:
 - the five sample stories and their questions (spelling, grammar, grade level);
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
-- the 30 practice words and the picture chosen for each;
+- the 66 practice words and the picture chosen for each;
 - every screen label in `strings.py`.
 
 Each sample is marked `native_speaker_checked: false` and shows "sample · not yet checked"

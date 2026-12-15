@@ -1,0 +1,10 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Library · Masha'l{% endblock %}
+{% block content %}
+<h1>Library</h1>
+<ul class="cards">
+  <li><a href="/library/teacher/language"><strong>Pashto checks</strong></a>
+    <span class="muted">{{ todo }} to check{% if fixes %}, {{ fixes }} waiting for a fix{% endif %}.
+    A native speaker reads each story, practice word and label before pupils rely on it.</span></li>
+</ul>
+{% endblock %}
