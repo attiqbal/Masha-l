@@ -24,6 +24,15 @@ Every page needs a signed-in teacher, who sees only their own school.
 - JSON: `POST /reading-check/api/score` (preview, stores nothing),
   `GET /reading-check/api/pupils/{id}/results`, `GET /reading-check/api/classes/{id}/summary`
 
+## Languages
+
+Every teacher-page string goes through `t()` and lives in [`locales/`](locales/):
+`en.json` (the source strings) and `ps.json` (Pashto). The pages switch with the link in
+the header and remember the choice in a cookie; Pashto pages are right-to-left. All Pashto
+strings are **drafts** (`"status": "draft"`) until a Pashto-speaking teacher checks them
+and changes the status to `"reviewed"`. `/reading-check/translations` lists them side by
+side. Tests fail if a page uses a string that is missing from either file.
+
 ## Where the data comes from
 
 Classes and pupils are the core models (`mashal/core/models.py`). Passages are published

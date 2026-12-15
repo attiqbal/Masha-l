@@ -1,0 +1,2 @@
+<a href="{{ url_for('rc_home') }}">{{ t("Reading checks") }}</a>
+<span class="rc-lang">{% for code, name in LANGS.items() if code != lang %}<a href="{{ url_for('rc_lang') }}?to={{ code }}&amp;next={{ request.url.path | urlencode }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</span>

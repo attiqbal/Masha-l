@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% block title %}Reading check · Check: {{ pupil.display_name }}{% endblock %}
-{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block title %}{{ t("Reading checks") }} · {{ pupil.display_name }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
-<p><a href="{{ url_for('rc_pupil', pupil_id=pupil.id) }}">← <bdi>{{ pupil.display_name }}</bdi></a></p>
+<p><a href="{{ url_for('rc_pupil', pupil_id=pupil.id) }}">{{ back }} <bdi>{{ pupil.display_name }}</bdi></a></p>
 <h1><bdi>{{ pupil.display_name }}</bdi> · <bdi>{{ passage.title }}</bdi> <span class="muted">v{{ passage.version }}</span></h1>
-<p class="muted">Press Start as the pupil begins. Tap each word read wrongly or skipped (tap again to undo). A self-corrected word is correct. When time ends, tap the last word the pupil reached.</p>
+<p class="muted">{{ t("Press Start as the pupil begins. Tap each word read wrongly or skipped (tap again to undo). A self-corrected word is correct. When time ends, tap the last word the pupil reached.") }}</p>
 
 <div class="card row" style="justify-content:space-between">
   <div class="timer" id="timer" aria-live="polite">{{ CHECK_SECONDS }}</div>
   <div class="row">
-    <button class="btn primary" id="start" type="button">Start</button>
-    <button class="btn" id="stop" type="button" disabled>Stop</button>
-    <button class="btn" id="finished" type="button" disabled>Read whole passage</button>
+    <button class="btn primary" id="start" type="button">{{ t("Start") }}</button>
+    <button class="btn" id="stop" type="button" disabled>{{ t("Stop") }}</button>
+    <button class="btn" id="finished" type="button" disabled>{{ t("Read whole passage") }}</button>
   </div>
-  <div class="row" role="group" aria-label="What a tap does">
-    <button class="btn" id="mode-err" type="button" aria-pressed="true">Tap marks an error</button>
-    <button class="btn" id="mode-last" type="button" aria-pressed="false">Tap sets last word</button>
+  <div class="row" role="group" aria-label="{{ t('What a tap does') }}">
+    <button class="btn" id="mode-err" type="button" aria-pressed="true">{{ t("Tap marks an error") }}</button>
+    <button class="btn" id="mode-last" type="button" aria-pressed="false">{{ t("Tap sets last word") }}</button>
   </div>
 </div>
 
@@ -26,10 +26,10 @@
 </div>
 
 <div class="grid">
-  <div class="card"><div class="muted">Words read</div><div class="stat" id="att">–</div></div>
-  <div class="card"><div class="muted">Errors</div><div class="stat" id="err">0</div></div>
-  <div class="card"><div class="muted">Words correct per minute</div><div class="stat" id="wcpm">–</div></div>
-  <div class="card"><div class="muted">Accuracy</div><div class="stat" id="acc">–</div><div id="band"></div></div>
+  <div class="card"><div class="muted">{{ t("Words read") }}</div><div class="stat" id="att">–</div></div>
+  <div class="card"><div class="muted">{{ t("Errors") }}</div><div class="stat" id="err">0</div></div>
+  <div class="card"><div class="muted">{{ t("Words correct per minute") }}</div><div class="stat" id="wcpm">–</div></div>
+  <div class="card"><div class="muted">{{ t("Accuracy") }}</div><div class="stat" id="acc">–</div><div id="band"></div></div>
 </div>
 
 <form class="card" method="post" action="{{ url_for('rc_save') }}" id="form">
@@ -37,19 +37,20 @@
   <input type="hidden" name="passage_id" value="{{ passage.id }}">
   <input type="hidden" name="errors" id="f-errors" value="">
   <div class="row">
-    <label>Last word reached <input type="number" name="last_word" id="f-last" min="0" max="{{ words|length }}" required></label>
-    <label>Seconds <input type="number" name="seconds" id="f-secs" min="1" max="{{ CHECK_SECONDS }}" value="{{ CHECK_SECONDS }}" required></label>
+    <label>{{ t("Last word reached") }} <input type="number" name="last_word" id="f-last" min="0" max="{{ words|length }}" required></label>
+    <label>{{ t("Seconds") }} <input type="number" name="seconds" id="f-secs" min="1" max="{{ CHECK_SECONDS }}" value="{{ CHECK_SECONDS }}" required></label>
   </div>
-  <p><label>Note (optional) <input type="text" name="note" maxlength="300" style="width:100%"></label></p>
-  <button class="btn primary" type="submit" id="save">Save result</button>
-  <span class="muted">The score shown is a preview. It is worked out again by the same rules when saved.</span>
+  <p><label>{{ t("Note (optional)") }} <input type="text" name="note" maxlength="300" style="width:100%"></label></p>
+  <button class="btn primary" type="submit" id="save">{{ t("Save result") }}</button>
+  <span class="muted">{{ t("The score shown is a preview. It is worked out again by the same rules when saved.") }}</span>
 </form>
 
 <script>
 (() => {
   const TOTAL = {{ words|length }}, LIMIT = {{ CHECK_SECONDS }};
   const scoreUrl = "{{ url_for('rc_api_score') }}";
-  const bandLabels = {{ BAND_LABELS|tojson }};
+  const bandLabels = {{ band_labels_t|tojson }};
+  const secsLabel = {{ t('{n} s')|tojson }};
   const $ = id => document.getElementById(id);
   const words = [...document.querySelectorAll('#passage .word')];
   const errors = new Set();
@@ -68,7 +69,7 @@
   function elapsed() { return Math.min(LIMIT, Math.max(1, Math.round((performance.now() - t0) / 1000))); }
   function stop(secs) {
     clearInterval(tick); tick = null;
-    $('f-secs').value = secs; $('timer').textContent = secs + ' s';
+    $('f-secs').value = secs; $('timer').textContent = secsLabel.replace('{n}', secs);
     $('stop').disabled = true; $('finished').disabled = true;
   }
 

@@ -17,7 +17,7 @@ from mashal.core.models import Teacher
 from mashal.db import get_db
 from mashal.web import templates
 
-from . import results, roster
+from . import i18n, results, roster
 from .models import ReadingCheckResult
 from .progress import chart_points
 from .scoring import (
@@ -33,20 +33,39 @@ from .scoring import (
 
 router = APIRouter(prefix="/reading-check", tags=["reading-check"])
 
-# Pages are English for now, with passages right-to-left. Pashto labels come with the
-# teacher co-design workshops.
 PAGE = {
-    "lang": "en",
-    "dir": "ltr",
     "BAND_LABELS": BAND_LABELS,
     "BANDS": BANDS,
     "RULES_VERSION": RULES_VERSION,
     "CHECK_SECONDS": CHECK_SECONDS,
+    "LANGS": {code: name for code, (name, _) in i18n.LANGS.items()},
 }
 
 
+def page_lang(request: Request) -> str:
+    return i18n.pick_lang(request.query_params.get("lang"), request.cookies.get(i18n.COOKIE))
+
+
 def _page(request: Request, name: str, **ctx) -> HTMLResponse:
-    return templates.TemplateResponse(request, f"reading_check/{name}", {**PAGE, **ctx})
+    lang = page_lang(request)
+    direction = i18n.direction(lang)
+
+    def t(msgid: str, **kw: object) -> str:
+        return i18n.translate(lang, msgid, **kw)
+
+    return templates.TemplateResponse(
+        request,
+        f"reading_check/{name}",
+        {
+            **PAGE,
+            "lang": lang,
+            "dir": direction,
+            "t": t,
+            "back": "→" if direction == "rtl" else "←",
+            "band_labels_t": {b: t(label) for b, label in BAND_LABELS.items()},
+            **ctx,
+        },
+    )
 
 
 def _or_404(row, what: str):
@@ -177,6 +196,24 @@ def result_page(
         words=split_words(passage.body) if passage else [],
         next_step=NEXT_STEPS.get(r.band, ""),
     )
+
+
+@router.get("/lang", name="rc_lang")
+def set_lang(to: str, next: str = "/reading-check/"):
+    """Switch the teacher pages between English and Pashto. Remembered in a cookie."""
+    if to not in i18n.LANGS:
+        raise HTTPException(422, "unknown language")
+    target = next if next.startswith("/reading-check") and "//" not in next else "/reading-check/"
+    resp = RedirectResponse(target, status_code=303)
+    resp.set_cookie(i18n.COOKIE, to, max_age=365 * 24 * 3600, samesite="strict")
+    return resp
+
+
+@router.get("/translations", response_class=HTMLResponse, name="rc_translations")
+def translations_page(request: Request, teacher: Teacher = Depends(current_teacher)):
+    rows = i18n.review_rows("ps")
+    drafts = sum(1 for r in rows if r["status"] != "reviewed")
+    return _page(request, "translations.html", rows=rows, drafts=drafts)
 
 
 # --- JSON ----------------------------------------------------------------------

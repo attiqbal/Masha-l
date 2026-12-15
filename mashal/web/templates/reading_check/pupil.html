@@ -1,49 +1,49 @@
 {% extends "base.html" %}
 {% from "reading_check/_band.html" import band with context %}
-{% block title %}Reading check · {{ pupil.display_name }}{% endblock %}
-{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block title %}{{ t("Reading checks") }} · {{ pupil.display_name }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
-<p><a href="{{ url_for('rc_class', class_id=pupil.class_id) }}">← {{ klass.name if klass else "Class" }}</a></p>
+<p><a href="{{ url_for('rc_class', class_id=pupil.class_id) }}">{{ back }} <bdi>{{ klass.name if klass else t("Class") }}</bdi></a></p>
 <h1><bdi>{{ pupil.display_name }}</bdi></h1>
 <div class="card">
-  <h2>Progress</h2>
+  <h2>{{ t("Progress") }}</h2>
   {% if results %}
-    {% include "reading_check/_spark.html" %}
-    <p class="muted">Words correct per minute, oldest on the left.</p>
+    <div dir="ltr">{% include "reading_check/_spark.html" %}</div>
+    <p class="muted">{{ t("Words correct per minute, oldest on the left.") }}</p>
   {% else %}
-    <p class="muted">No checks yet.</p>
+    <p class="muted">{{ t("No checks yet.") }}</p>
   {% endif %}
 </div>
 <div class="card" id="start">
-  <h2>Start a check</h2>
+  <h2>{{ t("Start a check") }}</h2>
   {% if passages %}
   <form method="get" action="{{ url_for('rc_run') }}" class="row">
     <input type="hidden" name="pupil_id" value="{{ pupil.id }}">
-    <select name="passage_id" aria-label="Passage">
+    <select name="passage_id" aria-label="{{ t('Passage') }}">
       {% for p in passages %}<option value="{{ p.id }}">{{ p.title }} (v{{ p.version }})</option>{% endfor %}
     </select>
-    <button class="btn dark" type="submit">Open passage</button>
+    <button class="btn dark" type="submit">{{ t("Open passage") }}</button>
   </form>
   {% else %}
-  <p class="muted">No published passages for this grade yet. Teachers add and approve them under Content.</p>
+  <p class="muted">{{ t("No published passages for this grade yet. Teachers add and approve them under Content.") }}</p>
   {% endif %}
 </div>
 <div class="card">
-  <h2>All checks</h2>
+  <h2>{{ t("All checks") }}</h2>
   <table>
-    <thead><tr><th>Date</th><th>WCPM</th><th>Accuracy</th><th>Errors</th><th>Seconds</th><th>Band</th><th></th></tr></thead>
+    <thead><tr><th>{{ t("Date") }}</th><th>{{ t("WCPM") }}</th><th>{{ t("Accuracy") }}</th><th>{{ t("Errors") }}</th><th>{{ t("Seconds") }}</th><th>{{ t("Band") }}</th><th></th></tr></thead>
     <tbody>
     {% for r in results %}
       <tr>
-        <td>{{ r.checked_at.strftime('%Y-%m-%d') }}</td><td>{{ r.wcpm }}</td>
-        <td>{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</td>
-        <td>{{ r.errors }} / {{ r.words_attempted }}</td><td>{{ r.seconds }}</td>
-        <td>{{ band(r.band) }}</td><td><a href="{{ url_for('rc_result', result_id=r.id) }}">Details</a></td>
+        <td><bdi>{{ r.checked_at.strftime('%Y-%m-%d') }}</bdi></td><td>{{ r.wcpm }}</td>
+        <td><bdi>{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</bdi></td>
+        <td><bdi>{{ r.errors }} / {{ r.words_attempted }}</bdi></td><td>{{ r.seconds }}</td>
+        <td>{{ band(r.band) }}</td><td><a href="{{ url_for('rc_result', result_id=r.id) }}">{{ t("Details") }}</a></td>
       </tr>
     {% else %}
-      <tr><td colspan="7" class="muted">No checks yet.</td></tr>
+      <tr><td colspan="7" class="muted">{{ t("No checks yet.") }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
