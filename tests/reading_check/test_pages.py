@@ -122,7 +122,7 @@ def test_result_keeps_the_version_that_was_read(signed_in, db, teachers, pupils5
     page = signed_in.get(f"/reading-check/results/{rid}")
     assert page.status_code == 200
     assert "ښوونځي" in page.text  # words of version 1, as read
-    assert "version 1" in page.text
+    assert "(v1)" in page.text
 
 
 def test_save_rejects_bad_input_and_stores_nothing(signed_in, db, pupils5, passage):

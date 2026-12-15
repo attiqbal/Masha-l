@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Translations") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("Translations") }}</h1>
+<p class="muted">{{ t("Pashto wording for the reading-check pages. Drafts need a Pashto-speaking teacher to check them before they are marked reviewed.") }}</p>
+<p><strong>{{ t("Drafts to review: {n} of {total}", n=drafts, total=rows|length) }}</strong></p>
+<div class="card">
+<table>
+  <thead><tr><th>English</th><th>پښتو</th><th>{{ t("Status") }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td dir="ltr" lang="en">{{ r.en }}</td>
+      <td dir="rtl" lang="ps">{{ r.ps or "–" }}</td>
+      <td>{{ t("Reviewed") if r.status == "reviewed" else t("Missing") if not r.ps else t("Draft") }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</div>
+{% endblock %}

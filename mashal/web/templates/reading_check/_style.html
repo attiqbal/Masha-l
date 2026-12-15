@@ -26,4 +26,9 @@
   .rc .spark .axis { stroke:var(--line); } .rc .spark text { font-size:12px; fill:var(--quiet); }
   .rc .up { color:var(--ok); } .rc .down { color:var(--bad); }
   .rc input, .rc select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  header.top .rc-lang, header.top .rc-links { margin-inline-start: 1rem; }
+  header.top .rc-links a { margin-inline-end: .8rem; font-weight: normal; }
+  .rc .num { text-align: end; font-variant-numeric: tabular-nums; }
+  @media print { .no-print, header.top { display: none !important; } body { background: #fff; } .rc .card { break-inside: avoid; border-color: #999; } main { max-width: none; } }
+  header.top .rc-lang a { font-weight: normal; }
 </style>

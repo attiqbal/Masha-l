@@ -1,0 +1,9 @@
+{% if terms %}
+<form method="get" class="row no-print">
+  <label>{{ t("Term") }}
+    <select name="term_id" onchange="this.form.submit()">
+      {% for x in terms %}<option value="{{ x.id }}"{% if term and x.id == term.id %} selected{% endif %}>{{ x.name }} ({{ x.starts_on }} – {{ x.ends_on }})</option>{% endfor %}
+    </select></label>
+  <noscript><button class="btn" type="submit">{{ t("Show") }}</button></noscript>
+</form>
+{% endif %}

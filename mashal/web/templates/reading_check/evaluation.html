@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Evaluation") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("Evaluation: baseline to endline") }}</h1>
+<p class="muted">{{ t("Only checks saved for an evaluation round count here. Each pupil's latest check in a round is used. This is a descriptive summary for the school; the pilot's analysis, which compares pilot and comparison schools with schools as clusters, is done separately.") }}</p>
+<div class="card">
+  <h2>{{ t("Rounds") }}</h2>
+  <table>
+    <thead><tr><th>{{ t("Round") }}</th><th>{{ t("Dates") }}</th><th>{{ t("Plan") }}</th></tr></thead>
+    <tbody>
+    {% for kind, name, start, end in plan_rounds %}{% set r = picked[kind] %}
+      <tr><td>{{ t(ROUND_LABELS[kind]) }}</td>
+        <td>{% if r %}<bdi>{{ r.name }}</bdi> <span class="muted"><bdi>({{ r.starts_on }} – {{ r.ends_on }})</bdi></span>{% else %}<span class="muted">{{ t("Not set up") }}</span>{% endif %}</td>
+        <td class="muted"><bdi>{{ start }} – {{ end }}</bdi></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="row no-print" style="margin-top:10px">
+    <a class="btn" href="{{ url_for('rc_evaluation_csv') }}">{{ t("Assessor CSV (pseudonymous codes, no names)") }}</a>
+    <button class="btn dark" type="button" onclick="window.print()">{{ t("Print or save as PDF") }}</button>
+  </div>
+</div>
+{% for ce in classes %}{% set s = ce.stats %}
+<div class="card">
+  <h2><bdi>{{ ce.cls.name }}</bdi> <span class="muted">{{ t("Grade {grade}", grade=ce.cls.grade) }}</span></h2>
+  <div class="grid">
+    <div><div class="muted">{{ t("Baseline / endline / both") }}</div><div class="stat"><bdi>{{ s.with_baseline }} / {{ s.with_endline }} / {{ s.with_both }}</bdi></div><div class="muted">{{ t("of {n} pupils", n=s.pupils) }}</div></div>
+    <div><div class="muted">{{ t("Median WCPM, baseline → endline") }}</div><div class="stat"><bdi dir="ltr">{{ "%g"|format(s.median_baseline) if s.median_baseline is not none else "–" }} → {{ "%g"|format(s.median_endline) if s.median_endline is not none else "–" }}</bdi></div></div>
+    <div><div class="muted">{{ t("Median change") }}</div><div class="stat"><bdi>{{ "%+g"|format(s.median_change) if s.median_change is not none else "–" }}</bdi></div><div class="muted">{{ t("Mean change") }}: <bdi>{{ "%+g"|format(s.mean_change) if s.mean_change is not none else "–" }}</bdi></div></div>
+    {% for sex in ["girl", "boy"] %}{% set g = ce.by_sex[sex] %}
+    <div><div class="muted">{{ t("Girls") if sex == "girl" else t("Boys") }}: {{ t("median change") }}</div><div class="stat"><bdi>{{ "%+g"|format(g.median_change) if g.median_change is not none else "–" }}</bdi></div><div class="muted">{{ t("{n} with both", n=g.with_both) }}</div></div>
+    {% endfor %}
+  </div>
+  {% if s.with_both %}
+  <h3>{{ t("Band at baseline (rows) and endline (columns)") }}</h3>
+  <table>
+    <thead><tr><th></th>{% for b in BANDS %}<th class="num">{{ t(BAND_LABELS[b]) }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for a in BANDS %}<tr><th>{{ t(BAND_LABELS[a]) }}</th>{% for b in BANDS %}<td class="num">{{ s.transitions[a][b] }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if s.with_baseline > s.with_both %}<p class="muted">{{ t("{n} pupils have a baseline check but no endline check yet.", n=s.with_baseline - s.with_both) }}</p>{% endif %}
+</div>
+{% endfor %}
+</div>
+{% endblock %}

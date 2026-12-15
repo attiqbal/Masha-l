@@ -25,8 +25,10 @@ def save(
     score: ReadingScore,
     note: str = "",
     checked_at: datetime | None = None,
+    round_id: int | None = None,
 ) -> ReadingCheckResult:
     row = ReadingCheckResult(
+        round_id=round_id,
         pupil_id=pupil.id,
         class_id=pupil.class_id,
         passage_version_id=passage.id,
@@ -68,6 +70,7 @@ def as_dict(r: ReadingCheckResult) -> dict:
         "class_id": r.class_id,
         "passage_version_id": r.passage_version_id,
         "teacher_id": r.teacher_id,
+        "round_id": r.round_id,
         "checked_at": r.checked_at.isoformat(),
         "rules_version": r.rules_version,
         "words_in_passage": r.words_in_passage,

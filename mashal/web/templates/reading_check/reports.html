@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Term reports") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("Term reports") }}</h1>
+{% if not term %}
+  <p class="muted">{{ t("No terms yet. The head teacher adds them under Terms and rounds.") }}</p>
+{% else %}
+<p><strong><bdi>{{ school.name }}</bdi></strong> · <bdi>{{ term.name }}</bdi> <span class="muted"><bdi>({{ term.starts_on }} – {{ term.ends_on }})</bdi></span></p>
+{% include "reading_check/_term_pick.html" %}
+<div class="row no-print" style="margin:12px 0">
+  <a class="btn" href="{{ url_for('rc_report_school_csv') }}?term_id={{ term.id }}">{{ t("School CSV (with names)") }}</a>
+  <a class="btn" href="{{ url_for('rc_report_district_csv') }}?term_id={{ term.id }}">{{ t("District CSV (no names)") }}</a>
+  <button class="btn dark" type="button" onclick="window.print()">{{ t("Print or save as PDF") }}</button>
+</div>
+<div class="card">
+<table>
+  <thead><tr>
+    <th>{{ t("Class") }}</th><th class="num">{{ t("Pupils checked") }}</th>
+    <th class="num">{{ t("Median first WCPM") }}</th><th class="num">{{ t("Median latest WCPM") }}</th>
+    <th class="num">{{ t("Median change") }}</th>
+    {% for b in BANDS if b != "not_scored" %}<th class="num">{{ t(BAND_LABELS[b]) }}</th>{% endfor %}
+    <th class="num">{{ t("Girls checked") }}</th><th class="num">{{ t("Boys checked") }}</th>
+  </tr></thead>
+  <tbody>
+  {% for ct in classes %}{% set s = ct.stats %}
+    <tr>
+      <td><a href="{{ url_for('rc_report_class', class_id=ct.cls.id) }}?term_id={{ term.id }}"><bdi>{{ ct.cls.name }}</bdi></a></td>
+      <td class="num"><bdi>{{ s.checked }} / {{ s.pupils }}</bdi></td>
+      <td class="num">{{ "%g"|format(s.median_first) if s.median_first is not none else "–" }}</td>
+      <td class="num">{{ "%g"|format(s.median_latest) if s.median_latest is not none else "–" }}</td>
+      <td class="num"><bdi>{{ "%+g"|format(s.median_change) if s.median_change is not none else "–" }}</bdi></td>
+      {% for b in BANDS if b != "not_scored" %}<td class="num">{{ s.band_counts[b] }}</td>{% endfor %}
+      <td class="num"><bdi>{{ ct.by_sex.girl.checked }} / {{ ct.by_sex.girl.pupils }}</bdi></td>
+      <td class="num"><bdi>{{ ct.by_sex.boy.checked }} / {{ ct.by_sex.boy.pupils }}</bdi></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="10" class="muted">{{ t("No classes yet.") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">{{ t("First and latest are each pupil's first and latest check in this term. Change counts only pupils checked at least twice. Bands use the latest check.") }}</p>
+<p class="muted">{{ t("The district CSV has no names or pupil ids, and leaves medians blank for groups of fewer than {n} pupils.", n=min_cell) }}</p>
+{% endif %}
+</div>
+{% endblock %}

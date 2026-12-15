@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block title %}{{ t("Reading checks") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
-<h1>Reading checks</h1>
-<p class="muted">Choose a class to see results or start a check.</p>
+<h1>{{ t("Reading checks") }}</h1>
+<p class="muted">{{ t("Choose a class to see results or start a check.") }}</p>
 <div class="grid">
 {% for c in classes %}
-  <a class="card btn" href="{{ url_for('rc_class', class_id=c.id) }}"><strong>{{ c.name }}</strong><br><span class="muted">Grade {{ c.grade }}</span></a>
+  <a class="card btn" href="{{ url_for('rc_class', class_id=c.id) }}"><strong><bdi>{{ c.name }}</bdi></strong><br><span class="muted">{{ t("Grade {grade}", grade=c.grade) }}</span></a>
 {% else %}
-  <p class="muted">No classes yet.</p>
+  <p class="muted">{{ t("No classes yet.") }}</p>
 {% endfor %}
 </div>
 </div>
