@@ -1,0 +1,68 @@
+/* Pupil library. Built for small, cheap tablets held by children: big tap targets, large
+   Pashto text, right-to-left, logical properties only. */
+:root { --read-scale: 1; --good: #15803d; --bad: #b91c1c; --hi: #fde68a; --card: #fff; --line: #e5ddd0; }
+
+.lib-nav { display: inline-flex; gap: 1rem; margin-inline-start: 1rem; flex-wrap: wrap; }
+.lib-nav a { color: #fff; }
+.lib-nav .who { margin: 0; }
+.lib-nav .who button { background: rgb(255 255 255 / .2); min-height: 0; padding: .1rem .7rem; border-radius: 1rem; }
+
+.en { font: 14px/1.4 system-ui, sans-serif; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+h1 .en, h2 .en { display: block; }
+.tag { font: 12px system-ui, sans-serif; border: 1px solid var(--line); border-radius: 1rem; padding: 0 .5rem; }
+.tag.warn { border-color: #f59e0b; color: #92400e; }
+button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+/* Shelf */
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin-block-end: 2rem; }
+.book { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; background: var(--card);
+        border: 1px solid var(--line); border-inline-start: 6px solid var(--accent); border-radius: .5rem;
+        color: inherit; text-decoration: none; min-height: 7rem; }
+.book-title { font-size: 1.6rem; font-weight: 700; line-height: 1.6; }
+.tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-block-start: auto; }
+
+/* Reader */
+.reader .controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-block: 1rem; }
+.reader .size { margin-inline-start: auto; display: inline-flex; gap: .4rem; }
+.reader .size button { min-width: 44px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.story-title { font-size: calc(2rem * var(--read-scale)); margin-block-end: 0; }
+.story-text { font-size: calc(1.6rem * var(--read-scale)); line-height: 2.2; }
+.story-text .w { border-radius: .3rem; padding-inline: .05em; cursor: pointer; transition: background-color .12s; }
+.story-text .w.on { background: var(--hi); }
+.questions { margin-block: 1.5rem; font-size: calc(1.25rem * var(--read-scale)); }
+.questions summary { cursor: pointer; font-weight: 700; }
+.credit { font: 13px/1.5 system-ui, sans-serif; color: var(--muted); border-block-start: 1px solid var(--line);
+          padding-block-start: .5rem; margin-block-start: 2rem; text-align: start; }
+
+/* Letter chart */
+.letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: .5rem; }
+button.letter { font-size: 2.2rem; min-height: 4.5rem; background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+button.letter.on { border-color: var(--accent); background: #fff7ed; }
+.letter-panel { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; margin-block-end: 1rem; }
+.forms { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.forms .form { display: block; font-size: 3rem; line-height: 1.8; }
+.example { font-size: 1.8rem; text-align: center; margin: .5rem 0 0; }
+
+/* Practice */
+.item { text-align: center; }
+.item .q { font-size: 1.3rem; }
+.picture { font-size: 6rem; line-height: 1.2; }
+.word-prompt, .built { font-size: 3rem; font-weight: 700; min-height: 4.5rem; }
+.built { border-block-end: 3px dashed var(--line); margin: 0 auto 1rem; max-width: 20rem; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block: 1rem; }
+button.choice { font-size: 2rem; min-width: 5rem; min-height: 4.5rem; background: var(--card); color: var(--ink);
+                border: 2px solid var(--line); }
+button.choice:disabled { opacity: .45; }
+button.choice.right { border-color: var(--good); background: #dcfce7; opacity: 1; }
+button.choice.wrong { border-color: var(--bad); background: #fee2e2; opacity: 1; }
+.feedback.good .big-msg { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.ps-answer { font-size: 2.5rem; font-weight: 700; margin: 0; }
+.big-msg { font-size: 1.8rem; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { .story-text .w { transition: none; } }
+
+/* Teacher timing tool */
+.timing .how { text-align: start; font: 15px/1.5 system-ui, sans-serif; }
+.timing .story-text .w.done { color: var(--muted); }
+.timing textarea { width: 100%; font: 13px monospace; }

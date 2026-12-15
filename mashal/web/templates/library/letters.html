@@ -1,0 +1,21 @@
+{% extends "library/_layout.html" %}
+{% block title %}{{ t("letters") }} · مشعل{% endblock %}
+{% block scripts %}<script src="/static/library/letters.js?v={{ v }}" defer></script>{% endblock %}
+{% block content %}
+  <h1>{{ t("letters") }} <span class="en">{{ t_en("letters") }}</span></h1>
+  <div class="letter-panel" data-letter-panel hidden>
+    <div class="forms">
+      <div><span class="form" data-form="isolated"></span><small>{{ t("isolated") }}</small></div>
+      <div><span class="form" data-form="initial"></span><small>{{ t("initial") }}</small></div>
+      <div><span class="form" data-form="medial"></span><small>{{ t("medial") }}</small></div>
+      <div><span class="form" data-form="final"></span><small>{{ t("final") }}</small></div>
+    </div>
+    <p class="example"><span data-example></span> <span class="en" data-example-en></span></p>
+  </div>
+  <div class="letter-grid">
+    {% for l in letters %}
+      <button type="button" class="letter" data-letter="{{ l.letter }}" data-joins="{{ 1 if l.joins_left else 0 }}"
+              data-example="{{ l.example }}" data-example-en="{{ l.example_en }}">{{ l.letter }}</button>
+    {% endfor %}
+  </div>
+{% endblock %}

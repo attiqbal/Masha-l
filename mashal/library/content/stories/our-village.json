@@ -1,0 +1,36 @@
+{
+  "id": "our-village",
+  "title": "زموږ کلی",
+  "title_en": "Our village",
+  "grade": 5,
+  "kind": "story",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Gul describes the village: the school, the mosque, the market, and the family eating together.",
+  "paragraphs": [
+    "زموږ کلی د غرونو په لمن کې دی. زموږ په کلي کې یو ښوونځی، یو جومات او یو کوچنی بازار دی.",
+    "سهار وختي خلک کار ته ځي. بزګران خپلو پټیو ته ځي او ماشومان ښوونځي ته ځي.",
+    "زما نوم ګل دی. زه په پنځم ټولګي کې یم. زما پلار یوه هټۍ لري.",
+    "ماښام ټوله کورنۍ یو ځای ډوډۍ خوري. زه خپل کلی ډېر خوښوم."
+  ],
+  "questions": [
+    {
+      "ps": "زموږ کلی چېرته دی؟",
+      "en": "Where is our village?"
+    },
+    {
+      "ps": "بزګران سهار چېرته ځي؟",
+      "en": "Where do the farmers go in the morning?"
+    },
+    {
+      "ps": "د ګل پلار څه لري؟",
+      "en": "What does Gul's father have?"
+    }
+  ]
+}

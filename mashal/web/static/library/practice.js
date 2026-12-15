@@ -1,0 +1,154 @@
+// Letter and word practice. The hub sends a deck of items due for this pupil; the deck is kept
+// on the device, so practice carries on if the Wi-Fi drops. Answers are marked here at once
+// (an exact match, the same fixed rule the hub uses) and queued in the outbox; the hub marks
+// them again and moves each item through its review boxes.
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.querySelector("[data-practice]");
+  if (!root) return;
+  const M = window.Mashal;
+  const stage = root.querySelector("[data-stage]");
+  const status = root.querySelector("[data-status]");
+  const T = root.dataset; // translated strings: T.tWellDone etc.
+  const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
+
+  const p = M.pupil.get();
+  if (!p) return;
+  const DECK_KEY = "mashal.deck." + p.id;
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function answeredOffline() {
+    return new Set(M.outbox.read().answers.filter((a) => a.pupil === p.id).map((a) => a.item));
+  }
+
+  function cachedDeck() {
+    const d = M.readJson(DECK_KEY, null);
+    if (!d || !Array.isArray(d.items)) return [];
+    if (Date.now() - Date.parse(d.kept_at) > MAX_AGE_MS) return [];
+    const done = answeredOffline();
+    return d.items.filter((it) => !done.has(it.id));
+  }
+
+  async function loadDeck() {
+    await M.flush(); // the hub should see earlier answers before it picks what is due
+    try {
+      const res = await fetch("/library/api/deck?pupil=" + encodeURIComponent(p.id));
+      if (res.redirected || res.status === 401) { location.href = "/"; return []; } // signed out
+      if (!res.ok) throw new Error(String(res.status));
+      const d = await res.json();
+      M.writeJson(DECK_KEY, { kept_at: new Date().toISOString(), items: d.items });
+      status.textContent = "";
+      return d.items;
+    } catch (e) {
+      status.textContent = "Offline: practising from the copy kept on this tablet.";
+      return cachedDeck();
+    }
+  }
+
+  let queue = [];
+  const retried = new Set();
+
+  async function next() {
+    if (!queue.length) {
+      stage.innerHTML = "<p class='muted'>…</p>";
+      queue = await loadDeck();
+      if (!queue.length) {
+        stage.innerHTML = "";
+        stage.append(el("p", "big-msg", T.tNothingDue));
+        return;
+      }
+    }
+    show(queue.shift());
+  }
+
+  function answered(item, answer, box) {
+    const correct = answer === item.answer;
+    M.outbox.addAnswer({ pupil: p.id, item: item.id, answer });
+    M.flush();
+    if (!correct && !retried.has(item.id)) {
+      retried.add(item.id);
+      queue.push(item); // one more go at the end of this round
+    }
+    const fb = el("div", "feedback " + (correct ? "good" : "bad"));
+    if (correct) {
+      fb.append(el("p", "big-msg", "✓ " + T.tWellDone));
+      box.append(fb);
+      setTimeout(next, 900);
+    } else {
+      fb.append(el("p", "", T.tAnswerWas + " "), el("p", "ps-answer", item.answer));
+      const b = el("button", "", T.tNext);
+      b.addEventListener("click", next);
+      fb.append(b);
+      box.append(fb);
+      b.focus();
+    }
+  }
+
+  function show(item) {
+    stage.innerHTML = "";
+    const box = el("div", "item item-" + item.kind);
+    stage.append(box);
+
+    if (item.kind === "picture") {
+      box.append(el("p", "q", T.tWhichWord), el("div", "picture", item.prompt));
+    } else if (item.kind === "first") {
+      box.append(el("p", "q", T.tFirstLetter), el("div", "word-prompt", item.prompt));
+    } else {
+      box.append(el("p", "q", T.tBuildWord));
+    }
+
+    if (item.kind === "build") {
+      const built = el("div", "built", " ");
+      const tiles = el("div", "choices tiles");
+      let text = "";
+      const tileButtons = item.choices.map((c) => {
+        const b = el("button", "choice tile", c);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          text += c;
+          built.textContent = text;
+          b.disabled = true;
+          if (tileButtons.every((x) => x.disabled)) {
+            tileButtons.forEach((x) => (x.disabled = true));
+            clear.disabled = true;
+            answered(item, text, box);
+          }
+        });
+        return b;
+      });
+      tiles.append(...tileButtons);
+      const clear = el("button", "secondary", T.tClear);
+      clear.type = "button";
+      clear.addEventListener("click", () => {
+        text = "";
+        built.textContent = " ";
+        tileButtons.forEach((x) => (x.disabled = false));
+      });
+      box.append(built, tiles, clear);
+      return;
+    }
+
+    const choices = el("div", "choices");
+    const buttons = item.choices.map((c) => {
+      const b = el("button", "choice", c);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        buttons.forEach((x) => (x.disabled = true));
+        b.classList.add(c === item.answer ? "right" : "wrong");
+        answered(item, c, box);
+      });
+      return b;
+    });
+    choices.append(...buttons);
+    box.append(choices);
+  }
+
+  next();
+});

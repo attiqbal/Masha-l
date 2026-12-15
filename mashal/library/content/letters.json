@@ -1,0 +1,272 @@
+{
+ "review": {
+  "native_speaker_checked": false,
+  "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+ },
+ "letters": [
+  {
+   "letter": "ا",
+   "example": "انار",
+   "example_en": "pomegranate",
+   "joins_left": false
+  },
+  {
+   "letter": "ب",
+   "example": "باران",
+   "example_en": "rain",
+   "joins_left": true
+  },
+  {
+   "letter": "پ",
+   "example": "پیشو",
+   "example_en": "cat",
+   "joins_left": true
+  },
+  {
+   "letter": "ت",
+   "example": "توت",
+   "example_en": "mulberry",
+   "joins_left": true
+  },
+  {
+   "letter": "ټ",
+   "example": "ټال",
+   "example_en": "swing",
+   "joins_left": true
+  },
+  {
+   "letter": "ث",
+   "example": "ثمر",
+   "example_en": "fruit, reward",
+   "joins_left": true
+  },
+  {
+   "letter": "ج",
+   "example": "جومات",
+   "example_en": "mosque",
+   "joins_left": true
+  },
+  {
+   "letter": "چ",
+   "example": "چرګ",
+   "example_en": "rooster",
+   "joins_left": true
+  },
+  {
+   "letter": "ح",
+   "example": "حلوا",
+   "example_en": "halwa",
+   "joins_left": true
+  },
+  {
+   "letter": "خ",
+   "example": "خټکی",
+   "example_en": "melon",
+   "joins_left": true
+  },
+  {
+   "letter": "څ",
+   "example": "څپلۍ",
+   "example_en": "sandal",
+   "joins_left": true
+  },
+  {
+   "letter": "ځ",
+   "example": "ځنګل",
+   "example_en": "forest",
+   "joins_left": true
+  },
+  {
+   "letter": "د",
+   "example": "دروازه",
+   "example_en": "door",
+   "joins_left": false
+  },
+  {
+   "letter": "ډ",
+   "example": "ډوډۍ",
+   "example_en": "bread",
+   "joins_left": false
+  },
+  {
+   "letter": "ذ",
+   "example": "ذره",
+   "example_en": "particle",
+   "joins_left": false
+  },
+  {
+   "letter": "ر",
+   "example": "رڼا",
+   "example_en": "light",
+   "joins_left": false
+  },
+  {
+   "letter": "ړ",
+   "example": "ګړۍ",
+   "example_en": "watch, clock",
+   "joins_left": false
+  },
+  {
+   "letter": "ز",
+   "example": "زمری",
+   "example_en": "lion",
+   "joins_left": false
+  },
+  {
+   "letter": "ژ",
+   "example": "ژبه",
+   "example_en": "tongue, language",
+   "joins_left": false
+  },
+  {
+   "letter": "ږ",
+   "example": "ږیره",
+   "example_en": "beard",
+   "joins_left": false
+  },
+  {
+   "letter": "س",
+   "example": "سترګه",
+   "example_en": "eye",
+   "joins_left": true
+  },
+  {
+   "letter": "ش",
+   "example": "شات",
+   "example_en": "honey",
+   "joins_left": true
+  },
+  {
+   "letter": "ښ",
+   "example": "ښوونځی",
+   "example_en": "school",
+   "joins_left": true
+  },
+  {
+   "letter": "ص",
+   "example": "صابون",
+   "example_en": "soap",
+   "joins_left": true
+  },
+  {
+   "letter": "ض",
+   "example": "ضرب",
+   "example_en": "multiplication",
+   "joins_left": true
+  },
+  {
+   "letter": "ط",
+   "example": "طوطی",
+   "example_en": "parrot",
+   "joins_left": true
+  },
+  {
+   "letter": "ظ",
+   "example": "ظرف",
+   "example_en": "dish, container",
+   "joins_left": true
+  },
+  {
+   "letter": "ع",
+   "example": "عینکې",
+   "example_en": "glasses",
+   "joins_left": true
+  },
+  {
+   "letter": "غ",
+   "example": "غر",
+   "example_en": "mountain",
+   "joins_left": true
+  },
+  {
+   "letter": "ف",
+   "example": "فیل",
+   "example_en": "elephant",
+   "joins_left": true
+  },
+  {
+   "letter": "ق",
+   "example": "قلم",
+   "example_en": "pen",
+   "joins_left": true
+  },
+  {
+   "letter": "ک",
+   "example": "کتاب",
+   "example_en": "book",
+   "joins_left": true
+  },
+  {
+   "letter": "ګ",
+   "example": "ګل",
+   "example_en": "flower",
+   "joins_left": true
+  },
+  {
+   "letter": "ل",
+   "example": "لمر",
+   "example_en": "sun",
+   "joins_left": true
+  },
+  {
+   "letter": "م",
+   "example": "مڼه",
+   "example_en": "apple",
+   "joins_left": true
+  },
+  {
+   "letter": "ن",
+   "example": "نجلۍ",
+   "example_en": "girl",
+   "joins_left": true
+  },
+  {
+   "letter": "ڼ",
+   "example": "مڼه",
+   "example_en": "apple",
+   "joins_left": true
+  },
+  {
+   "letter": "و",
+   "example": "وریجې",
+   "example_en": "rice",
+   "joins_left": false
+  },
+  {
+   "letter": "ه",
+   "example": "هګۍ",
+   "example_en": "egg",
+   "joins_left": true
+  },
+  {
+   "letter": "ی",
+   "example": "یو",
+   "example_en": "one",
+   "joins_left": true
+  },
+  {
+   "letter": "ي",
+   "example": "کلي",
+   "example_en": "in the village",
+   "joins_left": true
+  },
+  {
+   "letter": "ې",
+   "example": "مېز",
+   "example_en": "table",
+   "joins_left": true
+  },
+  {
+   "letter": "ۍ",
+   "example": "کړکۍ",
+   "example_en": "window",
+   "joins_left": true
+  },
+  {
+   "letter": "ئ",
+   "example": "راشئ",
+   "example_en": "come! (to many)",
+   "joins_left": true
+  }
+ ]
+}

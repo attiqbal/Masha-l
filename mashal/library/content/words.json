@@ -1,0 +1,188 @@
+{
+ "review": {
+  "native_speaker_checked": false,
+  "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+ },
+ "words": [
+  {
+   "id": "apple",
+   "word": "مڼه",
+   "en": "apple",
+   "picture": "🍎"
+  },
+  {
+   "id": "cat",
+   "word": "پیشو",
+   "en": "cat",
+   "picture": "🐈"
+  },
+  {
+   "id": "book",
+   "word": "کتاب",
+   "en": "book",
+   "picture": "📖"
+  },
+  {
+   "id": "sun",
+   "word": "لمر",
+   "en": "sun",
+   "picture": "☀️"
+  },
+  {
+   "id": "mountain",
+   "word": "غر",
+   "en": "mountain",
+   "picture": "⛰️"
+  },
+  {
+   "id": "flower",
+   "word": "ګل",
+   "en": "flower",
+   "picture": "🌸"
+  },
+  {
+   "id": "egg",
+   "word": "هګۍ",
+   "en": "egg",
+   "picture": "🥚"
+  },
+  {
+   "id": "rooster",
+   "word": "چرګ",
+   "en": "rooster",
+   "picture": "🐓"
+  },
+  {
+   "id": "bread",
+   "word": "ډوډۍ",
+   "en": "bread",
+   "picture": "🍞"
+  },
+  {
+   "id": "rain",
+   "word": "باران",
+   "en": "rain",
+   "picture": "🌧️"
+  },
+  {
+   "id": "eye",
+   "word": "سترګه",
+   "en": "eye",
+   "picture": "👁️"
+  },
+  {
+   "id": "pen",
+   "word": "قلم",
+   "en": "pen",
+   "picture": "✏️"
+  },
+  {
+   "id": "house",
+   "word": "کور",
+   "en": "house",
+   "picture": "🏠"
+  },
+  {
+   "id": "water",
+   "word": "اوبه",
+   "en": "water",
+   "picture": "💧"
+  },
+  {
+   "id": "milk",
+   "word": "شیدې",
+   "en": "milk",
+   "picture": "🥛"
+  },
+  {
+   "id": "elephant",
+   "word": "فیل",
+   "en": "elephant",
+   "picture": "🐘"
+  },
+  {
+   "id": "lion",
+   "word": "زمری",
+   "en": "lion",
+   "picture": "🦁"
+  },
+  {
+   "id": "door",
+   "word": "دروازه",
+   "en": "door",
+   "picture": "🚪"
+  },
+  {
+   "id": "watch",
+   "word": "ګړۍ",
+   "en": "watch",
+   "picture": "⌚"
+  },
+  {
+   "id": "money",
+   "word": "پیسې",
+   "en": "money",
+   "picture": "💰"
+  },
+  {
+   "id": "tree",
+   "word": "ونه",
+   "en": "tree",
+   "picture": "🌳"
+  },
+  {
+   "id": "dog",
+   "word": "سپی",
+   "en": "dog",
+   "picture": "🐕"
+  },
+  {
+   "id": "horse",
+   "word": "اس",
+   "en": "horse",
+   "picture": "🐎"
+  },
+  {
+   "id": "car",
+   "word": "موټر",
+   "en": "car",
+   "picture": "🚗"
+  },
+  {
+   "id": "girl",
+   "word": "نجلۍ",
+   "en": "girl",
+   "picture": "👧"
+  },
+  {
+   "id": "boy",
+   "word": "هلک",
+   "en": "boy",
+   "picture": "👦"
+  },
+  {
+   "id": "school",
+   "word": "ښوونځی",
+   "en": "school",
+   "picture": "🏫"
+  },
+  {
+   "id": "moon",
+   "word": "سپوږمۍ",
+   "en": "moon",
+   "picture": "🌙"
+  },
+  {
+   "id": "hand",
+   "word": "لاس",
+   "en": "hand",
+   "picture": "✋"
+  },
+  {
+   "id": "fish",
+   "word": "کب",
+   "en": "fish",
+   "picture": "🐟"
+  }
+ ]
+}

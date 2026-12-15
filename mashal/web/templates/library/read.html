@@ -1,0 +1,40 @@
+{% extends "library/_layout.html" %}
+{% block title %}{{ story.title }} · مشعل{% endblock %}
+{% block scripts %}<script src="/static/library/reader.js?v={{ v }}" defer></script>{% endblock %}
+{% block content %}
+  <article class="reader" data-story="{{ story.id }}"
+           {% if story.audio %}data-timings='{{ story.audio.timings | list | tojson }}'{% endif %}>
+    <h1 class="story-title">{{ story.title }}</h1>
+    <p class="en">{{ story.title_en }}</p>
+    <div class="controls">
+      {% if story.audio %}
+        <button type="button" data-listen data-play="{{ t('listen') }}" data-pause="{{ t('pause') }}">🔊 {{ t("listen") }}</button>
+        <audio preload="none" src="/library/audio/{{ story.audio.file }}"></audio>
+      {% else %}
+        <span class="muted">{{ t("no_audio") }} <span class="en">{{ t_en("no_audio") }}</span></span>
+      {% endif %}
+      <span class="size">
+        <button type="button" data-size="1" aria-label="{{ t_en('bigger') }}">+</button>
+        <button type="button" data-size="-1" aria-label="{{ t_en('smaller') }}">−</button>
+      </span>
+    </div>
+    {% set n = namespace(i=0) %}
+    <div class="story-text">
+    {% for para in story.paragraphs %}
+      <p>{% for w in para %}<span class="w" data-i="{{ n.i }}">{{ w }}</span>{% set n.i = n.i + 1 %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+    {% endfor %}
+    </div>
+    {% if story.questions %}
+      <details class="questions">
+        <summary>{{ t("questions") }} <span class="en">{{ t_en("questions") }}</span></summary>
+        <ol>{% for q in story.questions %}<li>{{ q.ps }} <span class="en">{{ q.en }}</span></li>{% endfor %}</ol>
+      </details>
+    {% endif %}
+    <p class="controls"><a class="button" href="/library/" data-finish>✓ {{ t("done") }}</a></p>
+    <footer class="credit ltr">
+      {% if story.licence %}“{{ story.title_en or story.title }}”{% if story.author %} by {{ story.author }}{% endif %}, {{ story.licence | replace("CC-BY-4.0", "CC BY 4.0") }}.{% endif %}
+      {% if story.audio and story.audio.recorded_by %}Read by {{ story.audio.recorded_by }}.{% endif %}
+      {% if not story.native_speaker_checked %}Sample text: not yet checked by a native Pashto speaker.{% endif %}
+    </footer>
+  </article>
+{% endblock %}

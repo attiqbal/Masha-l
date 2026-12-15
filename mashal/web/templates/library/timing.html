@@ -1,0 +1,28 @@
+{% extends "library/_layout.html" %}
+{% block title %}Word timings · {{ story.title }}{% endblock %}
+{% block scripts %}<script src="/static/library/timing.js?v={{ v }}" defer></script>{% endblock %}
+{% block content %}
+  <section class="timing" data-timing data-story="{{ story.id }}" data-words="{{ story.word_count }}">
+    <h1>{{ story.title }} <span class="en">Word timings for read-along</span></h1>
+    <div class="ltr how">
+      <p>For teachers. Make the read-along highlighting for a recording of this story:</p>
+      <ol>
+        <li>Choose the recording (MP3, M4A, OGG or WAV) from this device.</li>
+        <li>Press <b>Start</b>, then tap <b>Next word</b> (or the space bar) as each word begins.</li>
+        <li>Copy the result into the story file's <code>audio</code> field, and put the recording in
+            <code>mashal/library/content/audio/</code>.</li>
+      </ol>
+      <p><input type="file" accept="audio/*" data-file> <button type="button" data-start disabled>Start</button>
+         <button type="button" data-tap disabled>Next word</button>
+         <button type="button" class="secondary" data-undo disabled>Undo</button></p>
+      <audio controls data-audio></audio>
+    </div>
+    {% set n = namespace(i=0) %}
+    <div class="story-text">
+    {% for para in story.paragraphs %}
+      <p>{% for w in para %}<span class="w" data-i="{{ n.i }}">{{ w }}</span>{% set n.i = n.i + 1 %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+    {% endfor %}
+    </div>
+    <textarea class="ltr" rows="6" readonly data-out></textarea>
+  </section>
+{% endblock %}
