@@ -11,14 +11,14 @@ These are proposals, for each school to confirm. Change them in `MASHAL_HOME/ret
 
 | What | Deleted after | Why |
 | --- | --- | --- |
-| Pupils' reading recordings | 30 days | Needed only until the teacher has marked the check. Never published, never used to train a model. |
-| AI drafts that teachers rejected | 90 days | Kept a while so teachers can see what the AI got wrong. |
+| Pupils' reading recordings (`data/media/pupil_recordings`) | 30 days | A safety net: the reading check deletes its audio as soon as the check ends. Never published, never used to train a model. |
 | AI call log (no content, only timings and errors) | 180 days | For the AI release tests and fault finding. |
 | Hub logs | 90 days | Fault finding. |
 | Safety copies on the hub | 35 days | The USB backups are the real backups. |
 
 Reading-check results (words correct per minute) are school records and are not deleted by this
-job. Elders' recordings belong to the village and are never deleted by the hub on its own.
+job. Neither is content: every version, including AI drafts that teachers turned down, stays in
+the content history. Elders' recordings belong to the village and are never deleted by the hub on its own.
 
 ## Commands
 

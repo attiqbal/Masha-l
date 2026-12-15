@@ -5,7 +5,8 @@ Two kinds of rule:
 
     {"kind": "rows",  "table": "...", "time_column": "...", "days": N, "where": "...",
      "id_column": "id", "ledger": true}
-        delete rows older than N days (time_column holds ISO-8601 UTC text) that also match
+        delete rows older than N days (time_column holds UTC date-time text, as SQLAlchemy
+        writes it) that also match
         the optional `where` condition
     {"kind": "files", "dir": "media/pupil_recordings", "days": N, "ledger": true}
         delete files under MASHAL_DATA_DIR/<dir> last changed more than N days ago
@@ -23,7 +24,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -39,15 +40,6 @@ DEFAULT_RULES: list[dict[str, Any]] = [
         "kind": "files",
         "dir": "media/pupil_recordings",
         "days": 30,
-        "ledger": True,
-    },
-    {
-        "name": "rejected AI drafts",
-        "kind": "rows",
-        "table": "ai_drafts",
-        "time_column": "created_at",
-        "days": 90,
-        "where": "state = 'rejected'",
         "ledger": True,
     },
     {
@@ -103,6 +95,12 @@ def _iso(t: datetime) -> str:
     return t.isoformat(timespec="seconds")
 
 
+def _db_time(t: datetime) -> str:
+    """A cutoff in the form SQLAlchemy stores dates in SQLite ("2026-12-15 19:24:00", UTC).
+    Text comparison then orders correctly; an ISO value with a "T" is at most a day late."""
+    return t.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S")
+
+
 def _has_columns(c: sqlite3.Connection, table: str, cols: list[str]) -> bool:
     found = {r[1] for r in c.execute(f'PRAGMA table_info("{table}")')}
     return bool(found) and all(col in found for col in cols)
@@ -117,10 +115,10 @@ def _rows_rule(
     cond = f'"{tcol}" < ?' + (f" AND ({r['where']})" if r.get("where") else "")
     ids = [
         row[0]
-        for row in c.execute(f'SELECT "{idcol}" FROM "{table}" WHERE {cond}', (_iso(cutoff),))  # noqa: S608 - names checked; condition from the root-owned rules file
+        for row in c.execute(f'SELECT "{idcol}" FROM "{table}" WHERE {cond}', (_db_time(cutoff),))  # noqa: S608 - names checked; condition from the root-owned rules file
     ]
     if apply and ids:
-        c.execute(f'DELETE FROM "{table}" WHERE {cond}', (_iso(cutoff),))  # noqa: S608
+        c.execute(f'DELETE FROM "{table}" WHERE {cond}', (_db_time(cutoff),))  # noqa: S608
         if r.get("ledger"):
             at = _iso(now())
             ledger.extend({"at": at, "table": table, "id_column": idcol, "id": i} for i in ids)
