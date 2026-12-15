@@ -8,6 +8,9 @@ mashal-ops retention [--apply]         the data clean-up (reports only without -
 mashal-ops nightly                     clean-up, a local backup and a restore test
 mashal-ops health [--json | --serve]   the health checks
 mashal-ops update find|verify|install|rollback|build|keygen
+mashal-ops tls init|renew|show          HTTPS with the hub's own certificate authority
+mashal-ops serve                       run the school website (HTTP, and HTTPS if set up)
+mashal-ops sync key|export|import|report   anonymised class totals to the district by USB
 """
 
 from __future__ import annotations
@@ -16,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import backup as bk
@@ -189,6 +193,54 @@ def cmd_serve(p: Paths, a: argparse.Namespace) -> int:
     return 0
 
 
+def _app_session():
+    """A database session through the app's own models (for commands that read results)."""
+    import importlib
+
+    from mashal.config import load_settings
+    from mashal.db import make_engine, make_sessionmaker
+
+    importlib.import_module("mashal.models")
+    return make_sessionmaker(make_engine(load_settings().database_url))()
+
+
+def _date(text: str | None, default: date) -> date:
+    if not text:
+        return default
+    try:
+        return date.fromisoformat(text)
+    except ValueError as exc:
+        raise OpsError(f"Write dates as YYYY-MM-DD, not {text!r}.") from exc
+
+
+def cmd_sync(p: Paths, a: argparse.Namespace) -> int:
+    from . import sync
+
+    if a.action == "key":
+        _, public = sync.hub_key(p)
+        print(f"This hub's sync key: {public.hex()}")
+        print(f"Short check code:    {sync.short_fingerprint(public)}")
+        return 0
+    if a.action == "export":
+        end = _date(a.until, date.today())
+        start = _date(a.from_, end - timedelta(days=365))
+        with _app_session() as db:
+            out = sync.export(p, db, usb.pick(a.to), start, end)
+        print(f"Written: {out}. It holds class totals only, no pupil names or results.")
+        return 0
+    if a.action == "import":
+        done = sync.import_files(p, [Path(f) for f in a.files], trust_new=a.trust_new)
+        for d in done:
+            print(
+                f"Imported {d['hub']} ({d['school']['name']}), {d['period']['from']} to "
+                f"{d['period']['until']}"
+            )
+        return 0
+    n = sync.report(p, Path(a.out))
+    print(f"Report: {a.out} ({n} classes)")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="mashal-ops", description="Masha'l hub care.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -256,6 +308,20 @@ def parser() -> argparse.ArgumentParser:
     sv.add_argument("--host", default="0.0.0.0")  # noqa: S104 - serves the school Wi-Fi
     sv.add_argument("--port", type=int, default=8000)
     sv.add_argument("--https-port", type=int, default=8443)
+    sy = sub.add_parser("sync", help="anonymised class totals to the district by USB")
+    ss = sy.add_subparsers(dest="action", required=True)
+    ss.add_parser("key", help="show this hub's sync key and check code")
+    se = ss.add_parser("export", help="(school hub) write class totals to the USB stick")
+    se.add_argument("--to", help="folder to write to (default: the USB stick)")
+    se.add_argument("--from", dest="from_", help="first day, YYYY-MM-DD (default: a year ago)")
+    se.add_argument("--until", help="last day, YYYY-MM-DD (default: today)")
+    si = ss.add_parser("import", help="(district hub) check and import school files")
+    si.add_argument("files", nargs="+")
+    si.add_argument(
+        "--trust-new", action="store_true", help="register hubs seen for the first time"
+    )
+    sr = ss.add_parser("report", help="(district hub) one CSV of all imported classes")
+    sr.add_argument("--out", required=True)
     return ap
 
 
@@ -270,6 +336,7 @@ COMMANDS = {
     "update": cmd_update,
     "tls": cmd_tls,
     "serve": cmd_serve,
+    "sync": cmd_sync,
 }
 
 
