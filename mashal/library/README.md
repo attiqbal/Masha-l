@@ -16,6 +16,8 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 | `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
 | `/library/teacher/pupils/<id>` | teacher | One pupil: reading, listening, practice by kind, items still being learned |
+| `/library/teacher/elders` | teacher | Elders' stories: add (upload, or record over HTTPS), share, record publication agreement, withdraw |
+| `/library/elders/<id>` | pupil | Listen to an elder's story a teacher shared with the school |
 
 Pupils sign in by picking their name on a device a teacher opened for the class
 (`mashal.core.auth`). Only versions teachers have **published** are shown
@@ -71,6 +73,25 @@ joining stroke so the word stays joined), build the word, and letter shape (a jo
 the letter on its own). Wrong choices are mostly look-alike letters. The ye letters (ی ي ې ۍ
 ئ) look the same except at the end of a word, so they are never offered against each other
 where they would look alike, and their shape items use the end shape.
+
+## Elders' stories
+
+Spoken stories that pupils or teachers record from elders. They belong to the village.
+
+- Nothing is saved without the speaker's consent: a paper form, or spoken consent in front of
+  a named witness. If a pupil made the recording, their guardian's `elder_story_recording`
+  consent must be on record.
+- Recordings live in `MASHAL_DATA_DIR/media/elder_stories/` (so hub backups include them).
+  Teachers at the school can hear them; pupils only once a teacher shares a story with the
+  school. Audio is sent with `no-store` and there is no download or export route. They are
+  never used to train a model.
+- "Publication agreed" needs the speaker's agreement and the date the village advisory
+  council agreed. It only records the agreement.
+- Withdrawal deletes the recording and the speaker's details at once and writes the deletion
+  to the ops deletion ledger, so restoring an older backup deletes them again. The history
+  stays as proof the request was carried out.
+- Teachers can record in the browser only when the hub is opened over HTTPS (browsers block
+  the microphone otherwise); over HTTP they upload a file recorded on a phone.
 
 ## Pashto checks
 

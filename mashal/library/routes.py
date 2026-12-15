@@ -27,7 +27,7 @@ from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, language, practice, strings
+from mashal.library import content, elders, language, practice, strings
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -98,6 +98,37 @@ def shelf(request: Request, db: Db, pupil: CurrentPupil):
         pupil,
         stories=[s for s in stories if s.kind == "story"],
         money=[s for s in stories if s.kind == "money_story"],
+        elder_stories=_shared_elders(db, pupil),
+    )
+
+
+def _shared_elders(db: Session, pupil: Pupil) -> list:
+    """Elders' stories a teacher has shared with the pupil's school."""
+    return elders.for_school(db, pupil.school_class.school_id, ("school", "publish_agreed"))
+
+
+def _shared_elder(db: Session, pupil: Pupil, story_id: int):
+    story = elders.get(db, pupil.school_class.school_id, story_id)
+    if story is None or story.status not in ("school", "publish_agreed"):
+        raise HTTPException(404, "No such story")
+    return story
+
+
+@router.get("/elders/{story_id}", response_class=HTMLResponse)
+def elder_story(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
+    story = _shared_elder(db, pupil, story_id)
+    return _page(request, "elder.html", pupil, story=story, speaker=elders.speaker_label(story))
+
+
+@router.get("/elders/{story_id}/audio")
+def elder_audio(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
+    story = _shared_elder(db, pupil, story_id)
+    path = elders.audio_path(request.app.state.settings.data_dir, story)
+    if path is None:
+        raise HTTPException(404)
+    # Not kept by the browser or the offline cache: the recording belongs to the village.
+    return FileResponse(
+        path, media_type=story.audio_type, headers={"Cache-Control": "private, no-store"}
     )
 
 

@@ -24,3 +24,7 @@ button.secondary { background: #fff; color: #1f2933; border: 1px solid #ccc; }
 table.access { width: auto; min-width: 18rem; }
 table caption { text-align: start; font-weight: 700; padding: .25rem 0; }
 .tag { border: 1px solid #e5ddd0; border-radius: 1rem; padding: 0 .6rem; background: #fff; }
+fieldset { border: 1px solid #e5ddd0; border-radius: .5rem; display: grid; gap: .6rem; }
+.state-school { border-color: #15803d; color: #15803d; }
+.state-publish_agreed { border-color: #1d4ed8; color: #1d4ed8; }
+.state-withdrawn { color: #6b7280; }

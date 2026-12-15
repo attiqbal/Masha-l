@@ -7,14 +7,14 @@ right-to-left. Pashto labels come with the teacher co-design workshops.
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from mashal.core import auth
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import language, progress
+from mashal.library import elders, language, progress
 from mashal.web import templates
 
 router = APIRouter(prefix="/teacher")
@@ -160,3 +160,159 @@ def language_check(
 def language_fixes(teacher: CurrentTeacher, db: Db):
     """Suggested fixes to the bundled words, letters and labels, for the developers."""
     return Response(language.export_fixes(db), media_type="application/json")
+
+
+# ---- elders' stories ------------------------------------------------------------------------
+
+
+def _data_dir(request: Request):
+    return request.app.state.settings.data_dir
+
+
+def _elder(db: Session, teacher: Teacher, story_id: int):
+    story = elders.get(db, teacher.school_id, story_id)
+    if story is None:
+        raise HTTPException(404, "Story not found")
+    return story
+
+
+def _go(url: str) -> RedirectResponse:
+    return RedirectResponse(url, status_code=303)
+
+
+@router.get("/elders", response_class=HTMLResponse)
+def elder_list(request: Request, teacher: CurrentTeacher, db: Db):
+    return _page(request, "elders.html", teacher, stories=elders.for_school(db, teacher.school_id))
+
+
+@router.get("/elders/new", response_class=HTMLResponse)
+def elder_new(request: Request, teacher: CurrentTeacher, db: Db, error: str = ""):
+    return _page(
+        request,
+        "elder_new.html",
+        teacher,
+        error=error,
+        pupils=elders.pupils_with_consent(db, teacher),
+        types=sorted(elders.AUDIO_TYPES),
+    )
+
+
+@router.post("/elders/new")
+async def elder_add(
+    request: Request,
+    teacher: CurrentTeacher,
+    db: Db,
+    audio: Annotated[UploadFile, File()],
+    title: Annotated[str, Form()] = "",
+    title_en: Annotated[str, Form()] = "",
+    village: Annotated[str, Form()] = "",
+    speaker_name: Annotated[str, Form()] = "",
+    show_speaker_name: Annotated[bool, Form()] = False,
+    recorded_on: Annotated[str, Form()] = "",
+    recorded_by_pupil_id: Annotated[str, Form()] = "",
+    consent_method: Annotated[str, Form()] = "",
+    consent_witness: Annotated[str, Form()] = "",
+):
+    data = await audio.read(elders.MAX_BYTES + 1)
+    try:
+        story = elders.add(
+            db,
+            _data_dir(request),
+            teacher,
+            title=title,
+            audio=data,
+            filename=audio.filename or "",
+            consent_method=consent_method,
+            consent_witness=consent_witness,
+            speaker_name=speaker_name,
+            show_speaker_name=show_speaker_name,
+            village=village,
+            title_en=title_en,
+            recorded_on=recorded_on,
+            recorded_by_pupil_id=int(recorded_by_pupil_id) if recorded_by_pupil_id else None,
+        )
+    except elders.ElderError as exc:
+        return _go(f"/library/teacher/elders/new?error={quote(str(exc))}")
+    db.commit()
+    return _go(f"/library/teacher/elders/{story.id}")
+
+
+@router.get("/elders/{story_id}", response_class=HTMLResponse)
+def elder_show(request: Request, story_id: int, teacher: CurrentTeacher, db: Db, error: str = ""):
+    story = _elder(db, teacher, story_id)
+    events = elders.history(db, story)
+    names = {t.id: t.name for t in teacher.school.teachers}
+    return _page(
+        request,
+        "elder.html",
+        teacher,
+        story=story,
+        events=events,
+        names=names,
+        error=error,
+        pupil=db.get(Pupil, story.recorded_by_pupil_id) if story.recorded_by_pupil_id else None,
+    )
+
+
+@router.get("/elders/{story_id}/audio")
+def elder_audio_teacher(request: Request, story_id: int, teacher: CurrentTeacher, db: Db):
+    story = _elder(db, teacher, story_id)
+    path = elders.audio_path(_data_dir(request), story)
+    if path is None:
+        raise HTTPException(404)
+    return FileResponse(
+        path, media_type=story.audio_type, headers={"Cache-Control": "private, no-store"}
+    )
+
+
+@router.post("/elders/{story_id}/share")
+def elder_share(story_id: int, teacher: CurrentTeacher, db: Db, share: Annotated[int, Form()]):
+    story = _elder(db, teacher, story_id)
+    try:
+        elders.share_with_school(db, story, teacher, bool(share))
+    except elders.ElderError as exc:
+        return _go(f"/library/teacher/elders/{story_id}?error={quote(str(exc))}")
+    db.commit()
+    return _go(f"/library/teacher/elders/{story_id}")
+
+
+@router.post("/elders/{story_id}/publish")
+def elder_publish(
+    story_id: int,
+    teacher: CurrentTeacher,
+    db: Db,
+    council_agreed_on: Annotated[str, Form()] = "",
+    speaker_agreed: Annotated[bool, Form()] = False,
+    note: Annotated[str, Form()] = "",
+):
+    story = _elder(db, teacher, story_id)
+    try:
+        elders.agree_publication(
+            db,
+            story,
+            teacher,
+            speaker_agreed=speaker_agreed,
+            council_agreed_on=council_agreed_on,
+            note=note,
+        )
+    except elders.ElderError as exc:
+        return _go(f"/library/teacher/elders/{story_id}?error={quote(str(exc))}")
+    db.commit()
+    return _go(f"/library/teacher/elders/{story_id}")
+
+
+@router.post("/elders/{story_id}/withdraw")
+def elder_withdraw(
+    request: Request,
+    story_id: int,
+    teacher: CurrentTeacher,
+    db: Db,
+    confirm: Annotated[bool, Form()] = False,
+    note: Annotated[str, Form()] = "",
+):
+    story = _elder(db, teacher, story_id)
+    if not confirm:
+        return _go(f"/library/teacher/elders/{story_id}?error=" + quote("tick the box to confirm"))
+    elders.withdraw(db, _data_dir(request), story, teacher, note)
+    db.commit()
+    return _go(f"/library/teacher/elders/{story_id}")
