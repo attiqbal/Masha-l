@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block nav %}<a href="/teacher/content?status={{ v.status }}">Content</a>{% endblock %}
+{% block content %}
+<p class="muted">{{ v.item.kind.replace("_", " ") }} · grade {{ v.item.grade or "any" }} · version {{ v.version }} ·
+  <strong class="status {{ v.status }}">{{ v.status.replace("_", " ") }}</strong>
+  {% if v.ai_drafted %}<span class="badge ai">AI draft: needs {{ needed }} teachers</span>{% endif %}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if v.status == "draft" %}
+<form method="post" action="/teacher/content/{{ v.id }}/edit" class="stack wide">
+  <label>Title <input name="title" value="{{ v.title }}" dir="auto" required></label>
+  <label>Text <textarea name="body" dir="rtl" lang="ps" rows="12">{{ v.body }}</textarea></label>
+  <button type="submit">Save</button>
+</form>
+<form method="post" action="/teacher/content/{{ v.id }}/submit"><button type="submit">Send for review</button></form>
+{% else %}
+<article class="card" dir="rtl" lang="{{ v.item.language }}">
+  <h1>{{ v.title }}</h1>
+  <div class="body">{{ v.body }}</div>
+</article>
+{% endif %}
+
+{% if v.status == "in_review" %}
+<h2>Review</h2>
+<p>Approvals: {{ approvals|length }} of {{ needed }}{% for r in approvals %} · {{ r.teacher.name }}{% endfor %}</p>
+<form method="post" action="/teacher/content/{{ v.id }}/approve"><button type="submit">Approve</button></form>
+<form method="post" action="/teacher/content/{{ v.id }}/request-changes" class="stack">
+  <label>What needs to change <textarea name="note" rows="3" dir="auto"></textarea></label>
+  <button type="submit">Ask for changes</button>
+</form>
+{% elif v.status == "approved" %}
+<form method="post" action="/teacher/content/{{ v.id }}/publish"><button type="submit">Publish to pupils</button></form>
+<form method="post" action="/teacher/content/{{ v.id }}/back-to-draft"><button type="submit">Back to draft</button></form>
+{% elif v.status == "published" %}
+<form method="post" action="/teacher/content/{{ v.id }}/new-version"><button type="submit">Edit (makes a new version)</button></form>
+<form method="post" action="/teacher/content/{{ v.id }}/retire"><button type="submit">Retire</button></form>
+{% endif %}
+
+<h2>History</h2>
+<ul class="history">
+{% for e in v.events %}<li>{{ e.at.strftime("%Y-%m-%d %H:%M") }}: {{ e.from_status or "new" }} → {{ e.to_status }} ({{ e.actor_kind }}){% if e.note %}: {{ e.note }}{% endif %}</li>{% endfor %}
+{% for r in v.reviews if r.decision == "request_changes" %}<li>{{ r.teacher.name }} asked for changes: {{ r.note }}</li>{% endfor %}
+</ul>
+{% endblock %}

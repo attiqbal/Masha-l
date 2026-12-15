@@ -4,6 +4,7 @@ import importlib
 
 MODEL_MODULES = (
     "mashal.core.models",
+    "mashal.core.content_models",
     "mashal.library.models",
     "mashal.reading_check.models",
     "mashal.ops.models",

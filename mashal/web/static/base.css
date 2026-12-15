@@ -27,3 +27,10 @@ header.top button { background: rgba(255,255,255,.2); }
         text-decoration: none; box-shadow: 0 1px 3px #0002; }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: .4rem .6rem; border-bottom: 1px solid #e5e7eb; text-align: start; }
+.stack.wide { max-width: 100%; }
+.tabs { display: flex; gap: 1rem; margin: 1rem 0; }
+.tabs a[aria-current] { font-weight: bold; text-decoration: underline; }
+.badge { font-size: .8rem; padding: .1rem .5rem; border-radius: 1rem; background: #e5e7eb; }
+.badge.ai { background: #fde68a; }
+.body { white-space: pre-wrap; }
+form + form { margin-top: .5rem; }
