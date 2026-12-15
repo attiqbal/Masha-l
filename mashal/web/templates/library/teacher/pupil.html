@@ -1,0 +1,32 @@
+{% extends "library/teacher/_layout.html" %}
+{% from "library/teacher/_macros.html" import mins %}
+{% block title %}{{ pupil.display_name }} · Library · Masha'l{% endblock %}
+{% block content %}
+<p><a href="/library/teacher/classes/{{ pupil.school_class.id }}">← {{ pupil.school_class.name }}</a></p>
+<h1><span class="ps" dir="rtl" lang="ps">{{ pupil.display_name }}</span></h1>
+<p><a href="/reading-check/pupils/{{ pupil.id }}">Reading checks for this pupil</a></p>
+<table class="progress">
+  <tr><th>Stories opened</th><td>{{ use.stories_opened | length }}</td></tr>
+  <tr><th>Stories finished</th><td>{{ use.stories_finished | length }}</td></tr>
+  <tr><th>Reading time</th><td>{{ mins(use.reading_seconds) }}</td></tr>
+  <tr><th>Listening to recordings</th><td>{{ mins(use.listening_seconds) }}</td></tr>
+  <tr><th>Practice time</th><td>{{ mins(use.practice_seconds) }}</td></tr>
+  <tr><th>Practice items tried</th><td>{{ use.items_practised }}</td></tr>
+  <tr><th>Words learned</th><td>{{ use.words_learned }}</td></tr>
+  <tr><th>Letters learned</th><td>{{ use.letters_learned }}</td></tr>
+</table>
+{% if by_kind %}
+<h2>Practice by kind</h2>
+<table class="progress">
+  <tr><th>Kind</th><th>Answers</th><th>Right first time or later</th></tr>
+  {% set names = {"picture": "Picture to word", "match": "Word to picture", "first": "First letter",
+                  "missing": "Missing letter", "build": "Build the word", "shape": "Letter shapes"} %}
+  {% for r in by_kind %}<tr><td>{{ names[r.kind] }}</td><td>{{ r.answers }}</td><td>{{ r.right }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if still_learning %}
+<h2>Still learning</h2>
+<p class="muted">Items this pupil has missed and not yet learned. Practice brings them back first.</p>
+<p class="row">{% for label, kind, n in still_learning %}<span class="tag"><span class="ps" dir="rtl" lang="ps">{{ label }}</span> ({{ n }})</span>{% endfor %}</p>
+{% endif %}
+{% endblock %}

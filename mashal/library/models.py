@@ -43,15 +43,16 @@ class PracticeAnswer(Base):
 
 
 class ReadingEvent(Base):
-    """A pupil opened, listened to or finished a story. Device time is summed per class later
+    """A pupil opened, listened to or finished a story, or spent time on practice
+    (kind "practice", no story). Device time is summed per class later
     so equal access for girls and boys can be checked (docs/DESIGN.md)."""
 
     __tablename__ = "library_reading_event"
 
     key: Mapped[str] = mapped_column(String(64), primary_key=True)
     pupil_id: Mapped[int] = mapped_column(ForeignKey("pupils.id"), index=True)
-    version_id: Mapped[int] = mapped_column(ForeignKey("content_versions.id"))
-    kind: Mapped[str] = mapped_column(String(16))  # open | listen | finish
+    version_id: Mapped[int | None] = mapped_column(ForeignKey("content_versions.id"))
+    kind: Mapped[str] = mapped_column(String(16))  # open | listen | finish | practice
     seconds: Mapped[float] = mapped_column(Float, default=0)
     received_at: Mapped[datetime] = mapped_column(DateTime)
 

@@ -14,6 +14,8 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
+| `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
+| `/library/teacher/pupils/<id>` | teacher | One pupil: reading, listening, practice by kind, items still being learned |
 
 Pupils sign in by picking their name on a device a teacher opened for the class
 (`mashal.core.auth`). Only versions teachers have **published** are shown
@@ -25,8 +27,9 @@ Pupils sign in by picking their name on a device a teacher opened for the class
   is a study aid: it is not a reading score and never ranks a child.
 - Review times follow a fixed five-box schedule (`leitner-v1`). Both versions are stored with
   every answer and state, so any result can be explained later.
-- Reading time is logged per pupil (open, listen, finish), so device time can be compared for
-  girls and boys.
+- Reading time (open, listen, finish) and practice time are logged per pupil, so device time
+  can be compared for girls and boys. Teachers see counts per pupil, listed by name and never
+  ranked; "learned" means an item reached box 4.
 - Nothing leaves the hub. Children's voices are never recorded here.
 
 ## Offline
@@ -98,5 +101,3 @@ until a reviewer sets it.
 
 - Practice words and the letter chart are bundled files, not content items, so they skip
   teacher approval. They should move into the content workflow as `exercise` items.
-- No teacher view of practice or reading time yet (the data is stored).
-- Reading-time totals by class and sex for the equal-access check.

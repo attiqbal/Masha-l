@@ -201,8 +201,8 @@ class AnswerIn(BaseModel):
 class EventIn(BaseModel):
     key: str = Field(min_length=8, max_length=64)
     pupil: int
-    story: int
-    kind: Literal["open", "listen", "finish"]
+    story: int | None = None  # none for practice time
+    kind: Literal["open", "listen", "finish", "practice"]
     seconds: float = Field(default=0, ge=0, le=4 * 3600)
 
 
@@ -260,7 +260,12 @@ def _apply_answer(
 def _apply_event(
     db: Session, e: EventIn, pupils: set[int], school_id: int, now: datetime
 ) -> Status:
-    if e.pupil not in pupils or not _visible(db.get(ContentVersion, e.story), school_id):
+    if e.pupil not in pupils:
+        return "rejected"
+    if e.kind == "practice":
+        if e.story is not None:
+            return "rejected"
+    elif e.story is None or not _visible(db.get(ContentVersion, e.story), school_id):
         return "rejected"
     inserted = db.execute(
         insert(ReadingEvent)

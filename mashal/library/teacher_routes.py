@@ -12,9 +12,9 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from mashal.core import auth
-from mashal.core.models import Teacher
+from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import language
+from mashal.library import language, progress
 from mashal.web import templates
 
 router = APIRouter(prefix="/teacher")
@@ -48,7 +48,30 @@ def home(request: Request, teacher: CurrentTeacher, db: Db):
     sts = language.statuses(db, language.all_targets(db, teacher.school_id))
     todo = sum(1 for s in sts if s.state in ("unchecked", "changed"))
     fixes = sum(1 for s in sts if s.state == "needs_fix")
-    return _page(request, "home.html", teacher, todo=todo, fixes=fixes)
+    return _page(
+        request,
+        "home.html",
+        teacher,
+        todo=todo,
+        fixes=fixes,
+        classes=progress.classes_for(teacher),
+    )
+
+
+@router.get("/classes/{class_id}", response_class=HTMLResponse)
+def class_progress(request: Request, class_id: int, teacher: CurrentTeacher, db: Db):
+    cls = db.get(SchoolClass, class_id)
+    if cls is None or not progress.may_see(teacher, cls):
+        raise HTTPException(404, "Class not found")
+    return _page(request, "class.html", teacher, cu=progress.class_use(db, cls))
+
+
+@router.get("/pupils/{pupil_id}", response_class=HTMLResponse)
+def pupil_progress(request: Request, pupil_id: int, teacher: CurrentTeacher, db: Db):
+    pupil = db.get(Pupil, pupil_id)
+    if pupil is None or not progress.may_see(teacher, pupil.school_class):
+        raise HTTPException(404, "Pupil not found")
+    return _page(request, "pupil.html", teacher, pupil=pupil, **progress.pupil_detail(db, pupil))
 
 
 @router.get("/language", response_class=HTMLResponse)

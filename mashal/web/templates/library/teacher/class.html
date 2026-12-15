@@ -1,0 +1,36 @@
+{% extends "library/teacher/_layout.html" %}
+{% from "library/teacher/_macros.html" import mins, access_table %}
+{% block title %}{{ cu.school_class.name }} · Library · Masha'l{% endblock %}
+{% block content %}
+<h1>{{ cu.school_class.name }}{% if "Grade " ~ cu.school_class.grade not in cu.school_class.name %} <span class="muted">Grade {{ cu.school_class.grade }}</span>{% endif %}</h1>
+<p class="muted">What each pupil has done in the library. These are counts, not scores: practice is
+marked by fixed rules and is never used to rank or label a child. For reading fluency, use the
+<a href="/reading-check/classes/{{ cu.school_class.id }}">reading check</a>.</p>
+
+<h2>Equal access</h2>
+<p class="muted">Device time is reading plus practice. Compare minutes per pupil, since the groups
+may differ in size.</p>
+<div class="row">{{ access_table(cu.access_week, "Last 7 days") }}{{ access_table(cu.access, "All time") }}</div>
+
+{% if cu.hard_words %}
+<h2>Words the class finds hard</h2>
+<p class="muted">Practice words this class answered wrongly most often. Worth going over together.</p>
+<p class="row">{% for w, en, n in cu.hard_words %}<span class="tag"><span class="ps" dir="rtl" lang="ps">{{ w }}</span> {{ en }} ({{ n }})</span>{% endfor %}</p>
+{% endif %}
+
+<h2>Pupils</h2>
+<table class="progress">
+  <tr><th>Name</th><th>Stories opened</th><th>Finished</th><th>Reading</th><th>Listening</th>
+      <th>Practice</th><th>Answers this week</th><th>Words learned</th><th>Letters learned</th><th>Last used</th></tr>
+  {% for u in cu.pupils %}
+  <tr>
+    <td><a href="/library/teacher/pupils/{{ u.pupil.id }}" class="ps" dir="rtl" lang="ps">{{ u.pupil.display_name }}</a></td>
+    <td>{{ u.stories_opened | length }}</td><td>{{ u.stories_finished | length }}</td>
+    <td>{{ mins(u.reading_seconds) }}</td><td>{{ mins(u.listening_seconds) }}</td><td>{{ mins(u.practice_seconds) }}</td>
+    <td>{{ u.answers_week }}</td><td>{{ u.words_learned }}</td><td>{{ u.letters_learned }}</td>
+    <td>{{ u.last_active.strftime("%d %b") if u.last_active else "Not yet" }}</td>
+  </tr>
+  {% else %}<tr><td colspan="10" class="muted">No pupils in this class.</td></tr>{% endfor %}
+</table>
+<p class="muted">"Learned" means right four times in a row, the last after a week's wait.</p>
+{% endblock %}

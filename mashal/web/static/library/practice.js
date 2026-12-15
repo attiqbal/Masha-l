@@ -155,5 +155,23 @@ document.addEventListener("DOMContentLoaded", () => {
     box.append(choices);
   }
 
+  // Time on this page, for the class's device-time record (equal access for girls and boys).
+  // Counted only while the page is visible; queued when the pupil leaves.
+  let visibleSince = document.visibilityState === "visible" ? performance.now() : null;
+  let seconds = 0;
+  function pause() {
+    if (visibleSince !== null) seconds += (performance.now() - visibleSince) / 1000;
+    visibleSince = null;
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") visibleSince = performance.now();
+    else pause();
+  });
+  window.addEventListener("pagehide", () => {
+    pause();
+    if (seconds >= 5) M.outbox.addEvent({ pupil: p.id, story: null, kind: "practice", seconds: Math.round(seconds) });
+    seconds = 0;
+  });
+
   next();
 });
