@@ -41,3 +41,15 @@ uv sync
 uv run mashal serve          # http://localhost:8000
 uv run pytest
 ```
+
+## Core services other features use
+
+- `mashal.core.auth.current_pupil` / `current_teacher`: FastAPI dependencies for pupil and
+  teacher pages. Unauthenticated requests are redirected to the right sign-in page.
+- `mashal.core.content.published(db, school_id=..., kind=..., grade=...)` and
+  `get_published(db, version_id)`: the only content pupils and adults may see.
+- `mashal.core.content.create_item(db, Actor.ai(requested_by=teacher), ...)`: how an AI
+  feature hands over a draft. It goes to teachers for review and needs two teachers'
+  approval. `Actor.ai()` and `Actor.system()` can never review, approve, publish or retire;
+  the database also refuses it.
+- `mashal.core.consent.has_consent(db, pupil_id, kind)`: check before recording a pupil.

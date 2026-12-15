@@ -158,3 +158,9 @@ def close_device(teacher: Teacher = Depends(auth.current_teacher)):
     response = _go("/teacher")
     auth.close_device(response)
     return response
+
+
+# Content workflow pages live in their own module; include them here so main.py finds them.
+from mashal.core.content_routes import router as _content_router  # noqa: E402
+
+router.include_router(_content_router)
