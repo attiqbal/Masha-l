@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 from . import backup as bk
-from . import health, retention, service, update, usb
+from . import health, retention, service, tls, update, usb
 from .config import OpsError, Paths, paths
 
 
@@ -163,6 +163,32 @@ def cmd_update(p: Paths, a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_tls(p: Paths, a: argparse.Namespace) -> int:
+    if a.action == "init":
+        r = tls.init(p, ips=a.ip or None, force=a.force)
+    elif a.action == "renew":
+        r = tls.renew(p, ips=a.ip or None)
+    else:
+        r = tls.info(p)
+    if not r.get("enabled"):
+        print("HTTPS is not set up on this hub. Run: sudo mashal-ops tls init")
+        return 1
+    print(f"Hub certificate for: {', '.join(r['names'])}")
+    print(f"Valid until {r['server_expires'][:10]} (renew before then: mashal-ops tls renew)")
+    print("Certificate authority fingerprint (check it on each tablet):")
+    print(f"  {r['fingerprint']}")
+    if a.action != "show":
+        print("Restart the hub, then set up each tablet: docs/operations/HTTPS.md")
+    return 0
+
+
+def cmd_serve(p: Paths, a: argparse.Namespace) -> int:
+    from . import serve
+
+    serve.run(p, a.host, a.port, a.https_port, https=os.environ.get("MASHAL_HTTPS", "1") != "0")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="mashal-ops", description="Masha'l hub care.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -210,6 +236,26 @@ def parser() -> argparse.ArgumentParser:
     ur = us.add_parser("rollback", help="go back to the previous version")
     ur.add_argument("--with-data", action="store_true")
     ur.add_argument("--yes", action="store_true")
+    t = sub.add_parser("tls", help="HTTPS with the hub's own certificate authority")
+    ts = t.add_subparsers(dest="action", required=True)
+    for name, text in (
+        ("init", "make the authority and certificate"),
+        ("renew", "a new hub certificate"),
+        ("show", "show the fingerprint"),
+    ):
+        x = ts.add_parser(name, help=text)
+        if name != "show":
+            x.add_argument("--ip", action="append", help="the hub's address on the school Wi-Fi")
+        if name == "init":
+            x.add_argument(
+                "--force",
+                action="store_true",
+                help="replace the authority (every tablet must be set up again)",
+            )
+    sv = sub.add_parser("serve", help="run the school website (HTTP, and HTTPS if set up)")
+    sv.add_argument("--host", default="0.0.0.0")  # noqa: S104 - serves the school Wi-Fi
+    sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument("--https-port", type=int, default=8443)
     return ap
 
 
@@ -222,6 +268,8 @@ COMMANDS = {
     "nightly": cmd_nightly,
     "health": cmd_health,
     "update": cmd_update,
+    "tls": cmd_tls,
+    "serve": cmd_serve,
 }
 
 

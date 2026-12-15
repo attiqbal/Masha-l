@@ -20,6 +20,7 @@ in one sentence. If you are not sure, call the district hub.
 | Data clean-up | the nightly clean-up ran |
 | Clock | the hub's date and time look right (an offline hub can lose the time) |
 | Software | which version runs, and whether it was rolled back |
+| HTTPS | whether the hub's certificate is valid (optional) |
 | AI | off, on, or paused after errors (the school works the same without it) |
 
 ## Every Friday: back up to the USB stick
@@ -49,5 +50,11 @@ nightly copy every night.
 ## Installing a hub
 
 On a new Mac mini, with the install kit on a USB stick:
-`sudo /Volumes/<stick>/ops/install.sh --kit /Volumes/<stick>/kit`. It needs no internet. Running
-it again is safe. The district hub makes kits with `ops/make-kit.sh`.
+`sudo /Volumes/<stick>/ops/install.sh --kit /Volumes/<stick>/kit --https`. It needs no internet.
+Running it again is safe. The district hub makes kits with `ops/make-kit.sh`.
+
+The installer sets the Mac mini never to sleep and to switch itself back on after a power cut,
+and the school website starts by itself at boot. The nightly job runs at 02:30; if the hub was
+off then, it runs the next night, and the health page shows the gap.
+
+With `--https`, tablets need a one-time set-up: [HTTPS.md](HTTPS.md).
