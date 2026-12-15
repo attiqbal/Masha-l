@@ -24,6 +24,26 @@ Every page needs a signed-in teacher, who sees only their own school.
 - JSON: `POST /reading-check/api/score` (preview, stores nothing),
   `GET /reading-check/api/pupils/{id}/results`, `GET /reading-check/api/classes/{id}/summary`
 
+## Term reports and evaluation
+
+- **Terms and rounds** (`/reading-check/setup`): the head teacher adds school terms and the
+  evaluation rounds. One button adds the plan's windows: baseline Sep-Nov 2027, mid-point
+  Dec 2027-Feb 2028, endline Mar-May 2028 (docs/PLAN.md, Q2-Q4).
+- **Term reports** (`/reading-check/reports`): per class, each pupil's first and latest
+  check in the term, median change, band counts, girls and boys checked. Pages print
+  cleanly, so "Print or save as PDF" in the browser gives the PDF with Pashto shaped
+  correctly and no extra dependency.
+  - School CSV: one row per pupil, with names. Stays in the school.
+  - District CSV: one row per class and group (all, girls, boys). No names or ids, and
+    medians are blank for groups smaller than 5.
+- **Evaluation** (`/reading-check/evaluation`): while a round is open, the teacher screen
+  offers it as the check's purpose. Only checks saved for a round count; a pupil's latest
+  check in a round is used. Per class: pupils with baseline, endline and both, median
+  baseline and endline WCPM, median and mean change, girls and boys, and a band-to-band
+  table. This is descriptive only; the pilot's cluster analysis against comparison schools
+  is done outside the hub. The assessor CSV uses pseudonymous pupil codes (an HMAC with the
+  hub's secret), never names.
+
 ## Languages
 
 Every teacher-page string goes through `t()` and lives in [`locales/`](locales/):

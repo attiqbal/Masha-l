@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "reading_check/_band.html" import band with context %}
+{% block title %}{{ t("Term reports") }} · {{ ct.cls.name }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p class="no-print"><a href="{{ url_for('rc_reports') }}?term_id={{ term.id }}">{{ back }} {{ t("Term reports") }}</a></p>
+<h1><bdi>{{ ct.cls.name }}</bdi> <span class="muted">{{ t("Grade {grade}", grade=ct.cls.grade) }}</span></h1>
+<p><strong><bdi>{{ school.name }}</bdi></strong> · <bdi>{{ term.name }}</bdi> <span class="muted"><bdi>({{ term.starts_on }} – {{ term.ends_on }})</bdi></span></p>
+<p class="no-print"><button class="btn dark" type="button" onclick="window.print()">{{ t("Print or save as PDF") }}</button></p>
+<div class="card">
+<table>
+  <thead><tr><th>{{ t("Pupil") }}</th><th class="num">{{ t("Checks") }}</th><th class="num">{{ t("First WCPM") }}</th><th class="num">{{ t("Latest WCPM") }}</th><th class="num">{{ t("Change") }}</th><th class="num">{{ t("Accuracy") }}</th><th>{{ t("Band") }}</th></tr></thead>
+  <tbody>
+  {% for r in ct.rows %}
+    <tr>
+      <td><bdi>{{ r.pupil.display_name }}</bdi></td>
+      <td class="num">{{ r.checks }}</td>
+      <td class="num">{{ r.first.wcpm if r.first else "–" }}</td>
+      <td class="num">{{ r.latest.wcpm if r.latest else "–" }}</td>
+      <td class="num"><bdi>{{ "%+d"|format(r.change) if r.change is not none else "–" }}</bdi></td>
+      <td class="num"><bdi>{{ "%.1f%%"|format(r.latest.accuracy_pct) if r.latest and r.latest.accuracy_pct is not none else "–" }}</bdi></td>
+      <td>{{ band(r.latest.band if r.latest else none) }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="muted">{{ t("No pupils in this class yet.") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</div>
+{% endblock %}

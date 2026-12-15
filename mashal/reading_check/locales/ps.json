@@ -7,6 +7,26 @@
     "text": "د لوستلو ازموینې",
     "status": "draft"
   },
+  "Term reports": {
+    "text": "د دورې راپورونه",
+    "status": "draft"
+  },
+  "Evaluation": {
+    "text": "ارزونه",
+    "status": "draft"
+  },
+  "Terms and rounds": {
+    "text": "دورې او پړاوونه",
+    "status": "draft"
+  },
+  "Term": {
+    "text": "دوره",
+    "status": "draft"
+  },
+  "Show": {
+    "text": "وښایه",
+    "status": "draft"
+  },
   "Grade {grade}": {
     "text": "درجه {grade}",
     "status": "draft"
@@ -61,6 +81,78 @@
   },
   "Bands: independent from 95% accuracy, instructional 90% to under 95%, frustration under 90%. Counts use each pupil's latest check.": {
     "text": "کچې: خپلواکه له 95٪ سموالي څخه، لارښوونیزه له 90٪ تر 95٪ لږ، ستونزمنه له 90٪ لږ. شمېرې د هر زده کوونکي وروستۍ ازموینه کاروي.",
+    "status": "draft"
+  },
+  "Evaluation: baseline to endline": {
+    "text": "ارزونه: له پیلنۍ تر وروستۍ ازموینې",
+    "status": "draft"
+  },
+  "Only checks saved for an evaluation round count here. Each pupil's latest check in a round is used. This is a descriptive summary for the school; the pilot's analysis, which compares pilot and comparison schools with schools as clusters, is done separately.": {
+    "text": "دلته یوازې هغه ازموینې شمېرل کېږي چې د ارزونې د یوه پړاو لپاره خوندي شوې وي. په هر پړاو کې د هر زده کوونکي وروستۍ ازموینه کارول کېږي. دا د ښوونځي لپاره یوه تشریحي لنډیز دی؛ د ازمېښتي پروګرام تحلیل، چې ازمېښتي او پرتلیز ښوونځي د ډلو په توګه پرتله کوي، جلا ترسره کېږي.",
+    "status": "draft"
+  },
+  "Rounds": {
+    "text": "پړاوونه",
+    "status": "draft"
+  },
+  "Round": {
+    "text": "پړاو",
+    "status": "draft"
+  },
+  "Dates": {
+    "text": "نېټې",
+    "status": "draft"
+  },
+  "Plan": {
+    "text": "پلان",
+    "status": "draft"
+  },
+  "Not set up": {
+    "text": "نه دی جوړ شوی",
+    "status": "draft"
+  },
+  "Assessor CSV (pseudonymous codes, no names)": {
+    "text": "د ارزوونکو CSV (مستعار کوډونه، بې نومونو)",
+    "status": "draft"
+  },
+  "Print or save as PDF": {
+    "text": "چاپ یې کړئ یا د PDF په توګه یې خوندي کړئ",
+    "status": "draft"
+  },
+  "Baseline / endline / both": {
+    "text": "پیلنۍ / وروستۍ / دواړه",
+    "status": "draft"
+  },
+  "of {n} pupils": {
+    "text": "له {n} زده کوونکو څخه",
+    "status": "draft"
+  },
+  "Median WCPM, baseline → endline": {
+    "text": "په دقیقه کې د سمو کلمو منځنۍ شمېره، پیلنۍ → وروستۍ",
+    "status": "draft"
+  },
+  "Median change": {
+    "text": "منځنی بدلون",
+    "status": "draft"
+  },
+  "Mean change": {
+    "text": "اوسط بدلون",
+    "status": "draft"
+  },
+  "median change": {
+    "text": "منځنی بدلون",
+    "status": "draft"
+  },
+  "{n} with both": {
+    "text": "{n} چې دواړه لري",
+    "status": "draft"
+  },
+  "Band at baseline (rows) and endline (columns)": {
+    "text": "په پیلنۍ ازموینه کې کچه (کرښې) او په وروستۍ کې (ستنې)",
+    "status": "draft"
+  },
+  "{n} pupils have a baseline check but no endline check yet.": {
+    "text": "{n} زده کوونکي پیلنۍ ازموینه لري خو تر اوسه یې وروستۍ ازموینه نه ده شوې.",
     "status": "draft"
   },
   "Choose a class to see results or start a check.": {
@@ -125,6 +217,50 @@
   },
   "Details": {
     "text": "جزئیات",
+    "status": "draft"
+  },
+  "First WCPM": {
+    "text": "لومړۍ سمې کلمې په دقیقه کې",
+    "status": "draft"
+  },
+  "Change": {
+    "text": "بدلون",
+    "status": "draft"
+  },
+  "No terms yet. The head teacher adds them under Terms and rounds.": {
+    "text": "تر اوسه دورې نشته. مشر ښوونکی یې د «دورې او پړاوونه» برخه کې ورزیاتوي.",
+    "status": "draft"
+  },
+  "School CSV (with names)": {
+    "text": "د ښوونځي CSV (له نومونو سره)",
+    "status": "draft"
+  },
+  "District CSV (no names)": {
+    "text": "د ولسوالۍ CSV (بې نومونو)",
+    "status": "draft"
+  },
+  "Median first WCPM": {
+    "text": "د لومړیو سمو کلمو منځنۍ شمېره",
+    "status": "draft"
+  },
+  "Median latest WCPM": {
+    "text": "د وروستیو سمو کلمو منځنۍ شمېره",
+    "status": "draft"
+  },
+  "Girls checked": {
+    "text": "ازمویل شوې نجونې",
+    "status": "draft"
+  },
+  "Boys checked": {
+    "text": "ازمویل شوي هلکان",
+    "status": "draft"
+  },
+  "First and latest are each pupil's first and latest check in this term. Change counts only pupils checked at least twice. Bands use the latest check.": {
+    "text": "لومړۍ او وروستۍ په دې دوره کې د هر زده کوونکي لومړۍ او وروستۍ ازموینه ده. بدلون یوازې هغه زده کوونکي شمېري چې لږ تر لږه دوه ځله ازمویل شوي وي. کچې وروستۍ ازموینه کاروي.",
+    "status": "draft"
+  },
+  "The district CSV has no names or pupil ids, and leaves medians blank for groups of fewer than {n} pupils.": {
+    "text": "د ولسوالۍ CSV نومونه یا د زده کوونکو شمېرې نه لري، او د {n} څخه د لږو زده کوونکو ډلو لپاره منځنۍ شمېرې تشې پرېږدي.",
     "status": "draft"
   },
   "Result": {
@@ -203,6 +339,18 @@
     "text": "وروستۍ رسېدلې کلمه",
     "status": "draft"
   },
+  "Purpose": {
+    "text": "موخه",
+    "status": "draft"
+  },
+  "Routine check": {
+    "text": "عادي ازموینه",
+    "status": "draft"
+  },
+  "Only checks saved for an evaluation round count in the evaluation view.": {
+    "text": "یوازې هغه ازموینې چې د ارزونې د یوه پړاو لپاره خوندي شي، په ارزونه کې شمېرل کېږي.",
+    "status": "draft"
+  },
   "Note (optional)": {
     "text": "یادونه (اختیاري)",
     "status": "draft"
@@ -217,6 +365,50 @@
   },
   "{n} s": {
     "text": "{n} ثانیې",
+    "status": "draft"
+  },
+  "Terms": {
+    "text": "دورې",
+    "status": "draft"
+  },
+  "Name": {
+    "text": "نوم",
+    "status": "draft"
+  },
+  "No terms yet.": {
+    "text": "تر اوسه دورې نشته.",
+    "status": "draft"
+  },
+  "From": {
+    "text": "له",
+    "status": "draft"
+  },
+  "To": {
+    "text": "تر",
+    "status": "draft"
+  },
+  "Add term": {
+    "text": "دوره ورزیاته کړئ",
+    "status": "draft"
+  },
+  "Evaluation rounds": {
+    "text": "د ارزونې پړاوونه",
+    "status": "draft"
+  },
+  "No rounds yet.": {
+    "text": "تر اوسه پړاوونه نشته.",
+    "status": "draft"
+  },
+  "Add the plan's rounds (baseline Sep-Nov 2027, mid-point Dec 2027-Feb 2028, endline Mar-May 2028)": {
+    "text": "د پلان پړاوونه ورزیات کړئ (پیلنۍ: سپتمبر-نومبر 2027، منځنۍ: دسمبر 2027-فبروري 2028، وروستۍ: مارچ-مۍ 2028)",
+    "status": "draft"
+  },
+  "Add round": {
+    "text": "پړاو ورزیات کړئ",
+    "status": "draft"
+  },
+  "Only the head teacher can add terms and rounds.": {
+    "text": "یوازې مشر ښوونکی کولی شي دورې او پړاوونه ورزیات کړي.",
     "status": "draft"
   },
   "Translations": {
@@ -277,6 +469,18 @@
   },
   "Repeat the check with the teacher's support.": {
     "text": "ازموینه د ښوونکي په مرسته بیا وکړئ.",
+    "status": "draft"
+  },
+  "Baseline": {
+    "text": "پیلنۍ ازموینه",
+    "status": "draft"
+  },
+  "Mid-point": {
+    "text": "منځنۍ ازموینه",
+    "status": "draft"
+  },
+  "Endline": {
+    "text": "وروستۍ ازموینه",
     "status": "draft"
   }
 }

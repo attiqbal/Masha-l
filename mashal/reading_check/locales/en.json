@@ -5,6 +5,21 @@
   "Reading checks": {
     "text": "Reading checks"
   },
+  "Term reports": {
+    "text": "Term reports"
+  },
+  "Evaluation": {
+    "text": "Evaluation"
+  },
+  "Terms and rounds": {
+    "text": "Terms and rounds"
+  },
+  "Term": {
+    "text": "Term"
+  },
+  "Show": {
+    "text": "Show"
+  },
   "Grade {grade}": {
     "text": "Grade {grade}"
   },
@@ -46,6 +61,60 @@
   },
   "Bands: independent from 95% accuracy, instructional 90% to under 95%, frustration under 90%. Counts use each pupil's latest check.": {
     "text": "Bands: independent from 95% accuracy, instructional 90% to under 95%, frustration under 90%. Counts use each pupil's latest check."
+  },
+  "Evaluation: baseline to endline": {
+    "text": "Evaluation: baseline to endline"
+  },
+  "Only checks saved for an evaluation round count here. Each pupil's latest check in a round is used. This is a descriptive summary for the school; the pilot's analysis, which compares pilot and comparison schools with schools as clusters, is done separately.": {
+    "text": "Only checks saved for an evaluation round count here. Each pupil's latest check in a round is used. This is a descriptive summary for the school; the pilot's analysis, which compares pilot and comparison schools with schools as clusters, is done separately."
+  },
+  "Rounds": {
+    "text": "Rounds"
+  },
+  "Round": {
+    "text": "Round"
+  },
+  "Dates": {
+    "text": "Dates"
+  },
+  "Plan": {
+    "text": "Plan"
+  },
+  "Not set up": {
+    "text": "Not set up"
+  },
+  "Assessor CSV (pseudonymous codes, no names)": {
+    "text": "Assessor CSV (pseudonymous codes, no names)"
+  },
+  "Print or save as PDF": {
+    "text": "Print or save as PDF"
+  },
+  "Baseline / endline / both": {
+    "text": "Baseline / endline / both"
+  },
+  "of {n} pupils": {
+    "text": "of {n} pupils"
+  },
+  "Median WCPM, baseline → endline": {
+    "text": "Median WCPM, baseline → endline"
+  },
+  "Median change": {
+    "text": "Median change"
+  },
+  "Mean change": {
+    "text": "Mean change"
+  },
+  "median change": {
+    "text": "median change"
+  },
+  "{n} with both": {
+    "text": "{n} with both"
+  },
+  "Band at baseline (rows) and endline (columns)": {
+    "text": "Band at baseline (rows) and endline (columns)"
+  },
+  "{n} pupils have a baseline check but no endline check yet.": {
+    "text": "{n} pupils have a baseline check but no endline check yet."
   },
   "Choose a class to see results or start a check.": {
     "text": "Choose a class to see results or start a check."
@@ -94,6 +163,39 @@
   },
   "Details": {
     "text": "Details"
+  },
+  "First WCPM": {
+    "text": "First WCPM"
+  },
+  "Change": {
+    "text": "Change"
+  },
+  "No terms yet. The head teacher adds them under Terms and rounds.": {
+    "text": "No terms yet. The head teacher adds them under Terms and rounds."
+  },
+  "School CSV (with names)": {
+    "text": "School CSV (with names)"
+  },
+  "District CSV (no names)": {
+    "text": "District CSV (no names)"
+  },
+  "Median first WCPM": {
+    "text": "Median first WCPM"
+  },
+  "Median latest WCPM": {
+    "text": "Median latest WCPM"
+  },
+  "Girls checked": {
+    "text": "Girls checked"
+  },
+  "Boys checked": {
+    "text": "Boys checked"
+  },
+  "First and latest are each pupil's first and latest check in this term. Change counts only pupils checked at least twice. Bands use the latest check.": {
+    "text": "First and latest are each pupil's first and latest check in this term. Change counts only pupils checked at least twice. Bands use the latest check."
+  },
+  "The district CSV has no names or pupil ids, and leaves medians blank for groups of fewer than {n} pupils.": {
+    "text": "The district CSV has no names or pupil ids, and leaves medians blank for groups of fewer than {n} pupils."
   },
   "Result": {
     "text": "Result"
@@ -152,6 +254,15 @@
   "Last word reached": {
     "text": "Last word reached"
   },
+  "Purpose": {
+    "text": "Purpose"
+  },
+  "Routine check": {
+    "text": "Routine check"
+  },
+  "Only checks saved for an evaluation round count in the evaluation view.": {
+    "text": "Only checks saved for an evaluation round count in the evaluation view."
+  },
   "Note (optional)": {
     "text": "Note (optional)"
   },
@@ -163,6 +274,39 @@
   },
   "{n} s": {
     "text": "{n} s"
+  },
+  "Terms": {
+    "text": "Terms"
+  },
+  "Name": {
+    "text": "Name"
+  },
+  "No terms yet.": {
+    "text": "No terms yet."
+  },
+  "From": {
+    "text": "From"
+  },
+  "To": {
+    "text": "To"
+  },
+  "Add term": {
+    "text": "Add term"
+  },
+  "Evaluation rounds": {
+    "text": "Evaluation rounds"
+  },
+  "No rounds yet.": {
+    "text": "No rounds yet."
+  },
+  "Add the plan's rounds (baseline Sep-Nov 2027, mid-point Dec 2027-Feb 2028, endline Mar-May 2028)": {
+    "text": "Add the plan's rounds (baseline Sep-Nov 2027, mid-point Dec 2027-Feb 2028, endline Mar-May 2028)"
+  },
+  "Add round": {
+    "text": "Add round"
+  },
+  "Only the head teacher can add terms and rounds.": {
+    "text": "Only the head teacher can add terms and rounds."
   },
   "Translations": {
     "text": "Translations"
@@ -208,5 +352,14 @@
   },
   "Repeat the check with the teacher's support.": {
     "text": "Repeat the check with the teacher's support."
+  },
+  "Baseline": {
+    "text": "Baseline"
+  },
+  "Mid-point": {
+    "text": "Mid-point"
+  },
+  "Endline": {
+    "text": "Endline"
   }
 }

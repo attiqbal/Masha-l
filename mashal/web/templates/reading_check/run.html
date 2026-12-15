@@ -40,6 +40,14 @@
     <label>{{ t("Last word reached") }} <input type="number" name="last_word" id="f-last" min="0" max="{{ words|length }}" required></label>
     <label>{{ t("Seconds") }} <input type="number" name="seconds" id="f-secs" min="1" max="{{ CHECK_SECONDS }}" value="{{ CHECK_SECONDS }}" required></label>
   </div>
+  {% if open_rounds %}
+  <p><label>{{ t("Purpose") }}
+    <select name="round_id">
+      <option value="">{{ t("Routine check") }}</option>
+      {% for r in open_rounds %}<option value="{{ r.id }}">{{ t(ROUND_LABELS[r.kind]) }}: {{ r.name }}</option>{% endfor %}
+    </select></label>
+    <span class="muted">{{ t("Only checks saved for an evaluation round count in the evaluation view.") }}</span></p>
+  {% endif %}
   <p><label>{{ t("Note (optional)") }} <input type="text" name="note" maxlength="300" style="width:100%"></label></p>
   <button class="btn primary" type="submit" id="save">{{ t("Save result") }}</button>
   <span class="muted">{{ t("The score shown is a preview. It is worked out again by the same rules when saved.") }}</span>

@@ -8,6 +8,7 @@ import pytest
 
 from mashal.reading_check import i18n
 from mashal.reading_check.scoring import BAND_LABELS, NEXT_STEPS
+from mashal.reading_check.web import PAGE
 
 TEMPLATES = Path(i18n.__file__).parents[1] / "web" / "templates" / "reading_check"
 CALL = re.compile(r"""\bt\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')""")
@@ -18,7 +19,8 @@ def used_strings() -> set[str]:
     for f in TEMPLATES.glob("*.html"):
         for m in CALL.finditer(f.read_text(encoding="utf-8")):
             found.add(m.group(1) if m.group(1) is not None else m.group(2))
-    return found | set(BAND_LABELS.values()) | set(NEXT_STEPS.values())
+    extra = set(BAND_LABELS.values()) | set(NEXT_STEPS.values())
+    return found | extra | set(PAGE["ROUND_LABELS"].values())
 
 
 def fields(s: str) -> set[str]:

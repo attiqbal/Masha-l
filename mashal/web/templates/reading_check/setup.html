@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Terms and rounds") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("Terms and rounds") }}</h1>
+<div class="card">
+  <h2>{{ t("Terms") }}</h2>
+  <table>
+    <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Dates") }}</th></tr></thead>
+    <tbody>{% for x in terms %}<tr><td><bdi>{{ x.name }}</bdi></td><td><bdi>{{ x.starts_on }} – {{ x.ends_on }}</bdi></td></tr>{% else %}<tr><td colspan="2" class="muted">{{ t("No terms yet.") }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if is_head %}
+  <form method="post" action="{{ url_for('rc_setup_term') }}" class="row" style="margin-top:10px">
+    <label>{{ t("Name") }} <input name="name" required maxlength="100"></label>
+    <label>{{ t("From") }} <input type="date" name="starts_on" required></label>
+    <label>{{ t("To") }} <input type="date" name="ends_on" required></label>
+    <button class="btn dark" type="submit">{{ t("Add term") }}</button>
+  </form>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>{{ t("Evaluation rounds") }}</h2>
+  <table>
+    <thead><tr><th>{{ t("Round") }}</th><th>{{ t("Name") }}</th><th>{{ t("Dates") }}</th></tr></thead>
+    <tbody>{% for r in rounds %}<tr><td>{{ t(ROUND_LABELS[r.kind]) }}</td><td><bdi>{{ r.name }}</bdi></td><td><bdi>{{ r.starts_on }} – {{ r.ends_on }}</bdi></td></tr>{% else %}<tr><td colspan="3" class="muted">{{ t("No rounds yet.") }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if is_head %}
+  <form method="post" action="{{ url_for('rc_setup_plan_rounds') }}" style="margin-top:10px">
+    <button class="btn" type="submit">{{ t("Add the plan's rounds (baseline Sep-Nov 2027, mid-point Dec 2027-Feb 2028, endline Mar-May 2028)") }}</button>
+  </form>
+  <form method="post" action="{{ url_for('rc_setup_round') }}" class="row" style="margin-top:10px">
+    <label>{{ t("Round") }} <select name="kind">{% for k in ["baseline", "midline", "endline"] %}<option value="{{ k }}">{{ t(ROUND_LABELS[k]) }}</option>{% endfor %}</select></label>
+    <label>{{ t("Name") }} <input name="name" required maxlength="100"></label>
+    <label>{{ t("From") }} <input type="date" name="starts_on" required></label>
+    <label>{{ t("To") }} <input type="date" name="ends_on" required></label>
+    <button class="btn dark" type="submit">{{ t("Add round") }}</button>
+  </form>
+  {% else %}
+  <p class="muted">{{ t("Only the head teacher can add terms and rounds.") }}</p>
+  {% endif %}
+</div>
+</div>
+{% endblock %}
