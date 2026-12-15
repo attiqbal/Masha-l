@@ -1,0 +1,19 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Elders' stories · Masha'l{% endblock %}
+{% block content %}
+<h1>Elders' stories</h1>
+<p class="muted">Recordings stay on this hub and belong to the village. Teachers hear every story; pupils hear
+only the ones you share with the school. Publishing outside the school needs the speaker's and the village
+advisory council's agreement. Recordings are never used to train a model.</p>
+<p><a class="button" href="/library/teacher/elders/new">Add a recording</a></p>
+<table class="checks">
+  {% set st = {"kept": "Teachers only", "school": "Shared with the school", "publish_agreed": "Publication agreed", "withdrawn": "Withdrawn"} %}
+  {% for s in stories %}
+  <tr>
+    <td class="ps" dir="rtl" lang="ps">{{ s.title }}</td><td>{{ s.title_en }}</td>
+    <td>{{ s.village }}</td><td><span class="state state-{{ s.status }}">{{ st[s.status] }}</span></td>
+    <td><a href="/library/teacher/elders/{{ s.id }}">Open</a></td>
+  </tr>
+  {% else %}<tr><td class="muted">No recordings yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

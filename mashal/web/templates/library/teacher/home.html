@@ -1,0 +1,19 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Library · Masha'l{% endblock %}
+{% block content %}
+<h1>Library</h1>
+<ul class="cards">
+  <li><a href="/library/teacher/language"><strong>Pashto checks</strong></a>
+    <span class="muted">{{ todo }} to check{% if fixes %}, {{ fixes }} waiting for a fix{% endif %}.
+    A native speaker reads each story, practice word and label before pupils rely on it.</span></li>
+  <li><a href="/library/teacher/elders"><strong>Elders' stories</strong></a>
+    <span class="muted">Spoken stories recorded with the speaker's consent. They stay on the hub and belong to the village.</span></li>
+</ul>
+<h2>Reading and practice by class</h2>
+<ul class="cards">
+  {% for c in classes %}
+  <li><a href="/library/teacher/classes/{{ c.id }}"><strong>{{ c.name }}</strong></a>
+    <span class="muted">Grade {{ c.grade }}</span></li>
+  {% else %}<li class="muted">You have no classes yet.</li>{% endfor %}
+</ul>
+{% endblock %}

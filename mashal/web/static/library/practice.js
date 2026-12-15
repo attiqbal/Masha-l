@@ -96,13 +96,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = el("div", "item item-" + item.kind);
     stage.append(box);
 
-    if (item.kind === "picture") {
-      box.append(el("p", "q", T.tWhichWord), el("div", "picture", item.prompt));
-    } else if (item.kind === "first") {
-      box.append(el("p", "q", T.tFirstLetter), el("div", "word-prompt", item.prompt));
-    } else {
-      box.append(el("p", "q", T.tBuildWord));
-    }
+    // Question, and how the prompt is shown, for each kind of item.
+    const KIND = {
+      picture: [T.tWhichWord, "picture"],
+      match: [T.tWhichPicture, "word-prompt"],
+      first: [T.tFirstLetter, "word-prompt"],
+      missing: [T.tMissingLetter, "word-prompt"],
+      shape: [T.tWhichLetter, "word-prompt letter-prompt"],
+      build: [T.tBuildWord, ""],
+    };
+    const [question, promptClass] = KIND[item.kind] || ["", "word-prompt"];
+    box.append(el("p", "q", question));
+    if (item.prompt) box.append(el("div", promptClass, item.prompt));
 
     if (item.kind === "build") {
       const built = el("div", "built", " ");
@@ -135,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const choices = el("div", "choices");
+    const choices = el("div", item.kind === "match" ? "choices pictures" : "choices");
     const buttons = item.choices.map((c) => {
       const b = el("button", "choice", c);
       b.type = "button";
@@ -149,6 +154,24 @@ document.addEventListener("DOMContentLoaded", () => {
     choices.append(...buttons);
     box.append(choices);
   }
+
+  // Time on this page, for the class's device-time record (equal access for girls and boys).
+  // Counted only while the page is visible; queued when the pupil leaves.
+  let visibleSince = document.visibilityState === "visible" ? performance.now() : null;
+  let seconds = 0;
+  function pause() {
+    if (visibleSince !== null) seconds += (performance.now() - visibleSince) / 1000;
+    visibleSince = null;
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") visibleSince = performance.now();
+    else pause();
+  });
+  window.addEventListener("pagehide", () => {
+    pause();
+    if (seconds >= 5) M.outbox.addEvent({ pupil: p.id, story: null, kind: "practice", seconds: Math.round(seconds) });
+    seconds = 0;
+  });
 
   next();
 });

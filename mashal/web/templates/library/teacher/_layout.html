@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block head %}<link rel="stylesheet" href="/static/library/teacher.css">{% endblock %}
+{% block nav %}
+<nav class="lib-teacher-nav">
+  <a href="/teacher">Teacher home</a>
+  <a href="/library/teacher/">Library</a>
+  <a href="/library/teacher/language">Pashto checks</a>
+  <a href="/library/teacher/elders">Elders' stories</a>
+  {% block extra_nav %}{% endblock %}
+</nav>
+{% endblock %}

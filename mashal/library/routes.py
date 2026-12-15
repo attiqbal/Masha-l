@@ -10,6 +10,7 @@ pupils who used the device earlier, so the hub accepts any pupil in the device's
 """
 
 import hashlib
+from dataclasses import replace
 from datetime import UTC, datetime
 from functools import cache
 from typing import Annotated, Literal
@@ -26,7 +27,7 @@ from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, practice, strings
+from mashal.library import content, elders, language, practice, strings
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -54,11 +55,17 @@ def asset_version() -> str:
 
 
 def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTMLResponse:
-    return templates.TemplateResponse(
+    response = templates.TemplateResponse(
         request,
         f"library/{name}",
         {"t": strings.ps, "t_en": strings.en, "v": asset_version(), "pupil": pupil, **ctx},
     )
+    if pupil is not None:
+        # One pupil's page: never kept by a shared browser cache. The offline cache (sw.js)
+        # keeps it per pupil, using this header.
+        response.headers["Cache-Control"] = "private, no-cache"
+        response.headers["X-Mashal-Pupil"] = str(pupil.id)
+    return response
 
 
 def _visible(v: ContentVersion | None, school_id: int) -> bool:
@@ -71,7 +78,12 @@ def _stories_for(db: Session, pupil: Pupil) -> list[content.Story]:
     versions = [
         v for kind in content.KINDS for v in wf.published(db, school_id=cls.school_id, kind=kind)
     ]
-    stories = [content.story_from_version(v) for v in versions]
+    states = language.version_states(db, versions)
+    stories = [
+        replace(content.story_from_version(v), native_speaker_checked=states[v.id] == "ok")
+        for v in versions
+        if states[v.id] != "needs_fix"  # a native speaker said it needs a fix: hide it
+    ]
     return sorted(stories, key=lambda s: (s.grade != cls.grade, s.grade or 0, s.id))
 
 
@@ -92,6 +104,37 @@ def shelf(request: Request, db: Db, pupil: CurrentPupil):
         pupil,
         stories=[s for s in stories if s.kind == "story"],
         money=[s for s in stories if s.kind == "money_story"],
+        elder_stories=_shared_elders(db, pupil),
+    )
+
+
+def _shared_elders(db: Session, pupil: Pupil) -> list:
+    """Elders' stories a teacher has shared with the pupil's school."""
+    return elders.for_school(db, pupil.school_class.school_id, ("school", "publish_agreed"))
+
+
+def _shared_elder(db: Session, pupil: Pupil, story_id: int):
+    story = elders.get(db, pupil.school_class.school_id, story_id)
+    if story is None or story.status not in ("school", "publish_agreed"):
+        raise HTTPException(404, "No such story")
+    return story
+
+
+@router.get("/elders/{story_id}", response_class=HTMLResponse)
+def elder_story(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
+    story = _shared_elder(db, pupil, story_id)
+    return _page(request, "elder.html", pupil, story=story, speaker=elders.speaker_label(story))
+
+
+@router.get("/elders/{story_id}/audio")
+def elder_audio(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
+    story = _shared_elder(db, pupil, story_id)
+    path = elders.audio_path(request.app.state.settings.data_dir, story)
+    if path is None:
+        raise HTTPException(404)
+    # Not kept by the browser or the offline cache: the recording belongs to the village.
+    return FileResponse(
+        path, media_type=story.audio_type, headers={"Cache-Control": "private, no-store"}
     )
 
 
@@ -100,7 +143,11 @@ def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
     v = wf.get_published(db, version_id)
     if not _visible(v, pupil.school_class.school_id):
         raise HTTPException(404, "No such story")
-    return _page(request, "read.html", pupil, story=content.story_from_version(v))
+    state = language.version_states(db, [v])[v.id]
+    if state == "needs_fix":
+        raise HTTPException(404, "No such story")
+    story = replace(content.story_from_version(v), native_speaker_checked=state == "ok")
+    return _page(request, "read.html", pupil, story=story)
 
 
 @router.get("/letters", response_class=HTMLResponse)
@@ -160,15 +207,17 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         s.item_id: s
         for s in db.scalars(select(PracticeState).where(PracticeState.pupil_id == pupil.id))
     }
+    hidden = language.hidden_practice(db)
     due = sorted((s for s in states.values() if s.due_at <= now), key=lambda s: s.due_at)
-    ids = [s.item_id for s in due][:limit]
+    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden) is not None]
+    ids = due_ids[:limit]
     if len(ids) < limit:
-        fresh = [i for i in practice.curriculum() if i not in states]
+        fresh = [i for i in practice.curriculum(hidden) if i not in states]
         ids += fresh[: min(NEW_PER_DECK, limit - len(ids))]
     items = [
         it.as_dict() | {"box": states[i].box if i in states else 0}
         for i in ids
-        if (it := practice.item(i)) is not None
+        if (it := practice.item(i, hidden)) is not None
     ]
     return {
         "pupil": pupil.id,
@@ -189,8 +238,8 @@ class AnswerIn(BaseModel):
 class EventIn(BaseModel):
     key: str = Field(min_length=8, max_length=64)
     pupil: int
-    story: int
-    kind: Literal["open", "listen", "finish"]
+    story: int | None = None  # none for practice time
+    kind: Literal["open", "listen", "finish", "practice"]
     seconds: float = Field(default=0, ge=0, le=4 * 3600)
 
 
@@ -248,7 +297,12 @@ def _apply_answer(
 def _apply_event(
     db: Session, e: EventIn, pupils: set[int], school_id: int, now: datetime
 ) -> Status:
-    if e.pupil not in pupils or not _visible(db.get(ContentVersion, e.story), school_id):
+    if e.pupil not in pupils:
+        return "rejected"
+    if e.kind == "practice":
+        if e.story is not None:
+            return "rejected"
+    elif e.story is None or not _visible(db.get(ContentVersion, e.story), school_id):
         return "rejected"
     inserted = db.execute(
         insert(ReadingEvent)
@@ -284,3 +338,9 @@ def sync(body: SyncIn, db: Db, cls: Annotated[SchoolClass | None, Depends(auth.d
         out[e.key] = {"status": _apply_event(db, e, pupils, cls.school_id, now)}
     db.commit()
     return {"results": out}
+
+
+# Teacher pages (Pashto checks, class progress) live in their own module.
+from mashal.library.teacher_routes import router as _teacher_router  # noqa: E402
+
+router.include_router(_teacher_router)

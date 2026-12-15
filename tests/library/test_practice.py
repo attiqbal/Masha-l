@@ -47,3 +47,33 @@ def test_marking_is_exact():
     assert practice.mark(it, "مڼه")
     assert not practice.mark(it, "مڼه ")
     assert not practice.mark(it, "منه")
+
+
+def test_new_kinds():
+    m = practice.item("match:apple")
+    assert m.prompt == "مڼه" and m.answer == "🍎" and m.answer in m.choices
+    miss = practice.item("missing:apple")
+    assert practice.TATWEEL in miss.prompt and miss.answer in miss.choices
+    assert miss.prompt.replace(practice.TATWEEL, miss.answer) == "مڼه"
+    shape = practice.item("shape:ښ")
+    assert shape.prompt == practice.ZWJ + "ښ" + practice.ZWJ and "ښ" in shape.choices
+    assert practice.item("shape:x") is None
+    assert practice.item("missing:horse") is None  # اس is too short to hide a letter
+
+
+def test_ye_letters_are_never_offered_where_they_look_the_same():
+    for i in practice.curriculum():
+        it = practice.item(i)
+        if it.kind in ("first", "missing") and it.answer in practice.YE:
+            final = it.kind == "missing" and it.prompt.endswith(practice.TATWEEL)
+            if not final:
+                assert set(it.choices) & set(practice.YE) == {it.answer}, i
+    # Ye letters are shown in their end shape, the one that tells them apart.
+    assert practice.item("shape:ي").prompt == practice.ZWJ + "ي"
+
+
+def test_hidden_words_and_letters_leave_practice():
+    hidden = frozenset({"apple", "ښ"})
+    assert practice.item("picture:apple", hidden) is None
+    assert practice.item("shape:ښ", hidden) is None
+    assert not any(i.endswith(":apple") or i == "shape:ښ" for i in practice.curriculum(hidden))

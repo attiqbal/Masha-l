@@ -1,0 +1,13 @@
+{% extends "library/_layout.html" %}
+{% block title %}{{ story.title }} · مشعل{% endblock %}
+{% block content %}
+  <article class="reader elder-story">
+    <h1 class="story-title">🎙️ {{ story.title }}</h1>
+    {% if story.title_en %}<p class="en">{{ story.title_en }}</p>{% endif %}
+    {% if speaker %}<p>{{ t("told_by") }} {{ speaker }}</p>{% endif %}
+    {% if story.village %}<p class="muted">{{ story.village }}</p>{% endif %}
+    <audio controls preload="none" controlslist="nodownload" src="/library/elders/{{ story.id }}/audio"></audio>
+    <p class="muted">{{ t("belongs_to_village") }} <span class="en">{{ t_en("belongs_to_village") }}</span></p>
+    <p class="controls"><a class="button" href="/library/">{{ t("back") }}</a></p>
+  </article>
+{% endblock %}
