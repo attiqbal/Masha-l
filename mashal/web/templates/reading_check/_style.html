@@ -1,0 +1,29 @@
+<style>
+  .rc { --line:#d9dee5; --card:#fff; --ok:#15803d; --mid:#a16207; --bad:#b91c1c; --quiet:#5b6573; }
+  .rc .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .rc h1 { font-size:24px; margin:0 0 6px; } .rc h2 { font-size:19px; margin:0 0 8px; }
+  .rc .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .rc .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .rc .btn { display:inline-block; background:#fff; color:var(--ink); border:1px solid var(--line); text-decoration:none; }
+  .rc .btn.primary { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .rc .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .rc .btn[aria-pressed="true"] { outline:3px solid var(--accent); }
+  .rc button:disabled { opacity:.45; cursor:default; }
+  .rc .stat { font-size:28px; font-weight:700; }
+  .rc .ps { direction:rtl; text-align:right; font-family:"Noto Naskh Arabic","Geeza Pro",serif; font-size:30px; line-height:2.2; }
+  .rc .word { display:inline-block; background:none; color:inherit; border:0; min-height:44px; padding:0 8px; margin:2px 0; border-radius:6px; }
+  .rc .word.miss { background:#fde2e2; color:var(--bad); text-decoration:line-through; }
+  .rc .word.last { outline:3px solid var(--ink); }
+  .rc .word.after { color:#aab2bd; }
+  .rc .band { font-size:14px; padding:2px 10px; border-radius:99px; border:1px solid currentColor; white-space:nowrap; }
+  .rc .band.independent { color:var(--ok); } .rc .band.instructional { color:var(--mid); }
+  .rc .band.frustration { color:var(--bad); } .rc .band.not_scored { color:var(--quiet); }
+  .rc table { width:100%; border-collapse:collapse; }
+  .rc th, .rc td { text-align:start; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .rc th { font-size:14px; color:var(--quiet); font-weight:600; }
+  .rc .timer { font-size:52px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .rc .spark polyline { stroke:var(--accent); stroke-width:2.5; } .rc .spark circle { fill:var(--accent); }
+  .rc .spark .axis { stroke:var(--line); } .rc .spark text { font-size:12px; fill:var(--quiet); }
+  .rc .up { color:var(--ok); } .rc .down { color:var(--bad); }
+  .rc input, .rc select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+</style>

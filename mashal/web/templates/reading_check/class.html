@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "reading_check/_band.html" import band with context %}
+{% block title %}Reading check · {{ klass.name }}{% endblock %}
+{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ klass.name }} <span class="muted">Grade {{ klass.grade }}</span></h1>
+<div class="grid">
+  <div class="card"><div class="muted">Pupils checked</div><div class="stat">{{ cs.checked }} / {{ cs.pupils|length }}</div></div>
+  <div class="card"><div class="muted">Median words correct per minute (latest)</div><div class="stat">{{ "%g"|format(cs.median_wcpm) if cs.median_wcpm is not none else "–" }}</div>
+    {% if cs.median_wcpm_by_sex %}<div class="muted">{% for k, v in cs.median_wcpm_by_sex.items() %}{{ k|capitalize }}s: {{ "%g"|format(v) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}</div>
+  {% for b in BANDS if b != "not_scored" %}
+  <div class="card"><div class="muted">{{ BAND_LABELS[b] }}</div><div class="stat">{{ cs.band_counts[b] }}</div></div>
+  {% endfor %}
+</div>
+<div class="card">
+<table>
+  <thead><tr><th>Pupil</th><th>Checks</th><th>Latest WCPM</th><th>Change since first</th><th>Accuracy</th><th>Band</th><th></th></tr></thead>
+  <tbody>
+  {% for s in cs.pupils %}
+    <tr>
+      <td><a href="{{ url_for('rc_pupil', pupil_id=s.pupil_id) }}">{{ s.name }}</a></td>
+      <td>{{ s.checks }}</td>
+      <td>{{ s.latest_wcpm if s.latest_wcpm is not none else "–" }}</td>
+      <td>{% if s.checks > 1 %}<span class="{{ 'up' if s.change > 0 else 'down' if s.change < 0 else '' }}">{{ "%+d"|format(s.change) }}</span>{% else %}–{% endif %}</td>
+      <td>{{ "%.1f%%"|format(s.latest_accuracy) if s.latest_accuracy is not none else "–" }}</td>
+      <td>{{ band(s.latest_band) }}</td>
+      <td><a class="btn" href="{{ url_for('rc_pupil', pupil_id=s.pupil_id) }}#start">Check</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="muted">No pupils in this class yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">Bands: independent from 95% accuracy, instructional 90% to under 95%, frustration under 90%. Counts use each pupil's latest check.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "reading_check/_band.html" import band with context %}
+{% block title %}Reading check · Result{% endblock %}
+{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p><a href="{{ url_for('rc_pupil', pupil_id=r.pupil_id) }}">← {{ pupil.name if pupil else "Pupil" }}</a></p>
+<h1>Saved: {{ pupil.name if pupil else "" }}</h1>
+<div class="grid">
+  <div class="card"><div class="muted">Words correct per minute</div><div class="stat">{{ r.wcpm }}</div></div>
+  <div class="card"><div class="muted">Accuracy</div><div class="stat">{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</div></div>
+  <div class="card"><div class="muted">Band</div><div class="stat">{{ band(r.band) }}</div></div>
+  <div class="card"><div class="muted">Words read · errors · seconds</div><div class="stat">{{ r.words_attempted }} · {{ r.errors }} · {{ r.seconds }}</div></div>
+</div>
+<div class="card">
+  <p><strong>Next step:</strong> {{ next_step }}</p>
+  {% if words %}
+  <p class="ps">{% for w in words %}{% set i = loop.index %}<span class="word{% if i in r.error_positions %} miss{% endif %}{% if i > r.words_attempted %} after{% endif %}">{{ w }}</span> {% endfor %}</p>
+  {% endif %}
+  {% if r.note %}<p><strong>Note:</strong> {{ r.note }}</p>{% endif %}
+  <p class="muted">Checked {{ r.checked_at.strftime('%Y-%m-%d %H:%M') }}{% if r.teacher %} by {{ r.teacher }}{% endif %}. Scoring rules {{ r.rules_version }}. Passage version {{ r.passage_version }}.</p>
+</div>
+<a class="btn dark" href="{{ url_for('rc_class', class_id=r.class_id) }}">Back to class</a>
+</div>
+{% endblock %}

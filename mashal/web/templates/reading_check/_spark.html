@@ -1,0 +1,9 @@
+{% if chart %}
+<svg class="spark" viewBox="0 0 {{ chart.width }} {{ chart.height }}" width="{{ chart.width }}" height="{{ chart.height }}" role="img" aria-label="Words correct per minute over {{ chart.points|length }} checks">
+  <line class="axis" x1="{{ chart.pad }}" y1="{{ chart.height - chart.pad }}" x2="{{ chart.width - chart.pad }}" y2="{{ chart.height - chart.pad }}"/>
+  <polyline points="{{ chart.polyline }}" fill="none"/>
+  {% for p in chart.points %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="4"><title>{{ p.value }} words correct per minute</title></circle>{% endfor %}
+  {% set a = chart.points[0] %}<text x="{{ a.x }}" y="{{ a.y - 8 }}" text-anchor="middle">{{ a.value }}</text>
+  {% if chart.points|length > 1 %}{% set z = chart.points[-1] %}<text x="{{ z.x }}" y="{{ z.y - 8 }}" text-anchor="middle">{{ z.value }}</text>{% endif %}
+</svg>
+{% endif %}

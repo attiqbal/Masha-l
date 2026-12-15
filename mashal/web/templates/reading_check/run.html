@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Reading check · Check: {{ pupil.name }}{% endblock %}
+{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p><a href="{{ url_for('rc_pupil', pupil_id=pupil.id) }}">← {{ pupil.name }}</a></p>
+<h1>{{ pupil.name }} · {{ passage.title }}</h1>
+<p class="muted">Press Start as the pupil begins. Tap each word read wrongly or skipped (tap again to undo). A self-corrected word is correct. When time ends, tap the last word the pupil reached.</p>
+
+<div class="card row" style="justify-content:space-between">
+  <div class="timer" id="timer" aria-live="polite">{{ CHECK_SECONDS }}</div>
+  <div class="row">
+    <button class="btn primary" id="start" type="button">Start</button>
+    <button class="btn" id="stop" type="button" disabled>Stop</button>
+    <button class="btn" id="finished" type="button" disabled>Read whole passage</button>
+  </div>
+  <div class="row" role="group" aria-label="What a tap does">
+    <button class="btn" id="mode-err" type="button" aria-pressed="true">Tap marks an error</button>
+    <button class="btn" id="mode-last" type="button" aria-pressed="false">Tap sets last word</button>
+  </div>
+</div>
+
+<div class="card">
+  <p class="ps" id="passage" lang="ps" dir="rtl">{% for w in words %}<button type="button" class="word" data-pos="{{ loop.index }}">{{ w }}</button> {% endfor %}</p>
+</div>
+
+<div class="grid">
+  <div class="card"><div class="muted">Words read</div><div class="stat" id="att">–</div></div>
+  <div class="card"><div class="muted">Errors</div><div class="stat" id="err">0</div></div>
+  <div class="card"><div class="muted">Words correct per minute</div><div class="stat" id="wcpm">–</div></div>
+  <div class="card"><div class="muted">Accuracy</div><div class="stat" id="acc">–</div><div id="band"></div></div>
+</div>
+
+<form class="card" method="post" action="{{ url_for('rc_save') }}" id="form">
+  <input type="hidden" name="pupil_id" value="{{ pupil.id }}">
+  <input type="hidden" name="passage_id" value="{{ passage.id }}">
+  <input type="hidden" name="errors" id="f-errors" value="">
+  <div class="row">
+    <label>Last word reached <input type="number" name="last_word" id="f-last" min="0" max="{{ words|length }}" required></label>
+    <label>Seconds <input type="number" name="seconds" id="f-secs" min="1" max="{{ CHECK_SECONDS }}" value="{{ CHECK_SECONDS }}" required></label>
+    <label>Teacher <input type="text" name="teacher" maxlength="80"></label>
+  </div>
+  <p><label>Note (optional) <input type="text" name="note" maxlength="300" style="width:100%"></label></p>
+  <button class="btn primary" type="submit" id="save">Save result</button>
+  <span class="muted">The score shown is a preview. It is worked out again by the same rules when saved.</span>
+</form>
+
+<script>
+(() => {
+  const TOTAL = {{ words|length }}, LIMIT = {{ CHECK_SECONDS }};
+  const scoreUrl = "{{ url_for('rc_api_score') }}";
+  const bandLabels = {{ BAND_LABELS|tojson }};
+  const $ = id => document.getElementById(id);
+  const words = [...document.querySelectorAll('#passage .word')];
+  const errors = new Set();
+  let mode = 'err', t0 = null, tick = null, last = null;
+
+  function setMode(m) {
+    mode = m;
+    $('mode-err').setAttribute('aria-pressed', m === 'err');
+    $('mode-last').setAttribute('aria-pressed', m === 'last');
+  }
+  function setLast(n) {
+    last = n; $('f-last').value = n;
+    words.forEach((w, i) => { w.classList.toggle('last', i + 1 === n); w.classList.toggle('after', i + 1 > n); });
+    preview();
+  }
+  function elapsed() { return Math.min(LIMIT, Math.max(1, Math.round((performance.now() - t0) / 1000))); }
+  function stop(secs) {
+    clearInterval(tick); tick = null;
+    $('f-secs').value = secs; $('timer').textContent = secs + ' s';
+    $('stop').disabled = true; $('finished').disabled = true;
+  }
+
+  $('start').onclick = () => {
+    t0 = performance.now(); $('start').disabled = true; $('stop').disabled = false; $('finished').disabled = false;
+    tick = setInterval(() => {
+      const left = LIMIT - Math.floor((performance.now() - t0) / 1000);
+      $('timer').textContent = Math.max(0, left);
+      if (left <= 0) { stop(LIMIT); setMode('last'); }
+    }, 200);
+  };
+  $('stop').onclick = () => { stop(elapsed()); setMode('last'); };
+  $('finished').onclick = () => { stop(elapsed()); setLast(TOTAL); setMode('err'); };
+  $('mode-err').onclick = () => setMode('err');
+  $('mode-last').onclick = () => setMode('last');
+
+  words.forEach((w, i) => w.onclick = () => {
+    const pos = i + 1;
+    if (mode === 'last') { setLast(pos); setMode('err'); return; }
+    errors.has(pos) ? errors.delete(pos) : errors.add(pos);
+    w.classList.toggle('miss');
+    preview();
+  });
+  $('f-last').oninput = () => { const n = parseInt($('f-last').value, 10); if (n >= 0 && n <= TOTAL) setLast(n); };
+  $('f-secs').oninput = preview;
+
+  let seq = 0;
+  async function preview() {
+    $('f-errors').value = [...errors].sort((a, b) => a - b).join(',');
+    $('err').textContent = [...errors].filter(p => last === null || p <= last).length;
+    if (last === null) return;
+    const secs = parseInt($('f-secs').value, 10) || LIMIT;
+    const mine = ++seq;
+    try {
+      const r = await fetch(scoreUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ words_in_passage: TOTAL, last_word_reached: last, error_positions: [...errors], seconds: secs }) });
+      if (mine !== seq || !r.ok) return;
+      const s = await r.json();
+      $('att').textContent = s.words_attempted; $('err').textContent = s.errors; $('wcpm').textContent = s.wcpm;
+      $('acc').textContent = s.accuracy_pct === null ? '–' : s.accuracy_pct.toFixed(1) + '%';
+      $('band').innerHTML = `<span class="band ${s.band}">${bandLabels[s.band]}</span>`;
+    } catch (e) { /* preview only; saving still scores on the hub */ }
+  }
+  $('form').onsubmit = () => { $('f-errors').value = [...errors].sort((a, b) => a - b).join(','); };
+})();
+</script>
+</div>
+{% endblock %}

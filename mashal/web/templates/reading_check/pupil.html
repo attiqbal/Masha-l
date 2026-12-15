@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "reading_check/_band.html" import band with context %}
+{% block title %}Reading check · {{ pupil.name }}{% endblock %}
+{% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p><a href="{{ url_for('rc_class', class_id=pupil.class_id) }}">← {{ klass.name if klass else "Class" }}</a></p>
+<h1>{{ pupil.name }}</h1>
+<div class="card">
+  <h2>Progress</h2>
+  {% if results %}
+    {% include "reading_check/_spark.html" %}
+    <p class="muted">Words correct per minute, oldest on the left.</p>
+  {% else %}
+    <p class="muted">No checks yet.</p>
+  {% endif %}
+</div>
+<div class="card" id="start">
+  <h2>Start a check</h2>
+  {% if passages %}
+  <form method="get" action="{{ url_for('rc_run') }}" class="row">
+    <input type="hidden" name="pupil_id" value="{{ pupil.id }}">
+    <select name="passage_id" aria-label="Passage">
+      {% for p in passages %}<option value="{{ p.id }}">{{ p.title }} (Grade {{ p.grade }})</option>{% endfor %}
+    </select>
+    <button class="btn dark" type="submit">Open passage</button>
+  </form>
+  {% else %}
+  <p class="muted">No published passages for this grade yet.</p>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>All checks</h2>
+  <table>
+    <thead><tr><th>Date</th><th>WCPM</th><th>Accuracy</th><th>Errors</th><th>Seconds</th><th>Band</th><th></th></tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.checked_at.strftime('%Y-%m-%d') }}</td><td>{{ r.wcpm }}</td>
+        <td>{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</td>
+        <td>{{ r.errors }} / {{ r.words_attempted }}</td><td>{{ r.seconds }}</td>
+        <td>{{ band(r.band) }}</td><td><a href="{{ url_for('rc_result', result_id=r.id) }}">Details</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="muted">No checks yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+</div>
+{% endblock %}
