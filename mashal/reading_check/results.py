@@ -8,6 +8,9 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from mashal.core.content_models import ContentVersion
+from mashal.core.models import Pupil, SchoolClass, Teacher
+
 from . import roster
 from .models import ReadingCheckResult
 from .scoring import BANDS, ReadingScore
@@ -16,19 +19,18 @@ from .scoring import BANDS, ReadingScore
 def save(
     db: Session,
     *,
-    pupil: roster.PupilInfo,
-    passage: roster.PassageInfo,
+    pupil: Pupil,
+    passage: ContentVersion,
+    teacher: Teacher,
     score: ReadingScore,
-    teacher: str = "",
     note: str = "",
     checked_at: datetime | None = None,
 ) -> ReadingCheckResult:
     row = ReadingCheckResult(
         pupil_id=pupil.id,
         class_id=pupil.class_id,
-        passage_id=passage.id,
-        passage_version=passage.version,
-        teacher=teacher,
+        passage_version_id=passage.id,
+        teacher_id=teacher.id,
         note=note,
         rules_version=score.rules_version,
         words_in_passage=score.words_in_passage,
@@ -64,8 +66,8 @@ def as_dict(r: ReadingCheckResult) -> dict:
         "id": r.id,
         "pupil_id": r.pupil_id,
         "class_id": r.class_id,
-        "passage_id": r.passage_id,
-        "passage_version": r.passage_version,
+        "passage_version_id": r.passage_version_id,
+        "teacher_id": r.teacher_id,
         "checked_at": r.checked_at.isoformat(),
         "rules_version": r.rules_version,
         "words_in_passage": r.words_in_passage,
@@ -122,26 +124,28 @@ def median(values: list[int]) -> float | None:
     return (vals[mid - 1] + vals[mid]) / 2
 
 
-def class_summary(db: Session, class_id: int) -> ClassSummary:
-    """Each pupil's first and latest check. Band counts and medians use the latest check."""
+def class_summary(db: Session, cls: SchoolClass) -> ClassSummary:
+    """Each pupil's first and latest check. Band counts and medians use the latest check.
+
+    Medians by sex leave out pupils whose sex is unrecorded."""
     pupils: list[PupilSummary] = []
     band_counts = {b: 0 for b in BANDS}
     latest: list[int] = []
     by_sex: dict[str, list[int]] = {}
-    for p in roster.list_pupils(db, class_id):
+    for p in roster.list_pupils(db, cls):
         rs = for_pupil(db, p.id)
         if not rs:
-            pupils.append(PupilSummary(p.id, p.name, p.sex, 0))
+            pupils.append(PupilSummary(p.id, p.display_name, p.sex, 0))
             continue
         first, last = rs[0], rs[-1]
         band_counts[last.band] += 1
         latest.append(last.wcpm)
-        if p.sex:
+        if p.sex in ("girl", "boy"):
             by_sex.setdefault(p.sex, []).append(last.wcpm)
         pupils.append(
             PupilSummary(
                 p.id,
-                p.name,
+                p.display_name,
                 p.sex,
                 len(rs),
                 first.wcpm,

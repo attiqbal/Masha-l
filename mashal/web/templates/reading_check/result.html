@@ -5,8 +5,8 @@
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
-<p><a href="{{ url_for('rc_pupil', pupil_id=r.pupil_id) }}">← {{ pupil.name if pupil else "Pupil" }}</a></p>
-<h1>Saved: {{ pupil.name if pupil else "" }}</h1>
+<p><a href="{{ url_for('rc_pupil', pupil_id=r.pupil_id) }}">← <bdi>{{ pupil.display_name if pupil else "Pupil" }}</bdi></a></p>
+<h1>Saved: <bdi>{{ pupil.display_name if pupil else "" }}</bdi></h1>
 <div class="grid">
   <div class="card"><div class="muted">Words correct per minute</div><div class="stat">{{ r.wcpm }}</div></div>
   <div class="card"><div class="muted">Accuracy</div><div class="stat">{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</div></div>
@@ -19,7 +19,7 @@
   <p class="ps">{% for w in words %}{% set i = loop.index %}<span class="word{% if i in r.error_positions %} miss{% endif %}{% if i > r.words_attempted %} after{% endif %}">{{ w }}</span> {% endfor %}</p>
   {% endif %}
   {% if r.note %}<p><strong>Note:</strong> {{ r.note }}</p>{% endif %}
-  <p class="muted">Checked {{ r.checked_at.strftime('%Y-%m-%d %H:%M') }}{% if r.teacher %} by {{ r.teacher }}{% endif %}. Scoring rules {{ r.rules_version }}. Passage version {{ r.passage_version }}.</p>
+  <p class="muted">Checked {{ r.checked_at.strftime('%Y-%m-%d %H:%M') }}{% if checker %} by {{ checker.name }}{% endif %}. Scoring rules {{ r.rules_version }}.{% if passage %} Passage: <bdi>{{ passage.title }}</bdi>, version {{ passage.version }}.{% endif %}</p>
 </div>
 <a class="btn dark" href="{{ url_for('rc_class', class_id=r.class_id) }}">Back to class</a>
 </div>

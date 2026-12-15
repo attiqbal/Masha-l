@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Reading check · Check: {{ pupil.name }}{% endblock %}
+{% block title %}Reading check · Check: {{ pupil.display_name }}{% endblock %}
 {% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
-<p><a href="{{ url_for('rc_pupil', pupil_id=pupil.id) }}">← {{ pupil.name }}</a></p>
-<h1>{{ pupil.name }} · {{ passage.title }}</h1>
+<p><a href="{{ url_for('rc_pupil', pupil_id=pupil.id) }}">← <bdi>{{ pupil.display_name }}</bdi></a></p>
+<h1><bdi>{{ pupil.display_name }}</bdi> · <bdi>{{ passage.title }}</bdi> <span class="muted">v{{ passage.version }}</span></h1>
 <p class="muted">Press Start as the pupil begins. Tap each word read wrongly or skipped (tap again to undo). A self-corrected word is correct. When time ends, tap the last word the pupil reached.</p>
 
 <div class="card row" style="justify-content:space-between">
@@ -39,7 +39,6 @@
   <div class="row">
     <label>Last word reached <input type="number" name="last_word" id="f-last" min="0" max="{{ words|length }}" required></label>
     <label>Seconds <input type="number" name="seconds" id="f-secs" min="1" max="{{ CHECK_SECONDS }}" value="{{ CHECK_SECONDS }}" required></label>
-    <label>Teacher <input type="text" name="teacher" maxlength="80"></label>
   </div>
   <p><label>Note (optional) <input type="text" name="note" maxlength="300" style="width:100%"></label></p>
   <button class="btn primary" type="submit" id="save">Save result</button>

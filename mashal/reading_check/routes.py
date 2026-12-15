@@ -1,4 +1,8 @@
-"""Pages and JSON endpoints for the one-minute oral reading check."""
+"""Pages and JSON endpoints for the one-minute oral reading check.
+
+Every page needs a signed-in teacher (``mashal.core.auth.current_teacher``), who sees only
+their own school's classes and pupils.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +11,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from mashal.main import get_db
+from mashal.core.auth import current_teacher
+from mashal.core.content_models import ContentVersion
+from mashal.core.models import Teacher
+from mashal.db import get_db
 from mashal.web import templates
 
 from . import results, roster
@@ -59,40 +66,66 @@ def _parse_positions(raw: str) -> list[int]:
     return out
 
 
+def _own_result(db: Session, teacher: Teacher, result_id: int) -> ReadingCheckResult:
+    r = db.get(ReadingCheckResult, result_id)
+    if r is None or roster.get_class(db, teacher, r.class_id) is None:
+        raise HTTPException(404, "Result not found")
+    return r
+
+
 # --- pages ---------------------------------------------------------------------
 
 
 @router.get("/", response_class=HTMLResponse, name="rc_home")
-def home(request: Request, db: Session = Depends(get_db)):
-    return _page(request, "home.html", classes=roster.list_classes(db))
+def home(
+    request: Request,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+):
+    return _page(request, "home.html", classes=roster.list_classes(db, teacher))
 
 
 @router.get("/classes/{class_id}", response_class=HTMLResponse, name="rc_class")
-def class_page(class_id: int, request: Request, db: Session = Depends(get_db)):
-    klass = _or_404(roster.get_class(db, class_id), "Class")
-    return _page(request, "class.html", klass=klass, cs=results.class_summary(db, class_id))
+def class_page(
+    class_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+):
+    cls = _or_404(roster.get_class(db, teacher, class_id), "Class")
+    return _page(request, "class.html", klass=cls, cs=results.class_summary(db, cls))
 
 
 @router.get("/pupils/{pupil_id}", response_class=HTMLResponse, name="rc_pupil")
-def pupil_page(pupil_id: int, request: Request, db: Session = Depends(get_db)):
-    pupil = _or_404(roster.get_pupil(db, pupil_id), "Pupil")
-    klass = roster.get_class(db, pupil.class_id)
+def pupil_page(
+    pupil_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+):
+    pupil = _or_404(roster.get_pupil(db, teacher, pupil_id), "Pupil")
     rs = results.for_pupil(db, pupil_id)
     return _page(
         request,
         "pupil.html",
         pupil=pupil,
-        klass=klass,
+        klass=pupil.school_class,
         results=list(reversed(rs)),
         chart=chart_points([r.wcpm for r in rs]),
-        passages=roster.list_passages(db, klass.grade if klass else None),
+        passages=roster.list_passages(db, teacher, pupil.school_class.grade),
     )
 
 
 @router.get("/run", response_class=HTMLResponse, name="rc_run")
-def run_check(pupil_id: int, passage_id: int, request: Request, db: Session = Depends(get_db)):
-    pupil = _or_404(roster.get_pupil(db, pupil_id), "Pupil")
-    passage = _or_404(roster.get_passage(db, passage_id), "Passage")
+def run_check(
+    pupil_id: int,
+    passage_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+):
+    pupil = _or_404(roster.get_pupil(db, teacher, pupil_id), "Pupil")
+    passage = _or_404(roster.get_passage(db, teacher, passage_id), "Passage")
     words = split_words(passage.body)
     if not words:
         raise HTTPException(422, "This passage has no words")
@@ -102,16 +135,16 @@ def run_check(pupil_id: int, passage_id: int, request: Request, db: Session = De
 @router.post("/results", name="rc_save")
 def save_result(
     db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
     pupil_id: int = Form(...),
     passage_id: int = Form(...),
     last_word: int = Form(...),
     seconds: int = Form(...),
     errors: str = Form(""),
-    teacher: str = Form("", max_length=80),
     note: str = Form("", max_length=300),
 ):
-    pupil = _or_404(roster.get_pupil(db, pupil_id), "Pupil")
-    passage = _or_404(roster.get_passage(db, passage_id), "Passage")
+    pupil = _or_404(roster.get_pupil(db, teacher, pupil_id), "Pupil")
+    passage = _or_404(roster.get_passage(db, teacher, passage_id), "Passage")
     try:
         score = score_check(
             len(split_words(passage.body)), last_word, _parse_positions(errors), seconds
@@ -119,23 +152,29 @@ def save_result(
     except ScoringError as e:
         raise HTTPException(422, str(e)) from e
     row = results.save(
-        db, pupil=pupil, passage=passage, score=score, teacher=teacher.strip(), note=note.strip()
+        db, pupil=pupil, passage=passage, teacher=teacher, score=score, note=note.strip()
     )
     return RedirectResponse(router.url_path_for("rc_result", result_id=row.id), status_code=303)
 
 
 @router.get("/results/{result_id}", response_class=HTMLResponse, name="rc_result")
-def result_page(result_id: int, request: Request, db: Session = Depends(get_db)):
-    r = _or_404(db.get(ReadingCheckResult, result_id), "Result")
-    pupil = roster.get_pupil(db, r.pupil_id)
-    passage = roster.get_passage(db, r.passage_id)
-    words = split_words(passage.body) if passage and passage.version == r.passage_version else []
+def result_page(
+    result_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+):
+    r = _own_result(db, teacher, result_id)
+    # The exact version that was read, even if it has since been replaced or retired.
+    passage = db.get(ContentVersion, r.passage_version_id)
     return _page(
         request,
         "result.html",
         r=r,
-        pupil=pupil,
-        words=words,
+        pupil=roster.get_pupil(db, teacher, r.pupil_id),
+        passage=passage,
+        checker=db.get(Teacher, r.teacher_id),
+        words=split_words(passage.body) if passage else [],
         next_step=NEXT_STEPS.get(r.band, ""),
     )
 
@@ -151,7 +190,7 @@ class ScoreIn(BaseModel):
 
 
 @router.post("/api/score", name="rc_api_score")
-def api_score(body: ScoreIn) -> dict:
+def api_score(body: ScoreIn, teacher: Teacher = Depends(current_teacher)) -> dict:
     """Live preview for the teacher screen. Same rules as saving; nothing is stored."""
     try:
         return score_check(
@@ -162,12 +201,20 @@ def api_score(body: ScoreIn) -> dict:
 
 
 @router.get("/api/pupils/{pupil_id}/results", name="rc_api_pupil")
-def api_pupil_results(pupil_id: int, db: Session = Depends(get_db)) -> list[dict]:
-    _or_404(roster.get_pupil(db, pupil_id), "Pupil")
+def api_pupil_results(
+    pupil_id: int,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+) -> list[dict]:
+    _or_404(roster.get_pupil(db, teacher, pupil_id), "Pupil")
     return [results.as_dict(r) for r in results.for_pupil(db, pupil_id)]
 
 
 @router.get("/api/classes/{class_id}/summary", name="rc_api_class")
-def api_class_summary(class_id: int, db: Session = Depends(get_db)) -> dict:
-    _or_404(roster.get_class(db, class_id), "Class")
-    return results.class_summary(db, class_id).as_dict()
+def api_class_summary(
+    class_id: int,
+    db: Session = Depends(get_db),
+    teacher: Teacher = Depends(current_teacher),
+) -> dict:
+    cls = _or_404(roster.get_class(db, teacher, class_id), "Class")
+    return results.class_summary(db, cls).as_dict()

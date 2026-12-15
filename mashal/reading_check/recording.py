@@ -8,6 +8,8 @@ release test) can use the audio for the length of one check and no longer.
 Rules this module enforces:
 
 - Recording is off unless the hub operator switches it on (``enabled=True``).
+- A pupil is recorded only while their guardian's "reading_recording" consent stands
+  (``mashal.core.consent.has_consent``); the caller passes that answer in.
 - Audio is only ever written to one private folder on the hub, never to the
   database, and the file path is never stored anywhere.
 - The file is deleted as soon as the ``with`` block ends, whether it ended
@@ -32,6 +34,13 @@ class RecordingDisabled(RuntimeError):
     pass
 
 
+class NoConsent(RuntimeError):
+    pass
+
+
+CONSENT_KIND = "reading_recording"
+
+
 class RecordingPolicy:
     def __init__(
         self, folder: str | os.PathLike, enabled: bool = False, max_bytes: int = 5_000_000
@@ -45,10 +54,15 @@ class RecordingPolicy:
         os.chmod(self.folder, 0o700)
 
     @contextmanager
-    def ephemeral(self, audio: bytes) -> Iterator[Path]:
-        """Hold one check's audio in a private file for the length of the block, then delete it."""
+    def ephemeral(self, audio: bytes, *, consent: bool) -> Iterator[Path]:
+        """Hold one check's audio in a private file for the length of the block, then delete it.
+
+        ``consent`` is ``has_consent(db, pupil_id, CONSENT_KIND)`` for the pupil recorded.
+        """
         if not self.enabled:
             raise RecordingDisabled("recording is switched off on this hub")
+        if consent is not True:
+            raise NoConsent("no guardian consent to record this pupil")
         if len(audio) > self.max_bytes:
             raise ValueError("recording is too long")
         self._ensure_folder()

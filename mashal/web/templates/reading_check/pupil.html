@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "reading_check/_band.html" import band with context %}
-{% block title %}Reading check · {{ pupil.name }}{% endblock %}
+{% block title %}Reading check · {{ pupil.display_name }}{% endblock %}
 {% block nav %}<a href="{{ url_for('rc_home') }}">Reading checks</a>{% endblock %}
 {% block content %}
 {% include "reading_check/_style.html" %}
 <div class="rc">
 <p><a href="{{ url_for('rc_class', class_id=pupil.class_id) }}">← {{ klass.name if klass else "Class" }}</a></p>
-<h1>{{ pupil.name }}</h1>
+<h1><bdi>{{ pupil.display_name }}</bdi></h1>
 <div class="card">
   <h2>Progress</h2>
   {% if results %}
@@ -22,12 +22,12 @@
   <form method="get" action="{{ url_for('rc_run') }}" class="row">
     <input type="hidden" name="pupil_id" value="{{ pupil.id }}">
     <select name="passage_id" aria-label="Passage">
-      {% for p in passages %}<option value="{{ p.id }}">{{ p.title }} (Grade {{ p.grade }})</option>{% endfor %}
+      {% for p in passages %}<option value="{{ p.id }}">{{ p.title }} (v{{ p.version }})</option>{% endfor %}
     </select>
     <button class="btn dark" type="submit">Open passage</button>
   </form>
   {% else %}
-  <p class="muted">No published passages for this grade yet.</p>
+  <p class="muted">No published passages for this grade yet. Teachers add and approve them under Content.</p>
   {% endif %}
 </div>
 <div class="card">
