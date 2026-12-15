@@ -1,0 +1,36 @@
+{
+  "id": "savings-box",
+  "title": "د زرمینې د سپما بکس",
+  "title_en": "Zarmina's savings box",
+  "grade": 5,
+  "kind": "money_story",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Zarmina saves five of her ten rupees a day. After a month she has 150 rupees and buys a new book.",
+  "paragraphs": [
+    "زرمینه یو کوچنی بکس لري. هره ورځ یې مور هغې ته لس روپۍ ورکوي.",
+    "زرمینه پنځه روپۍ خرڅوي او پنځه روپۍ په بکس کې اچوي.",
+    "یوه میاشت وروسته هغې بکس پرانیست. په بکس کې یو سل او پنځوس روپۍ وې.",
+    "زرمینې پرې یو نوی کتاب واخیست. هغه ډېره خوشحاله وه. سپما ګټور کار دی."
+  ],
+  "questions": [
+    {
+      "ps": "زرمینه هره ورځ څو روپۍ په بکس کې اچوي؟",
+      "en": "How many rupees does Zarmina put in the box each day?"
+    },
+    {
+      "ps": "یوه میاشت وروسته په بکس کې څو روپۍ وې؟",
+      "en": "How many rupees were in the box after a month?"
+    },
+    {
+      "ps": "که زرمینه هره ورځ لس روپۍ سپما کړي، یوه میاشت وروسته به یې څو روپۍ ولري؟",
+      "en": "If Zarmina saved ten rupees every day, how many would she have after a month?"
+    }
+  ]
+}

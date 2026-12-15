@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block head %}
+  {% if pupil %}<meta name="mashal-pupil" content="{{ pupil.id }}">{% endif %}
+  <link rel="stylesheet" href="/static/library/library.css?v={{ v }}">
+  <script src="/static/library/common.js?v={{ v }}" defer></script>
+  {% block scripts %}{% endblock %}
+{% endblock %}
+{% block nav %}
+  <nav class="lib-nav">
+    <a href="/library/">{{ t("library") }}</a>
+    <a href="/library/practice">{{ t("practice") }}</a>
+    <a href="/library/letters">{{ t("letters") }}</a>
+    {% if pupil %}
+      <form method="post" action="/signout" class="who"><button type="submit">✕ {{ pupil.display_name }}</button></form>
+    {% endif %}
+  </nav>
+{% endblock %}

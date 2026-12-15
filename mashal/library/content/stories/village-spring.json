@@ -1,0 +1,32 @@
+{
+  "id": "village-spring",
+  "title": "د کلي چینه",
+  "title_en": "The village spring",
+  "grade": 6,
+  "kind": "story",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "The village spring gives clean water. When a boy throws rubbish in it, the teacher explains why it must be kept clean.",
+  "paragraphs": [
+    "زموږ د کلي تر څنګ یوه چینه ده. د چینې اوبه سړې او پاکې دي.",
+    "ښځې او ماشومان له چینې اوبه راوړي. هر څوک پوهېږي چې اوبه قیمتي دي.",
+    "یوه ورځ یوه هلک په چینه کې کثافات واچول. زموږ ښوونکي وویل: «که چینه ککړه شي، ټول کلی به ناروغه شي.»",
+    "له هغې ورځې وروسته، موږ ټول د چینې ساتنه کوو."
+  ],
+  "questions": [
+    {
+      "ps": "د چینې اوبه څنګه دي؟",
+      "en": "What is the spring water like?"
+    },
+    {
+      "ps": "موږ د چینې لپاره څه کوو؟",
+      "en": "What do we do for the spring?"
+    }
+  ]
+}

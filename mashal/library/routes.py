@@ -1,0 +1,286 @@
+"""Pupil library pages and the small JSON API the reading devices use.
+
+Pupils sign in by picking their name on a device a teacher opened for their class (mashal.core
+.auth). They only see stories teachers have published (mashal.core.content.published).
+
+Reading needs no JavaScript; audio read-along, practice and the offline outbox add it on top.
+Devices send practice answers and reading events in batches to ``/library/api/sync``. Each
+carries a key the device made, so a resend is stored once. A batch may hold entries from
+pupils who used the device earlier, so the hub accepts any pupil in the device's class.
+"""
+
+import hashlib
+from datetime import UTC, datetime
+from functools import cache
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.dialects.sqlite import insert
+from sqlalchemy.orm import Session
+
+from mashal.core import auth
+from mashal.core import content as wf
+from mashal.core.content_models import ContentVersion
+from mashal.core.models import Pupil, SchoolClass, Teacher
+from mashal.db import get_db
+from mashal.library import content, practice, strings
+from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
+from mashal.web import STATIC_DIR, templates
+
+router = APIRouter(prefix="/library", tags=["library"])
+Db = Annotated[Session, Depends(get_db)]
+CurrentPupil = Annotated[Pupil, Depends(auth.current_pupil)]
+
+MAX_BATCH = 200
+NEW_PER_DECK = 4
+
+
+def _now() -> datetime:
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+@cache
+def asset_version() -> str:
+    """Changes whenever a library static file or font changes, to bust device caches."""
+    h = hashlib.sha256()
+    for path in sorted([*(STATIC_DIR / "library").rglob("*"), *(STATIC_DIR / "fonts").glob("*")]):
+        if path.is_file():
+            h.update(path.name.encode())
+            h.update(path.read_bytes())
+    return h.hexdigest()[:10]
+
+
+def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request,
+        f"library/{name}",
+        {"t": strings.ps, "t_en": strings.en, "v": asset_version(), "pupil": pupil, **ctx},
+    )
+
+
+def _visible(v: ContentVersion | None, school_id: int) -> bool:
+    return v is not None and v.item.kind in content.KINDS and v.item.school_id in (None, school_id)
+
+
+def _stories_for(db: Session, pupil: Pupil) -> list[content.Story]:
+    """Published stories for the pupil's school: their own grade first, then the others."""
+    cls = pupil.school_class
+    versions = [
+        v for kind in content.KINDS for v in wf.published(db, school_id=cls.school_id, kind=kind)
+    ]
+    stories = [content.story_from_version(v) for v in versions]
+    return sorted(stories, key=lambda s: (s.grade != cls.grade, s.grade or 0, s.id))
+
+
+# ---- pages -------------------------------------------------------------------------------
+
+
+@router.get("", include_in_schema=False)
+def library_root():
+    return RedirectResponse("/library/", status_code=303)
+
+
+@router.get("/", response_class=HTMLResponse)
+def shelf(request: Request, db: Db, pupil: CurrentPupil):
+    stories = _stories_for(db, pupil)
+    return _page(
+        request,
+        "shelf.html",
+        pupil,
+        stories=[s for s in stories if s.kind == "story"],
+        money=[s for s in stories if s.kind == "money_story"],
+    )
+
+
+@router.get("/read/{version_id}", response_class=HTMLResponse)
+def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
+    v = wf.get_published(db, version_id)
+    if not _visible(v, pupil.school_class.school_id):
+        raise HTTPException(404, "No such story")
+    return _page(request, "read.html", pupil, story=content.story_from_version(v))
+
+
+@router.get("/letters", response_class=HTMLResponse)
+def letter_chart(request: Request, pupil: CurrentPupil):
+    return _page(request, "letters.html", pupil, letters=content.letters())
+
+
+@router.get("/practice", response_class=HTMLResponse)
+def practice_page(request: Request, pupil: CurrentPupil):
+    return _page(request, "practice.html", pupil)
+
+
+@router.get("/timing/{version_id}", response_class=HTMLResponse)
+def timing_tool(
+    request: Request,
+    version_id: int,
+    db: Db,
+    teacher: Annotated[Teacher, Depends(auth.current_teacher)],
+):
+    """Teacher tool: tap along with a recording to make the word timings for read-along.
+    Works on any version (a draft too), so timings can be added before review."""
+    v = db.get(ContentVersion, version_id)
+    if not _visible(v, teacher.school_id):
+        raise HTTPException(404, "No such story")
+    return _page(request, "timing.html", story=content.story_from_version(v))
+
+
+@router.get("/audio/{name}")
+def audio(name: str, pupil: CurrentPupil):
+    path = content.AUDIO_DIR / name
+    if "/" in name or "\\" in name or name.startswith(".") or not path.is_file():
+        raise HTTPException(404)
+    return FileResponse(path, headers={"Cache-Control": "private, max-age=604800"})
+
+
+@router.get("/sw.js")
+def service_worker():
+    """Offline cache for devices that reach the hub over HTTPS (browsers allow service workers
+    only on secure origins). Over plain HTTP the pages still work, with the outbox alone."""
+    body = templates.get_template("library/sw.js").render(v=asset_version())
+    return Response(
+        body,
+        media_type="text/javascript",
+        headers={"Service-Worker-Allowed": "/library/", "Cache-Control": "no-cache"},
+    )
+
+
+# ---- API ---------------------------------------------------------------------------------
+
+
+@router.get("/api/deck")
+def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] = 12):
+    """Items due now for this pupil, then a few new ones. Devices keep the deck, so a pupil can
+    carry on practising if the Wi-Fi drops."""
+    now = _now()
+    states = {
+        s.item_id: s
+        for s in db.scalars(select(PracticeState).where(PracticeState.pupil_id == pupil.id))
+    }
+    due = sorted((s for s in states.values() if s.due_at <= now), key=lambda s: s.due_at)
+    ids = [s.item_id for s in due][:limit]
+    if len(ids) < limit:
+        fresh = [i for i in practice.curriculum() if i not in states]
+        ids += fresh[: min(NEW_PER_DECK, limit - len(ids))]
+    items = [
+        it.as_dict() | {"box": states[i].box if i in states else 0}
+        for i in ids
+        if (it := practice.item(i)) is not None
+    ]
+    return {
+        "pupil": pupil.id,
+        "rules_version": practice.RULES_VERSION,
+        "schedule_version": practice.SCHEDULE_VERSION,
+        "items": items,
+    }
+
+
+class AnswerIn(BaseModel):
+    key: str = Field(min_length=8, max_length=64)
+    pupil: int
+    item: str = Field(max_length=128)
+    answer: str = Field(max_length=128)
+    at: str = Field(default="", max_length=40)
+
+
+class EventIn(BaseModel):
+    key: str = Field(min_length=8, max_length=64)
+    pupil: int
+    story: int
+    kind: Literal["open", "listen", "finish"]
+    seconds: float = Field(default=0, ge=0, le=4 * 3600)
+
+
+class SyncIn(BaseModel):
+    answers: list[AnswerIn] = Field(default_factory=list, max_length=MAX_BATCH)
+    events: list[EventIn] = Field(default_factory=list, max_length=MAX_BATCH)
+
+
+Status = Literal["ok", "duplicate", "rejected"]
+
+
+def _apply_answer(
+    db: Session, a: AnswerIn, pupils: set[int], now: datetime
+) -> tuple[Status, bool | None]:
+    it = practice.item(a.item)
+    if it is None or a.pupil not in pupils:
+        return "rejected", None
+    correct = practice.mark(it, a.answer)
+    inserted = db.execute(
+        insert(PracticeAnswer)
+        .values(
+            key=a.key,
+            pupil_id=a.pupil,
+            item_id=a.item,
+            answer=a.answer,
+            correct=correct,
+            rules_version=practice.RULES_VERSION,
+            answered_at_device=a.at,
+            received_at=now,
+        )
+        .on_conflict_do_nothing(index_elements=["key"])
+    ).rowcount
+    if not inserted:
+        return "duplicate", None
+    state = db.get(PracticeState, (a.pupil, a.item))
+    if state is None:
+        state = PracticeState(
+            pupil_id=a.pupil,
+            item_id=a.item,
+            box=1,
+            due_at=now,
+            answers=0,
+            misses=0,
+            schedule_version=practice.SCHEDULE_VERSION,
+        )
+        db.add(state)
+    state.box, state.due_at = practice.next_state(state.box, correct, now)
+    state.answers += 1
+    state.misses += 0 if correct else 1
+    state.schedule_version = practice.SCHEDULE_VERSION
+    db.flush()
+    return "ok", correct
+
+
+def _apply_event(
+    db: Session, e: EventIn, pupils: set[int], school_id: int, now: datetime
+) -> Status:
+    if e.pupil not in pupils or not _visible(db.get(ContentVersion, e.story), school_id):
+        return "rejected"
+    inserted = db.execute(
+        insert(ReadingEvent)
+        .values(
+            key=e.key,
+            pupil_id=e.pupil,
+            version_id=e.story,
+            kind=e.kind,
+            seconds=e.seconds,
+            received_at=now,
+        )
+        .on_conflict_do_nothing(index_elements=["key"])
+    ).rowcount
+    return "ok" if inserted else "duplicate"
+
+
+@router.post("/api/sync")
+def sync(body: SyncIn, db: Db, cls: Annotated[SchoolClass | None, Depends(auth.device_class)]):
+    """Store a batch from a device's outbox. Every entry gets a status: ok, duplicate (already
+    stored; the device can forget it) or rejected (will never be stored; forget it too).
+
+    Only a device a teacher opened for a class may send, and only for pupils in that class.
+    A closed device gets 401 and keeps its outbox until a teacher opens it again."""
+    if cls is None:
+        raise HTTPException(401, "This device is not open for a class")
+    pupils = {p.id for p in auth.class_list(db, cls)}
+    now = _now()
+    out: dict[str, dict] = {}
+    for a in body.answers:
+        status, correct = _apply_answer(db, a, pupils, now)
+        out[a.key] = {"status": status} | ({"correct": correct} if correct is not None else {})
+    for e in body.events:
+        out[e.key] = {"status": _apply_event(db, e, pupils, cls.school_id, now)}
+    db.commit()
+    return {"results": out}

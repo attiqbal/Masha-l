@@ -1,0 +1,20 @@
+{% extends "library/_layout.html" %}
+{% block title %}{{ t("library") }} · مشعل{% endblock %}
+{% macro book(s) %}
+  <a class="book" href="/library/read/{{ s.id }}">
+    <span class="book-title">{{ s.title }}</span>
+    <span class="en">{{ s.title_en }}</span>
+    <span class="tags">
+      {% if s.grade %}<span class="tag ltr">Grade {{ s.grade }}</span>{% endif %}
+      {% if s.audio %}<span class="tag" title="{{ t_en('listen') }}">🔊</span>{% endif %}
+      {% if not s.native_speaker_checked %}<span class="tag ltr warn">sample · not yet checked</span>{% endif %}
+    </span>
+  </a>
+{% endmacro %}
+{% block content %}
+  {% if not stories and not money %}<p class="muted">{{ t("no_stories") }} <span class="en">{{ t_en("no_stories") }}</span></p>{% endif %}
+  {% if stories %}<h1>{{ t("stories") }} <span class="en">{{ t_en("stories") }}</span></h1>
+  <div class="shelf">{% for s in stories %}{{ book(s) }}{% endfor %}</div>{% endif %}
+  {% if money %}<h1>{{ t("money_stories") }} <span class="en">{{ t_en("money_stories") }}</span></h1>
+  <div class="shelf">{% for s in money %}{{ book(s) }}{% endfor %}</div>{% endif %}
+{% endblock %}

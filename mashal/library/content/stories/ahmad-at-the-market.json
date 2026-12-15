@@ -1,0 +1,33 @@
+{
+  "id": "ahmad-at-the-market",
+  "title": "احمد بازار ته ځي",
+  "title_en": "Ahmad goes to the market",
+  "grade": 6,
+  "kind": "money_story",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Ahmad takes 100 rupees to the market, buys bread for 20 and milk for 50, works out the change and returns 30 to his mother.",
+  "paragraphs": [
+    "احمد بازار ته ځي. له احمد سره سل روپۍ دي.",
+    "هغه لومړی نانوایي ته ځي او دوه ډوډۍ په شلو روپیو اخلي.",
+    "بیا هغه د شیدو دوکان ته ځي او شیدې په پنځوسو روپیو اخلي.",
+    "احمد حساب کوي: شل او پنځوس اویا کېږي. که له سلو اویا کمې شي، دېرش پاتې کېږي.",
+    "احمد دېرش روپۍ بېرته مور ته ورکوي. مور وايي: «شاباش احمده، تا ښه حساب وکړ!»"
+  ],
+  "questions": [
+    {
+      "ps": "احمد ډوډۍ په څو روپیو اخلي؟",
+      "en": "For how many rupees does Ahmad buy bread?"
+    },
+    {
+      "ps": "احمد ته څو روپۍ پاتې کېږي؟",
+      "en": "How many rupees are left for Ahmad?"
+    }
+  ]
+}

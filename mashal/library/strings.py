@@ -1,0 +1,48 @@
+"""Every Pashto word the pupil screens show, in one place so a native speaker can check them.
+
+NEEDS NATIVE-SPEAKER REVIEW: written by the developer; spelling and word choice are unchecked.
+"""
+
+UI = {
+    "library": ("کتابتون", "Library"),
+    "stories": ("کیسې", "Stories"),
+    "money_stories": ("د پیسو کیسې", "Money stories"),
+    "read": ("ولوله", "Read"),
+    "listen": ("واوره", "Listen"),
+    "pause": ("ودروه", "Pause"),
+    "practice": ("تمرین", "Practice"),
+    "letters": ("توري", "Letters"),
+    "next": ("بل", "Next"),
+    "back": ("شاته", "Back"),
+    "done": ("پای", "Finished"),
+    "well_done": ("شاباش!", "Well done!"),
+    "try_again": ("بیا هڅه وکړه", "Try again"),
+    "answer_was": ("سم ځواب:", "The right answer:"),
+    "which_word": ("دا کوم لغت دی؟", "Which word is this?"),
+    "first_letter": ("دا لغت په کوم توري پیلېږي؟", "Which letter does this word start with?"),
+    "build_word": ("توري په سمه لړۍ کې وټاکه", "Tap the letters in the right order"),
+    "clear": ("پاک یې کړه", "Clear"),
+    "check": ("وګوره", "Check"),
+    "bigger": ("لوی", "Bigger text"),
+    "smaller": ("کوچنی", "Smaller text"),
+    "questions": ("پوښتنې", "Questions"),
+    "no_audio": ("دا کیسه لا نه ده ثبت شوې.", "This story has not been recorded yet."),
+    "no_stories": (
+        "ستاسو ښوونکي لا کومه کیسه نه ده خپره کړې.",
+        "Your teachers have not published any stories yet.",
+    ),
+    "nothing_due": ("نن ورځ ټول تمرینونه بشپړ شول!", "All practice is done for today!"),
+    "saved_here": ("په دې تخته کې خوندي شو", "Saved on this tablet"),
+    "isolated": ("یوازې", "On its own"),
+    "initial": ("پیل", "Start"),
+    "medial": ("منځ", "Middle"),
+    "final": ("پای", "End"),
+}
+
+
+def ps(key: str) -> str:
+    return UI[key][0]
+
+
+def en(key: str) -> str:
+    return UI[key][1]

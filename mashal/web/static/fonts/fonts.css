@@ -1,0 +1,12 @@
+/* Pashto font, bundled so the hub needs no internet. Noto Naskh Arabic (SIL Open Font Licence,
+   see OFL.txt), cut down to Arabic-script letters, Pashto letters, digits and punctuation. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("NotoNaskhArabic-Regular.subset.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("NotoNaskhArabic-Bold.subset.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}

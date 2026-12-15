@@ -1,0 +1,81 @@
+# Pupil library (`mashal/library`)
+
+The pupil side of the hub: a right-to-left Pashto library with teacher-recorded audio and
+read-along highlighting, a letter chart, and letter and word practice. Plain pages, a little
+vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi-Fi.
+
+## Pages
+
+| Path | Who | What |
+| --- | --- | --- |
+| `/library/` | pupil | Shelf: published stories and money stories, the pupil's grade first |
+| `/library/read/<version>` | pupil | Reader: tap a word to hear it from there; text size buttons; questions |
+| `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
+| `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
+| `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+
+Pupils sign in by picking their name on a device a teacher opened for the class
+(`mashal.core.auth`). Only versions teachers have **published** are shown
+(`mashal.core.content.published`), for the pupil's own school or district-wide.
+
+## Rules it keeps
+
+- Practice is marked by a fixed rule (exact match, `practice-rules-v1`), never by AI, and it
+  is a study aid: it is not a reading score and never ranks a child.
+- Review times follow a fixed five-box schedule (`leitner-v1`). Both versions are stored with
+  every answer and state, so any result can be explained later.
+- Reading time is logged per pupil (open, listen, finish), so device time can be compared for
+  girls and boys.
+- Nothing leaves the hub. Children's voices are never recorded here.
+
+## Offline
+
+The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
+
+- Practice answers and reading events go into an **outbox** in the tablet's localStorage, each
+  with its own key, and are sent in batches to `/library/api/sync`. A resend is stored once.
+  Entries leave the outbox only when the hub has answered for them. A closed device keeps its
+  outbox until a teacher opens it again; entries from earlier pupils on the same device are
+  accepted if they are in that class.
+- The practice deck is kept on the tablet for 7 days, so practice carries on with no Wi-Fi.
+- Static files, the font and recordings are cached with long lifetimes and versioned URLs.
+- A **service worker** caches them too, but browsers only allow service workers on HTTPS (or
+  localhost). Hubs that serve plain HTTP on the school network get everything above except the
+  service worker. Serving the hub over HTTPS with a local certificate is an ops decision.
+  Pages are never cached offline, since each one belongs to the signed-in pupil.
+
+## Content
+
+- `content/stories/*.json`: five **sample stories** (three stories, two money stories), CC BY
+  4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
+  district-wide drafts; teachers then review and publish them through the core workflow like
+  anything else.
+- `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
+  start time per word (make them with `/library/timing/<version>`). If the text is edited and
+  the timings no longer fit, the recording is left out rather than highlighting wrong words.
+- `content/letters.json`, `content/words.json`: the letter chart and the 30 practice words.
+- Font: Noto Naskh Arabic (SIL OFL), cut down to Arabic-script and Pashto letters, in
+  `mashal/web/static/fonts/` (47 KB per weight) and linked from `base.html` for every page.
+
+Content checks refuse look-alike letters pasted from Arabic or Urdu keyboards (Arabic kaf,
+Persian gaf, Urdu heh) and text that is not NFC-normalised.
+
+## Needs a native Pashto speaker
+
+Everything in Pashto here was written by the developer and is **unchecked**:
+
+- the five sample stories and their questions (spelling, grammar, grade level);
+- the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
+  weak choices for children), and the use of ی versus ي;
+- the 30 practice words and the picture chosen for each;
+- every screen label in `strings.py`.
+
+Each sample is marked `native_speaker_checked: false` and shows "sample · not yet checked"
+until a reviewer sets it.
+
+## Not done yet
+
+- Practice words and the letter chart are bundled files, not content items, so they skip
+  teacher approval. They should move into the content workflow as `exercise` items.
+- No teacher view of practice or reading time yet (the data is stored).
+- Reading-time totals by class and sex for the equal-access check.

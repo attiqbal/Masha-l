@@ -1,0 +1,15 @@
+{% extends "library/_layout.html" %}
+{% block title %}{{ t("practice") }} · مشعل{% endblock %}
+{% block scripts %}<script src="/static/library/practice.js?v={{ v }}" defer></script>{% endblock %}
+{% block content %}
+  <section class="practice" data-practice
+           data-t-which-word="{{ t('which_word') }}" data-t-first-letter="{{ t('first_letter') }}"
+           data-t-build-word="{{ t('build_word') }}" data-t-well-done="{{ t('well_done') }}"
+           data-t-answer-was="{{ t('answer_was') }}" data-t-next="{{ t('next') }}"
+           data-t-clear="{{ t('clear') }}" data-t-check="{{ t('check') }}"
+           data-t-nothing-due="{{ t('nothing_due') }}">
+    <noscript>This page needs JavaScript.</noscript>
+    <div data-stage></div>
+    <p class="muted" data-status></p>
+  </section>
+{% endblock %}

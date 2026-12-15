@@ -1,0 +1,32 @@
+{
+  "id": "going-to-school",
+  "title": "زه ښوونځي ته ځم",
+  "title_en": "I go to school",
+  "grade": 5,
+  "kind": "story",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "A pupil walks to school with their sister, listens to the teacher's stories and tells their mother about the day.",
+  "paragraphs": [
+    "زه هره ورځ سهار ښوونځي ته ځم. زما په بکس کې کتابونه، کتابچې او قلمونه دي.",
+    "زه له خپلې خور سره ځم. لاره اوږده ده، خو موږ خبرې کوو او خاندو.",
+    "په ښوونځي کې زموږ ښوونکې موږ ته کیسې وايي. زه لوستل ډېر خوښوم.",
+    "کله چې کور ته راشم، خپلې مور ته د ټولې ورځې کیسه کوم."
+  ],
+  "questions": [
+    {
+      "ps": "په بکس کې څه دي؟",
+      "en": "What is in the bag?"
+    },
+    {
+      "ps": "ښوونکې موږ ته څه وايي؟",
+      "en": "What does the teacher tell us?"
+    }
+  ]
+}
