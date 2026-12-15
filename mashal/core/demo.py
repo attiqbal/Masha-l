@@ -31,3 +31,133 @@ def create_demo_school(db: Session) -> School:
         admin.add_pupil(db, c6, name, sex)
     db.flush()
     return school
+
+
+# --- the full demo hub ------------------------------------------------------------------
+#
+# ``mashal demo`` builds a hub that shows every part of Masha'l working together: a school
+# with two classes and consent on file, the sample stories taken through teacher approval,
+# reading-check passages, a term of reading-check results and one draft waiting for review.
+# Every step uses the same services the pages use, so the demo cannot do anything a real
+# school could not. Pupils' progress numbers are invented and labelled as such in DEMO.md.
+
+DEMO_NOTE = "Demo data: names and results are invented."
+
+
+def _approve_and_publish(db: Session, version, submitter, approver) -> None:
+    from mashal.core import content as wf
+
+    wf.submit_for_review(db, version, wf.Actor.of(submitter))
+    wf.review(db, version, wf.Actor.of(approver), approve=True)
+    wf.publish(db, version, wf.Actor.of(approver))
+
+
+def build_demo_hub(db: Session) -> dict[str, int]:
+    """Fill an empty hub with the demo school. Returns counts for the command to print."""
+    from datetime import UTC, datetime
+
+    from sqlalchemy import select
+
+    from mashal.core import content as wf
+    from mashal.core.consent import record_consent
+    from mashal.core.models import Pupil, Teacher
+    from mashal.library.samples import import_samples
+    from mashal.reading_check import results
+    from mashal.reading_check.scoring import score_check, split_words
+
+    if db.scalar(select(School.id).limit(1)) is not None:
+        raise RuntimeError("This hub already has a school. Use an empty data folder.")
+
+    create_demo_school(db)
+    teachers = {t.name: t for t in db.scalars(select(Teacher))}
+    head, a, b = teachers["Head Teacher"], teachers["Teacher A"], teachers["Teacher B"]
+
+    # Consent: every family agreed to take part; most also to recordings of reading checks.
+    pupils = list(db.scalars(select(Pupil).order_by(Pupil.id)))
+    for i, p in enumerate(pupils):
+        teacher = a if p.school_class.grade == 5 else b
+        record_consent(
+            db,
+            pupil_id=p.id,
+            kind="participation",
+            granted=True,
+            method="paper_form",
+            teacher=teacher,
+            guardian_name="(demo)",
+            form_version="demo",
+            note=DEMO_NOTE,
+        )
+        if i % 3 != 2:
+            record_consent(
+                db,
+                pupil_id=p.id,
+                kind="reading_recording",
+                granted=True,
+                method="paper_form",
+                teacher=teacher,
+                guardian_name="(demo)",
+                form_version="demo",
+                note=DEMO_NOTE,
+            )
+
+    # Sample stories: system drafts, submitted by a class teacher, approved by the head.
+    stories = import_samples(db)
+    for v in stories:
+        _approve_and_publish(db, v, a, head)
+
+    # Reading-check passages: one per grade, from the sample stories of that grade.
+    passages = {}
+    for grade in (5, 6):
+        source = next((v for v in stories if v.item.grade == grade), stories[0])
+        p = wf.create_item(
+            db,
+            wf.Actor.of(a if grade == 5 else b),
+            kind="passage",
+            title=f"Reading check, grade {grade}",
+            body=source.body,
+            grade=grade,
+        )
+        _approve_and_publish(db, p, a if grade == 5 else b, head)
+        passages[grade] = p
+
+    # One teacher-written draft waiting for a colleague's review.
+    waiting = wf.create_item(
+        db,
+        wf.Actor.of(a),
+        kind="story",
+        grade=5,
+        title="زموږ ښوونځی",
+        body="زموږ ښوونځی لوی دی. موږ هره ورځ لولو.",
+    )
+    wf.submit_for_review(db, waiting, wf.Actor.of(a))
+
+    # A term of reading checks for each pupil: September (baseline) and December.
+    checks = 0
+    for i, p in enumerate(pupils):
+        passage = passages[p.school_class.grade]
+        n = len(split_words(passage.body))
+        teacher = a if p.school_class.grade == 5 else b
+        for month, reached, errors in (
+            (9, 18 + 3 * (i % 4), 4 - i % 3),
+            (12, 26 + 3 * (i % 5), 2 - i % 2),
+        ):
+            reached = min(reached, n)
+            score = score_check(n, reached, list(range(2, 2 + 2 * errors, 2))[:reached])
+            results.save(
+                db,
+                pupil=p,
+                passage=passage,
+                teacher=teacher,
+                score=score,
+                note=DEMO_NOTE,
+                checked_at=datetime(2027, month, 15, 9, tzinfo=UTC),
+            )
+            checks += 1
+
+    db.commit()
+    return {
+        "pupils": len(pupils),
+        "stories": len(stories),
+        "passages": len(passages),
+        "checks": checks,
+    }

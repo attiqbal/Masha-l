@@ -33,6 +33,35 @@ def _ask_pin() -> str:
     return pin
 
 
+def _demo(args: argparse.Namespace) -> None:
+    """Build the demo hub in its own data folder (never the school's real data), then serve."""
+    import os
+
+    data_dir = Path(args.data_dir or os.environ.get("MASHAL_DEMO_DIR", "demo-data")).resolve()
+    os.environ["MASHAL_DATA_DIR"] = str(data_dir)
+    os.environ.pop("MASHAL_DATABASE_URL", None)
+
+    from mashal.core.demo import build_demo_hub
+    from mashal.main import create_app
+
+    app = create_app()  # creates the tables
+    with app.state.sessionmaker() as db:
+        try:
+            counts = build_demo_hub(db)
+            print(
+                f"Demo hub built in {data_dir}: {counts['pupils']} pupils, "
+                f"{counts['stories']} published stories, {counts['checks']} reading checks."
+            )
+        except RuntimeError:
+            print(f"Using the demo hub already in {data_dir}.")
+    print("Teachers: Head Teacher, Teacher A, Teacher B. PIN 1234. Walkthrough: docs/DEMO.md")
+    if not args.no_serve:
+        import uvicorn
+
+        print(f"Open http://localhost:{args.port}")
+        uvicorn.run(app, host="0.0.0.0", port=args.port)  # noqa: S104 - school Wi-Fi
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mashal")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -66,12 +95,21 @@ def _parser() -> argparse.ArgumentParser:
     p_imp.add_argument("--class", dest="class_id", type=int, required=True)
     p_imp.add_argument("csv", type=Path)
 
-    sub.add_parser("demo", help="create a sample school for trying the hub")
+    demo = sub.add_parser("demo", help="build a demo hub and serve it")
+    demo.add_argument(
+        "--data-dir", default=None, help="where the demo hub keeps its data (default ./demo-data)"
+    )
+    demo.add_argument("--no-serve", action="store_true", help="build it, but do not serve")
+    demo.add_argument("--port", type=int, default=8000)
     return parser
 
 
 def main(argv: list[str] | None = None) -> None:
     args = _parser().parse_args(argv)
+
+    if args.cmd == "demo":
+        _demo(args)
+        return
 
     if args.cmd == "serve":
         import uvicorn
@@ -101,11 +139,6 @@ def main(argv: list[str] | None = None) -> None:
         elif args.cmd == "pupils":
             school_class = db.get(SchoolClass, args.class_id) or sys.exit("No such class.")
             print(len(admin.import_class_list(db, school_class, args.csv)), "pupils added")
-        elif args.cmd == "demo":
-            from mashal.core.demo import create_demo_school
-
-            create_demo_school(db)
-            print("Demo school created. Teachers sign in with PIN 1234.")
         db.commit()
 
 
