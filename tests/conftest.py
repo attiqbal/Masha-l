@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from mashal.config import Settings
+from mashal.core.demo import create_demo_school
 from mashal.main import create_app
 
 
@@ -17,5 +18,18 @@ def app(settings):
 
 @pytest.fixture
 def client(app):
-    with TestClient(app) as c:
+    with TestClient(app, follow_redirects=False) as c:
         yield c
+
+
+@pytest.fixture
+def db(app):
+    with app.state.sessionmaker() as session:
+        yield session
+
+
+@pytest.fixture
+def demo(db):
+    school = create_demo_school(db)
+    db.commit()
+    return school

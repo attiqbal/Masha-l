@@ -3,6 +3,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 
+from fastapi import Request
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -34,4 +35,10 @@ def make_sessionmaker(engine: Engine) -> sessionmaker[Session]:
 
 def session_scope(factory: sessionmaker[Session]) -> Iterator[Session]:
     with factory() as session:
+        yield session
+
+
+def get_db(request: Request) -> Iterator[Session]:
+    """FastAPI dependency: one database session per request."""
+    with request.app.state.sessionmaker() as session:
         yield session

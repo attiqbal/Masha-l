@@ -22,9 +22,9 @@ tests/
 
 A feature package needs no edit to `main.py`:
 
-- `mashal/<feature>/routes.py` defines `router = APIRouter(...)`. It is included if it exists.
+- `mashal/<feature>/routes.py` defines `router = APIRouter(...)`. It is included if it exists. An optional `setup(app)` in the same module can add exception handlers.
 - `mashal/<feature>/models.py` defines tables on `mashal.db.Base`. It is imported if it exists.
-- Use `mashal.main.get_db` as the session dependency and `mashal.web.templates` for pages
+- Use `mashal.db.get_db` (also exported as `mashal.main.get_db`) as the session dependency and `mashal.web.templates` for pages
   (templates extend `base.html`).
 
 ## Rules the code keeps
