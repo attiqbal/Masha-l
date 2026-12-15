@@ -14,30 +14,28 @@ works out the score. The rules and their version (`orf-1`) are written out at th
 
 ## Pages
 
+Every page needs a signed-in teacher, who sees only their own school.
+
 - `/reading-check/`: classes
 - `/reading-check/classes/{id}`: each pupil's latest result, change since first check, band
-  counts, median WCPM (also by girls and boys)
+  counts, median WCPM (also by girls and boys; unrecorded sex is left out of that split)
 - `/reading-check/pupils/{id}`: progress chart, history, start a check
 - `/reading-check/run?pupil_id=&passage_id=`: the teacher screen (timer, tap to mark)
 - JSON: `POST /reading-check/api/score` (preview, stores nothing),
   `GET /reading-check/api/pupils/{id}/results`, `GET /reading-check/api/classes/{id}/summary`
 
-## Temporary stand-ins
+## Where the data comes from
 
-Classes, pupils and passages are read only through [`roster.py`](roster.py), from the
-`rc_stub_*` tables, until the core models and content approval land. Then `roster.py`
-switches to them and `pupil_id` / `class_id` become foreign keys.
-
-Try it with made-up data:
-
-```
-MASHAL_DATA_DIR=./demo uv run python -m mashal.reading_check.sample
-MASHAL_DATA_DIR=./demo uv run mashal serve    # open http://localhost:8000/reading-check/
-```
+Classes and pupils are the core models (`mashal/core/models.py`). Passages are published
+content versions of kind `passage` for the class's grade (`mashal.core.content.published`),
+so only teacher-approved text is ever used. A result points at the exact version read, so
+it still shows the right words after the passage is edited or retired. The teacher is the
+signed-in teacher, never a form field.
 
 ## Recording (off, for later)
 
 [`recording.py`](recording.py) is a hook only; no page uses it. If a later feature needs
 the audio of a check, it gets it for the length of one `with` block in a private folder,
-then the file is overwritten and deleted, even on error. Leftovers from a power cut are
+then the file is overwritten and deleted, even on error. It refuses to run without the
+pupil's `reading_recording` guardian consent. Leftovers from a power cut are
 purged at start-up. Audio is never stored in the database, published, or used for training.
