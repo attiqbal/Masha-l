@@ -34,3 +34,9 @@ th, td { padding: .4rem .6rem; border-bottom: 1px solid #e5e7eb; text-align: sta
 .badge.ai { background: #fde68a; }
 .body { white-space: pre-wrap; }
 form + form { margin-top: .5rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: .75rem 0; }
+.row input, .row select { font: inherit; padding: .4rem; }
+.badge.ok { background: #bbf7d0; }
+.badge.warn { background: #fecaca; }
+fieldset { border: 1px solid #e5e7eb; border-radius: .5rem; }
+tr.muted td { color: var(--muted); }

@@ -19,4 +19,6 @@
 </form>
 <h2>Content</h2>
 <p><a href="/teacher/content">Review and approve content</a></p>
+<h2>{{ "School" if teacher.role == "head" else "My classes" }}</h2>
+<p><a href="/admin">{{ "Classes, pupils, teachers and consent" if teacher.role == "head" else "Class lists and parent consent" }}</a></p>
 {% endblock %}

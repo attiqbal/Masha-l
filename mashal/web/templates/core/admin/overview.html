@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a>{% endblock %}
+{% block content %}
+<h1>{{ school.name }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<h2>Classes</h2>
+<table>
+  <thead><tr><th>Class</th><th>Grade</th><th>Pupils</th><th>Teachers</th></tr></thead>
+  <tbody>
+  {% for c in classes %}
+  <tr class="{{ '' if c.is_active else 'muted' }}">
+    <td><a href="/admin/classes/{{ c.id }}">{{ c.name }}</a>{% if not c.is_active %} (closed){% endif %}</td>
+    <td>{{ c.grade }}</td>
+    <td>{{ c.pupils | selectattr("is_active") | list | length }}</td>
+    <td>{{ c.teachers | map(attribute="name") | join(", ") }}</td>
+  </tr>
+  {% else %}<tr><td colspan="4" class="muted">No classes yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+{% if teacher.role == "head" %}
+<form method="post" action="/admin/classes" class="row">
+  <label>New class <input name="name" required placeholder="Grade 5 A"></label>
+  <label>Grade <input name="grade" type="number" min="1" max="12" value="5" required></label>
+  <button type="submit">Add class</button>
+</form>
+
+<h2>Teachers</h2>
+<table>
+  <thead><tr><th>Name</th><th>Role</th><th>Classes</th><th></th></tr></thead>
+  <tbody>
+  {% for t in teachers %}
+  <tr class="{{ '' if t.is_active else 'muted' }}">
+    <td>{{ t.name }}{% if not t.is_active %} (off){% endif %}</td>
+    <td>{{ "Head teacher" if t.role == "head" else "Teacher" }}</td>
+    <td>{{ t.classes | map(attribute="name") | join(", ") }}</td>
+    <td>
+      <form method="post" action="/admin/teachers/{{ t.id }}" class="inline">
+        <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" placeholder="New PIN" autocomplete="off" size="8">
+        <button name="action" value="reset-pin" type="submit">Set PIN</button>
+      </form>
+      {% if t.id != teacher.id %}
+      <form method="post" action="/admin/teachers/{{ t.id }}" class="inline">
+        {% if t.is_active %}<button name="action" value="deactivate" type="submit">Turn off</button>
+        {% else %}<button name="action" value="activate" type="submit">Turn on</button>{% endif %}
+        {% if t.role == "head" %}<button name="action" value="make-teacher" type="submit">Make teacher</button>
+        {% else %}<button name="action" value="make-head" type="submit">Make head</button>{% endif %}
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form method="post" action="/admin/teachers" class="row">
+  <label>New teacher <input name="name" required></label>
+  <label>PIN <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="off" required></label>
+  <label>Role <select name="role"><option value="teacher">Teacher</option><option value="head">Head teacher</option></select></label>
+  <button type="submit">Add teacher</button>
+</form>
+<p class="muted">Content needs approval from a teacher who did not write it. In a school with one
+class teacher, the head teacher approves that teacher's work.</p>
+{% endif %}
+{% endblock %}
