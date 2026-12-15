@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block nav %}<a href="/teacher/content">Content</a>{% endblock %}
+{% block content %}
+<h1>Practice questions with AI</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if not on %}
+<p>{{ off_message }}</p>
+<p><a href="/teacher/content/new">Write practice by hand</a></p>
+{% else %}
+<p>The AI on this hub suggests questions about a passage. They are saved as a <strong>draft</strong>:
+  you can change them, and two teachers must approve them before any pupil sees them.
+  The AI never marks or ranks a pupil.</p>
+{% if trial %}<p class="muted">Trial: AI drafting has not passed its test on this hub yet. Please rate each
+  draft so the test can be completed.</p>{% endif %}
+{% if sources %}
+<form method="post" action="/ai/practice" class="stack wide">
+  <label>Passage or story
+    <select name="source_id">{% for v in sources %}<option value="{{ v.id }}" dir="rtl" lang="ps">{{ v.title }} ({{ v.item.kind.replace("_", " ") }}, {{ v.status }})</option>{% endfor %}</select>
+  </label>
+  <label>Number of questions <input name="count" type="number" min="1" max="10" value="5"></label>
+  <button type="submit">Draft questions</button>
+</form>
+{% else %}
+<p>There is no passage or story yet. <a href="/teacher/content/new">Write one first</a>.</p>
+{% endif %}
+{% endif %}
+{% endblock %}
