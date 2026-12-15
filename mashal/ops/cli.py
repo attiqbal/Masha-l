@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import backup as bk
@@ -160,6 +161,54 @@ def cmd_update(p: Paths, a: argparse.Namespace) -> int:
         )
         r = _stopped(lambda: update.rollback(p, with_data=a.with_data))
         print(f"Now running {r['version']}.")
+    return 0
+
+
+def _app_session():
+    """A database session through the app's own models (for commands that read results)."""
+    import importlib
+
+    from mashal.config import load_settings
+    from mashal.db import make_engine, make_sessionmaker
+
+    importlib.import_module("mashal.models")
+    return make_sessionmaker(make_engine(load_settings().database_url))()
+
+
+def _date(text: str | None, default: date) -> date:
+    if not text:
+        return default
+    try:
+        return date.fromisoformat(text)
+    except ValueError as exc:
+        raise OpsError(f"Write dates as YYYY-MM-DD, not {text!r}.") from exc
+
+
+def cmd_sync(p: Paths, a: argparse.Namespace) -> int:
+    from . import sync
+
+    if a.action == "key":
+        _, public = sync.hub_key(p)
+        print(f"This hub's sync key: {public.hex()}")
+        print(f"Short check code:    {sync.short_fingerprint(public)}")
+        return 0
+    if a.action == "export":
+        end = _date(a.until, date.today())
+        start = _date(a.from_, end - timedelta(days=365))
+        with _app_session() as db:
+            out = sync.export(p, db, usb.pick(a.to), start, end)
+        print(f"Written: {out}. It holds class totals only, no pupil names or results.")
+        return 0
+    if a.action == "import":
+        done = sync.import_files(p, [Path(f) for f in a.files], trust_new=a.trust_new)
+        for d in done:
+            print(
+                f"Imported {d['hub']} ({d['school']['name']}), {d['period']['from']} to "
+                f"{d['period']['until']}"
+            )
+        return 0
+    n = sync.report(p, Path(a.out))
+    print(f"Report: {a.out} ({n} classes)")
     return 0
 
 
