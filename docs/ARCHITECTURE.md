@@ -22,9 +22,9 @@ tests/
 
 A feature package needs no edit to `main.py`:
 
-- `mashal/<feature>/routes.py` defines `router = APIRouter(...)`. It is included if it exists.
+- `mashal/<feature>/routes.py` defines `router = APIRouter(...)`. It is included if it exists. An optional `setup(app)` in the same module can add exception handlers.
 - `mashal/<feature>/models.py` defines tables on `mashal.db.Base`. It is imported if it exists.
-- Use `mashal.main.get_db` as the session dependency and `mashal.web.templates` for pages
+- Use `mashal.db.get_db` (also exported as `mashal.main.get_db`) as the session dependency and `mashal.web.templates` for pages
   (templates extend `base.html`).
 
 ## Rules the code keeps
@@ -41,3 +41,15 @@ uv sync
 uv run mashal serve          # http://localhost:8000
 uv run pytest
 ```
+
+## Core services other features use
+
+- `mashal.core.auth.current_pupil` / `current_teacher`: FastAPI dependencies for pupil and
+  teacher pages. Unauthenticated requests are redirected to the right sign-in page.
+- `mashal.core.content.published(db, school_id=..., kind=..., grade=...)` and
+  `get_published(db, version_id)`: the only content pupils and adults may see.
+- `mashal.core.content.create_item(db, Actor.ai(requested_by=teacher), ...)`: how an AI
+  feature hands over a draft. It goes to teachers for review and needs two teachers'
+  approval. `Actor.ai()` and `Actor.system()` can never review, approve, publish or retire;
+  the database also refuses it.
+- `mashal.core.consent.has_consent(db, pupil_id, kind)`: check before recording a pupil.

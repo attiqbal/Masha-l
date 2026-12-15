@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block nav %}
+<form method="post" action="/signout" class="inline"><button type="submit">✕ {{ pupil.display_name }}</button></form>
+{% endblock %}
+{% block content %}
+<h1>{{ pupil.display_name }}</h1>
+<nav class="tiles">
+  <a class="tile" href="/library/">📚</a>
+</nav>
+{% endblock %}

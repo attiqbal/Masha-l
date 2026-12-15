@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block nav %}
+<form method="post" action="/teacher/signout" class="inline"><button type="submit">Sign out</button></form>
+{% endblock %}
+{% block content %}
+<h1>{{ teacher.name }}</h1>
+{% if device_class %}
+<p>This device is open for <strong>{{ device_class.name }}</strong>.</p>
+<form method="post" action="/teacher/device/close"><button type="submit">Close this device</button></form>
+{% endif %}
+<h2>Open this device for a class</h2>
+<p class="muted">Pupils then pick their name from that class list. You are signed out of this device.</p>
+{% set classes = teacher.school.classes if teacher.role == "head" else teacher.classes %}
+<form method="post" action="/teacher/device/open" class="stack">
+  {% for c in classes if c.is_active %}
+  <button name="class_id" value="{{ c.id }}" type="submit">{{ c.name }} (Grade {{ c.grade }})</button>
+  {% else %}<p class="muted">You have no classes yet.</p>{% endfor %}
+</form>
+<h2>Content</h2>
+<p><a href="/teacher/content">Review and approve content</a></p>
+{% endblock %}

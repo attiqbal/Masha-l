@@ -1,21 +1,21 @@
 """App factory. Feature areas plug in as routers without editing this file.
 
 Each feature package (core, library, reading_check, ops, ai) may expose a module named
-``routes`` with a FastAPI ``router``. The factory includes every one it finds, so parallel
-work on separate packages does not collide here.
+``routes`` with a FastAPI ``router`` and, optionally, a ``setup(app)`` function. The
+factory includes every one it finds, so parallel work on separate packages does not
+collide here.
 """
 
 import importlib
 import logging
-from collections.abc import Iterator
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy.orm import Session
 
 from mashal import __version__
 from mashal.config import Settings, load_settings
-from mashal.db import Base, make_engine, make_sessionmaker
+from mashal.core.security import load_or_create_secret
+from mashal.db import Base, get_db, make_engine, make_sessionmaker
 from mashal.web import STATIC_DIR
 
 log = logging.getLogger(__name__)
@@ -23,8 +23,11 @@ log = logging.getLogger(__name__)
 FEATURE_PACKAGES = ("core", "library", "reading_check", "ops", "ai")
 
 
-def _feature_routers() -> list:
-    routers = []
+__all__ = ["create_app", "get_db"]
+
+
+def _feature_modules() -> list:
+    modules = []
     for pkg in FEATURE_PACKAGES:
         name = f"mashal.{pkg}.routes"
         try:
@@ -33,8 +36,8 @@ def _feature_routers() -> list:
             if exc.name in (name, f"mashal.{pkg}"):
                 continue  # this feature is not built yet
             raise
-        routers.append(module.router)
-    return routers
+        modules.append(module)
+    return modules
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -48,18 +51,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = engine
     app.state.sessionmaker = make_sessionmaker(engine)
+    app.state.secret_key = load_or_create_secret(settings.data_dir, settings.secret_key)
 
     @app.get("/healthz")
     def healthz() -> dict:
         return {"status": "ok", "version": __version__, "ai_enabled": settings.ai_enabled}
 
-    for router in _feature_routers():
-        app.include_router(router)
+    for module in _feature_modules():
+        app.include_router(module.router)
+        # Optional hook for exception handlers, middleware or startup work.
+        if hasattr(module, "setup"):
+            module.setup(app)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     return app
-
-
-def get_db(request: Request) -> Iterator[Session]:
-    """FastAPI dependency: one database session per request."""
-    with request.app.state.sessionmaker() as session:
-        yield session
