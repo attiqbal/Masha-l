@@ -55,11 +55,17 @@ def asset_version() -> str:
 
 
 def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTMLResponse:
-    return templates.TemplateResponse(
+    response = templates.TemplateResponse(
         request,
         f"library/{name}",
         {"t": strings.ps, "t_en": strings.en, "v": asset_version(), "pupil": pupil, **ctx},
     )
+    if pupil is not None:
+        # One pupil's page: never kept by a shared browser cache. The offline cache (sw.js)
+        # keeps it per pupil, using this header.
+        response.headers["Cache-Control"] = "private, no-cache"
+        response.headers["X-Mashal-Pupil"] = str(pupil.id)
+    return response
 
 
 def _visible(v: ContentVersion | None, school_id: int) -> bool:

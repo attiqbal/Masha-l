@@ -45,10 +45,21 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
   accepted if they are in that class.
 - The practice deck is kept on the tablet for 7 days, so practice carries on with no Wi-Fi.
 - Static files, the font and recordings are cached with long lifetimes and versioned URLs.
-- A **service worker** caches them too, but browsers only allow service workers on HTTPS (or
-  localhost). Hubs that serve plain HTTP on the school network get everything above except the
-  service worker. Serving the hub over HTTPS with a local certificate is an ops decision.
-  Pages are never cached offline, since each one belongs to the signed-in pupil.
+- A **service worker** (`/library/sw.js`, scope `/library/`) adds full offline reading, but
+  browsers only allow it on HTTPS (or localhost). Open the hub at `https://<hub>.local:8443/`
+  (the hub's optional local HTTPS) to get it; over plain HTTP everything above still works,
+  without the service worker. With it:
+  - Static files, the font and story recordings are kept (cache-first; recordings answer
+    range requests from the cache, so seeking works offline).
+  - The signed-in pupil's shelf, practice, letters and story pages are kept per pupil
+    (network-first, cache when the Wi-Fi drops). The hub marks these pages with
+    `X-Mashal-Pupil` and `Cache-Control: private, no-cache`. Opening the shelf while online
+    fetches every story and its recording, so a pupil can read anything on the shelf offline.
+  - When another pupil signs in, the previous pupil's pages are deleted. Signing out deletes
+    them before the form is sent, and a pupil page that the hub sends back to sign-in deletes
+    them too (for sign-outs made outside the library).
+  - Never kept: the practice deck and sync API (the deck has its own 7-day copy), teacher
+    pages, and elders' recordings, which belong to the village and are served `no-store`.
 
 ## Content
 

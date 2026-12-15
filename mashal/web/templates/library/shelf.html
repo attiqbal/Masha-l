@@ -8,7 +8,7 @@
     </a>{% endfor %}</div>{% endif %}
 {% endblock %}
 {% macro book(s) %}
-  <a class="book" href="/library/read/{{ s.id }}">
+  <a class="book" href="/library/read/{{ s.id }}" data-keep{% if s.audio %} data-audio="/library/audio/{{ s.audio.file }}"{% endif %}>
     <span class="book-title">{{ s.title }}</span>
     <span class="en">{{ s.title_en }}</span>
     <span class="tags">

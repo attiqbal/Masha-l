@@ -106,6 +106,23 @@
     return flushing;
   }
 
+  // Keep this pupil's practice deck on the tablet while the Wi-Fi is up, so practice works
+  // when it drops even if the pupil has not opened the practice page yet today.
+  const DECK_FRESH_MS = 30 * 60 * 1000;
+  function keepDeck() {
+    const p = pupil.get();
+    if (!p || !navigator.onLine || document.querySelector("[data-practice]")) return;
+    const key = "mashal.deck." + p.id;
+    const d = readJson(key, null);
+    if (d && Date.now() - Date.parse(d.kept_at) < DECK_FRESH_MS) return;
+    fetch("/library/api/deck")
+      .then((res) => (res.ok && !res.redirected ? res.json() : null))
+      .then((body) => {
+        if (body && body.pupil === p.id) writeJson(key, { kept_at: new Date().toISOString(), items: body.items });
+      })
+      .catch(() => {});
+  }
+
   function applySize(step) {
     let size = readJson(SIZE_KEY, 0) + step;
     size = Math.max(-2, Math.min(4, size));
@@ -121,10 +138,42 @@
 
     flush();
     setInterval(flush, 30000);
+    keepDeck();
     window.addEventListener("online", flush);
 
     if ("serviceWorker" in navigator && window.isSecureContext) {
       navigator.serviceWorker.register("/library/sw.js", { scope: "/library/" }).catch(() => {});
+      // Signing out: forget this pupil's pages on the tablet.
+      document.querySelectorAll('form[action="/signout"]').forEach((f) => {
+        f.addEventListener("submit", (ev) => {
+          if (f.dataset.cleared) return;
+          // Tell the service worker (so it stops keeping pages), clear the caches from the
+          // page itself, and only then send the form: a message alone can be lost while
+          // the page unloads.
+          ev.preventDefault();
+          const sw = navigator.serviceWorker.controller;
+          if (sw) sw.postMessage({ type: "signed-out" });
+          const done = () => { if (f.dataset.cleared) return; f.dataset.cleared = "1"; f.submit(); };
+          caches.keys()
+            .then((keys) => Promise.all(keys
+              .filter((k) => k.startsWith("mashal-pages-") || k === "mashal-meta")
+              .map((k) => caches.delete(k))))
+            .then(done, done);
+          setTimeout(done, 1500);
+        });
+      });
+      // On the shelf, keep every story (and its recording) for when the Wi-Fi drops.
+      const keep = Array.from(document.querySelectorAll("[data-keep]"));
+      if (keep.length && navigator.onLine) {
+        navigator.serviceWorker.ready.then((reg) => {
+          const urls = ["/library/practice", "/library/letters"];
+          keep.forEach((a) => {
+            urls.push(a.getAttribute("href"));
+            if (a.dataset.audio) urls.push(a.dataset.audio);
+          });
+          if (reg.active) reg.active.postMessage({ type: "warm", urls });
+        });
+      }
     }
   });
 
