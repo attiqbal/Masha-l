@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ lang | default('ps') }}" dir="{{ dir | default('rtl') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}مشعل · Masha'l{% endblock %}</title>
+  <link rel="stylesheet" href="/static/base.css">
+</head>
+<body>
+  <header class="top"><a href="/">مشعل</a> {% block nav %}{% endblock %}</header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

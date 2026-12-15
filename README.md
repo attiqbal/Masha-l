@@ -34,3 +34,13 @@ Code: Apache License 2.0 ([LICENSE](LICENSE)). Documents and content: CC BY 4.0.
 ## Contact
 
 Muhammad Atif Iqbal. [Add a contact link.]
+
+## Running the hub (development)
+
+```
+uv sync
+uv run mashal serve    # then open http://localhost:8000
+uv run pytest
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the code layout.
