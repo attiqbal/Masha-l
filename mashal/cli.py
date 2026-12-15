@@ -1,20 +1,112 @@
-"""``mashal`` command: run the hub's web server."""
+"""``mashal`` command: run the hub and set up a school.
+
+mashal serve
+mashal school add "Government Primary School" --district Khyber
+mashal teacher add --school 1 --name "..." [--head]      (asks for the PIN)
+mashal teacher pin --teacher 1                           (resets a PIN)
+mashal class add --school 1 --name "5A" --grade 5 --teacher 1
+mashal pupils import --class 1 class-5a.csv
+mashal demo                                              (sample school, PIN 1234)
+"""
 
 import argparse
+import getpass
+import sys
+from pathlib import Path
+
+from mashal.config import load_settings
 
 
-def main() -> None:
+def _session():
+    from mashal.db import Base, make_engine, make_sessionmaker
+    from mashal.models import MODEL_MODULES  # noqa: F401  registers every table
+
+    engine = make_engine(load_settings().database_url)
+    Base.metadata.create_all(engine)
+    return make_sessionmaker(engine)()
+
+
+def _ask_pin() -> str:
+    pin = getpass.getpass("PIN (4 to 8 digits): ")
+    if pin != getpass.getpass("Same PIN again: "):
+        sys.exit("The PINs do not match.")
+    return pin
+
+
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mashal")
     sub = parser.add_subparsers(dest="cmd", required=True)
+
     serve = sub.add_parser("serve", help="run the hub web server")
     serve.add_argument("--host", default="0.0.0.0")  # noqa: S104 - serves the school Wi-Fi
     serve.add_argument("--port", type=int, default=8000)
-    args = parser.parse_args()
+
+    school = sub.add_parser("school").add_subparsers(dest="action", required=True)
+    s_add = school.add_parser("add")
+    s_add.add_argument("name")
+    s_add.add_argument("--district", default="")
+
+    teacher = sub.add_parser("teacher").add_subparsers(dest="action", required=True)
+    t_add = teacher.add_parser("add")
+    t_add.add_argument("--school", type=int, required=True)
+    t_add.add_argument("--name", required=True)
+    t_add.add_argument("--head", action="store_true")
+    t_pin = teacher.add_parser("pin")
+    t_pin.add_argument("--teacher", type=int, required=True)
+
+    cls = sub.add_parser("class").add_subparsers(dest="action", required=True)
+    c_add = cls.add_parser("add")
+    c_add.add_argument("--school", type=int, required=True)
+    c_add.add_argument("--name", required=True)
+    c_add.add_argument("--grade", type=int, required=True)
+    c_add.add_argument("--teacher", type=int, action="append", default=[])
+
+    pupils = sub.add_parser("pupils").add_subparsers(dest="action", required=True)
+    p_imp = pupils.add_parser("import")
+    p_imp.add_argument("--class", dest="class_id", type=int, required=True)
+    p_imp.add_argument("csv", type=Path)
+
+    sub.add_parser("demo", help="create a sample school for trying the hub")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = _parser().parse_args(argv)
 
     if args.cmd == "serve":
         import uvicorn
 
         uvicorn.run("mashal.main:create_app", factory=True, host=args.host, port=args.port)
+        return
+
+    from mashal.core import admin
+    from mashal.core.models import School, SchoolClass, Teacher
+
+    with _session() as db:
+        if args.cmd == "school":
+            print(admin.add_school(db, args.name, args.district).id)
+        elif args.cmd == "teacher" and args.action == "add":
+            school = db.get(School, args.school) or sys.exit("No such school.")
+            role = "head" if args.head else "teacher"
+            print(admin.add_teacher(db, school, args.name, _ask_pin(), role).id)
+        elif args.cmd == "teacher" and args.action == "pin":
+            teacher = db.get(Teacher, args.teacher) or sys.exit("No such teacher.")
+            admin.set_teacher_pin(db, teacher, _ask_pin())
+        elif args.cmd == "class":
+            school = db.get(School, args.school) or sys.exit("No such school.")
+            teachers = [db.get(Teacher, t) for t in args.teacher]
+            if None in teachers:
+                sys.exit("No such teacher.")
+            print(admin.add_class(db, school, args.name, args.grade, teachers).id)
+        elif args.cmd == "pupils":
+            school_class = db.get(SchoolClass, args.class_id) or sys.exit("No such class.")
+            print(len(admin.import_class_list(db, school_class, args.csv)), "pupils added")
+        elif args.cmd == "demo":
+            from mashal.core.demo import create_demo_school
+
+            create_demo_school(db)
+            print("Demo school created. Teachers sign in with PIN 1234.")
+        db.commit()
 
 
 if __name__ == "__main__":

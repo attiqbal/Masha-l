@@ -10,3 +10,20 @@ button, .button { font: inherit; padding: .6rem 1.1rem; border-radius: .5rem; bo
                   background: var(--accent); color: #fff; cursor: pointer; min-height: 44px; }
 .muted { color: var(--muted); }
 .ltr { direction: ltr; unicode-bidi: isolate; }
+header.top { display: flex; justify-content: space-between; align-items: center; }
+header.top button { background: rgba(255,255,255,.2); }
+.card { background: #fff; border-radius: .75rem; padding: 1.25rem; box-shadow: 0 1px 3px #0002; }
+.center { text-align: center; }
+.big { font-size: 3rem; margin: 0; }
+.error { color: #b91c1c; font-weight: bold; }
+.inline { display: inline; }
+.stack { display: flex; flex-direction: column; gap: .75rem; max-width: 24rem; }
+.stack input, .stack select, .stack textarea { font: inherit; padding: .5rem; width: 100%; }
+.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .75rem; }
+.names button { font-size: 1.3rem; padding: 1rem; background: #fff; color: var(--ink);
+                border: 2px solid var(--accent); }
+.tiles { display: flex; gap: 1rem; flex-wrap: wrap; }
+.tile { font-size: 3rem; padding: 1.5rem; background: #fff; border-radius: 1rem;
+        text-decoration: none; box-shadow: 0 1px 3px #0002; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .4rem .6rem; border-bottom: 1px solid #e5e7eb; text-align: start; }
