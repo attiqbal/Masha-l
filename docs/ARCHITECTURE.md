@@ -56,3 +56,9 @@ uv run pytest
   approval. `Actor.ai()` and `Actor.system()` can never review, approve, publish or retire;
   the database also refuses it.
 - `mashal.core.consent.has_consent(db, pupil_id, kind)`: check before recording a pupil.
+
+## Moving content in and out
+
+`mashal kolibri export|import` (`mashal/core/kolibri.py`) writes published content as a
+Kolibri-compatible CSV channel of HTML5 apps, and imports such channels as drafts for teachers
+to review. See [KOLIBRI.md](KOLIBRI.md).

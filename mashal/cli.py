@@ -95,6 +95,16 @@ def _parser() -> argparse.ArgumentParser:
     p_imp.add_argument("--class", dest="class_id", type=int, required=True)
     p_imp.add_argument("csv", type=Path)
 
+    kol = sub.add_parser("kolibri", help="Kolibri-compatible export and import")
+    kol = kol.add_subparsers(dest="action", required=True)
+    k_exp = kol.add_parser("export", help="write published content as a ricecooker CSV channel")
+    k_exp.add_argument("out_dir", type=Path)
+    k_exp.add_argument("--school", type=int, default=None)
+    k_imp = kol.add_parser("import", help="import HTML5 apps from a CSV channel as drafts")
+    k_imp.add_argument("in_dir", type=Path)
+    k_imp.add_argument("--grade", type=int, default=None)
+    k_imp.add_argument("--kind", default="story")
+
     demo = sub.add_parser("demo", help="build a demo hub and serve it")
     demo.add_argument(
         "--data-dir", default=None, help="where the demo hub keeps its data (default ./demo-data)"
@@ -136,6 +146,18 @@ def main(argv: list[str] | None = None) -> None:
             if None in teachers:
                 sys.exit("No such teacher.")
             print(admin.add_class(db, school, args.name, args.grade, teachers).id)
+        elif args.cmd == "kolibri" and args.action == "export":
+            from mashal.core.kolibri import export_channel
+
+            n = export_channel(db, args.out_dir, school_id=args.school)
+            print(f"Exported {n} published items to {args.out_dir} (Channel.csv, Content.csv).")
+        elif args.cmd == "kolibri" and args.action == "import":
+            from mashal.core.kolibri import import_channel
+
+            report = import_channel(db, args.in_dir, kind=args.kind, grade=args.grade)
+            print(f"Imported {len(report.drafts)} drafts for teachers to review.")
+            for line in report.skipped:
+                print("Skipped:", line)
         elif args.cmd == "pupils":
             school_class = db.get(SchoolClass, args.class_id) or sys.exit("No such class.")
             print(len(admin.import_class_list(db, school_class, args.csv)), "pupils added")
