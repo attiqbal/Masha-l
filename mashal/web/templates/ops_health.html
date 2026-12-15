@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Hub health · Masha'l{% endblock %}
+{% block content %}
+<h1>Hub health: <span class="ops-{{ rep.status }}">{{ words[rep.status] }}</span></h1>
+<p>Checked {{ rep.at }}.</p>
+<table class="ops-health">
+  {% for c in rep.checks %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td><span class="ops-{{ c.status }}">{{ words[c.status] }}</span></td>
+    <td>{{ c.message }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<style>
+  .ops-health { border-collapse: collapse; width: 100%; }
+  .ops-health td { padding: .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  span[class^="ops-"] { color: #fff; border-radius: .3rem; padding: 0 .4rem; }
+  .ops-ok { background: #1b7f3b; } .ops-warn { background: #a86b00; }
+  .ops-fail { background: #b3261e; } .ops-unknown { background: #5f6368; }
+</style>
+{% endblock %}

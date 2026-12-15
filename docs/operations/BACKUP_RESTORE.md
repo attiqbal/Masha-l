@@ -1,0 +1,41 @@
+# Backup and restore
+
+## What a backup holds
+
+One file, `mashal-backup-<hub>-<date and time>.tar`:
+
+- `mashal.db`: all the school's data (content, classes, reading-check results). It is copied
+  with SQLite's online backup, so the school can keep working while it runs.
+- `media/`: story audio and teachers' recordings. Pupils' reading recordings only with
+  `--with-pupil-audio`.
+- `deletions.jsonl`: the ids (never names) of records the clean-up deleted. See below.
+- `manifest.json`: a checksum for every file and the row count of every table.
+
+Every backup is read back and checked before the command says it is done. A damaged or
+tampered file is refused by `verify`, `restore` and `restore-test`.
+
+## Where backups are kept
+
+| Copy | When | Where | Kept |
+| --- | --- | --- | --- |
+| USB backup | weekly, by the operator | the school's USB sticks | newest 10 on each stick |
+| Nightly copy | 02:30 every night | the hub's own disk (`data/backups`) | 7 nights |
+| Safety copy | before every restore and update | `data/backups` | 35 days |
+
+The copies on the hub do not survive losing the hub. Only the USB stick does: that is why the
+health page counts only USB backups.
+
+## Restore
+
+1. `sudo mashal-ops verify /Volumes/<stick>/mashal-backup-....tar` (changes nothing).
+2. `sudo mashal-ops restore /Volumes/<stick>/mashal-backup-....tar` and type `RESTORE`.
+
+It stops the app, takes a safety copy of what is there now, puts the backup in place, deletes
+again anything the clean-up deleted after that backup was taken (from the deletions list), and
+starts the app. Everything entered since the backup was taken is lost. If you restored the wrong
+file, restore the safety copy from `data/backups` the same way.
+
+## Moving to a new hub
+
+Install the new hub from the kit, back up the old one with `--with-pupil-audio`, and restore
+that backup on the new hub. Then wipe the old hub's disk.

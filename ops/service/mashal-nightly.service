@@ -1,0 +1,9 @@
+[Unit]
+Description=Masha'l nightly clean-up, local backup and restore test
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@HOME@
+EnvironmentFile=@HOME@/mashal.env
+ExecStart=@HOME@/current/venv/bin/mashal-ops nightly
