@@ -1,0 +1,18 @@
+[Unit]
+Description=Masha'l school hub
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@HOME@
+EnvironmentFile=@HOME@/mashal.env
+ExecStart=@HOME@/current/venv/bin/mashal serve --port @PORT@
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=@HOME@/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
