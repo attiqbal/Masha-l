@@ -49,7 +49,7 @@ your child learning to read with the hub.
 
 ## Who can see it
 
-- Your child's teachers and the head teacher, on the hub, at school.
+- Your child's own class teachers and the head teacher, on the hub, at school.
 - The school's two trained operators, only when they repair the hub or restore a backup.
 - **Not** the district, the project team, the education department or anyone abroad, except as
   class totals with no names (a group under five shown only as "fewer than five"). Evaluation assessors, if you agree

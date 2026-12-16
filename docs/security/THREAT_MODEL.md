@@ -101,7 +101,7 @@ Status: draft, 16 December 2026. Nothing here has been tested by an outside revi
 
 | Threat | Control |
 | --- | --- |
-| A teacher browses records they do not need | Library progress and class pages are limited to a teacher's own classes (head teachers: the whole school). Reading checks and term reports are open to every teacher in the school (AUDIT.md, finding A9). There is no log of who viewed what yet (follow-up). |
+| A teacher browses records they do not need | Library progress, class pages, reading checks and term reports are limited to a teacher's own classes; head teachers see the whole school (AUDIT.md, A9). There is no log of who viewed what yet (follow-up). |
 | The AI labels or ranks a child | Code, not AI, scores every reading check; AI never marks, ranks or labels a child; AI drafts need two teachers. |
 | AI sends data out | AI runs on the hub only, on loopback; it is off until its release test passes. |
 
