@@ -33,7 +33,7 @@ def test_teacher_approves_and_pupil_reads(page: Page, hub_url, shot):
     teacher_signin(page, hub_url, "Teacher B")
     shot("02-teacher-home")
     page.get_by_role("link", name="Review and approve content").click()
-    page.get_by_role("link", name="زموږ ښوونځی").click()
+    page.get_by_role("link", name="زموږ ښوونځے").click()
     expect(page.get_by_text("Approvals: 0 of 1")).to_be_visible()
     shot("03-review")
     page.get_by_role("button", name="Approve").click()
@@ -53,9 +53,9 @@ def test_teacher_approves_and_pupil_reads(page: Page, hub_url, shot):
     page.get_by_role("link", name="📚").click()
     expect(page).to_have_url(re.compile(r"/library/?$"))
     shot("05-library")
-    page.get_by_role("link", name=re.compile("زموږ ښوونځی")).click()
+    page.get_by_role("link", name=re.compile("زموږ ښوونځے")).click()
     expect(page.locator("html")).to_have_attribute("dir", "rtl")
-    expect(page.get_by_text("زموږ ښوونځی لوی دی")).to_be_visible()
+    expect(page.get_by_text("زموږ ښوونځے لوے دے")).to_be_visible()
     shot("06-reader")
 
 

@@ -19,7 +19,7 @@ approval as every story, and pupils reach it from a tile on their home page.
   - `/subjects/<key>/lesson/<version id>`: a lesson or fact page (paragraphs, an optional
     picture, an optional glossary).
   - `/subjects/<key>/quiz/<version id>`: a quiz or exercise, marked on the hub by fixed rules
-    (`quiz-1`). A quiz attempt is saved; an exercise is practice and is not saved.
+    (`quiz-2`). A quiz attempt is saved; an exercise is practice and is not saved.
 - **A tile** on the pupil home page, in the subject's order. A head teacher can switch a
   subject off for the school (`subjects.enabled`).
 - **A teacher filter**: the content pages filter by subject, and new content picks a subject.
@@ -61,9 +61,11 @@ approval as every story, and pupils reach it from a tile on their home page.
    `data` may add `"picture"` (a `/static/...` path) or `"glossary"`
    (`[{"term": ..., "meaning": ...}]`). Every question may have a `"picture"`, and
    `"prompt_en"` / `"options_en"` shown small beside the Pashto for teachers.
-   Marking rules `quiz-1`: a choice is right if it is the `answer` option (counted from 0);
-   a short answer is right if it matches one of `answers`, ignoring spaces and case; a number
-   is right if it equals `answer`. Pashto and Arabic-Indic digits count as 0 to 9.
+   Marking rules `quiz-2`: a choice is right if it is the `answer` option (counted from 0);
+   a short answer is right if it matches one of `answers`, ignoring spaces and case and the
+   difference between Peshawar and Afghan spelling (ے/ي/ی, ۀ/ه); a number is right if it
+   equals `answer`. Pashto and Arabic-Indic digits count as 0 to 9. (`quiz-1`, used until
+   Dec 2026, did not fold spellings.)
 
 3. Only if the subject needs pages of its own (a number line, a map), add
    `mashal/subjects/<key>/routes.py` with a FastAPI `router` whose paths start with

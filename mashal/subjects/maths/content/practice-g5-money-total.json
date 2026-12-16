@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: د بیو جمع",
-  "body": "د «د بیو جمع» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nAdding prices practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
+  "body": "د «د بیو جمع» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nAdding prices practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
   "data": {
     "maths": {
       "skill": "g5-money-total",
       "count": 10
     },
-    "prompt_ps": "یوه کتابچه {a} روپۍ، یو قلم {b} روپۍ او یوه بکسه {c} روپۍ ده. ټول څو روپۍ کېږي؟",
+    "prompt_ps": "یوه کتابچه {a} روپۍ، یو قلم {b} روپۍ او یوه بکسه {c} روپۍ ده. ټول څو روپۍ کېږی؟",
     "prompt_en": "A notebook costs Rs {a}, a pen Rs {b} and a bag Rs {c}. How much is that altogether?",
     "review": {
       "native_speaker_checked": false,

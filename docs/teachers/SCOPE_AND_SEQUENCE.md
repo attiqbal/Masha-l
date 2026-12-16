@@ -127,7 +127,7 @@ Each passage's level also matches the reading check's fixed difficulty rules (`l
 word length, sentence length, rare letters and long words; branch `rc-comprehension`), so
 the hub's suggested level and this table agree. Those rules are starting values to check with
 teachers at the workshop. Money questions are `short` questions with accepted answers (marked
-by the fixed `comp-1` rules); the others are `open`, marked by the teacher.
+by the fixed `comp-2` rules); the others are `open`, marked by the teacher.
 
 The two sets are written to be similar in length and difficulty at each level, but they are
 **not equated**. Before they are used to compare one pupil's baseline and endline, teachers

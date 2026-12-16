@@ -13,6 +13,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+from mashal import orthography
 from mashal.web import STATIC_DIR
 
 CONTENT_DIR = Path(__file__).parent / "content"
@@ -190,11 +191,12 @@ def terms_from_version(v) -> dict[str, Term]:
 
 
 def search(terms: list[Term], q: str) -> list[Term]:
-    """Words whose Pashto or English matches ``q`` (case-insensitive, either part)."""
-    q = q.strip().casefold()
+    """Words whose Pashto or English matches ``q`` (case-insensitive, either part; Peshawar and
+    Afghan spellings match each other)."""
+    q = orthography.fold(q.strip()).casefold()
     if not q:
         return terms
-    return [t for t in terms if q in t.ps.casefold() or q in t.en.casefold()]
+    return [t for t in terms if q in orthography.fold(t.ps) or q in t.en.casefold()]
 
 
 def materials_list() -> list[tuple[str, str, list[str]]]:

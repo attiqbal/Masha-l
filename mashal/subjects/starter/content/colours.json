@@ -2,7 +2,7 @@
  "kind": "exercise",
  "grade": null,
  "title": "رنګونه",
- "body": "سور | red | #d62828\nشین | blue | #1d4ed8\nزرغون | green | #16a34a\nزیړ | yellow | #facc15\nتور | black | #111111\nسپین | white | #ffffff\nنارنجي | orange | #f97316\nګلابي | pink | #ec4899\nنسواري | brown | #7c4a1e\nخړ | grey | #8a8a8a\nبنفش | purple | #7e22ce\n",
+ "body": "سور | red | #d62828\nشین | blue | #1d4ed8\nزرغون | green | #16a34a\nزیړ | yellow | #facc15\nتور | black | #111111\nسپین | white | #ffffff\nنارنجی | orange | #f97316\nګلابی | pink | #ec4899\nنسواری | brown | #7c4a1e\nخړ | grey | #8a8a8a\nبنفش | purple | #7e22ce\n",
  "data": {
   "starter": "colours",
   "title_en": "Colours",

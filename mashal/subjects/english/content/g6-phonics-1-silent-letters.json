@@ -3,7 +3,7 @@
   "grade": 6,
   "language": "en",
   "title": "Phonics 6: silent letters",
-  "body": "kn, wr, mb, gh, h.\n\nSay each sound, then read the words with your finger under each letter.\n\nkn — knife, know, knee (k نه ویل کېږي)\nwr — write, wrong, wrist (w نه ویل کېږي)\nmb — lamb, climb, thumb (b نه ویل کېږي)\ngh — night, light, daughter (gh نه ویل کېږي)\nh — hour, honest (h نه ویل کېږي)",
+  "body": "kn, wr, mb, gh, h.\n\nSay each sound, then read the words with your finger under each letter.\n\nkn — knife, know, knee (k نۀ ویل کېږی)\nwr — write, wrong, wrist (w نۀ ویل کېږی)\nmb — lamb, climb, thumb (b نۀ ویل کېږی)\ngh — night, light, daughter (gh نۀ ویل کېږی)\nh — hour, honest (h نۀ ویل کېږی)",
   "data": {
     "strand": "phonics",
     "sounds": [
@@ -14,7 +14,7 @@
           "know",
           "knee"
         ],
-        "ps_hint": "k نه ویل کېږي"
+        "ps_hint": "k نۀ ویل کېږی"
       },
       {
         "sound": "wr",
@@ -23,7 +23,7 @@
           "wrong",
           "wrist"
         ],
-        "ps_hint": "w نه ویل کېږي"
+        "ps_hint": "w نۀ ویل کېږی"
       },
       {
         "sound": "mb",
@@ -32,7 +32,7 @@
           "climb",
           "thumb"
         ],
-        "ps_hint": "b نه ویل کېږي"
+        "ps_hint": "b نۀ ویل کېږی"
       },
       {
         "sound": "gh",
@@ -41,7 +41,7 @@
           "light",
           "daughter"
         ],
-        "ps_hint": "gh نه ویل کېږي"
+        "ps_hint": "gh نۀ ویل کېږی"
       },
       {
         "sound": "h",
@@ -49,7 +49,7 @@
           "hour",
           "honest"
         ],
-        "ps_hint": "h نه ویل کېږي"
+        "ps_hint": "h نۀ ویل کېږی"
       }
     ],
     "curriculum": {

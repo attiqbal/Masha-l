@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 6,
-  "title": "د ریاضي ازموینه: شپږم ټولګی (د پیل معلومول)",
-  "body": "دا ازموینه نمره نه ده. ښوونکي ته ښيي چې له کوم ځای نه پیل وکړو. هره پوښتنه په ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
+  "title": "د ریاضی ازموینه: شپږم ټولګے (د پیل معلومول)",
+  "body": "دا ازموینه نمره نۀ ده. ښوونکی ته ښیی چې لۀ کوم ځاے نه پیل وکړو. هره پوښتنه پۀ ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
   "data": {
     "maths_diagnostic": true,
     "questions": [
@@ -22,7 +22,7 @@
       },
       {
         "type": "choice",
-        "prompt": "کوم عدد اولي دی؟",
+        "prompt": "کوم عدد اولی دے؟",
         "prompt_en": "Which number is prime?",
         "options": [
           "21",
@@ -49,7 +49,7 @@
       },
       {
         "type": "short",
-        "prompt": "نسبت 24:16 په ساده بڼه ولیکئ.",
+        "prompt": "نسبت 24:16 پۀ ساده بڼه ولیکئ.",
         "prompt_en": "Write 24:16 in simplest form.",
         "answers": [
           "3:2"
@@ -59,28 +59,28 @@
       },
       {
         "type": "number",
-        "prompt": "5 کیلو وړه 600 روپۍ کېږي. 8 کیلو به څو روپۍ شي؟",
+        "prompt": "5 کیلو وړه 600 روپۍ کېږی. 8 کیلو بۀ څو روپۍ شی؟",
         "prompt_en": "5 kg of flour costs Rs 600. How much is 8 kg?",
         "answer": 960,
         "skill": "g6-proportion"
       },
       {
         "type": "number",
-        "prompt": "که x = 3 وي، د 5x − 4 ارزښت څو دی؟",
+        "prompt": "کۀ x = 3 وی، د 5x − 4 ارزښت څو دے؟",
         "prompt_en": "If x = 3, what is 5x − 4?",
         "answer": 11,
         "skill": "g6-evaluate"
       },
       {
         "type": "number",
-        "prompt": "3x + 7 = 31. x څو دی؟",
+        "prompt": "3x + 7 = 31. x څو دے؟",
         "prompt_en": "3x + 7 = 31. What is x?",
         "answer": 8,
         "skill": "g6-equation"
       },
       {
         "type": "number",
-        "prompt": "3/5 په سلنه ولیکئ.",
+        "prompt": "3/5 پۀ سلنه ولیکئ.",
         "prompt_en": "Write 3/5 as a percentage.",
         "answer": 60,
         "skill": "g6-percent"
@@ -104,56 +104,56 @@
       },
       {
         "type": "number",
-        "prompt": "د یوه مثلث دوه زاویې 65° او 45° دي. درېیمه زاویه څو درجې ده؟",
+        "prompt": "د یوه مثلث دوه زاویې 65° او 45° دی. درېیمه زاویه څو درجې ده؟",
         "prompt_en": "Two angles of a triangle are 65° and 45°. The third?",
         "answer": 70,
         "skill": "g6-tri-angle"
       },
       {
         "type": "number",
-        "prompt": "د یوه مثلث قاعده 10 سانتي متره او لوړوالی یې 6 سانتي متره دی. مساحت یې څو دی؟",
+        "prompt": "د یوه مثلث قاعده 10 سانتی متره او لوړوالے یې 6 سانتی متره دے. مساحت یې څو دے؟",
         "prompt_en": "Triangle with base 10 cm and height 6 cm. Area?",
         "answer": 30,
         "skill": "g6-tri-area"
       },
       {
         "type": "number",
-        "prompt": "د یوې صندوقچې اوږدوالی 5، پلنوالی 4 او لوړوالی 3 سانتي متره دی. حجم یې څو دی؟",
+        "prompt": "د یوې صندوقچې اوږدوالے 5، پلنوالے 4 او لوړوالے 3 سانتی متره دے. حجم یې څو دے؟",
         "prompt_en": "A box 5 × 4 × 3 cm. Volume?",
         "answer": 60,
         "skill": "g6-volume"
       },
       {
         "type": "number",
-        "prompt": "د 20، 30، 40 او 50 اوسط څو دی؟",
+        "prompt": "د 20، 30، 40 او 50 اوسط څو دے؟",
         "prompt_en": "What is the mean of 20, 30, 40 and 50?",
         "answer": 35,
         "skill": "g6-mean"
       },
       {
         "type": "number",
-        "prompt": "په 24 زده کوونکو کې 6 پلي راځي. د کلچې په ګراف کې د دوی زاویه څو درجې ده؟",
+        "prompt": "پۀ 24 زده کوونکو کې 6 پلی راځی. د کلچې پۀ ګراف کې د دوی زاویه څو درجې ده؟",
         "prompt_en": "6 of 24 pupils walk. Pie graph angle?",
         "answer": 90,
         "skill": "g6-pie"
       },
       {
         "type": "number",
-        "prompt": "یو شی په 400 روپۍ اخیستل شوی او په 460 روپۍ خرڅ شوی. ګټه څو روپۍ ده؟",
+        "prompt": "یو شے پۀ 400 روپۍ اخیستل شوے او پۀ 460 روپۍ خرڅ شوے. ګټه څو روپۍ ده؟",
         "prompt_en": "Bought for Rs 400, sold for Rs 460. Profit?",
         "answer": 60,
         "skill": "g6-profit"
       },
       {
         "type": "number",
-        "prompt": "بیه 800 روپۍ ده او 25٪ تخفیف پرې دی. څو روپۍ ورکول کېږي؟",
+        "prompt": "بیه 800 روپۍ ده او 25٪ تخفیف پرې دے. څو روپۍ ورکول کېږی؟",
         "prompt_en": "Price Rs 800 with 25% off. What do you pay?",
         "answer": 600,
         "skill": "g6-discount"
       },
       {
         "type": "number",
-        "prompt": "کورنۍ 5000 روپۍ ګټي او 1200، 1500 او 900 روپۍ لګوي. څو روپۍ پاتې کېږي؟",
+        "prompt": "کورنۍ 5000 روپۍ ګټی او 1200، 1500 او 900 روپۍ لګوی. څو روپۍ پاتې کېږی؟",
         "prompt_en": "Income Rs 5000; spends 1200, 1500 and 900. Left?",
         "answer": 1400,
         "skill": "g6-budget"

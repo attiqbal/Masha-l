@@ -3,20 +3,20 @@
   "grade": 5,
   "language": "en",
   "title": "Words: at school",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🧑‍🏫 teacher | ښوونکی | The teacher writes on the board.\n🧒 pupil | زده کوونکی | Every pupil has a book.\n📖 book | کتاب | Open your book, please.\n🖊️ pen | قلم | I write with a pen.\n📓 notebook | کتابچه | My notebook is green.\n🏫 classroom | ټولګی | Our classroom is big.\n🪑 desk | مېز | The book is on the desk.\n⬛ board | تخته | Look at the board.\n🎒 bag | کڅوړه | My bag is heavy.\n📝 lesson | لوست | Today's lesson is about animals.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🧑‍🏫 teacher | ښوونکے | The teacher writes on the board.\n🧒 pupil | زده کوونکے | Every pupil has a book.\n📖 book | کتاب | Open your book, please.\n🖊️ pen | قلم | I write with a pen.\n📓 notebook | کتابچه | My notebook is green.\n🏫 classroom | ټولګے | Our classroom is big.\n🪑 desk | مېز | The book is on the desk.\n⬛ board | تخته | Look at the board.\n🎒 bag | کڅوړه | My bag is heavy.\n📝 lesson | لوست | Today's lesson is about animals.",
   "data": {
     "strand": "vocabulary",
     "icon": "🏫",
     "words": [
       {
         "en": "teacher",
-        "ps": "ښوونکی",
+        "ps": "ښوونکے",
         "picture": "🧑‍🏫",
         "example": "The teacher writes on the board."
       },
       {
         "en": "pupil",
-        "ps": "زده کوونکی",
+        "ps": "زده کوونکے",
         "picture": "🧒",
         "example": "Every pupil has a book."
       },
@@ -40,7 +40,7 @@
       },
       {
         "en": "classroom",
-        "ps": "ټولګی",
+        "ps": "ټولګے",
         "picture": "🏫",
         "example": "Our classroom is big."
       },
@@ -76,7 +76,7 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "What is «ښوونکی» in English?",
+        "prompt": "What is «ښوونکے» in English?",
         "options": [
           "teacher",
           "notebook",

@@ -29,6 +29,6 @@ because tablets have no Pashto voice.</p>
 <ul>
   {% for t in types.values() %}<li><strong>{{ t.key | replace("_", " ") }}</strong>: <code dir="auto">{{ t.columns | join(" | ") }}</code></li>{% endfor %}
 </ul>
-<p class="muted">Practice is marked by fixed rules (starter-rules-v1): the tapped answer must match exactly. Answers are not
+<p class="muted">Practice is marked by fixed rules (starter-rules-v2): the tapped answer must match exactly, counting Peshawar and Afghan spellings as the same. Answers are not
 saved and never become a score for a child.</p>
 {% endblock %}

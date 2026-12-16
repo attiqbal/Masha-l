@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 5,
-  "title": "پوښتنې: پاکې اوبه",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "title": "پوښتنې: پاکې اوبۀ",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g5-clean-water-quiz",
     "title_en": "Quiz: Clean water",
@@ -12,11 +12,11 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "له چټلو اوبو کومه ناروغي پیدا کېږي؟",
+        "prompt": "لۀ چټلو اوبو کومه ناروغی پیدا کېږی؟",
         "prompt_en": "Which illness can come from dirty water?",
         "options": [
-          "د غاښونو درد له خوږو",
-          "ماتې هډوکي",
+          "د غاښونو درد لۀ خوږو",
+          "ماتې هډوکی",
           "اسهال"
         ],
         "options_en": [
@@ -29,7 +29,7 @@
       },
       {
         "type": "choice",
-        "prompt": "چټلې اوبه څنګه پاکې کړو؟",
+        "prompt": "چټلې اوبۀ څنګه پاکې کړو؟",
         "prompt_en": "How can dirty water be made safe?",
         "options": [
           "لمر ته یې یو ساعت کېږدو",
@@ -46,12 +46,12 @@
       },
       {
         "type": "choice",
-        "prompt": "د څښلو اوبو لوښی څنګه وساتو؟",
+        "prompt": "د څښلو اوبو لوښے څنګه وساتو؟",
         "prompt_en": "How do we keep the drinking-water pot?",
         "options": [
           "سر یې خلاص پرېږدو",
           "سر یې پټ ساتو",
-          "په خاورو کې یې ږدو"
+          "پۀ خاورو کې یې ږدو"
         ],
         "options_en": [
           "Leave it open",
@@ -63,11 +63,11 @@
       },
       {
         "type": "choice",
-        "prompt": "د اوبو جوشول د چا کار دی؟",
+        "prompt": "د اوبو جوشول د چا کار دے؟",
         "prompt_en": "Whose job is boiling water?",
         "options": [
           "د وړو ماشومانو",
-          "هېڅوک یې نه کوي",
+          "هېڅوک یې نۀ کوی",
           "د لویانو"
         ],
         "options_en": [
@@ -80,12 +80,12 @@
       },
       {
         "type": "choice",
-        "prompt": "پټ لوښی اوبه له څه ساتي؟",
+        "prompt": "پټ لوښے اوبۀ لۀ څۀ ساتی؟",
         "prompt_en": "What does a covered pot protect water from?",
         "options": [
-          "له رڼا",
-          "له چټلۍ او ماشیانو",
-          "له یخنۍ"
+          "لۀ رڼا",
+          "لۀ چټلۍ او ماشیانو",
+          "لۀ یخنۍ"
         ],
         "options_en": [
           "Light",

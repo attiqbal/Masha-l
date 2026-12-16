@@ -49,7 +49,7 @@ latest check in a round counts for that round.
 | --- | --- | --- |
 | **Main: reading fluency**, words correct per minute (WCPM) on a grade-level passage | One-minute oral reading check in the hub | Fixed rules `orf-1` |
 | Reading band: independent (95% accuracy or more), instructional (90% to under 95%), frustration (under 90%) | Same check | Fixed rules `orf-1` |
-| Comprehension: share of questions answered correctly after reading | Questions stored with each passage | Teacher (open questions) and fixed rules `comp-1` |
+| Comprehension: share of questions answered correctly after reading | Questions stored with each passage | Teacher (open questions) and fixed rules `comp-2` |
 | Girls and boys | The same measures, reported separately | |
 
 Rules for fair measurement:

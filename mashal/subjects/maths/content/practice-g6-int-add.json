@@ -2,7 +2,7 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د صحیح عددونو جمع",
-  "body": "د «د صحیح عددونو جمع» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nAdding integers practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Integers.",
+  "body": "د «د صحیح عددونو جمع» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nAdding integers practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Integers.",
   "data": {
     "maths": {
       "skill": "g6-int-add",

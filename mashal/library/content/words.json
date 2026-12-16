@@ -84,7 +84,7 @@
   },
   {
    "id": "water",
-   "word": "اوبه",
+   "word": "اوبۀ",
    "en": "water",
    "picture": "💧"
   },
@@ -102,7 +102,7 @@
   },
   {
    "id": "lion",
-   "word": "زمری",
+   "word": "زمرے",
    "en": "lion",
    "picture": "🦁"
   },
@@ -132,7 +132,7 @@
   },
   {
    "id": "dog",
-   "word": "سپی",
+   "word": "سپے",
    "en": "dog",
    "picture": "🐕"
   },
@@ -162,7 +162,7 @@
   },
   {
    "id": "school",
-   "word": "ښوونځی",
+   "word": "ښوونځے",
    "en": "school",
    "picture": "🏫"
   },
@@ -234,19 +234,19 @@
   },
   {
    "id": "tea",
-   "word": "چای",
+   "word": "چاے",
    "en": "tea",
    "picture": "🍵"
   },
   {
    "id": "key",
-   "word": "کیلي",
+   "word": "کیلی",
    "en": "key",
    "picture": "🔑"
   },
   {
    "id": "star",
-   "word": "ستوری",
+   "word": "ستورے",
    "en": "star",
    "picture": "⭐"
   },
@@ -330,7 +330,7 @@
   },
   {
    "id": "heart",
-   "word": "زړه",
+   "word": "زړۀ",
    "en": "heart",
    "picture": "❤️"
   },
@@ -424,7 +424,7 @@
   },
   {
    "id": "words-food",
-   "title": "خواړه",
+   "title": "خواړۀ",
    "title_en": "Food",
    "words": [
     "apple",
@@ -443,7 +443,7 @@
   },
   {
    "id": "words-animals",
-   "title": "ژوي",
+   "title": "ژوی",
    "title_en": "Animals",
    "words": [
     "cat",
@@ -497,7 +497,7 @@
   },
   {
    "id": "words-school-town",
-   "title": "ښوونځی او ښار",
+   "title": "ښوونځے او ښار",
    "title_en": "School and town",
    "words": [
     "book",

@@ -17,17 +17,17 @@
   "summary_en": "A child describes their white cat, Gulabai, who drinks milk and sleeps in the sun.",
   "word_count": 25,
   "paragraphs": [
-    "زما یوه پیشو ده. د پیشو نوم ګلابۍ دی. ګلابۍ سپینه ده.",
-    "هغه شیدې څښي. هغه په لمر کې ویده کېږي. زه ګلابۍ ډېره خوښوم."
+    "زما یوه پیشو ده. د پیشو نوم ګلابۍ دے. ګلابۍ سپینه ده.",
+    "هغه شیدې څښی. هغه پۀ لمر کې ویده کېږی. زۀ ګلابۍ ډېره خوښوم."
   ],
   "questions": [
     {
-      "ps": "د پیشو نوم څه دی؟",
+      "ps": "د پیشو نوم څۀ دے؟",
       "en": "What is the cat's name?",
       "type": "open"
     },
     {
-      "ps": "پیشو څه څښي؟",
+      "ps": "پیشو څۀ څښی؟",
       "en": "What does the cat drink?",
       "type": "open"
     }

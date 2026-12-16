@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: د مستطیل مساحت",
-  "body": "د «د مستطیل مساحت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nArea of a rectangle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U8.",
+  "body": "د «د مستطیل مساحت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nArea of a rectangle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U8.",
   "data": {
     "maths": {
       "skill": "g5-area",
       "count": 10
     },
-    "prompt_ps": "د یوه مستطیل شکله باغ اوږدوالی {l} متره او پلنوالی یې {w} متره دی. مساحت یې څو مربع متره دی؟",
+    "prompt_ps": "د یوه مستطیل شکله باغ اوږدوالے {l} متره او پلنوالے یې {w} متره دے. مساحت یې څو مربع متره دے؟",
     "prompt_en": "A rectangular garden is {l} m long and {w} m wide. What is its area in square metres?",
     "review": {
       "native_speaker_checked": false,

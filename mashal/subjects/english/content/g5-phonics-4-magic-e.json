@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Phonics 4: the silent e at the end",
-  "body": "a_e, i_e, o_e, u_e.\n\nSay each sound, then read the words with your finger under each letter.\n\na_e — cake, make, name, gate (e نه ویل کېږي، a اوږد کېږي)\ni_e — kite, bike, time, five (i اوږد کېږي، لکه «آی»)\no_e — home, rope, stone, nose (o اوږد کېږي)\nu_e — cube, tube, June (u اوږد کېږي)",
+  "body": "a_e, i_e, o_e, u_e.\n\nSay each sound, then read the words with your finger under each letter.\n\na_e — cake, make, name, gate (e نۀ ویل کېږی، a اوږد کېږی)\ni_e — kite, bike, time, five (i اوږد کېږی، لکه «آی»)\no_e — home, rope, stone, nose (o اوږد کېږی)\nu_e — cube, tube, June (u اوږد کېږی)",
   "data": {
     "strand": "phonics",
     "sounds": [
@@ -15,7 +15,7 @@
           "name",
           "gate"
         ],
-        "ps_hint": "e نه ویل کېږي، a اوږد کېږي"
+        "ps_hint": "e نۀ ویل کېږی، a اوږد کېږی"
       },
       {
         "sound": "i_e",
@@ -25,7 +25,7 @@
           "time",
           "five"
         ],
-        "ps_hint": "i اوږد کېږي، لکه «آی»"
+        "ps_hint": "i اوږد کېږی، لکه «آی»"
       },
       {
         "sound": "o_e",
@@ -35,7 +35,7 @@
           "stone",
           "nose"
         ],
-        "ps_hint": "o اوږد کېږي"
+        "ps_hint": "o اوږد کېږی"
       },
       {
         "sound": "u_e",
@@ -44,7 +44,7 @@
           "tube",
           "June"
         ],
-        "ps_hint": "u اوږد کېږي"
+        "ps_hint": "u اوږد کېږی"
       }
     ],
     "curriculum": {

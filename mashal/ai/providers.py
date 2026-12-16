@@ -153,7 +153,7 @@ class StubProvider:
         passage = request.user.split("<passage>", 1)[-1].split("</passage>", 1)[0]
         sentences = [s.strip() for s in passage.replace("؟", ".").split(".") if s.strip()]
         items = [
-            {"question": f"په متن کې دا جمله شته: «{s}»؟", "answer": "هو", "choices": ["هو", "نه"]}
+            {"question": f"پۀ متن کې دا جمله شته: «{s}»؟", "answer": "هو", "choices": ["هو", "نۀ"]}
             for s in sentences[:3]
         ]
         return ProviderResult(json.dumps({"items": items}, ensure_ascii=False), self.model, 0)

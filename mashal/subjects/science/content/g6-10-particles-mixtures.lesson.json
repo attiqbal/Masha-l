@@ -2,7 +2,7 @@
  "kind": "lesson",
  "grade": 6,
  "title": "ذرې او ګډونې",
- "body": "ماده له ډیرو کوچنیو ذرو جوړه ده. په جامد کې ذرې نږدې او کلکې ناستې وي، په مایع کې ښوریږي، په ګاز کې لرې لرې او ګړندۍ ګرځي.\n\nګډونه دوه یا ډیر شیان دي چې سره ګډ شوي وي، لکه شګه او اوبه، یا مالګه او اوبه.\n\nګډونې جلا کولی شو: په ټوکر یې چاڼ کړو (شګه پاتې کیږي)، یا اوبه په لمر کې وچې کړو (مالګه پاتې کیږي).",
+ "body": "ماده لۀ ډیرو کوچنیو ذرو جوړه ده. پۀ جامد کې ذرې نږدې او کلکې ناستې وی، پۀ مایع کې ښوریږی، پۀ ګاز کې لرې لرې او ګړندۍ ګرځی.\n\nګډونه دوه یا ډیر شیان دی چې سره ګډ شوی وی، لکه شګه او اوبۀ، یا مالګه او اوبۀ.\n\nګډونې جلا کولے شو: پۀ ټوکر یې چاڼ کړو (شګه پاتې کیږی)، یا اوبۀ پۀ لمر کې وچې کړو (مالګه پاتې کیږی).",
  "data": {
   "key": "g6-particles-mixtures",
   "order": 10,
@@ -10,21 +10,21 @@
   "picture": "/static/subjects/science/particles.svg",
   "sections": [
    {
-    "ps": "ماده له ډیرو کوچنیو ذرو جوړه ده. په جامد کې ذرې نږدې او کلکې ناستې وي، په مایع کې ښوریږي، په ګاز کې لرې لرې او ګړندۍ ګرځي.",
+    "ps": "ماده لۀ ډیرو کوچنیو ذرو جوړه ده. پۀ جامد کې ذرې نږدې او کلکې ناستې وی، پۀ مایع کې ښوریږی، پۀ ګاز کې لرې لرې او ګړندۍ ګرځی.",
     "en": "Matter is made of tiny particles. In a solid they are close and held tight, in a liquid they slide past each other, in a gas they are far apart and move fast."
    },
    {
-    "ps": "ګډونه دوه یا ډیر شیان دي چې سره ګډ شوي وي، لکه شګه او اوبه، یا مالګه او اوبه.",
+    "ps": "ګډونه دوه یا ډیر شیان دی چې سره ګډ شوی وی، لکه شګه او اوبۀ، یا مالګه او اوبۀ.",
     "en": "A mixture is two or more things mixed together, like sand and water, or salt and water."
    },
    {
-    "ps": "ګډونې جلا کولی شو: په ټوکر یې چاڼ کړو (شګه پاتې کیږي)، یا اوبه په لمر کې وچې کړو (مالګه پاتې کیږي).",
+    "ps": "ګډونې جلا کولے شو: پۀ ټوکر یې چاڼ کړو (شګه پاتې کیږی)، یا اوبۀ پۀ لمر کې وچې کړو (مالګه پاتې کیږی).",
     "en": "We can separate mixtures: filter through cloth (the sand stays behind), or dry the water in the sun (the salt stays behind)."
    }
   ],
   "experiment": {
    "title": {
-    "ps": "شګه، مالګه او اوبه جلا کول",
+    "ps": "شګه، مالګه او اوبۀ جلا کول",
     "en": "Separating sand, salt and water"
    },
    "materials": [
@@ -37,7 +37,7 @@
      "en": "salt"
     },
     {
-     "ps": "اوبه",
+     "ps": "اوبۀ",
      "en": "water"
     },
     {
@@ -45,30 +45,30 @@
      "en": "a clean cloth"
     },
     {
-     "ps": "دوه لوښي",
+     "ps": "دوه لوښی",
      "en": "two dishes"
     }
    ],
    "steps": [
     {
-     "ps": "شګه او مالګه په اوبو کې ګډې کړئ او وې خوځوئ.",
+     "ps": "شګه او مالګه پۀ اوبو کې ګډې کړئ او وې خوځوئ.",
      "en": "Mix the sand and salt into water and stir."
     },
     {
-     "ps": "ګډونه د ټوکر له لارې بل لوښي ته چاڼ کړئ.",
+     "ps": "ګډونه د ټوکر لۀ لارې بل لوښی ته چاڼ کړئ.",
      "en": "Pour the mixture through the cloth into the other dish."
     },
     {
-     "ps": "چاڼ شوې اوبه څو ورځې په لمر کې کېږدئ.",
+     "ps": "چاڼ شوې اوبۀ څو ورځې پۀ لمر کې کېږدئ.",
      "en": "Leave the filtered water in the sun for a few days."
     }
    ],
    "result": {
-    "ps": "شګه په ټوکر کې پاتې کیږي. اوبه وچیږي او مالګه په لوښي کې پاتې کیږي.",
+    "ps": "شګه پۀ ټوکر کې پاتې کیږی. اوبۀ وچیږی او مالګه پۀ لوښی کې پاتې کیږی.",
     "en": "The sand stays in the cloth. The water dries up and the salt stays in the dish."
    },
    "safety": {
-    "ps": "دا مالګه مه خورئ؛ پاکه نه ده.",
+    "ps": "دا مالګه مۀ خورئ؛ پاکه نۀ ده.",
     "en": "Do not eat this salt; it is not clean."
    }
   },

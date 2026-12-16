@@ -11,7 +11,11 @@ Six kinds of item. Five are built from one practice word, one from one letter:
 - ``shape``: a letter in its joined (middle or end) shape; pick the letter on its own.
 
 An item's choices come from a seed made of its id, so the same item always looks the same on
-every device and the server can re-mark any answer. Marking is an exact match, nothing else.
+every device and the server can re-mark any answer. Marking is an exact match after folding
+Peshawar and Afghan spellings to one (``mashal.orthography.fold``), nothing else; no wrong choice
+is offered that folds to the same text as the right one.
+
+Rules history: practice-rules-v2 matched exactly with no spelling fold.
 
 Practice is a study aid: its results are never a reading score and never rank a child.
 
@@ -24,10 +28,11 @@ import random
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
+from mashal import orthography
 from mashal.library.content import Letter, Word
 from mashal.library.exercises import Pool, bundled_pool
 
-RULES_VERSION = "practice-rules-v2"
+RULES_VERSION = "practice-rules-v3"
 SCHEDULE_VERSION = "leitner-v1"
 BOX_DAYS = {1: 0, 2: 1, 3: 3, 4: 7, 5: 21}
 TOP_BOX = 5
@@ -50,7 +55,7 @@ LOOKALIKES = (
     "فق",
     "کګ",
     "نڼ",
-    "یيېۍئ",
+    "یيېۍئے",
 )
 
 
@@ -100,7 +105,10 @@ def _first(pool: Pool, word: Word, item_id: str) -> Item:
 
 def _picture(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
-    others = [w.word for w in pool.words.values() if w.id != word.id]
+    same = orthography.fold(word.word)
+    others = [
+        w.word for w in pool.words.values() if w.id != word.id and orthography.fold(w.word) != same
+    ]
     rng.shuffle(others)
     choices = [word.word, *others[:2]]
     rng.shuffle(choices)
@@ -108,14 +116,18 @@ def _picture(pool: Pool, word: Word, item_id: str) -> Item:
 
 
 # The ye letters differ only at the end of a word; at the start or in the middle ی and ي
-# (and often ې) look the same, so they cannot be told apart there.
-YE = "یيېۍئ"
+# (and often ې) look the same, so they cannot be told apart there. ے only ends a word.
+YE = "یيېۍئے"
 
 
 def _letter_choices(pool: Pool, rng: random.Random, right: str, final: bool = False) -> list[str]:
     """The right letter and three others, mostly look-alikes. Away from the end of a word,
     no other ye letter is offered next to a ye letter, since they would look the same."""
     clash = set(YE) if (right in YE and not final) else set()
+    # Letters that differ only by spelling convention (ی ي ے) are never both offered.
+    same = orthography.fold(right)
+    clash |= {c for c in YE if orthography.fold(c) == same}
+    clash.discard(right)
     near = [c for c in _lookalikes(right) if c != right and c not in clash]
     rng.shuffle(near)
     pool = [
@@ -124,7 +136,10 @@ def _letter_choices(pool: Pool, rng: random.Random, right: str, final: bool = Fa
         if x.letter != right and x.letter not in near and x.letter not in clash
     ]
     rng.shuffle(pool)
-    choices = [right, *list(dict.fromkeys(near[:2] + pool))[:3]]
+    # No two choices may fold to the same letter (ی and ي look the same at the start).
+    distinct = {orthography.fold(c): c for c in reversed(near[:2] + pool)}
+    others = [c for c in dict.fromkeys(near[:2] + pool) if distinct.get(orthography.fold(c)) == c]
+    choices = [right, *others[:3]]
     rng.shuffle(choices)
     return choices
 
@@ -225,5 +240,5 @@ def curriculum(hidden: frozenset[str] = frozenset(), pool: Pool | None = None) -
 
 
 def mark(it: Item, answer: str) -> bool:
-    """Fixed rule: the answer must match exactly."""
-    return answer == it.answer
+    """Fixed rule: the answer must match exactly, once spellings are folded."""
+    return orthography.fold(answer) == orthography.fold(it.answer)

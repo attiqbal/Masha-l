@@ -69,7 +69,7 @@ def test_ye_letters_are_never_offered_where_they_look_the_same():
             if not final:
                 assert set(it.choices) & set(practice.YE) == {it.answer}, i
     # Ye letters are shown in their end shape, the one that tells them apart.
-    assert practice.item("shape:ي").prompt == practice.ZWJ + "ي"
+    assert practice.item("shape:ے").prompt == practice.ZWJ + "ے"
 
 
 def test_hidden_words_and_letters_leave_practice():

@@ -56,7 +56,7 @@ def test_pupil_maths_home_shows_only_published_items(client, db, maths):
     text = page.text
     assert "د لویو شمېرو جمع" in text  # the published add set
     assert "کسرونه: جمع" in text  # the published lesson
-    assert "د ریاضي ازموینه" in text  # the check-up
+    assert "د ریاضی ازموینه" in text  # the check-up
     assert "د لویو شمېرو تفریق" not in text  # a draft set
     draft = maths["maths/practice-g5-sub.json"]
     assert client.get(f"/subjects/maths/practice/{draft.id}").status_code == 404

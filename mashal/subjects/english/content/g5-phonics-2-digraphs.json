@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Phonics 2: sh, ch, th, wh, ph",
-  "body": "two letters, one sound.\n\nSay each sound, then read the words with your finger under each letter.\n\nsh — ship, shop, fish, wash (لکه «ش»)\nch — chair, chin, lunch, teacher (لکه «چ»)\nth — this, that, three, bath (نه «ت» دی نه «د»؛ ژبه د غاښونو ترمنځ)\nwh — what, when, where, white (لکه «و»)\nph — phone, photo, elephant (لکه «ف»)",
+  "body": "two letters, one sound.\n\nSay each sound, then read the words with your finger under each letter.\n\nsh — ship, shop, fish, wash (لکه «ش»)\nch — chair, chin, lunch, teacher (لکه «چ»)\nth — this, that, three, bath (نۀ «ت» دے نۀ «د»؛ ژبه د غاښونو ترمنځ)\nwh — what, when, where, white (لکه «و»)\nph — phone, photo, elephant (لکه «ف»)",
   "data": {
     "strand": "phonics",
     "sounds": [
@@ -35,7 +35,7 @@
           "three",
           "bath"
         ],
-        "ps_hint": "نه «ت» دی نه «د»؛ ژبه د غاښونو ترمنځ"
+        "ps_hint": "نۀ «ت» دے نۀ «د»؛ ژبه د غاښونو ترمنځ"
       },
       {
         "sound": "wh",

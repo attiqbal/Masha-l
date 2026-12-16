@@ -1,11 +1,12 @@
-"""Questions in quizzes and exercises, and the fixed marking rules "quiz-1".
+"""Questions in quizzes and exercises, and the fixed marking rules "quiz-2".
 
 ``data["questions"]`` is a list of:
 
 - ``{"type": "choice", "prompt": str, "options": [str, ...], "answer": int}`` (index of the
   right option)
 - ``{"type": "short", "prompt": str, "answers": [str, ...]}`` (any listed answer is right,
-  after trimming spaces and ignoring case; Pashto and Arabic-Indic digits count as 0-9)
+  after trimming spaces and ignoring case; Pashto and Arabic-Indic digits count as 0-9; Peshawar
+  and Afghan spellings count as the same, see ``mashal.orthography.fold``)
 - ``{"type": "number", "prompt": str, "answer": int | float}`` (same digits rule)
 
 Any question may have ``"picture"``: a path under /static/. Code marks; nothing else does.
@@ -14,11 +15,13 @@ Any question may have ``"picture"``: a path under /static/. Code marks; nothing 
 from __future__ import annotations
 
 import re
-import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-METHOD = "quiz-1"
+from mashal import orthography
+
+# quiz-1 (until Dec 2026) was the same without the spelling fold.
+METHOD = "quiz-2"
 TYPES = ("choice", "short", "number")
 _DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -28,8 +31,8 @@ class QuestionError(ValueError):
 
 
 def normalise(text: str) -> str:
-    text = unicodedata.normalize("NFC", text or "").translate(_DIGITS)
-    text = text.replace("‌", "").replace("‍", "")  # zero-width joiners
+    text = orthography.fold(text).translate(_DIGITS)  # NFC, ے/ي→ی, ۀ→ه, drops ZWNJ
+    text = text.replace("\u200d", "")  # zero-width joiner
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 

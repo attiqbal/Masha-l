@@ -2,7 +2,7 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: د زاویو ډولونه",
-  "body": "د «د زاویو ډولونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nKinds of angle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U7.",
+  "body": "د «د زاویو ډولونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nKinds of angle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U7.",
   "data": {
     "maths": {
       "skill": "g5-angle-type",
@@ -16,7 +16,7 @@
     },
     "labels": {
       "acute": {
-        "ps": "حاده (له 90° کمه)",
+        "ps": "حاده (لۀ 90° کمه)",
         "en": "acute"
       },
       "right": {
@@ -24,7 +24,7 @@
         "en": "right"
       },
       "obtuse": {
-        "ps": "منفرجه (له 90° تر 180° پورې)",
+        "ps": "منفرجه (لۀ 90° تر 180° پورې)",
         "en": "obtuse"
       },
       "straight": {
@@ -32,7 +32,7 @@
         "en": "straight"
       },
       "reflex": {
-        "ps": "منعکسه (له 180° زیاته)",
+        "ps": "منعکسه (لۀ 180° زیاته)",
         "en": "reflex"
       }
     }

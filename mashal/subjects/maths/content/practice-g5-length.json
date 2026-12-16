@@ -1,14 +1,14 @@
 {
   "kind": "exercise",
   "grade": 5,
-  "title": "تمرین: د اوږدوالي واحدونه",
-  "body": "د «د اوږدوالي واحدونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nChanging length units practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U5.",
+  "title": "تمرین: د اوږدوالی واحدونه",
+  "body": "د «د اوږدوالی واحدونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nChanging length units practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U5.",
   "data": {
     "maths": {
       "skill": "g5-length",
       "count": 10
     },
-    "prompt_ps": "{big} {big_unit} او {small} {small_unit} ټول څو {small_unit} کېږي؟",
+    "prompt_ps": "{big} {big_unit} او {small} {small_unit} ټول څو {small_unit} کېږی؟",
     "prompt_en": "How many {small_unit} are {big} {big_unit} and {small} {small_unit}?",
     "review": {
       "native_speaker_checked": false,
@@ -24,11 +24,11 @@
         "en": "m"
       },
       "cm": {
-        "ps": "سانتي متره",
+        "ps": "سانتی متره",
         "en": "cm"
       },
       "mm": {
-        "ps": "ملي متره",
+        "ps": "ملی متره",
         "en": "mm"
       },
       "hours": {
@@ -52,7 +52,7 @@
         "en": "days"
       },
       "years": {
-        "ps": "کاله",
+        "ps": "کالۀ",
         "en": "years"
       },
       "months": {

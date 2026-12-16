@@ -10,7 +10,7 @@ later build, roughly in priority order.
 | --- | --- | --- |
 | A1 | Region profile, dialect and language guide, cultural design guide, stakeholders map, glossary, sources | `docs/context/` |
 | A2 | Teachers told that Khyber pronunciation (ښ as *kh*, ږ as *g*, rounded *ā*) is correct reading in the reading check | `docs/teachers/QUICK_START.md`, step 4 |
-| A3 | Style guide: Peshawar-or-Afghan spelling recorded as an open decision; write ی and ه until decided; dialect rule; links to dated prices; Rs10/Rs20 as coins | `docs/teachers/CONTENT_STYLE_GUIDE.md` sections 2-4 |
+| A3 | Style guide: Peshawar-or-Afghan spelling recorded as an open decision (since decided: Peshawar, see R1); dialect rule; links to dated prices; Rs10/Rs20 as coins | `docs/teachers/CONTENT_STYLE_GUIDE.md` sections 2-4 |
 | A4 | Style guide example name changed from Malalai to Gulalai (avoid a name tied to a famous, divisive figure) | same |
 | A5 | School year corrected: KP summer-zone government schools start 1 September, so the pilot cohort stays in one grade; confirm each school's zone | `docs/teachers/SCOPE_AND_SEQUENCE.md` section 3, `docs/PLAN.md` |
 | A6 | Workshop session now checks the textbook's spelling and fills a dialect word list per tehsil | `docs/teachers/CODESIGN_WORKSHOP.md`, `docs/context/DIALECT_WORDLIST.csv` |
@@ -18,6 +18,10 @@ later build, roughly in priority order.
 ## To build or decide
 
 ### R1. House spelling setting (high, before any content is approved)
+
+**Done 16 Dec 2026** (Peshawar by default; see LANGUAGE_GUIDE §2). Left: check the KP
+textbook at the workshop and have a native speaker go through
+[PESHAWAR_SPELLING_REVIEW.md](PESHAWAR_SPELLING_REVIEW.md).
 
 The hub refuses ے as an "Urdu look-alike", but ے is the Pakistani (Peshawar) spelling of the
 masculine ending *-ay*, and ۀ is the Peshawar ending *-ə* [LANGUAGE_GUIDE §2]. If KP textbooks

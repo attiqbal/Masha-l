@@ -90,7 +90,7 @@ def test_pages_switch_to_pashto_and_rtl(signed_in, grade5, pupils5, passage):
         assert "د لوستلو ازموینې" in r.text, url
     run = signed_in.get(urls[-1]).text
     assert "Tap marks an error" not in run
-    assert "کېکاږل تېروتنه په نښه کوي" in run
+    assert "کېکاږل تېروتنه پۀ نښه کوی" in run
 
 
 def test_saved_result_page_in_pashto(signed_in, pupils5, passage):
@@ -106,9 +106,9 @@ def test_saved_result_page_in_pashto(signed_in, pupils5, passage):
         },
     )
     page = signed_in.get(r.headers["location"]).text
-    assert "خوندي شو" in page
+    assert "خوندی شو" in page
     assert "لارښوونیزه" in page  # instructional band, 18/20
-    assert "په همدې کچه تمرین ته دوام ورکړئ." in page
+    assert "پۀ همدې کچه تمرین ته دوام ورکړئ." in page
 
 
 @pytest.mark.parametrize("target", ["https://evil.example/", "//evil.example/", "/teacher"])

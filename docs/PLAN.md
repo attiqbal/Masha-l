@@ -78,4 +78,4 @@ A village advisory council of elders, religious scholars, women and parents give
 - Whether the project budget may pay for local salaries (to confirm with the funder).
 - Textbook reuse terms and the speech models' licences.
 - Each pilot school's calendar zone: KP summer-zone schools start the year on 1 September, which fits the September baseline; winter-zone schools start on 1 March ([region profile](context/REGION_PROFILE.md#the-school-year)).
-- House spelling for Pashto word endings, Peshawar (ے, ۀ) or Afghan (ی, ه) ([language guide](context/LANGUAGE_GUIDE.md#2-writing-system-peshawar-or-kabul-spelling)).
+- House spelling for Pashto word endings: Peshawar (ے, ۀ) chosen as the default on 16 Dec 2026; confirm against the KP textbook at the workshop ([language guide](context/LANGUAGE_GUIDE.md#2-writing-system-peshawar-or-kabul-spelling)).

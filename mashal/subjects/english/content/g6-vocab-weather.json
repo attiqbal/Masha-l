@@ -3,7 +3,7 @@
   "grade": 6,
   "language": "en",
   "title": "Words: weather and seasons",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n☀️ sun | لمر | The sun is hot in summer.\n🌧️ rain | باران | Rain is good for the fields.\n❄️ snow | واوره | Snow covers the mountains.\n🌬️ wind | باد | The wind is strong today.\n☁️ cloud | ورېځ | A dark cloud brings rain.\n🥶 cold | یخ | Winter mornings are cold.\n🥵 hot | ګرم | The tea is hot.\n🌸 spring | پسرلی | Flowers grow in spring.\n🌞 summer | دوبی | Summer days are long.\n⛄ winter | ژمی | We need warm clothes in winter.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n☀️ sun | لمر | The sun is hot in summer.\n🌧️ rain | باران | Rain is good for the fields.\n❄️ snow | واوره | Snow covers the mountains.\n🌬️ wind | باد | The wind is strong today.\n☁️ cloud | ورېځ | A dark cloud brings rain.\n🥶 cold | یخ | Winter mornings are cold.\n🥵 hot | ګرم | The tea is hot.\n🌸 spring | پسرلے | Flowers grow in spring.\n🌞 summer | دوبے | Summer days are long.\n⛄ winter | ژمے | We need warm clothes in winter.",
   "data": {
     "strand": "vocabulary",
     "icon": "🌦️",
@@ -52,19 +52,19 @@
       },
       {
         "en": "spring",
-        "ps": "پسرلی",
+        "ps": "پسرلے",
         "picture": "🌸",
         "example": "Flowers grow in spring."
       },
       {
         "en": "summer",
-        "ps": "دوبی",
+        "ps": "دوبے",
         "picture": "🌞",
         "example": "Summer days are long."
       },
       {
         "en": "winter",
-        "ps": "ژمی",
+        "ps": "ژمے",
         "picture": "⛄",
         "example": "We need warm clothes in winter."
       }

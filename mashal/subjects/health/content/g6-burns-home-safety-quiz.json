@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 6,
-  "title": "پوښتنې: په کور کې خوندیتوب او سوځېدنه",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "title": "پوښتنې: پۀ کور کې خوندیتوب او سوځېدنه",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g6-burns-home-safety-quiz",
     "title_en": "Quiz: Safety at home and burns",
@@ -12,11 +12,11 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "سوځېدلی ځای په څه یخ کړو؟",
+        "prompt": "سوځېدلے ځاے پۀ څۀ یخ کړو؟",
         "prompt_en": "What do we cool a burn with?",
         "options": [
           "د غاښونو پیسټ",
-          "سړې روانې اوبه",
+          "سړې روانې اوبۀ",
           "کوچ"
         ],
         "options_en": [
@@ -36,11 +36,11 @@
       },
       {
         "type": "choice",
-        "prompt": "په سوځېدنه څه مه لګوو؟",
+        "prompt": "پۀ سوځېدنه څۀ مۀ لګوو؟",
         "prompt_en": "What must we NOT put on a burn?",
         "options": [
-          "سړې اوبه",
-          "هېڅ نه",
+          "سړې اوبۀ",
+          "هېڅ نۀ",
           "یخ، تېل او کوچ"
         ],
         "options_en": [
@@ -53,11 +53,11 @@
       },
       {
         "type": "choice",
-        "prompt": "که جامې په زخم پورې نښتې وي، څه وکړو؟",
+        "prompt": "کۀ جامې پۀ زخم پورې نښتې وی، څۀ وکړو؟",
         "prompt_en": "If clothing is stuck to the burn, what do we do?",
         "options": [
           "اور پرې ولګوو",
-          "مه یې باسو او لوی سړی خبر کړو",
+          "مۀ یې باسو او لوے سړے خبر کړو",
           "ژر یې کش کړو"
         ],
         "options_en": [
@@ -70,12 +70,12 @@
       },
       {
         "type": "choice",
-        "prompt": "وړوکي ماشومان له څه لرې وساتو؟",
+        "prompt": "وړوکی ماشومان لۀ څۀ لرې وساتو؟",
         "prompt_en": "What do we keep small children away from?",
         "options": [
-          "اور، بخارۍ او ګرمه چای",
+          "اور، بخارۍ او ګرمه چاے",
           "کتابونه",
-          "اوبه چې یخې وي"
+          "اوبۀ چې یخې وی"
         ],
         "options_en": [
           "Fire, stoves and hot tea",

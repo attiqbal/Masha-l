@@ -22,6 +22,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+from mashal import orthography
 from mashal.library.content import ContentError, check_pashto
 
 HERE = Path(__file__).parent
@@ -108,7 +109,7 @@ def check(found: tuple[Entry, ...]) -> list[str]:
 
     def pashto(where: str, text: str) -> None:
         try:
-            check_pashto(text, where)
+            check_pashto(text, where, orthography.BUNDLED)
         except ContentError as exc:
             problems.append(str(exc))
 

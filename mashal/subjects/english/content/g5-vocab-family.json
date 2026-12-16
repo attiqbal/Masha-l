@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Words: my family",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n👩 mother | مور | My mother makes bread.\n👨 father | پلار | My father works in the field.\n👦 brother | ورور | My brother is ten years old.\n👧 sister | خور | My sister reads a book.\n👴 grandfather | نیکه | My grandfather tells stories.\n👵 grandmother | انا | My grandmother has a garden.\n👦 son | زوی | Ali is the son of Karim.\n👧 daughter | لور | Gul is the daughter of Bibi.\n👨 uncle | تره | My uncle has a shop.\n🤝 friend | ملګری | Zia is my friend.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n👩 mother | مور | My mother makes bread.\n👨 father | پلار | My father works in the field.\n👦 brother | ورور | My brother is ten years old.\n👧 sister | خور | My sister reads a book.\n👴 grandfather | نیکه | My grandfather tells stories.\n👵 grandmother | انا | My grandmother has a garden.\n👦 son | زوے | Ali is the son of Karim.\n👧 daughter | لور | Gul is the daughter of Bibi.\n👨 uncle | تره | My uncle has a shop.\n🤝 friend | ملګرے | Zia is my friend.",
   "data": {
     "strand": "vocabulary",
     "icon": "👪",
@@ -46,7 +46,7 @@
       },
       {
         "en": "son",
-        "ps": "زوی",
+        "ps": "زوے",
         "picture": "👦",
         "example": "Ali is the son of Karim."
       },
@@ -64,7 +64,7 @@
       },
       {
         "en": "friend",
-        "ps": "ملګری",
+        "ps": "ملګرے",
         "picture": "🤝",
         "example": "Zia is my friend."
       }
@@ -96,7 +96,7 @@
       },
       {
         "type": "choice",
-        "prompt": "What is «زوی» in English?",
+        "prompt": "What is «زوے» in English?",
         "options": [
           "son",
           "mother",

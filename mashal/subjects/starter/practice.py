@@ -25,12 +25,14 @@ import hashlib
 import random
 from dataclasses import dataclass
 
+from mashal import orthography
 from mashal.library import practice as engine
 from mashal.library.content import Word
 from mashal.library.exercises import Pool
 from mashal.subjects.starter.decks import Card, Deck
 
-RULES_VERSION = "starter-rules-v1"
+# starter-rules-v1 (until Dec 2026) was the same without the spelling fold.
+RULES_VERSION = "starter-rules-v2"
 ROUND = 10  # items in one practice round
 CHOICES = 3
 KINDS = ("picture", "match", "next", "first", "listen")
@@ -79,7 +81,8 @@ def _rng(item_id: str) -> random.Random:
 
 def _pick(item_id: str, right: str, others: list[str]) -> tuple[str, ...]:
     rng = _rng(item_id)
-    others = list(dict.fromkeys(o for o in others if o and o != right))
+    same = orthography.fold(right)
+    others = list(dict.fromkeys(o for o in others if o and orthography.fold(o) != same))
     rng.shuffle(others)
     choices = [right, *others[: CHOICES - 1]]
     rng.shuffle(choices)
@@ -159,5 +162,6 @@ def round_items(
 
 
 def mark(it: Item, answer: str) -> bool:
-    """Fixed rule: the answer must match exactly."""
-    return answer == it.answer
+    """Fixed rule: the answer must match exactly, once Peshawar and Afghan spellings are
+    folded to one (``mashal.orthography.fold``)."""
+    return orthography.fold(answer) == orthography.fold(it.answer)

@@ -14,7 +14,7 @@ from mashal.subjects.registry import SubjectSpec
 
 SUBJECT = SubjectSpec(
     key="maths",
-    name_ps="ریاضي",
+    name_ps="ریاضی",
     name_en="Maths",
     icon="🔢",
     order=20,

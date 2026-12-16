@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: پاتې پیسې",
-  "body": "د «پاتې پیسې» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nWorking out change practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
+  "body": "د «پاتې پیسې» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nWorking out change practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
   "data": {
     "maths": {
       "skill": "g5-money-change",
       "count": 10
     },
-    "prompt_ps": "احمد د {cost} روپیو سودا واخیسته او د {note} روپیو نوټ یې ورکړ. څو روپۍ به بېرته واخلي؟",
+    "prompt_ps": "احمد د {cost} روپیو سودا واخیسته او د {note} روپیو نوټ یې ورکړ. څو روپۍ بۀ بېرته واخلی؟",
     "prompt_en": "Ahmad buys things for Rs {cost} and pays with a Rs {note} note. How much change does he get?",
     "review": {
       "native_speaker_checked": false,

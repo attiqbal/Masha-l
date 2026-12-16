@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د پیسو حساب",
-  "body": "د «د پیسو حساب» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nKeeping a money record practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Integers.",
+  "body": "د «د پیسو حساب» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nKeeping a money record practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Integers.",
   "data": {
     "maths": {
       "skill": "g6-records",
       "count": 10
     },
-    "prompt_ps": "په صندوق کې {start} روپۍ وې. بیا راغلې او لاړې: {moves}. اوس په صندوق کې څو روپۍ دي؟",
+    "prompt_ps": "پۀ صندوق کې {start} روپۍ وې. بیا راغلې او لاړې: {moves}. اوس پۀ صندوق کې څو روپۍ دی؟",
     "prompt_en": "The money box had Rs {start}. Then money came in and went out: {moves}. How much is in the box now?",
     "review": {
       "native_speaker_checked": false,

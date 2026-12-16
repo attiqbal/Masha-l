@@ -69,7 +69,7 @@ and most writers mix the two [C30].
 
 | Point | Peshawar (Pakistan) | Afghan | What Masha'l does today |
 | --- | --- | --- | --- |
-| Word-final *-ay* (masculine, e.g. "man") | **ے** (سړے) | ی (سړی) | **Refuses ے** as an "Urdu look-alike" (`mashal/library/content.py`) |
+| Word-final *-ay* (masculine, e.g. "man") | **ے** (سړے) | ی (سړی) | Peshawar by default; `MASHAL_ORTHOGRAPHY=afghan` refuses ے |
 | Word-final *-ə* | **ۀ** | ه | Not handled; treated as a different letter from ه |
 | g | **ګ** | گ preferred | Requires ګ (matches Pakistan) |
 | Joining compounds | parts kept separate (ZWNJ or final forms) | joined | Words split on spaces only |
@@ -89,7 +89,20 @@ see one spelling in their book and another on the tablet. **Before any content i
 3. If it is Peshawar spelling, the hub must allow ے and ۀ, and search and practice matching
    must treat ے/ی and ۀ/ه as the same letter (see [RECOMMENDATIONS.md](RECOMMENDATIONS.md), R1).
 
-Until then the style guide records this as an open decision.
+**Decision (16 Dec 2026): Peshawar spelling is the house spelling**, the KP schools'
+standard, pending the textbook check in step 1. What the hub does now:
+
+- `mashal/orthography.py`: setting `MASHAL_ORTHOGRAPHY`, `peshawar` (default) or `afghan`.
+  A Peshawar hub accepts ے and ۀ; an Afghan hub refuses them in teacher-entered text.
+- Matching folds both standards (ے and ي to ی, ۀ to ه, ZWNJ dropped) under new rule
+  versions: `practice-rules-v3`, `starter-rules-v2`, `quiz-2`, `comp-2`. Help-desk search and
+  safety word lists, and the science glossary search, fold the same way.
+- The bundled stories, passages, subject packs and screen labels were re-spelled by
+  `python -m mashal.respell` (rules and word lists in that file). Every change is a draft:
+  a native speaker checks the [review list](PESHAWAR_SPELLING_REVIEW.md).
+- The letter chart and the starter alphabet show ے (سړے, "man") in place of ي.
+- If the workshop chooses Afghan spelling instead, set `MASHAL_ORTHOGRAPHY=afghan`; the
+  bundled content would then need re-spelling back (not yet written).
 
 ## 3. Letters and Unicode traps
 

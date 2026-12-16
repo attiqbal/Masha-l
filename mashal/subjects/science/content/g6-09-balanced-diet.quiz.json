@@ -1,7 +1,7 @@
 {
  "kind": "quiz",
  "grade": 6,
- "title": "پوښتنې: متوازن خواړه",
+ "title": "پوښتنې: متوازن خواړۀ",
  "body": "",
  "data": {
   "key": "g6-balanced-diet-quiz",
@@ -14,8 +14,8 @@
     "prompt": "ډوډۍ کومه ډله ده؟",
     "prompt_en": "Which group is bread?",
     "options": [
-     "انرژي ورکوونکي",
-     "ساتونکي",
+     "انرژی ورکوونکی",
+     "ساتونکی",
      "هیڅ"
     ],
     "options_en": [
@@ -27,11 +27,11 @@
    },
    {
     "type": "choice",
-    "prompt": "دال او هګۍ بدن ته څه ورکوي؟",
+    "prompt": "دال او هګۍ بدن ته څۀ ورکوی؟",
     "prompt_en": "What do lentils and eggs give the body?",
     "options": [
      "وده",
-     "یوازې خوږوالی",
+     "یوازې خوږوالے",
      "هیڅ"
     ],
     "options_en": [
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "میوه او سبزي موږ له ناروغیو ساتي.",
+    "prompt": "میوه او سبزی موږ لۀ ناروغیو ساتی.",
     "prompt_en": "Fruit and vegetables help protect us from illness.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,11 +57,11 @@
    },
    {
     "type": "choice",
-    "prompt": "ډیره بوره غاښونو ته ګټه رسوي.",
+    "prompt": "ډیره بوره غاښونو ته ګټه رسوی.",
     "prompt_en": "Lots of sugar is good for teeth.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -71,7 +71,7 @@
    },
    {
     "type": "choice",
-    "prompt": "کومې اوبه وڅښو؟",
+    "prompt": "کومې اوبۀ وڅښو؟",
     "prompt_en": "Which water should we drink?",
     "options": [
      "پاکې یا جوش شوې",

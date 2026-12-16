@@ -57,7 +57,7 @@ something any group above can vote to change.
 
 ### Reading-check and levelling rules (once a term)
 
-The scoring rules (`orf-1`), passage levels (`level-1`) and comprehension marking (`comp-1`) are
+The scoring rules (`orf-1`), passage levels (`level-1`) and comprehension marking (`comp-2`) are
 fixed, versioned code. The co-design group checks the levels against the teachers' own ordering
 of real passages and the bands against what they see in class. A change makes a new rule version;
 old results keep the version they were scored with, so nothing is rescored silently. During the

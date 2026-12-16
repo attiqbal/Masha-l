@@ -1,14 +1,14 @@
 {
   "kind": "exercise",
   "grade": 6,
-  "title": "تمرین: اولي که نه",
-  "body": "د «اولي که نه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nPrime or not practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Factors and multiples.",
+  "title": "تمرین: اولی کۀ نۀ",
+  "body": "د «اولی کۀ نۀ» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nPrime or not practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Factors and multiples.",
   "data": {
     "maths": {
       "skill": "g6-prime",
       "count": 10
     },
-    "prompt_ps": "آیا {number} اولي عدد دی؟",
+    "prompt_ps": "آیا {number} اولی عدد دے؟",
     "prompt_en": "Is {number} a prime number?",
     "review": {
       "native_speaker_checked": false,
@@ -16,11 +16,11 @@
     },
     "labels": {
       "prime": {
-        "ps": "هو، اولي عدد دی",
+        "ps": "هو، اولی عدد دے",
         "en": "yes, prime"
       },
       "not_prime": {
-        "ps": "نه، اولي عدد نه دی",
+        "ps": "نۀ، اولی عدد نۀ دے",
         "en": "no, not prime"
       }
     }

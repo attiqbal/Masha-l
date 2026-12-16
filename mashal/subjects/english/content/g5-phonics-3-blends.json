@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Phonics 3: blends",
-  "body": "two consonants, both heard.\n\nSay each sound, then read the words with your finger under each letter.\n\nbl — black, blue, blow (دواړه غږونه اورېدل کېږي)\nst — stop, star, stone, nest (س + ت)\ntr — tree, train, truck (ت + ر)\ngr — green, grass, grapes (ګ + ر)\nsn — snow, snake, snack (س + ن)",
+  "body": "two consonants, both heard.\n\nSay each sound, then read the words with your finger under each letter.\n\nbl — black, blue, blow (دواړۀ غږونه اورېدل کېږی)\nst — stop, star, stone, nest (س + ت)\ntr — tree, train, truck (ت + ر)\ngr — green, grass, grapes (ګ + ر)\nsn — snow, snake, snack (س + ن)",
   "data": {
     "strand": "phonics",
     "sounds": [
@@ -14,7 +14,7 @@
           "blue",
           "blow"
         ],
-        "ps_hint": "دواړه غږونه اورېدل کېږي"
+        "ps_hint": "دواړۀ غږونه اورېدل کېږی"
       },
       {
         "sound": "st",

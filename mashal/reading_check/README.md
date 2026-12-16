@@ -55,7 +55,7 @@ side. Tests fail if a page uses a string that is missing from either file.
 
 ## Comprehension, passage levels and guidance
 
-- **Comprehension questions** (`comprehension.py`, rules "comp-1"). Questions live in the
+- **Comprehension questions** (`comprehension.py`, rules "comp-2"). Questions live in the
   passage's content version (`data["questions"]`), so they go through the same teacher
   approval as the passage. Teachers add them at `/reading-check/passages/{id}/questions`;
   saving makes a new draft version. After a check, `/reading-check/results/{id}/comprehension`

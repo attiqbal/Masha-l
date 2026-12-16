@@ -76,23 +76,28 @@ figures and in words: `"answers": ["300", "درې سوه"]`.
 The hub refuses text that would break search and practice (`mashal/library/content.py`):
 
 - **Use Pashto letters, not look-alikes from Arabic or Urdu keyboards**: ک not ك, ګ not
-  گ, ه not ہ or ھ, ی or ي not ى, ې not ے. Use a Pashto keyboard layout.
+  گ, ه not ہ or ھ, ی not ى, ۀ not ۂ. Use a Pashto keyboard layout.
 - **Text must be NFC-normalised.** Most Pashto keyboards produce this already; if the hub
   refuses your text, retype the word it names.
-- **The ye letters**: ی (masculine ending and inside words), ي (verb endings such as وايي,
-  کوي), ې (feminine and plural endings), ۍ (feminine ending), ئ (verb endings such as
-  کېږئ). Choose carefully; they look the same in the middle of a word but not at the end.
+- **The ye letters (Peshawar spelling)**: ی inside words and for the ending *-i* (کوی, د
+  کلی, ښوونځی), ے for the masculine ending *-ay* (سړے, کلے, ځاے, دے), ې (feminine and
+  plural endings), ۍ (feminine ending), ئ (verb endings such as کېږئ). Do not use ي.
+  Choose carefully; they look the same in the middle of a word but not at the end.
+- **The ending -ə is ۀ** (زۀ, زړۀ, اوبۀ, پۀ, لۀ, کۀ, نۀ "not"); an ending said *-a* stays ه
+  (هغه, ونه, سره, نه "from" in لۀ ... نه, ته "to").
 - One space between words; the reader splits words on spaces. Keep punctuation (، . :)
   attached to the word before it.
 - One paragraph per line.
 - Spelling follows the standard written Pashto taught in Khyber Pakhtunkhwa textbooks.
   When the spoken Khyber form differs, the co-design group decides which to use and writes
   the decision here.
-- **Open decision: Peshawar or Afghan spelling of word endings.** Pakistan's Peshawar
-  standard writes the masculine ending *-ay* with ے (سړے) and the ending *-ə* with ۀ; the
-  Afghan standard writes ی and ه. The hub currently follows the Afghan forms and refuses ے.
-  At the workshop, check which forms the KP Grade 5-6 Pashto textbook prints and record the
-  house spelling here. Until then, write ی and ه. Details in the
+- **House spelling: Peshawar** (decided 16 Dec 2026, to confirm against the KP Grade 5-6
+  Pashto textbook at the workshop). Pakistan's Peshawar standard (Pashto Academy) writes the
+  masculine ending *-ay* with ے (سړے) and the ending *-ə* with ۀ; the Afghan standard writes
+  ی and ه. The hub's `MASHAL_ORTHOGRAPHY` setting is `peshawar` by default; an `afghan` hub
+  refuses ے and ۀ. Pupils' answers are never marked wrong for using the other standard. The
+  bundled content was converted by `python -m mashal.respell` and every change is a draft for
+  a native speaker ([review list](../context/PESHAWAR_SPELLING_REVIEW.md)). Details in the
   [dialect and language guide](../context/LANGUAGE_GUIDE.md#2-writing-system-peshawar-or-kabul-spelling).
 - **Dialect.** Spelling is the same in every dialect; only the sound differs (a Khyber child
   reads ښ as *kh* and ږ as *g*). When a *word* differs, record both in

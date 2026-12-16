@@ -1,7 +1,7 @@
 {
  "kind": "quiz",
  "grade": 5,
- "title": "پوښتنې: ژوندي او بې‌ژوندي شیان",
+ "title": "پوښتنې: ژوندی او بې‌ژوندی شیان",
  "body": "",
  "data": {
   "key": "g5-living-things-quiz",
@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "کوم یو ژوندی دی؟",
+    "prompt": "کوم یو ژوندے دے؟",
     "prompt_en": "Which one is living?",
     "options": [
      "ډبره",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "ژوندي شیان ... کوي.",
+    "prompt": "ژوندی شیان ... کوی.",
     "prompt_en": "Living things ...",
     "options": [
-     "ساه اخلي",
-     "نه خوري",
-     "نه لویږي"
+     "ساه اخلی",
+     "نۀ خوری",
+     "نۀ لویږی"
     ],
     "options_en": [
      "breathe",
@@ -43,12 +43,12 @@
    },
    {
     "type": "choice",
-    "prompt": "کوم ځناور د ملا تیر نه لري؟",
+    "prompt": "کوم ځناور د ملا تیر نۀ لری؟",
     "prompt_en": "Which animal has no backbone?",
     "options": [
      "غوا",
      "کب",
-     "چینجی"
+     "چینجے"
     ],
     "options_en": [
      "a cow",
@@ -59,11 +59,11 @@
    },
    {
     "type": "choice",
-    "prompt": "مرغه د ملا تیر لري.",
+    "prompt": "مرغه د ملا تیر لری.",
     "prompt_en": "A bird has a backbone.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -73,10 +73,10 @@
    },
    {
     "type": "choice",
-    "prompt": "غوا په کومه ډله کې ده؟",
+    "prompt": "غوا پۀ کومه ډله کې ده؟",
     "prompt_en": "Which group is a cow in?",
     "options": [
-     "تي لرونکي",
+     "تی لرونکی",
      "کبان",
      "مرغان"
     ],

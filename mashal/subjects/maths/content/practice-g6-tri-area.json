@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د مثلث مساحت",
-  "body": "د «د مثلث مساحت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nArea of a triangle practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Perimeter and area.",
+  "body": "د «د مثلث مساحت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nArea of a triangle practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Perimeter and area.",
   "data": {
     "maths": {
       "skill": "g6-tri-area",
       "count": 10
     },
-    "prompt_ps": "د یوه مثلث قاعده {base} سانتي متره او لوړوالی یې {h} سانتي متره دی. مساحت یې څو مربع سانتي متره دی؟",
+    "prompt_ps": "د یوه مثلث قاعده {base} سانتی متره او لوړوالے یې {h} سانتی متره دے. مساحت یې څو مربع سانتی متره دے؟",
     "prompt_en": "A triangle has base {base} cm and height {h} cm. What is its area in square cm?",
     "review": {
       "native_speaker_checked": false,

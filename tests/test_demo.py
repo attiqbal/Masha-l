@@ -69,4 +69,4 @@ def test_demo_walkthrough(client, db, hub):
     client.post("/signin", data={"pupil_id": pupil.id})
     library = client.get("/library/", follow_redirects=True)
     assert library.status_code == 200
-    assert "زموږ ښوونځی" in library.text  # the story approved a moment ago
+    assert "زموږ ښوونځے" in library.text  # the story approved a moment ago

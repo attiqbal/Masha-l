@@ -2,7 +2,7 @@
   "kind": "quiz",
   "grade": 6,
   "title": "پوښتنې: اسهال او او-آر-اېس",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g6-diarrhoea-ors-quiz",
     "title_en": "Quiz: Diarrhoea and ORS",
@@ -12,12 +12,12 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "د اسهال په وخت بدن څه له لاسه ورکوي؟",
+        "prompt": "د اسهال پۀ وخت بدن څۀ لۀ لاسه ورکوی؟",
         "prompt_en": "What does the body lose during diarrhoea?",
         "options": [
           "وېښتان",
           "غاښونه",
-          "اوبه او مالګې"
+          "اوبۀ او مالګې"
         ],
         "options_en": [
           "Hair",
@@ -29,12 +29,12 @@
       },
       {
         "type": "choice",
-        "prompt": "او-آر-اېس له څه جوړ دی؟",
+        "prompt": "او-آر-اېس لۀ څۀ جوړ دے؟",
         "prompt_en": "What is ORS made of?",
         "options": [
-          "تېل او اوړه",
-          "پاکې اوبه، مالګه او بوره",
-          "شیدې او چای"
+          "تېل او اوړۀ",
+          "پاکې اوبۀ، مالګه او بوره",
+          "شیدې او چاے"
         ],
         "options_en": [
           "Oil and flour",
@@ -46,10 +46,10 @@
       },
       {
         "type": "choice",
-        "prompt": "اسهال څنګه مخنیوی کېږي؟",
+        "prompt": "اسهال څنګه مخنیوے کېږی؟",
         "prompt_en": "How is diarrhoea prevented?",
         "options": [
-          "پاکې اوبه او په صابون لاس مینځل",
+          "پاکې اوبۀ او پۀ صابون لاس مینځل",
           "ډېرې ټافۍ خوړل",
           "ډېر خوب"
         ],
@@ -63,7 +63,7 @@
       },
       {
         "type": "choice",
-        "prompt": "که وړوکی ورور دې اسهال لري، لومړی څه وکړې؟",
+        "prompt": "کۀ وړوکے ورور دې اسهال لری، لومړے څۀ وکړې؟",
         "prompt_en": "If your small brother has diarrhoea, what do you do first?",
         "options": [
           "هېچا ته ونه وایم",
@@ -80,12 +80,12 @@
       },
       {
         "type": "choice",
-        "prompt": "زنک څه کوي؟",
+        "prompt": "زنک څۀ کوی؟",
         "prompt_en": "What does zinc do?",
         "options": [
-          "غاښونه سپین کوي",
-          "د اسهال موده کموي",
-          "اسهال زیاتوي"
+          "غاښونه سپین کوی",
+          "د اسهال موده کموی",
+          "اسهال زیاتوی"
         ],
         "options_en": [
           "Whitens teeth",

@@ -33,20 +33,22 @@ import hashlib
 import json
 import re
 import statistics
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from mashal import orthography
 from mashal.ai.providers import ProviderError
 from mashal.ai.translation import Translator, in_script
 
 SETS_DIR = Path(__file__).parent / "evalsets"
 DEFAULT_SET = "translation-v1"
 
-URDU_ONLY = set("ٹڈڑںےھ")
+# Letters Urdu uses that Pashto does not (ہ is Urdu heh goal): a sign the model slid into Urdu.
+# ے is not one: it is the Peshawar spelling of final -ay (mashal/orthography.py).
+URDU_ONLY = set("ٹڈڑںھہ")
 
 SHORTLIST = {
     "script_ok_share": 0.95,
@@ -65,9 +67,10 @@ _DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890
 
 
 def normalise(text: str) -> str:
-    text = unicodedata.normalize("NFC", text).translate(_DIGITS).lower()
-    # Arabic and Persian forms of the same Pashto letters (ي/ی, ك/ک, ه/ہ) count as one.
-    return text.translate(str.maketrans("يكہۀ", "یکهه"))
+    # Peshawar and Afghan spellings (ے/ي/ی, ۀ/ه) and the Arabic and Urdu forms of the same
+    # letters (ك/ک, ہ/ه) count as one.
+    text = orthography.fold(text).translate(_DIGITS).lower()
+    return text.translate(str.maketrans("كہ", "که"))
 
 
 def _ngrams(text: str, n: int) -> Counter[str]:

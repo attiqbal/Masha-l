@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: اونیزه سپما",
-  "body": "د «اونیزه سپما» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nSaving each week practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U6.",
+  "body": "د «اونیزه سپما» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nSaving each week practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U6.",
   "data": {
     "maths": {
       "skill": "g5-money-saving",
       "count": 10
     },
-    "prompt_ps": "مینه هره اونۍ {each} روپۍ سپموي. د {weeks} اونیو وروسته به یې څو روپۍ وي؟",
+    "prompt_ps": "مینه هره اونۍ {each} روپۍ سپموی. د {weeks} اونیو وروسته بۀ یې څو روپۍ وی؟",
     "prompt_en": "Meena saves Rs {each} every week. How much will she have after {weeks} weeks?",
     "review": {
       "native_speaker_checked": false,

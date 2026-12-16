@@ -17,17 +17,17 @@
   "summary_en": "A family's white hen lays an egg every day; a sister feeds her and her brother collects the eggs.",
   "word_count": 26,
   "paragraphs": [
-    "زموږ یوه چرګه ده. هغه سپینه ده. چرګه هره ورځ یوه هګۍ اچوي.",
-    "زما خور چرګې ته دانه ورکوي. زه هګۍ اخلم. موږ ټول چرګه ساتو."
+    "زموږ یوه چرګه ده. هغه سپینه ده. چرګه هره ورځ یوه هګۍ اچوی.",
+    "زما خور چرګې ته دانه ورکوی. زۀ هګۍ اخلم. موږ ټول چرګه ساتو."
   ],
   "questions": [
     {
-      "ps": "چرګه څه رنګ ده؟",
+      "ps": "چرګه څۀ رنګ ده؟",
       "en": "What colour is the hen?",
       "type": "open"
     },
     {
-      "ps": "سهار چرګې ته څوک دانه ورکوي؟",
+      "ps": "سهار چرګې ته څوک دانه ورکوی؟",
       "en": "Who feeds the hen in the morning?",
       "type": "open"
     }

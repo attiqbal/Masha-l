@@ -3,17 +3,17 @@
   "grade": 5,
   "language": "en",
   "title": "Sight words 1: people and questions",
-  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nI | زه\nyou | ته\nhe | هغه (نارینه)\nshe | هغه (ښځینه)\nwe | موږ\nthey | هغوی\nmy | زما\nyour | ستا\nthis | دا\nthat | هغه\nhere | دلته\nthere | هلته\nwhat | څه\nwhere | چېرته\nwho | څوک\nwhen | کله\nyes | هو\nno | نه\nand | او\nwith | سره",
+  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nI | زۀ\nyou | تۀ\nhe | هغه (نارینه)\nshe | هغه (ښځینه)\nwe | موږ\nthey | هغوی\nmy | زما\nyour | ستا\nthis | دا\nthat | هغه\nhere | دلته\nthere | هلته\nwhat | څۀ\nwhere | چېرته\nwho | څوک\nwhen | کله\nyes | هو\nno | نۀ\nand | او\nwith | سره",
   "data": {
     "strand": "sight_words",
     "words": [
       {
         "en": "I",
-        "ps": "زه"
+        "ps": "زۀ"
       },
       {
         "en": "you",
-        "ps": "ته"
+        "ps": "تۀ"
       },
       {
         "en": "he",
@@ -57,7 +57,7 @@
       },
       {
         "en": "what",
-        "ps": "څه"
+        "ps": "څۀ"
       },
       {
         "en": "where",
@@ -77,7 +77,7 @@
       },
       {
         "en": "no",
-        "ps": "نه"
+        "ps": "نۀ"
       },
       {
         "en": "and",
@@ -95,7 +95,7 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "Which English word means «زه»?",
+        "prompt": "Which English word means «زۀ»?",
         "options": [
           "I",
           "she",
@@ -115,7 +115,7 @@
       },
       {
         "type": "choice",
-        "prompt": "Which English word means «څه»?",
+        "prompt": "Which English word means «څۀ»?",
         "options": [
           "what",
           "when",

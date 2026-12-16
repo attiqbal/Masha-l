@@ -8,7 +8,7 @@
     <audio controls preload="none" src="{{ audio }}"></audio>
     {% if item.data.audio.recorded_by %}<p class="muted">Read by {{ item.data.audio.recorded_by }}.</p>{% endif %}
   {% else %}
-    <p class="note">Your teacher will read this to the class. <span lang="ps" dir="rtl">ښوونکی به یې ټولګي ته ولولي.</span></p>
+    <p class="note">Your teacher will read this to the class. <span lang="ps" dir="rtl">ښوونکے بۀ یې ټولګی ته ولولی.</span></p>
   {% endif %}
   <h2>Questions <span lang="ps" dir="rtl" class="ps">پوښتنې</span></h2>
   {{ questions_form(item.data.questions or [], "/subjects/english/listen/" ~ item.id, result) }}

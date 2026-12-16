@@ -2,7 +2,7 @@
  "kind": "lesson",
  "grade": 5,
  "title": "رڼا او غږ",
- "body": "لمر، څراغ او اور رڼا ورکوي. رڼا په سیده کرښه ځي.\n\nکله چې یو شی د رڼا مخه ونیسي، سیوری جوړیږي. سهار او ماښام سیوری اوږد وي، غرمه لنډ.\n\nغږ د رپیدو له امله جوړیږي. کله چې د رباب تار ووهو، تار رپیږي او غږ کوي.\n\nغږ په هوا، اوبو او کلکو شیانو کې ځي.",
+ "body": "لمر، څراغ او اور رڼا ورکوی. رڼا پۀ سیده کرښه ځی.\n\nکله چې یو شے د رڼا مخه ونیسی، سیورے جوړیږی. سهار او ماښام سیورے اوږد وی، غرمه لنډ.\n\nغږ د رپیدو لۀ امله جوړیږی. کله چې د رباب تار ووهو، تار رپیږی او غږ کوی.\n\nغږ پۀ هوا، اوبو او کلکو شیانو کې ځی.",
  "data": {
   "key": "g5-light-sound",
   "order": 4,
@@ -10,19 +10,19 @@
   "picture": "/static/subjects/science/light-shadow.svg",
   "sections": [
    {
-    "ps": "لمر، څراغ او اور رڼا ورکوي. رڼا په سیده کرښه ځي.",
+    "ps": "لمر، څراغ او اور رڼا ورکوی. رڼا پۀ سیده کرښه ځی.",
     "en": "The sun, a lamp and fire give light. Light travels in straight lines."
    },
    {
-    "ps": "کله چې یو شی د رڼا مخه ونیسي، سیوری جوړیږي. سهار او ماښام سیوری اوږد وي، غرمه لنډ.",
+    "ps": "کله چې یو شے د رڼا مخه ونیسی، سیورے جوړیږی. سهار او ماښام سیورے اوږد وی، غرمه لنډ.",
     "en": "When an object blocks light, a shadow forms. In the morning and evening shadows are long; at noon they are short."
    },
    {
-    "ps": "غږ د رپیدو له امله جوړیږي. کله چې د رباب تار ووهو، تار رپیږي او غږ کوي.",
+    "ps": "غږ د رپیدو لۀ امله جوړیږی. کله چې د رباب تار ووهو، تار رپیږی او غږ کوی.",
     "en": "Sound is made by vibration. When we pluck a rabab string, the string vibrates and makes a sound."
    },
    {
-    "ps": "غږ په هوا، اوبو او کلکو شیانو کې ځي.",
+    "ps": "غږ پۀ هوا، اوبو او کلکو شیانو کې ځی.",
     "en": "Sound travels through air, water and solid things."
    }
   ],
@@ -33,7 +33,7 @@
    },
    "materials": [
     {
-     "ps": "دوه کاغذي یا پلاستیکي پیالې",
+     "ps": "دوه کاغذی یا پلاستیکی پیالې",
      "en": "two paper or plastic cups"
     },
     {
@@ -41,30 +41,30 @@
      "en": "a long string"
     },
     {
-     "ps": "ستن (ښوونکی یې کاروي)",
+     "ps": "ستن (ښوونکے یې کاروی)",
      "en": "a needle (the teacher uses it)"
     }
    ],
    "steps": [
     {
-     "ps": "ښوونکی د هرې پیالې په تل کې یو کوچنی سوری کوي.",
+     "ps": "ښوونکے د هرې پیالې پۀ تل کې یو کوچنے سورے کوی.",
      "en": "The teacher makes a small hole in the bottom of each cup."
     },
     {
-     "ps": "تار په دواړو سوریو کې تیر او غوټه یې کړئ.",
+     "ps": "تار پۀ دواړو سوریو کې تیر او غوټه یې کړئ.",
      "en": "Push the string through both holes and tie a knot."
     },
     {
-     "ps": "تار کش وساتئ. یو یې په پیاله کې خبرې وکړي، بل یې غوږ ونیسي.",
+     "ps": "تار کش وساتئ. یو یې پۀ پیاله کې خبرې وکړی، بل یې غوږ ونیسی.",
      "en": "Keep the string tight. One child speaks into a cup, the other listens."
     }
    ],
    "result": {
-    "ps": "غږ د تار په رپیدو بلې پیالې ته رسیږي.",
+    "ps": "غږ د تار پۀ رپیدو بلې پیالې ته رسیږی.",
     "en": "The sound reaches the other cup through the vibrating string."
    },
    "safety": {
-    "ps": "ستن یوازې ښوونکی کاروي. لمر ته مستقیم مه ګورئ.",
+    "ps": "ستن یوازې ښوونکے کاروی. لمر ته مستقیم مۀ ګورئ.",
     "en": "Only the teacher uses the needle. Never look straight at the sun."
    }
   },

@@ -1,7 +1,7 @@
 {
  "kind": "quiz",
  "grade": 6,
- "title": "پوښتنې: انرژي",
+ "title": "پوښتنې: انرژی",
  "body": "",
  "data": {
   "key": "g6-energy-quiz",
@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "د ډیری انرژۍ سرچینه څه ده؟",
+    "prompt": "د ډیرے انرژۍ سرچینه څۀ ده؟",
     "prompt_en": "What is the source of most energy?",
     "options": [
      "لمر",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "بلب بریښنا په څه بدلوي؟",
+    "prompt": "بلب بریښنا پۀ څۀ بدلوی؟",
     "prompt_en": "A bulb turns electricity into ...",
     "options": [
      "رڼا",
-     "خواړه",
-     "اوبه"
+     "خواړۀ",
+     "اوبۀ"
     ],
     "options_en": [
      "light",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "تور رنګ د لمر ډیره انرژي جذبوي.",
+    "prompt": "تور رنګ د لمر ډیره انرژی جذبوی.",
     "prompt_en": "Black takes in more of the sun's energy.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,11 +57,11 @@
    },
    {
     "type": "choice",
-    "prompt": "خواړه موږ ته انرژي نه راکوي.",
+    "prompt": "خواړۀ موږ ته انرژی نۀ راکوی.",
     "prompt_en": "Food does not give us energy.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -71,7 +71,7 @@
    },
    {
     "type": "choice",
-    "prompt": "کوم یو د انرژۍ ډول دی؟",
+    "prompt": "کوم یو د انرژۍ ډول دے؟",
     "prompt_en": "Which one is a kind of energy?",
     "options": [
      "تودوخه",

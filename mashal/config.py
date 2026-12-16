@@ -8,6 +8,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from mashal import orthography
+
 
 def _flag(name: str, default: bool = False) -> bool:
     raw = os.environ.get(name)
@@ -25,6 +27,8 @@ class Settings:
     # Secret used to sign session cookies. A hub generates one on first start (see db.init).
     secret_key: str = field(default_factory=lambda: os.environ.get("MASHAL_SECRET_KEY", ""))
     ai_enabled: bool = field(default_factory=lambda: _flag("MASHAL_AI_ENABLED"))
+    # House spelling, "peshawar" (default) or "afghan" (mashal/orthography.py).
+    orthography: str = field(default_factory=orthography.current)
 
     def __post_init__(self) -> None:
         if not self.database_url:

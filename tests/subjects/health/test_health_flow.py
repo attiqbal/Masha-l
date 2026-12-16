@@ -70,7 +70,7 @@ def test_pupil_reads_lesson_and_takes_quiz(client, db, demo):
     r = client.post(f"/subjects/health/quiz/{q.id}", data=answers)
     assert f"{len(questions)} / {len(questions)}" in r.text
     attempt = db.scalars(select(QuizAttempt)).one()
-    assert (attempt.pupil_id, attempt.score, attempt.method) == (pupil.id, 5, "quiz-1")
+    assert (attempt.pupil_id, attempt.score, attempt.method) == (pupil.id, 5, "quiz-2")
 
 
 def test_sources_page_links_loaded_lessons(client, db, demo):

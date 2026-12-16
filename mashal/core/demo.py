@@ -136,8 +136,8 @@ def build_demo_hub(db: Session) -> dict[str, int]:
         wf.Actor.of(a),
         kind="story",
         grade=5,
-        title="زموږ ښوونځی",
-        body="زموږ ښوونځی لوی دی. موږ هره ورځ لولو.",
+        title="زموږ ښوونځے",
+        body="زموږ ښوونځے لوے دے. موږ هره ورځ لولو.",
     )
     wf.submit_for_review(db, waiting, wf.Actor.of(a))
 

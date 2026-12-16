@@ -9,7 +9,7 @@ from mashal.subjects.registry import SubjectSpec
 
 SUBJECT = SubjectSpec(
     key="starter",
-    name_ps="لومړي ګامونه",
+    name_ps="لومړی ګامونه",
     name_en="First steps",
     icon="🌱",
     order=5,

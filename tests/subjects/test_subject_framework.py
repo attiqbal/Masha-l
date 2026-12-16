@@ -80,7 +80,7 @@ def _pupil_signin(client, db):
 def test_quiz_marking_is_fixed_rules():
     assert quiz.validate(QUESTIONS) == QUESTIONS
     marked = quiz.mark(QUESTIONS, ["1", "  BLUE ", "۷"])
-    assert (marked.score, marked.total, marked.method) == (3, 3, "quiz-1")
+    assert (marked.score, marked.total, marked.method) == (3, 3, "quiz-2")
     assert quiz.mark(QUESTIONS, ["0", "green", "7.0"]).right == [False, False, True]
     assert quiz.mark(QUESTIONS, ["1"]).right == [True, False, False]  # unanswered is wrong
     assert quiz.is_right(QUESTIONS[1], "شین")
@@ -194,7 +194,7 @@ def test_quiz_is_marked_on_the_hub_and_saved(client, db, demo, fake_subject):
         pupil.id,
         2,
         3,
-        "quiz-1",
+        "quiz-2",
     )
 
 

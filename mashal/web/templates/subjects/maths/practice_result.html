@@ -17,12 +17,12 @@
       <bdi dir="ltr">{{ (option_label(answer.given) if answer and answer.given else '—') }}</bdi></p>
     {% if not (answer and answer.correct) %}
     <p>سم ځواب <span class="en">right answer</span>: <bdi dir="ltr"><strong>{{ right }}</strong></bdi></p>
-    {% if answer and not answer.readable and answer.given %}<p class="muted">دا ځواب د شمېرې په بڼه نه و. <span class="en">That answer was not written as a number.</span></p>{% endif %}
+    {% if answer and not answer.readable and answer.given %}<p class="muted">دا ځواب د شمېرې پۀ بڼه نۀ و. <span class="en">That answer was not written as a number.</span></p>{% endif %}
     {% if steps %}<pre class="maths-steps" dir="ltr">{{ steps | join("\n") }}</pre>{% endif %}
     {% endif %}
   </fieldset>
 {% endfor %}
 </div>
 <p><a class="button" href="/subjects/maths/practice/{{ v.id }}">🔁 بیا تمرین <span class="en">Practise again</span></a>
-   <a class="button" href="/subjects/maths/home">🔢 ریاضي <span class="en">Maths</span></a></p>
+   <a class="button" href="/subjects/maths/home">🔢 ریاضی <span class="en">Maths</span></a></p>
 {% endblock %}

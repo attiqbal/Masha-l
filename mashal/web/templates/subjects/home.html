@@ -3,7 +3,7 @@
 {% block content %}
 <h1>{{ subject.icon }} {{ subject.name_ps }} <span class="en">{{ subject.name_en }}</span></h1>
 {% if empty %}
-<p class="muted">لا څه نشته. <span class="en">Nothing here yet: your teacher has not published anything for this subject.</span></p>
+<p class="muted">لا څۀ نشته. <span class="en">Nothing here yet: your teacher has not published anything for this subject.</span></p>
 {% endif %}
 {% for kind, versions in groups.items() if versions %}
 <section class="subject-group">

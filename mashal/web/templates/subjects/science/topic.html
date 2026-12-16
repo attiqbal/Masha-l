@@ -11,17 +11,17 @@
     {% if ex %}
     <section class="experiment">
       <h2>🧪 تجربه: {{ ex.title.ps }} <span class="en">Try it: {{ ex.title.en }}</span></h2>
-      <h3>توکي <span class="en">You need</span></h3>
+      <h3>توکی <span class="en">You need</span></h3>
       <ul>{% for m in ex.materials %}<li>{{ m.ps }} <span class="en">{{ m.en }}</span></li>{% endfor %}</ul>
       <h3>ګامونه <span class="en">Steps</span></h3>
       <ol>{% for s in ex.steps %}<li>{{ s.ps }} <span class="en">{{ s.en }}</span></li>{% endfor %}</ol>
       <p class="safety">⚠️ {{ ex.safety.ps }} <span class="en">{{ ex.safety.en }}</span></p>
-      <details><summary>څه پیښیږي؟ <span class="en">What happens?</span></summary><p>{{ ex.result.ps }} <span class="en">{{ ex.result.en }}</span></p></details>
+      <details><summary>څۀ پیښیږی؟ <span class="en">What happens?</span></summary><p>{{ ex.result.ps }} <span class="en">{{ ex.result.en }}</span></p></details>
     </section>
     {% endif %}
     {% if lesson.words %}
     <section>
-      <h2>📖 نوي لغتونه <span class="en">New words</span></h2>
+      <h2>📖 نوی لغتونه <span class="en">New words</span></h2>
       <ul class="words">{% for t in lesson.words %}<li><b>{{ t.ps }}</b> <span class="en">{{ t.en }}</span> {{ t.meaning_ps }}</li>{% endfor %}</ul>
     </section>
     {% endif %}

@@ -1,7 +1,7 @@
 {% extends "subjects/english/_layout.html" %}
 {% block title %}English · Masha'l{% endblock %}
 {% block content %}
-  <h1>English <span lang="ps" dir="rtl" class="ps">انګرېزي</span></h1>
+  <h1>English <span lang="ps" dir="rtl" class="ps">انګرېزی</span></h1>
   <p class="grades">
     {% for g in (5, 6) %}<a href="/subjects/english/home?grade={{ g }}" {% if g == grade %}aria-current="page"{% endif %}>Grade {{ g }}</a>{% endfor %}
   </p>
@@ -21,6 +21,6 @@
     </section>
   {% endfor %}
   {% if not shown.n %}
-    <p class="muted">No English lessons yet for Grade {{ grade }}. Your teacher adds them. <span lang="ps" dir="rtl">ښوونکی به یې ور زیات کړي.</span></p>
+    <p class="muted">No English lessons yet for Grade {{ grade }}. Your teacher adds them. <span lang="ps" dir="rtl">ښوونکے بۀ یې ور زیات کړی.</span></p>
   {% endif %}
 {% endblock %}

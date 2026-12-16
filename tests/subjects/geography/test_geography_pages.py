@@ -111,7 +111,7 @@ def test_geography_quiz_uses_the_shared_quiz_page(client, db, drafts):
     page = client.post(f"/subjects/geography/quiz/{quiz.id}", data=form)
     assert page.status_code == 200
     attempt = db.scalars(select(QuizAttempt)).one()
-    assert (attempt.score, attempt.total, attempt.method) == (len(qs), len(qs), "quiz-1")
+    assert (attempt.score, attempt.total, attempt.method) == (len(qs), len(qs), "quiz-2")
 
 
 def test_teacher_pages_need_sign_in_and_flag_borders(client, db, drafts):
