@@ -1,0 +1,99 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "language": "en",
+  "title": "Phonics 6: silent letters",
+  "body": "kn, wr, mb, gh, h.\n\nSay each sound, then read the words with your finger under each letter.\n\nkn — knife, know, knee (k نه ویل کېږي)\nwr — write, wrong, wrist (w نه ویل کېږي)\nmb — lamb, climb, thumb (b نه ویل کېږي)\ngh — night, light, daughter (gh نه ویل کېږي)\nh — hour, honest (h نه ویل کېږي)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "kn",
+        "words": [
+          "knife",
+          "know",
+          "knee"
+        ],
+        "ps_hint": "k نه ویل کېږي"
+      },
+      {
+        "sound": "wr",
+        "words": [
+          "write",
+          "wrong",
+          "wrist"
+        ],
+        "ps_hint": "w نه ویل کېږي"
+      },
+      {
+        "sound": "mb",
+        "words": [
+          "lamb",
+          "climb",
+          "thumb"
+        ],
+        "ps_hint": "b نه ویل کېږي"
+      },
+      {
+        "sound": "gh",
+        "words": [
+          "night",
+          "light",
+          "daughter"
+        ],
+        "ps_hint": "gh نه ویل کېږي"
+      },
+      {
+        "sound": "h",
+        "words": [
+          "hour",
+          "honest"
+        ],
+        "ps_hint": "h نه ویل کېږي"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S1: silent letters (Grade V outcome) and silent-letter rules for decoding (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "In knife, which letter is silent?",
+        "options": [
+          "k",
+          "n",
+          "f"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "In write, which letter is silent?",
+        "options": [
+          "r",
+          "w",
+          "t"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word has a silent b?",
+        "options": [
+          "climb",
+          "bell",
+          "rub"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "Write the word: I ___ my name in my notebook. (starts with a silent w)",
+        "answers": [
+          "write"
+        ]
+      }
+    ]
+  }
+}

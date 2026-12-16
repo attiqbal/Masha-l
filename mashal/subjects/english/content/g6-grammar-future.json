@@ -1,0 +1,52 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Grammar: tomorrow (will)",
+  "body": "Use will + verb for the future: I will go. She will help. They will come tomorrow.\nNot: will not (won't): It will not rain today.\n\nExamples:\nTomorrow I will visit my uncle.\nThe shop will open at nine.\nWe won't be late.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "راتلونکی: will + فعل.",
+    "examples": [
+      "Tomorrow I will visit my uncle.",
+      "The shop will open at nine.",
+      "We won't be late."
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S2: simple future (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Tomorrow we ___ plant trees.",
+        "options": [
+          "will",
+          "are",
+          "did"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "She will ___ the door.",
+        "options": [
+          "opens",
+          "open",
+          "opened"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "won't means:",
+        "options": [
+          "will not",
+          "want not",
+          "was not"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: what is happening now",
+  "body": "Present continuous tells what is happening now: am / is / are + verb-ing.\nI am reading. She is writing. They are playing.\n\nExamples:\nLook! It is raining.\nThe boys are playing cricket.\nI am drinking tea.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "اوس روان کار: am / is / are + ing.",
+    "examples": [
+      "Look! It is raining.",
+      "The boys are playing cricket.",
+      "I am drinking tea."
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: present continuous tense (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Look! The baby ___ sleeping.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "We ___ reading a story.",
+        "options": [
+          "is",
+          "am",
+          "are"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "Listen! The bird is ___.",
+        "options": [
+          "sing",
+          "sings",
+          "singing"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "I am ___ (write) a letter.",
+        "answers": [
+          "writing"
+        ]
+      }
+    ]
+  }
+}

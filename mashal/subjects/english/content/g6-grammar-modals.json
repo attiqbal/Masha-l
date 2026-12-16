@@ -1,0 +1,52 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Grammar: can, should, must",
+  "body": "can = able to: I can swim. Can you help me?\nshould = good advice: You should drink clean water.\nmust = a rule: We must stop at a red light.\nThe verb after them has no -s and no to: She can read (not: she can reads).\n\nExamples:\nI can carry the bag.\nYou should wash your hands.\nPupils must be on time.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "can = توان، should = ښه مشوره، must = لازمي قاعده.",
+    "examples": [
+      "I can carry the bag.",
+      "You should wash your hands.",
+      "Pupils must be on time."
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S2: modal verbs for ability, advice and obligation (Grade V and 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "You look tired. You ___ rest.",
+        "options": [
+          "should",
+          "can't",
+          "must not"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "My little brother ___ count to one hundred.",
+        "options": [
+          "can",
+          "cans",
+          "can to"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which sentence is right?",
+        "options": [
+          "She can reads.",
+          "She can read.",
+          "She can to read."
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

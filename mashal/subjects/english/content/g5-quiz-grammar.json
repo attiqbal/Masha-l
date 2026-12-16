@@ -1,0 +1,89 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "language": "en",
+  "title": "Review quiz: grammar",
+  "body": "Answer every question. Your teacher sees your score, never a ranking.",
+  "data": {
+    "strand": "quiz",
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1 and C3 S1-S2: phonics, sight words, vocabulary and grammar review (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "one goat, two ___",
+        "options": [
+          "goat",
+          "goats",
+          "goates"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "She has ___ orange.",
+        "options": [
+          "a",
+          "an"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "My father ___ in the field every day.",
+        "options": [
+          "work",
+          "works",
+          "working"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Look! The children ___ playing.",
+        "options": [
+          "is",
+          "am",
+          "are"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "The book is ___ the desk.",
+        "options": [
+          "on",
+          "in",
+          "under"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which is correct?",
+        "options": [
+          "we live in khyber.",
+          "We live in Khyber.",
+          "We Live In khyber"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "Sara is my friend. ___ is ten. (pronoun)",
+        "answers": [
+          "She"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "one man, two ___",
+        "answers": [
+          "men"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{% extends "subjects/english/_layout.html" %}
+{% from "subjects/english/_questions.html" import questions_form %}
+{% block title %}{{ story.title }} · English{% endblock %}
+{% block scripts %}
+  <script src="/static/library/common.js?v={{ v }}" defer></script>
+  <script src="/static/library/reader.js?v={{ v }}" defer></script>
+{% endblock %}
+{% block content %}
+  {# The library's reader, left to right: tap a word to follow the line with your finger. #}
+  <article class="reader en-reader" data-story="{{ story.id }}" lang="en" dir="ltr">
+    <h1 class="story-title">{{ story.title }}</h1>
+    <div class="controls">
+      <span class="muted">Tap a word to follow the line.</span>
+      <span class="size">
+        <button type="button" data-size="1" aria-label="bigger">+</button>
+        <button type="button" data-size="-1" aria-label="smaller">−</button>
+      </span>
+    </div>
+    {% set n = namespace(i=0) %}
+    <div class="story-text">
+    {% for para in paragraphs %}
+      <p>{% for w in para %}<span class="w" data-i="{{ n.i }}">{{ w }}</span>{% set n.i = n.i + 1 %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+    {% endfor %}
+    </div>
+    {% if story.data.glossary %}
+      <aside class="glossary">
+        <h2>New words <span lang="ps" dir="rtl" class="ps">نوې کلمې</span></h2>
+        <dl>{% for g in story.data.glossary %}<div><dt>{{ g.en }}</dt><dd lang="ps" dir="rtl">{{ g.ps }}</dd></div>{% endfor %}</dl>
+      </aside>
+    {% endif %}
+    <h2>Questions <span lang="ps" dir="rtl" class="ps">پوښتنې</span></h2>
+    {{ questions_form(story.data.questions or [], "/subjects/english/read/" ~ story.id, result) }}
+    <p class="controls"><a class="button" href="/subjects/english/home" data-finish>✓ Done</a></p>
+    <footer class="credit">“{{ story.title }}”{% if story.data.author %} by {{ story.data.author }}{% endif %}{% if story.data.licence %}, {{ story.data.licence | replace("CC-BY-4.0", "CC BY 4.0") }}{% endif %}.</footer>
+  </article>
+{% endblock %}

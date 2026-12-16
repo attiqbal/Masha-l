@@ -1,0 +1,97 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "language": "en",
+  "title": "Phonics 7: syllables and endings",
+  "body": "clap the parts, -ing, -ed, -er, un-, re-.\n\nSay each sound, then read the words with your finger under each letter.\n\n2 parts — gar-den, pen-cil, win-ter (هر برخه یو چک)\n3 parts — el-e-phant, to-mor-row, ba-na-na (درې برخې)\n-ing — play → playing, run → running, make → making (اوس روان کار)\n-ed — play → played, jump → jumped, need → needed (تېر کار)\nun- / re- — happy → unhappy, do → redo, kind → unkind (un = نه، re = بیا)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "2 parts",
+        "words": [
+          "gar-den",
+          "pen-cil",
+          "win-ter"
+        ],
+        "ps_hint": "هر برخه یو چک"
+      },
+      {
+        "sound": "3 parts",
+        "words": [
+          "el-e-phant",
+          "to-mor-row",
+          "ba-na-na"
+        ],
+        "ps_hint": "درې برخې"
+      },
+      {
+        "sound": "-ing",
+        "words": [
+          "play → playing",
+          "run → running",
+          "make → making"
+        ],
+        "ps_hint": "اوس روان کار"
+      },
+      {
+        "sound": "-ed",
+        "words": [
+          "play → played",
+          "jump → jumped",
+          "need → needed"
+        ],
+        "ps_hint": "تېر کار"
+      },
+      {
+        "sound": "un- / re-",
+        "words": [
+          "happy → unhappy",
+          "do → redo",
+          "kind → unkind"
+        ],
+        "ps_hint": "un = نه، re = بیا"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S1: decode multisyllabic words with affixes (Grade 6); inflectional endings (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "How many parts (syllables) are in tomorrow?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "unhappy means:",
+        "options": [
+          "very happy",
+          "not happy",
+          "happy again"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "Add -ing to run. Write the new word.",
+        "answers": [
+          "running"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "Add -ed to jump. Write the new word.",
+        "answers": [
+          "jumped"
+        ]
+      }
+    ]
+  }
+}

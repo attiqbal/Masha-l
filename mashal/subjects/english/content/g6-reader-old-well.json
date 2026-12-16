@@ -1,0 +1,79 @@
+{
+  "kind": "story",
+  "grade": 6,
+  "language": "en",
+  "title": "The Old Well",
+  "body": "In our village there is an old well near the mosque. My grandfather says it is a hundred years old.\nLast summer the water in the well became dirty. Many children were sick with stomach pain.\nThe elders had a meeting. They decided to clean the well together. The men took out the mud, and the women boiled water for drinking while the work went on.\nOur teacher explained why clean water matters. Now every family boils water or uses a filter, and the children are healthy again.\nThe well is old, but its water is clean, because the village worked together.",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "well",
+        "ps": "کوهی"
+      },
+      {
+        "en": "dirty",
+        "ps": "خیرن"
+      },
+      {
+        "en": "elders",
+        "ps": "مشران"
+      },
+      {
+        "en": "boiled",
+        "ps": "وایشول"
+      },
+      {
+        "en": "filter",
+        "ps": "چاڼ"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S2-S3: read stories; identify plot, theme and point of view; summarise (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Where is the old well?",
+        "options": [
+          "near the school",
+          "near the mosque",
+          "near the river"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Why were the children sick?",
+        "options": [
+          "The water was dirty.",
+          "It was very cold.",
+          "They ate bad bread."
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is the main idea of the story?",
+        "options": [
+          "Wells are very old.",
+          "Working together solved a problem.",
+          "Grandfather is a hundred."
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "What did the women boil?",
+        "answers": [
+          "water",
+          "the water"
+        ]
+      }
+    ]
+  }
+}

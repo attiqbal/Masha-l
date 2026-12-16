@@ -1,0 +1,90 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "language": "en",
+  "title": "Review quiz: grammar",
+  "body": "Answer every question. Your teacher sees your score, never a ranking.",
+  "data": {
+    "strand": "quiz",
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S1 and C3 S1-S2: decoding, vocabulary and grammar review (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Yesterday we ___ to the bazaar.",
+        "options": [
+          "go",
+          "went",
+          "goed"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Last week she ___ her grandmother.",
+        "options": [
+          "visited",
+          "visits",
+          "visit"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Tomorrow it ___ rain.",
+        "options": [
+          "will",
+          "did",
+          "is"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "A horse is ___ than a donkey.",
+        "options": [
+          "fast",
+          "faster",
+          "fastest"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "___ are you late? Because the bus was late.",
+        "options": [
+          "Where",
+          "Why",
+          "When"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "You have a fever. You ___ see a doctor.",
+        "options": [
+          "should",
+          "can't",
+          "won't"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "eat → ___ (past)",
+        "answers": [
+          "ate"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "big → ___ (compare all: the ___ )",
+        "answers": [
+          "biggest"
+        ]
+      }
+    ]
+  }
+}

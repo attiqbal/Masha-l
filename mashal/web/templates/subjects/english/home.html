@@ -1,0 +1,26 @@
+{% extends "subjects/english/_layout.html" %}
+{% block title %}English · Masha'l{% endblock %}
+{% block content %}
+  <h1>English <span lang="ps" dir="rtl" class="ps">انګرېزي</span></h1>
+  <p class="grades">
+    {% for g in (5, 6) %}<a href="/subjects/english/home?grade={{ g }}" {% if g == grade %}aria-current="page"{% endif %}>Grade {{ g }}</a>{% endfor %}
+  </p>
+  {% if has_words %}
+    <p><a class="button big" href="/subjects/english/words?grade={{ grade }}">🃏 Word practice <span lang="ps" dir="rtl">د لغتونو تمرین</span></a></p>
+  {% endif %}
+  {% set shown = namespace(n=0) %}
+  {% for key, label, items in strands if items %}
+    {% set shown.n = shown.n + 1 %}
+    <section class="en-strand" id="{{ key }}">
+      <h2><span aria-hidden="true">{{ label[2] }}</span> {{ label[0] }} <span lang="ps" dir="rtl" class="ps">{{ label[1] }}</span></h2>
+      <ul class="en-tiles">
+        {% for it in items %}
+          <li><a href="{{ english_link(it) }}">{% if it.data.icon %}<span aria-hidden="true">{{ it.data.icon }}</span> {% endif %}{{ it.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+  {% if not shown.n %}
+    <p class="muted">No English lessons yet for Grade {{ grade }}. Your teacher adds them. <span lang="ps" dir="rtl">ښوونکی به یې ور زیات کړي.</span></p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,128 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Sight words 1: people and questions",
+  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nI | زه\nyou | ته\nhe | هغه (نارینه)\nshe | هغه (ښځینه)\nwe | موږ\nthey | هغوی\nmy | زما\nyour | ستا\nthis | دا\nthat | هغه\nhere | دلته\nthere | هلته\nwhat | څه\nwhere | چېرته\nwho | څوک\nwhen | کله\nyes | هو\nno | نه\nand | او\nwith | سره",
+  "data": {
+    "strand": "sight_words",
+    "words": [
+      {
+        "en": "I",
+        "ps": "زه"
+      },
+      {
+        "en": "you",
+        "ps": "ته"
+      },
+      {
+        "en": "he",
+        "ps": "هغه (نارینه)"
+      },
+      {
+        "en": "she",
+        "ps": "هغه (ښځینه)"
+      },
+      {
+        "en": "we",
+        "ps": "موږ"
+      },
+      {
+        "en": "they",
+        "ps": "هغوی"
+      },
+      {
+        "en": "my",
+        "ps": "زما"
+      },
+      {
+        "en": "your",
+        "ps": "ستا"
+      },
+      {
+        "en": "this",
+        "ps": "دا"
+      },
+      {
+        "en": "that",
+        "ps": "هغه"
+      },
+      {
+        "en": "here",
+        "ps": "دلته"
+      },
+      {
+        "en": "there",
+        "ps": "هلته"
+      },
+      {
+        "en": "what",
+        "ps": "څه"
+      },
+      {
+        "en": "where",
+        "ps": "چېرته"
+      },
+      {
+        "en": "who",
+        "ps": "څوک"
+      },
+      {
+        "en": "when",
+        "ps": "کله"
+      },
+      {
+        "en": "yes",
+        "ps": "هو"
+      },
+      {
+        "en": "no",
+        "ps": "نه"
+      },
+      {
+        "en": "and",
+        "ps": "او"
+      },
+      {
+        "en": "with",
+        "ps": "سره"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1: recognise high-frequency sight words; C3 S1 vocabulary (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which English word means «زه»?",
+        "options": [
+          "I",
+          "she",
+          "your"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «هغوی»?",
+        "options": [
+          "they",
+          "this",
+          "what"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «څه»?",
+        "options": [
+          "what",
+          "when",
+          "with"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

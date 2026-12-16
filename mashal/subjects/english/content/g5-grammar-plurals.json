@@ -1,0 +1,59 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: one and many (plurals)",
+  "body": "Most nouns add -s for more than one: one book, two books.\nNouns ending in s, sh, ch or x add -es: bus → buses, box → boxes.\nSome nouns change: man → men, child → children, foot → feet, tooth → teeth.\n\nExamples:\none goat, three goats\none box, two boxes\none child, many children",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "په انګرېزي کې د جمع لپاره اکثره «s» ورزیاتېږي.",
+    "examples": [
+      "one goat, three goats",
+      "one box, two boxes",
+      "one child, many children"
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: nouns, number (singular and plural) (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "one cat, two ___",
+        "options": [
+          "cat",
+          "cats",
+          "cates"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "one box, two ___",
+        "options": [
+          "boxs",
+          "boxes",
+          "box"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "one child, many ___",
+        "options": [
+          "childs",
+          "children",
+          "childrens"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "one tooth, two ___",
+        "answers": [
+          "teeth"
+        ]
+      }
+    ]
+  }
+}

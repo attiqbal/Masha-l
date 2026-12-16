@@ -1,0 +1,44 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Listening: where is the shop?",
+  "body": "Listen to your teacher's recording two times. Then answer the questions.\n\nTeacher: record the script below in a calm, clear voice (about 1 minute). Until a recording is added, read it aloud to the class.",
+  "data": {
+    "strand": "listening",
+    "transcript": "Go out of the school. Turn left. Walk past the mosque. The shop is next to the well, opposite the big tree. It has a green door.",
+    "audio": null,
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C1 S1-S2: listen and respond to instructions and directions (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which way do you turn first?",
+        "options": [
+          "left",
+          "right"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "The shop is next to:",
+        "options": [
+          "the mosque",
+          "the well",
+          "the school"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "What colour is the shop's door?",
+        "answers": [
+          "green"
+        ]
+      }
+    ]
+  }
+}

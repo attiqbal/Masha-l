@@ -1,0 +1,33 @@
+{% extends "subjects/english/_layout.html" %}
+{% from "subjects/english/_questions.html" import questions_form %}
+{% block title %}{{ item.title }} · English{% endblock %}
+{% block content %}
+  <h1>{% if item.data.icon %}<span aria-hidden="true">{{ item.data.icon }}</span> {% endif %}{{ item.title }}</h1>
+  {% if strand == "phonics" %}
+    <p>Say each sound. Then read the words with your finger under each letter.</p>
+    <table class="en-sounds">
+      {% for s in item.data.sounds %}
+        <tr><th scope="row" class="sound">{{ s.sound }}</th>
+            <td class="words">{{ s.words | join(", ") }}</td>
+            <td lang="ps" dir="rtl" class="ps">{{ s.ps_hint }}</td></tr>
+      {% endfor %}
+    </table>
+  {% elif strand in ("sight_words", "vocabulary") %}
+    <ul class="en-words">
+      {% for w in item.data.words %}
+        <li>{% if w.picture %}<span class="pic" aria-hidden="true">{{ w.picture }}</span>{% endif %}
+          <strong>{{ w.en }}</strong> <span lang="ps" dir="rtl" class="ps">{{ w.ps }}</span>
+          {% if w.example %}<br><span class="example">{{ w.example }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% elif strand == "grammar" %}
+    {% set rule = item.body.split("\n\nExamples:")[0] %}
+    <div class="en-rule">{% for line in rule.split("\n") if line.strip() %}<p>{{ line }}</p>{% endfor %}</div>
+    {% if item.data.ps_note %}<p lang="ps" dir="rtl" class="note">{{ item.data.ps_note }}</p>{% endif %}
+    {% if item.data.examples %}<h2>Examples</h2><ul class="en-examples">{% for e in item.data.examples %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% endif %}
+  {% if item.data.questions %}
+    <h2>Questions <span lang="ps" dir="rtl" class="ps">پوښتنې</span></h2>
+    {{ questions_form(item.data.questions, "/subjects/english/study/" ~ item.id, result) }}
+  {% endif %}
+{% endblock %}
