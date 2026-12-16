@@ -1,0 +1,14 @@
+{
+ "kind": "exercise",
+ "grade": null,
+ "title": "د کال میاشتې",
+ "body": "جنوري | January | ۱\nفبروري | February | ۲\nمارچ | March | ۳\nاپرېل | April | ۴\nمئ | May | ۵\nجون | June | ۶\nجولای | July | ۷\nاګست | August | ۸\nسپتمبر | September | ۹\nاکتوبر | October | ۱۰\nنومبر | November | ۱۱\nدسمبر | December | ۱۲\n",
+ "data": {
+  "starter": "months",
+  "title_en": "Months of the year",
+  "licence": "CC BY 4.0",
+  "author": "Masha'l project (draft)",
+  "native_speaker_checked": false,
+  "review_note": "Written by the developer as a starting point. A native Pashto speaker and a teacher must check every Pashto word, name and sound before pupils see it."
+ }
+}

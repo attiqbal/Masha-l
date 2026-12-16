@@ -1,0 +1,35 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Record: {{ version.data.title_en }} · Masha'l{% endblock %}
+{% block head %}{{ super() }}<script src="/static/library/voice_record.js" defer></script>{% endblock %}
+{% block extra_nav %}<a href="/subjects/starter/teacher">First steps</a>{% endblock %}
+{% block content %}
+<h1>Record: <span class="ps" dir="rtl" lang="ps">{{ version.title }}</span> ({{ version.data.title_en }})</h1>
+<p class="muted">Say each card clearly and a little slowly. {% if deck.type.key == "pashto_letters" %}For a letter, say its
+name and then its sound, as you would teach it.{% elif deck.type.key == "english_letters" %}For an English letter, say
+its name, its sound, and the example word.{% else %}Say the Pashto word shown.{% endif %} {{ done }} of {{ rows | length }}
+are recorded. If a card's wording changes, it needs recording again. Recordings are kept on this hub only.</p>
+<p class="muted" data-recorder-off>Recording in the browser needs the hub's HTTPS address. Over plain HTTP, record on a
+phone and upload the file.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<table class="checks">
+  <tr><th>Card</th><th>Say</th><th>Hint</th><th>Recording</th><th></th></tr>
+  {% for c, clip, current in rows %}
+  <tr id="c-{{ c.key }}">
+    <td dir="auto" class="ps">{{ c.face }}</td>
+    <td dir="auto">{{ c.say }}{% if c.ps and c.ps != c.say %} <span class="ps" dir="rtl">({{ c.ps }})</span>{% endif %}</td>
+    <td>{{ c.sound or c.en }}</td>
+    <td>{% if clip %}<audio controls preload="none" src="/subjects/starter/audio/{{ clip.file }}"></audio>
+      {% if not current %}<div class="error">The card changed since this was recorded.</div>{% endif %}
+      {% else %}<span class="muted">not yet</span>{% endif %}</td>
+    <td>
+      <form method="post" action="/subjects/starter/teacher/deck/{{ version.id }}/audio/{{ c.key | urlencode }}" enctype="multipart/form-data" class="inline" data-voice-form>
+        <button type="button" data-rec hidden>● Record</button>
+        <input type="file" name="audio" accept="audio/*" required data-file>
+        <button type="submit" data-upload>Upload</button>
+      </form>
+      {% if clip %}<form method="post" action="/subjects/starter/teacher/deck/{{ version.id }}/audio/{{ c.key | urlencode }}/delete" class="inline"><button type="submit" class="secondary">Delete</button></form>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

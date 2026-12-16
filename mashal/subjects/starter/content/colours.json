@@ -1,0 +1,14 @@
+{
+ "kind": "exercise",
+ "grade": null,
+ "title": "رنګونه",
+ "body": "سور | red | #d62828\nشین | blue | #1d4ed8\nزرغون | green | #16a34a\nزیړ | yellow | #facc15\nتور | black | #111111\nسپین | white | #ffffff\nنارنجي | orange | #f97316\nګلابي | pink | #ec4899\nنسواري | brown | #7c4a1e\nخړ | grey | #8a8a8a\nبنفش | purple | #7e22ce\n",
+ "data": {
+  "starter": "colours",
+  "title_en": "Colours",
+  "licence": "CC BY 4.0",
+  "author": "Masha'l project (draft)",
+  "native_speaker_checked": false,
+  "review_note": "Written by the developer as a starting point. A native Pashto speaker and a teacher must check every Pashto word, name and sound before pupils see it."
+ }
+}
