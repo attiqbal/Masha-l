@@ -16,4 +16,5 @@ SUBJECT = SubjectSpec(
     order=60,
     grades=(5, 6),
     lang="ps",
+    teacher_url="/subjects/health/teacher/sources",
 )

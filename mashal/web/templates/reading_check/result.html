@@ -20,7 +20,7 @@
   {% endif %}
   {% if missed %}<p><strong>{{ t("Words to practise") }}:</strong> <span class="ps" style="font-size:22px">{% for w in missed %}<bdi>{{ w }}</bdi>{% if not loop.last %} · {% endif %}{% endfor %}</span></p>{% endif %}
   {% if r.note %}<p><strong>{{ t("Note") }}:</strong> {{ r.note }}</p>{% endif %}
-  <p class="muted">{{ t("Checked {when}", when=r.checked_at.strftime('%Y-%m-%d %H:%M')) }}{% if checker %} · {{ t("by {name}", name=checker.name) }}{% endif %} · {{ t("Scoring rules {version}", version=r.rules_version) }}{% if passage %} · {{ t("Passage") }}: <bdi>{{ passage.title }}</bdi> (v{{ passage.version }}){% endif %}</p>
+  <p class="muted">{{ t("Checked {when}", when=(r.checked_at | local('%Y-%m-%d %H:%M'))) }}{% if checker %} · {{ t("by {name}", name=checker.name) }}{% endif %} · {{ t("Scoring rules {version}", version=r.rules_version) }}{% if passage %} · {{ t("Passage") }}: <bdi>{{ passage.title }}</bdi> (v{{ passage.version }}){% endif %}</p>
 </div>
 <div class="card">
   <h2>{{ t("Comprehension") }}</h2>

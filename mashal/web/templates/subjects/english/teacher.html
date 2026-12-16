@@ -29,7 +29,7 @@
             {% if url %}<audio controls preload="none" src="{{ url }}"></audio>{% else %}<span class="muted">none yet</span>{% endif %}
             {% if r.status in ("draft", "approved", "published") %}
             <form method="post" action="/subjects/english/teacher/audio/{{ r.id }}" enctype="multipart/form-data">
-              <input type="file" name="audio" accept="{{ accept }}" required>
+              <input type="file" name="audio" accept="{{ accept }}" required aria-label="Listening audio">
               <button type="submit">Upload</button>
             </form>
             {% endif %}

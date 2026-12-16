@@ -40,7 +40,10 @@ START = [
     "/pupil",
     "/teacher/signin",
 ]
-SKIP = re.compile(r"^/(library/sw\.js|healthz|docs|redoc|openapi\.json)")
+# The teacher-page language switch sets a cookie; following it would turn the rest of the copy
+# into a mix of languages. The copy stays in English and the switch links back to the same page.
+LANG_SWITCH = re.compile(r"^/reading-check/lang\b")
+SKIP = re.compile(r"^/(library/sw\.js|healthz|docs|redoc|openapi\.json|reading-check/lang\b)")
 PREFIXES = (
     "library",
     "static",
@@ -78,6 +81,7 @@ demo hub: an invented school, Demo Primary School, with two classes.</p>
 <ul class="stack">
 <li><a class="button" href="{base}library/">Pupil tablet: the Pashto library</a></li>
 <li><a class="button" href="{base}signin/">Pupil tablet: tap your name</a></li>
+<li><a class="button" href="{base}pupil/">Pupil home: Pashto reading and the other subjects</a></li>
 <li><a class="button" href="{base}teacher/">Teacher home</a></li>
 <li><a class="button" href="{base}teacher/content/">Content waiting for teacher approval</a></li>
 <li><a class="button" href="{base}reading-check/">One-minute reading checks and progress</a></li>
@@ -117,6 +121,12 @@ def _local(url: str, page_url: str) -> str | None:
     return urljoin(page_url, url).split("#", 1)[0]
 
 
+def _lang_switch_target(path: str) -> str:
+    """'/reading-check/lang?to=ps&next=/reading-check/x' -> '/reading-check/x'."""
+    nxt = dict(parse_qsl(urlsplit(path).query)).get("next", "")
+    return nxt if nxt.startswith("/reading-check") and "//" not in nxt else "/reading-check/"
+
+
 def _target(path: str, base: str) -> str:
     return base + (path.lstrip("/") if _is_file(path) else _out_path(path))
 
@@ -133,6 +143,8 @@ def _process(text: str, page_url: str, base: str, css: bool = False) -> tuple[st
         path = _local(m.group(3), page_url)
         if path is None:
             return m.group(0)
+        if LANG_SWITCH.match(path):
+            path = _lang_switch_target(path)
         found.append(path)
         return f"{m.group(1)}={m.group(2)}{escape(_target(path, base))}{m.group(2)}"
 
@@ -194,7 +206,7 @@ def build_static_demo(out_dir: Path, base: str = "/") -> int:
             if r.status_code != 200:
                 continue
             ctype = r.headers.get("content-type", "")
-            if "json" in ctype and "/api/" not in url:
+            if "json" in ctype and "/api/" not in url and not _is_file(url):
                 # A JSON page people open (e.g. /ai/status): show it as a page.
                 page = f"<!doctype html><html><body><pre>{escape(r.text)}</pre></body></html>"
                 target = out_dir / _out_path(url) / "index.html"

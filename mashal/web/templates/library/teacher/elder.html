@@ -47,5 +47,5 @@ deleted at once and cannot be brought back.</p>
 {% endif %}
 
 <h2>History</h2>
-<ul>{% for e in events %}<li>{{ e.at.strftime("%d %b %Y %H:%M") }}: {{ e.action | replace("_", " ") }} by {{ names.get(e.teacher_id, "a teacher") }}{% if e.note %} ({{ e.note }}){% endif %}</li>{% endfor %}</ul>
+<ul>{% for e in events %}<li>{{ (e.at | local("%d %b %Y %H:%M")) }}: {{ e.action | replace("_", " ") }} by {{ names.get(e.teacher_id, "a teacher") }}{% if e.note %} ({{ e.note }}){% endif %}</li>{% endfor %}</ul>
 {% endblock %}

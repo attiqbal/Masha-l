@@ -17,4 +17,5 @@ SUBJECT = SubjectSpec(
     grades=(5, 6),
     lang="ps",
     home_url="/subjects/science/home",
+    teacher_url="/subjects/science/teacher",
 )

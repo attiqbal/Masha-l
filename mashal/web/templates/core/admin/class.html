@@ -14,8 +14,8 @@
     {% if teacher.role == "head" %}
     <td colspan="2">
       <form method="post" action="/admin/pupils/{{ p.id }}" class="inline">
-        <input name="name" value="{{ p.display_name }}" dir="auto" required size="16">
-        <select name="sex">
+        <input name="name" value="{{ p.display_name }}" dir="auto" required size="16" aria-label="Name">
+        <select name="sex" aria-label="Girl or boy">
           {% for s in ["girl", "boy", "unrecorded"] %}<option value="{{ s }}" {% if p.sex == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
         </select>
         <label><input type="checkbox" name="active" value="true" {% if p.is_active %}checked{% endif %}> on list</label>

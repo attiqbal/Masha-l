@@ -37,7 +37,7 @@
     <td>{{ t.classes | map(attribute="name") | join(", ") }}</td>
     <td>
       <form method="post" action="/admin/teachers/{{ t.id }}" class="inline">
-        <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" placeholder="New PIN" autocomplete="off" size="8">
+        <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" placeholder="New PIN" autocomplete="off" size="8" aria-label="New PIN for {{ t.name }}">
         <button name="action" value="reset-pin" type="submit">Set PIN</button>
       </form>
       {% if t.id != teacher.id %}
