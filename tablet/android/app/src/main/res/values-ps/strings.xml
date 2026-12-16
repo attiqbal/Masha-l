@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DRAFT: developer-written Pashto. A native speaker must check every line before tablets
+     reach a school (as for all Pashto in Masha'l). Only the lines pupils can see are here;
+     the operator's screens stay in English. -->
+<resources>
+    <string name="hub_unreachable">د ښوونځي هب ته لاره نشته. بیا هڅه کوو…</string>
+    <string name="hub_untrusted">دا ټابلیټ لا د ښوونځي هب لپاره نه دی برابر شوی. له خپل ښوونکي وپوښته.</string>
+    <string name="other_hub">دا ټابلیټ د بل ښوونځي هب دی. له خپل ښوونکي وپوښته.</string>
+    <string name="blocked">دلته یوازې د ښوونځي خپلې پاڼې خلاصېږي.</string>
+    <string name="ask_teacher">له خپل ښوونکي وپوښته.</string>
+</resources>

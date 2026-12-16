@@ -43,6 +43,7 @@ Children in Pakistan's merged districts are left out of AI twice. Cloud tools st
 | Teachers and school | PIN sign-in, shared tablets opened per class, pupils tap their name (no passwords), class lists, guardian consent, approval workflow | [architecture](docs/ARCHITECTURE.md) |
 | Hub care | USB backup and restore tests, signed offline updates with rollback, health page, data retention, local HTTPS, district sync by USB | [operations](docs/operations/) |
 | Local AI | Off by default; drafts practice for teachers to approve; release gates and a circuit breaker | [AI](docs/AI.md) |
+| Tablets | Installable web app on the hub, Android kiosk app that finds the hub and stays locked to it, e-paper mode (not yet tried on a real tablet) | [tablet](docs/TABLET.md) |
 | Open content | Kolibri-compatible export and import | [Kolibri](docs/KOLIBRI.md) |
 
 ## How it fits together
@@ -80,7 +81,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 
 | Path | What it is |
 | --- | --- |
-| [mashal/](mashal/) | The hub: `core`, `library`, `reading_check`, `ops`, `ai`, shared `web` templates |
+| [mashal/](mashal/) | The hub: `core`, `library`, `reading_check`, `ops`, `ai`, `security`, `tablet`, shared `web` templates |
 | [tests/](tests/) | Unit and page tests (`uv run pytest`) |
 | [tests_e2e/](tests_e2e/) | Browser tests of the demo walkthrough (Playwright) |
 | [docs/PLAN.md](docs/PLAN.md) | Year-one plan: goals, milestones, budget, evaluation, risks |
@@ -89,6 +90,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 | [docs/security/](docs/security/THREAT_MODEL.md) | Threat model, security audit, privacy notice for families, data protection impact assessment |
 | [docs/teachers/](docs/teachers/) | Teacher materials: reading catch-up scope and sequence, co-design workshop kit, quick start, content style guide |
 | [docs/DEMO.md](docs/DEMO.md) | Ten-minute demo walkthrough |
+| [tablet/](tablet/README.md) | Android kiosk app for pupils' tablets, and screen testing notes ([docs/TABLET.md](docs/TABLET.md)) |
 | [mockup/index.html](mockup/index.html) | The original clickable design mockup |
 
 ## Demo site

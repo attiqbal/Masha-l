@@ -56,7 +56,9 @@ def _now() -> datetime:
 def asset_version() -> str:
     """Changes whenever a library static file or font changes, to bust device caches."""
     h = hashlib.sha256()
-    for path in sorted([*(STATIC_DIR / "library").rglob("*"), *(STATIC_DIR / "fonts").glob("*")]):
+    shared = [STATIC_DIR / "base.css", STATIC_DIR / "display.css", STATIC_DIR / "display.js"]
+    files = [*(STATIC_DIR / "library").rglob("*"), *(STATIC_DIR / "fonts").glob("*"), *shared]
+    for path in sorted(files):
         if path.is_file():
             h.update(path.name.encode())
             h.update(path.read_bytes())

@@ -15,6 +15,7 @@ const PAGES = "mashal-pages-"; // + pupil id
 const META = "mashal-meta";
 const PRECACHE = [
   "/static/base.css", "/static/fonts/fonts.css",
+  "/static/display.css", "/static/display.js",
   "/static/fonts/NotoNaskhArabic-Regular.subset.woff2",
   "/static/fonts/NotoNaskhArabic-Bold.subset.woff2",
   "/static/library/library.css?v={{ v }}", "/static/library/common.js?v={{ v }}",

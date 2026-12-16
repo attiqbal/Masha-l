@@ -11,3 +11,12 @@ dist/
 demo-data/
 site/
 test-results/
+# Android tablet app (tablet/android): build output and signing material stay out of git.
+.gradle/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.apk
+*.aab

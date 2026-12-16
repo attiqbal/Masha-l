@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The hub has no public name, so it uses its own certificate authority (mashal-ops tls init).
+  The WebView trusts it once it is installed on the tablet, as a user certificate: by the
+  operator in Settings, or by the app itself when it is the device owner. The app keeps the
+  WebView on the hub's one address (UrlGate), and checks the hub with its own validator, which
+  enforces the authority's name limits (HubCa, NameRules).
+
+  Plain HTTP stays allowed because a hub without HTTPS still works, and set-up fetches the
+  certificate from http://<hub>:8000/ops/ca.crt.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

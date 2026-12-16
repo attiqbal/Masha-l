@@ -1,0 +1,18 @@
+[Unit]
+Description=Masha'l hub: tell tablets where the hub is (mDNS, _mashal._tcp)
+After=network-online.target avahi-daemon.service mashal.service
+Wants=avahi-daemon.service
+
+[Service]
+User=@USER@
+WorkingDirectory=@HOME@
+EnvironmentFile=@HOME@/mashal.env
+ExecStart=@HOME@/current/venv/bin/python -m mashal.ops.mdns --port @PORT@
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
