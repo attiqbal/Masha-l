@@ -1,0 +1,30 @@
+/* Starter pack: deck tiles, cards and practice. Logical properties only (pages are RTL). */
+.decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .75rem; }
+.deck-tile { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1rem;
+             background: var(--card); border: 2px solid var(--line); border-radius: .75rem;
+             text-decoration: none; color: var(--ink); text-align: center; }
+.deck-icon { font-size: 2.4rem; line-height: 1.3; }
+.deck-title { font-size: 1.3rem; }
+.deck-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .6rem; }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem;
+        padding: .75rem .5rem; background: var(--card); border: 2px solid var(--line); border-radius: .6rem;
+        text-align: center; }
+.card-face { font-size: 2.4rem; line-height: 1.4; }
+.cards-numbers .card-face, .cards-english_letters .card-face { font-size: 2.6rem; }
+.card-picture { font-size: 2.2rem; }
+.card-sub { font-size: 1.15rem; }
+.card-say { position: absolute; inset-block-start: .25rem; inset-inline-end: .25rem; }
+.swatch { display: inline-block; inline-size: 4rem; block-size: 4rem; border-radius: 50%;
+          border: 2px solid var(--ink); }
+svg.shape { inline-size: 4.5rem; block-size: 4.5rem; fill: var(--accent, #b45309); }
+.cue-text { font-size: 3.5rem; line-height: 1.4; }
+.prompt { margin-block: 1rem; }
+.prompt-text { font-size: 3rem; line-height: 1.5; }
+.big-say { font-size: 3rem; min-inline-size: 5rem; }
+.starter-item .choices button.choice .swatch, .starter-item .choices button.choice svg.shape { inline-size: 3rem; block-size: 3rem; }
+.feedback { font-size: 1.6rem; }
+.feedback.right { color: #166534; }
+.feedback.wrong { color: #9a3412; }
+.progress { float: inline-end; }
+.score { font-size: 2rem; }

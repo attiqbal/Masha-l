@@ -1,0 +1,29 @@
+{% extends "subjects/starter/_layout.html" %}
+{% from "library/_say.html" import say with context %}
+{% from "subjects/starter/_cue.html" import cue with context %}
+{% block title %}{{ version.title }} · مشعل{% endblock %}
+{% block content %}
+  <p><a href="/subjects/starter/home">→ {{ t("starter") }}</a></p>
+  <h1>{{ version.title }} <span class="en">{{ version.data.title_en }}</span></h1>
+  <p class="deck-actions">
+    <a class="button" href="/subjects/starter/deck/{{ version.id }}/practice">✏️ {{ t("practice") }}</a> {{ say("practice") }}
+    {% if deck.type.key == "pashto_letters" %}<a class="button secondary" href="/library/letters">🔤 {{ t("letter_forms") }}</a>{% endif %}
+  </p>
+  {% if not version.data.native_speaker_checked %}<p class="muted ltr" dir="ltr" lang="en">Sample text: not yet checked by a native Pashto speaker.</p>{% endif %}
+  <div class="cards cards-{{ deck.type.key }}">
+    {% for c in deck.cards %}
+      <div class="card" id="c-{{ c.key }}">
+        {% if deck.type.key == "colours" %}{{ cue("colours", c.colour, c.en) }}
+        {% elif deck.type.key == "shapes" %}{{ cue("shapes", c.shape, c.en) }}
+        {% elif c.picture %}<span class="card-picture" aria-hidden="true">{{ c.picture }}</span>{% endif %}
+        <span class="card-face"{% if not c.rtl %} dir="ltr" lang="en"{% endif %}>{{ c.face }}</span>
+        {% if deck.type.key == "pashto_letters" %}<span class="card-sub">{{ c.ps }}</span><span class="card-sub">{{ c.example }}</span>
+        {% elif deck.type.key == "english_letters" %}<span class="card-sub" dir="ltr" lang="en">{{ c.example }}</span>{% if c.example_ps %}<span class="card-sub">{{ c.example_ps }}</span>{% endif %}
+        {% elif deck.type.key == "numbers" %}<span class="card-sub">{{ c.ps }}</span><span class="card-sub" dir="ltr" lang="en">{{ c.key }}</span>
+        {% elif deck.type.key == "months" %}{% if c.digits %}<span class="card-sub">{{ c.digits }}</span>{% endif %}<span class="en">{{ c.en }}</span>
+        {% else %}<span class="en">{{ c.en }}</span>{% endif %}
+        {% if clips.get(c.key) %}<button type="button" class="say card-say" data-say="{{ clips[c.key] }}" aria-label="Listen: {{ c.en or c.face }}">🔊</button>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
