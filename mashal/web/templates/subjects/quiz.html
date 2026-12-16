@@ -10,12 +10,12 @@
 {% for q in questions %}
   {% set i = loop.index0 %}
   <fieldset class="question{% if marked %} {{ 'right' if marked.right[i] else 'wrong' }}{% endif %}">
-    <legend dir="auto">{{ loop.index }}. {{ q.prompt }}</legend>
+    <legend dir="auto">{{ loop.index }}. {{ q.prompt }}{% if q.get("prompt_en") %} <span class="en" dir="ltr">{{ q.prompt_en }}</span>{% endif %}</legend>
     {% if q.get("picture") %}<img src="{{ q.picture }}" alt="">{% endif %}
     {% if q.type == "choice" %}
       {% for opt in q.options %}
       <label dir="auto"><input type="radio" name="q{{ i }}" value="{{ loop.index0 }}"
-        {% if answers and answers[i] == loop.index0|string %}checked{% endif %}> {{ opt }}</label>
+        {% if answers and answers[i] == loop.index0|string %}checked{% endif %}> {{ opt }}{% if q.get("options_en") and q.options_en|length > loop.index0 %} <span class="en" dir="ltr">{{ q.options_en[loop.index0] }}</span>{% endif %}</label>
       {% endfor %}
     {% else %}
       <input name="q{{ i }}" dir="auto" autocomplete="off" {% if q.type == "number" %}inputmode="numeric"{% endif %}

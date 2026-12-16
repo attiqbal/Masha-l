@@ -146,8 +146,12 @@ def teacher_home(
     teacher: Teacher = Depends(auth.current_teacher),
     cls: SchoolClass | None = Depends(auth.device_class),
 ):
+    from mashal.subjects.registry import subjects
+
     return templates.TemplateResponse(
-        request, "core/teacher_home.html", {"teacher": teacher, "device_class": cls}
+        request,
+        "core/teacher_home.html",
+        {"teacher": teacher, "device_class": cls, "subjects": subjects().values()},
     )
 
 

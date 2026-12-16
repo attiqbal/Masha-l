@@ -248,3 +248,15 @@ def test_library_keeps_to_pashto(db, demo, fake_subject):
     _publish_all(db, [v])
     assert v.id not in [x.id for x in exercises.sets(db, a.school_id)]
     assert db.scalars(select(ContentItem).where(ContentItem.subject == "demosci")).one()
+
+
+def test_teacher_home_links_subject_pages(client, db, demo, monkeypatch):
+    spec = registry.SubjectSpec(
+        key="demosci", name_ps="ساینس", name_en="Science", teacher_url="/subjects/demosci/teacher"
+    )
+    monkeypatch.setattr(registry, "subjects", lambda: {"pashto": registry.PASHTO, "demosci": spec})
+    a = _one(db, Teacher, name="Teacher A")
+    client.post("/teacher/signin", data={"teacher_id": a.id, "pin": "1234"})
+    page = client.get("/teacher").text
+    assert 'href="/subjects/demosci/teacher"' in page
+    assert "subject=demosci" in page

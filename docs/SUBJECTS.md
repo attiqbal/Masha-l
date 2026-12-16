@@ -59,7 +59,8 @@ approval as every story, and pupils reach it from a tile on their home page.
 
    A lesson has `"kind": "lesson"` and its text in `"body"` (a blank line between paragraphs);
    `data` may add `"picture"` (a `/static/...` path) or `"glossary"`
-   (`[{"term": ..., "meaning": ...}]`). Every question may have a `"picture"`.
+   (`[{"term": ..., "meaning": ...}]`). Every question may have a `"picture"`, and
+   `"prompt_en"` / `"options_en"` shown small beside the Pashto for teachers.
    Marking rules `quiz-1`: a choice is right if it is the `answer` option (counted from 0);
    a short answer is right if it matches one of `answers`, ignoring spaces and case; a number
    is right if it equals `answer`. Pashto and Arabic-Indic digits count as 0 to 9.
@@ -68,7 +69,8 @@ approval as every story, and pupils reach it from a tile on their home page.
    `mashal/subjects/<key>/routes.py` with a FastAPI `router` whose paths start with
    `/subjects/<key>/`, and `models.py` for any tables. Both are loaded automatically, and
    subject routers come before the generic pages. Set `home_url` on the `SubjectSpec` to send
-   the tile to your own landing page. Don't reuse the generic paths above.
+   the tile to your own landing page, and `teacher_url` to link a teacher page of your own
+   from the teacher home page. Don't reuse the generic paths above.
 
 4. Keep files inside the subject's own folders, so subjects never clash:
    `mashal/subjects/<key>/`, `mashal/web/templates/subjects/<key>/`,

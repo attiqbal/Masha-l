@@ -28,6 +28,7 @@ class SubjectSpec:
     grades: tuple[int, ...] = (5, 6)
     lang: str = "ps"  # language of most of the content: "ps" (right to left) or "en"
     home_url: str | None = None  # the pupil tile's link; default /subjects/<key>
+    teacher_url: str | None = None  # a teacher page of the subject's own, linked from /teacher
 
     @property
     def url(self) -> str:
