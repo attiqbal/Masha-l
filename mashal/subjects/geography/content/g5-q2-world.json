@@ -1,0 +1,98 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: وچې، سمندرونه او کرښې",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q2-world",
+    "lessons": [
+      "g5-03-latitude-longitude",
+      "g5-04-continents-oceans"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)"
+    ],
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "questions": [
+      {
+        "type": "number",
+        "prompt": "نړۍ څو وچې (براعظمونه) لري؟",
+        "answer": 7
+      },
+      {
+        "type": "number",
+        "prompt": "څو سمندرونه دي؟",
+        "answer": 5
+      },
+      {
+        "type": "choice",
+        "prompt": "تر ټولو لویه وچه کومه ده؟",
+        "options": [
+          "افریقا",
+          "آسیا",
+          "اروپا",
+          "آسټرالیا"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "تر ټولو لوی سمندر کوم دی؟",
+        "options": [
+          "هند",
+          "اتلانتیک",
+          "ارام",
+          "شمالي منجمد"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "پاکستان په کومه وچه کې دی؟",
+        "options": [
+          "افریقا",
+          "اروپا",
+          "آسیا",
+          "آسټرالیا"
+        ],
+        "answer": 2,
+        "picture": "/static/subjects/geography/maps/world.svg"
+      },
+      {
+        "type": "choice",
+        "prompt": "استوا کرښه څو درجې عرض البلد ده؟",
+        "options": [
+          "۰",
+          "۳۰",
+          "۶۰",
+          "۹۰"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "هغه کرښې چې له یوه قطب نه بل ته ځي، څه بلل کېږي؟",
+        "options": [
+          "عرض البلد",
+          "طول البلد",
+          "استوا",
+          "پوله"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "عربي بحیره د کوم سمندر برخه ده؟",
+        "options": [
+          "ارام",
+          "اتلانتیک",
+          "هند",
+          "جنوبي"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

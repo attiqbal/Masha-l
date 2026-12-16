@@ -1,0 +1,92 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "د پاکستان سیندونه",
+  "body": "اباسین (سیند) د پاکستان تر ټولو لوی سیند دی. له تبت نه راځي، له ګلګت بلتستان او خیبر پښتونخوا نه تېرېږي او په عربي بحیره کې لوېږي.\nجهلم، چناب، راوي او ستلج پنجاب ته اوبه ورکوي او په اباسین کې لوېږي. د پنجاب نوم د پنځو اوبو مانا لري.\nد کابل سیند او د سوات سیند زموږ په صوبه کې بهېږي او د اټک سره نږدې له اباسین سره یو ځای کېږي.\nسیندونه کرنې ته اوبه ورکوي. په بندونو کې بریښنا هم جوړېږي، لکه تربېله او منګلا.\nاوبه قیمتي دي: هغه مه ضایع کوه او سیندونه پاک وساته.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-07-rivers",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Identify the main physical regions of Pakistan and describe their distinctive features"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 4,
+        "outcome": "Explain how human activity changes the environment"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Natural Earth (public domain), https://www.naturalearthdata.com",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020); reported by Dawn, 5 Aug 2020, https://www.dawn.com/news/1572590"
+    ],
+    "text_en": "The Indus is Pakistan's largest river: it rises in Tibet and flows to the Arabian Sea. The Jhelum,\nChenab, Ravi and Sutlej water Punjab (\"five waters\") and join the Indus. The Kabul and Swat rivers flow\nthrough Khyber Pakhtunkhwa and join the Indus near Attock. Rivers water farms; dams such as Tarbela and\nMangla make electricity. Save water and keep rivers clean.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "pakistan",
+      "hotspots": {
+        "indus-river": {
+          "name": "اباسین (سیند)",
+          "fact": "د پاکستان تر ټولو اوږد سیند. له تبت نه راځي او په عربي بحیره کې لوېږي."
+        },
+        "jhelum-river": {
+          "name": "جهلم سیند",
+          "fact": "د اباسین معاون سیند. منګلا بند پرې جوړ دی."
+        },
+        "chenab-river": {
+          "name": "چناب سیند",
+          "fact": "د اباسین معاون سیند، د پنجاب له منځه تېرېږي."
+        },
+        "ravi-river": {
+          "name": "راوي سیند",
+          "fact": "د لاهور تر څنګ تېرېږي."
+        },
+        "sutlej-river": {
+          "name": "ستلج سیند",
+          "fact": "د پنجاب په جنوب کې بهېږي او له چناب سره یو ځای کېږي."
+        },
+        "kabul-river": {
+          "name": "د کابل سیند",
+          "fact": "له افغانستان نه راځي، له پېښور سره نږدې تېرېږي او په اټک کې له اباسین سره یو ځای کېږي."
+        },
+        "swat-river": {
+          "name": "د سوات سیند",
+          "fact": "له کالام نه راځي او د چارسدې سره نږدې د کابل سیند سره یو ځای کېږي."
+        },
+        "arabian-sea": {
+          "name": "عربي بحیره",
+          "fact": "اباسین د کراچۍ سره نږدې په عربي بحیره کې لوېږي."
+        },
+        "jk-disputed": {
+          "name": "جموں او کشمیر (شخړه لرونکې سیمه)",
+          "fact": "دا سیمه شخړه لرونکې ده. د پاکستان د رسمي نقشې له مخې وروستی حیثیت به یې د امنیت شورا د پرېکړو سره سم ټاکل کېږي."
+        }
+      },
+      "notes": [
+        "دا نقشه د پاکستان د رسمي سیاسي نقشې (۴ اګست ۲۰۲۰) په څېر ده. جموں او کشمیر شخړه لرونکې سیمه ده: وروستی حیثیت به یې د ملګرو ملتونو د امنیت شورا د اړوندو پرېکړو سره سم ټاکل کېږي. سره ټکي لرونکې کرښه نږدې د کنټرول کرښه ښيي.",
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "په اباسین ټک ووهه.",
+        "answer": "indus-river"
+      },
+      {
+        "prompt": "په د کابل سیند ټک ووهه.",
+        "answer": "kabul-river"
+      },
+      {
+        "prompt": "هغه سیند چې د لاهور تر څنګ تېرېږي؟",
+        "answer": "ravi-river"
+      }
+    ]
+  }
+}

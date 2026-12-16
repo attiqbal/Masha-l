@@ -1,0 +1,27 @@
+{
+  "rules": "geo-maps-1",
+  "maps": {
+    "village": {
+      "file": "village.svg",
+      "sensitive": false,
+      "source": "Drawn for Masha'l (CC BY 4.0). A made-up village, not a real place."
+    },
+    "world": {
+      "file": "world.svg",
+      "sensitive": false,
+      "source": "Natural Earth 1:110m countries (public domain), grouped into continents. Ocean edges are straight-line conventions."
+    },
+    "pakistan": {
+      "file": "pakistan.svg",
+      "sensitive": true,
+      "required_keys": ["jk-disputed"],
+      "source": "Natural Earth 1:10m, Pakistan point of view (public domain), checked against the Survey of Pakistan political map of 4 August 2020. Kabul and Swat rivers hand-traced (approximate)."
+    },
+    "kp": {
+      "file": "kp.svg",
+      "sensitive": true,
+      "required_keys": [],
+      "source": "Natural Earth 1:10m, Pakistan point of view (public domain); FATA shown merged into Khyber Pakhtunkhwa (25th Amendment, 2018). Kabul, Swat and Chitral rivers hand-traced (approximate)."
+    }
+  }
+}

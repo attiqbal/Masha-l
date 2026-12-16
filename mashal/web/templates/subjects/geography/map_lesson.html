@@ -1,0 +1,11 @@
+{% extends "subjects/_layout.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/geography/geo.css"><script src="/static/subjects/geography/geo.js" defer></script>{% endblock %}
+{% block content %}
+<article class="lesson" dir="auto">
+  <h1>{{ v.title }}</h1>
+  {% for p in paragraphs %}<p class="geo-para">{{ p }}</p>{% endfor %}
+</article>
+{% if map %}{% include "subjects/geography/_map.html" %}{% endif %}
+{% include "subjects/geography/_map_questions.html" %}
+<p><a href="/subjects/geography/maps">⬅ {{ subject.name_ps }}</a></p>
+{% endblock %}

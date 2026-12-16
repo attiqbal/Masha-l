@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/geography/geo.css"><script src="/static/subjects/geography/geo.js" defer></script>{% endblock %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a> <a href="/subjects/geography/teacher">Geography</a>{% endblock %}
+{% block content %}
+<div dir="ltr" lang="en">
+  <p>Preview, status <strong>{{ v.status }}</strong>. <a href="/teacher/content/{{ v.id }}">Review, approve or ask for changes</a></p>
+  {% if problems %}<div class="geo-flag"><strong>Fix before approving (rules geo-lesson-1):</strong><ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if border %}
+  <div class="geo-flag">
+    <strong>Border check</strong> (this map shows Pakistan's borders). Compare with the Survey of Pakistan political map of 4 August 2020 and the KP textbook:
+    <ol>
+      <li>Jammu and Kashmir as a whole (Azad Jammu and Kashmir, Gilgit-Baltistan and the part India holds) is one colour; the part India holds is hatched and named as disputed territory.</li>
+      <li>The note under the map says its final status is to be decided under the relevant UNSC resolutions.</li>
+      <li>The red dotted line is labelled as approximately the Line of Control.</li>
+      <li>Junagadh and Manavadar appear as on the official map.</li>
+      <li>The former tribal areas are part of Khyber Pakhtunkhwa (2018).</li>
+      <li>Nothing in the text or facts takes a side beyond the official map. If unsure, ask for changes and note why.</li>
+    </ol>
+  </div>
+  {% endif %}
+  {% if v.data and v.data.get("text_en") %}<details open><summary>English meaning (for the reviewer)</summary><p>{{ v.data["text_en"] }}</p></details>{% endif %}
+  {% if v.data and v.data.get("curriculum") %}<details><summary>Curriculum</summary><ul>{% for c in v.data["curriculum"] %}<li>Grade {{ c.grade }}: {{ c.outcome }} ({{ c.doc }})</li>{% endfor %}</ul></details>{% endif %}
+  {% if v.data and v.data.get("sources") %}<details><summary>Sources</summary><ul>{% for s in v.data["sources"] %}<li>{{ s }}</li>{% endfor %}</ul></details>{% endif %}
+</div>
+<article class="lesson" dir="auto">
+  <h1>{{ v.title }}</h1>
+  {% for p in paragraphs %}<p class="geo-para">{{ p }}</p>{% endfor %}
+</article>
+{% if map %}{% include "subjects/geography/_map.html" %}{% endif %}
+{% include "subjects/geography/_map_questions.html" %}
+{% if v.data and v.data.get("questions") %}
+<section dir="auto"><h2>Quiz questions</h2><ol>
+{% for q in v.data["questions"] %}<li>{{ q.prompt }}{% if q.type == "choice" %} — ✔ {{ q.options[q.answer] }}{% elif q.type == "short" %} — ✔ {{ q.answers | join(" / ") }}{% else %} — ✔ {{ q.answer }}{% endif %}</li>{% endfor %}
+</ol></section>
+{% endif %}
+{% endblock %}

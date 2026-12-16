@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/geography/geo.css">{% endblock %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a> <a href="/teacher/content?subject=geography">Content</a>{% endblock %}
+{% block content %}
+<h1>🗺️ Geography: check before you approve</h1>
+<p>Approve and publish in <a href="/teacher/content?subject=geography">Content</a> as usual. Use this page first to see each lesson's map exactly as pupils will, and to check borders.</p>
+<p class="geo-flag">Items marked <strong>Borders</strong> show Pakistan's borders. Before approving, check them against the Survey of Pakistan political map (4 August 2020) and the current KP textbook, using the checklist on the preview page. See docs/subjects/geography.md.</p>
+<table>
+  <thead><tr><th>Title</th><th>Kind</th><th>Grade</th><th>Status</th><th>Checks</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td dir="auto">{{ r.v.title }}</td><td>{{ r.v.item.kind }}</td><td>{{ r.v.item.grade or "" }}</td><td>{{ r.v.status }}</td>
+      <td>{% if r.border %}<strong>Borders</strong> {% endif %}{% if r.problems %}<span class="geo-flag">{{ r.problems | length }} problem(s)</span>{% endif %}{% if "pashto_native_review" in (r.v.data or {}).get("review_flags", []) %} Pashto check{% endif %}</td>
+      <td><a href="/subjects/geography/teacher/preview/{{ r.v.id }}">Preview</a> · <a href="/teacher/content/{{ r.v.id }}">Review</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No geography content yet. Run <code>mashal subjects load</code> to import the starting lessons as drafts.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

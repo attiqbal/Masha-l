@@ -1,0 +1,97 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "زموږ ټولنه: حقونه او دندې",
+  "body": "ټولنه هغه خلک دي چې په یو ځای کې ژوند کوي او یو بل ته مرسته کوي.\nپه ټولنه کې ډېر مرستندویان دي: ښوونکي، ډاکټران، بزګران، دوکانداران، پولیس او د صفايي کارکوونکي.\nهر ماشوم حقونه لري: زده کړه، روغتیا، خوندي کور، او د خپلې خبرې ویل.\nهر وګړی دندې هم لري: د قانون منل، د نورو درناوی، د ګډو شیانو ساتنه او د چاپېریال پاکول.\nهلکان او نجونې، د هرې ژبې او دین خلک برابر حقونه لري.\nکه شخړه پېښه شي، په ارامۍ خبرې وکړئ او په ګډه حل ولټوئ، لکه په جرګه کې.\nلاسونه په صابون مینځل او پاکې اوبه څښل زموږ ټولنه روغه ساتي.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-11-community-and-civic-life",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Identify civic rights and responsibilities; equal rights regardless of religion or ethnicity"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Understand discussion and negotiation as tools for resolving conflicts"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 4,
+        "outcome": "Explain the importance of Water, Sanitation and Hygiene (WASH)"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Constitution of the Islamic Republic of Pakistan, 1973",
+      "Khyber Pakhtunkhwa Local Government Act, 2013 (as amended 2019)"
+    ],
+    "text_en": "A community is people who live in one place and help each other. Community helpers include teachers,\ndoctors, farmers, shopkeepers, police and sanitation workers. Every child has rights (education, health,\na safe home, to be heard) and everyone has responsibilities (obey the law, respect others, care for\nshared things and the environment). Boys and girls and people of every language and faith have equal\nrights. Solve disagreements by talking, as in a jirga. Washing hands and clean water keep us healthy.",
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "map": {
+      "id": "village",
+      "hotspots": {
+        "school": {
+          "name": "ښوونځی",
+          "fact": "ښوونځی ټولو ماشومانو، هلکانو او نجونو ته حق دی. ښوونکي موږ ته زده کړه راکوي."
+        },
+        "mosque": {
+          "name": "جومات",
+          "fact": "خلک دلته لمونځ کوي او یو بل ګوري."
+        },
+        "bazaar": {
+          "name": "بازار",
+          "fact": "دوکانداران شیان پلوري. ټیکس زموږ سړکونو او ښوونځیو ته پیسې ورکوي."
+        },
+        "health-centre": {
+          "name": "روغتیايي مرکز",
+          "fact": "ډاکټران او نرسانې زموږ روغتیا ساتي. ټیکې دلته لګېږي."
+        },
+        "hujra": {
+          "name": "حجره",
+          "fact": "مشران دلته جرګه کوي او شخړې په خبرو حل کوي."
+        },
+        "union-council": {
+          "name": "یونین کونسل",
+          "fact": "خلک په ټاکنو کې خپل غړي ټاکي. دوی د کلي سړکونه، اوبه او صفايي ګوري. زېږون هم دلته ثبتېږي."
+        },
+        "well": {
+          "name": "کوهی",
+          "fact": "اوبه ټولو ته ګډې دي: پاکې یې وساتئ او مه یې ضایع کوئ."
+        },
+        "fields": {
+          "name": "پټي",
+          "fact": "بزګران زموږ لپاره خواړه کري."
+        },
+        "stream": {
+          "name": "خوړ",
+          "fact": "کثافات په خوړ کې مه اچوئ."
+        },
+        "bridge": {
+          "name": "پُل",
+          "fact": "پُل د ټولو خلکو دی؛ د ګډو شیانو ساتنه زموږ دنده ده."
+        }
+      },
+      "notes": []
+    },
+    "map_questions": [
+      {
+        "prompt": "چېرته مشران جرګه کوي؟",
+        "answer": "hujra"
+      },
+      {
+        "prompt": "ټیکې چېرته لګېږي؟",
+        "answer": "health-centre"
+      },
+      {
+        "prompt": "زېږون چېرته ثبتېږي؟",
+        "answer": "union-council"
+      }
+    ]
+  }
+}

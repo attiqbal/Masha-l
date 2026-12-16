@@ -1,0 +1,105 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: نقشه او لوري",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q1-maps-directions",
+    "lessons": [
+      "g5-01-what-is-a-map",
+      "g5-02-directions"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)"
+    ],
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "په نقشه کې شمال معمولاً چېرته وي؟",
+        "options": [
+          "پورته",
+          "لاندې",
+          "ښي لاس ته",
+          "کیڼ لاس ته"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "لمر له کوم لوري راخېژي؟",
+        "options": [
+          "شمال",
+          "جنوب",
+          "ختیځ",
+          "لوېدیځ"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "کلي نقشه وګوره: جومات د ښوونځي کوم لوري ته دی؟",
+        "options": [
+          "شمال",
+          "جنوب",
+          "ختیځ",
+          "لوېدیځ"
+        ],
+        "answer": 0,
+        "picture": "/static/subjects/geography/maps/village.svg"
+      },
+      {
+        "type": "choice",
+        "prompt": "کلي نقشه وګوره: بازار د ښوونځي کوم لوري ته دی؟",
+        "options": [
+          "شمال",
+          "جنوب",
+          "ختیځ",
+          "لوېدیځ"
+        ],
+        "answer": 2,
+        "picture": "/static/subjects/geography/maps/village.svg"
+      },
+      {
+        "type": "choice",
+        "prompt": "د نقشې کومه برخه د نښو او رنګونو مانا ښيي؟",
+        "options": [
+          "سرلیک",
+          "نښې (Legend)",
+          "پیمانه",
+          "پوله"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "پیمانه موږ ته څه ښيي؟",
+        "options": [
+          "د نقشې نوم",
+          "په ځمکه فاصله",
+          "شمال",
+          "رنګونه"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "number",
+        "prompt": "څو اصلي لوري دي؟",
+        "answer": 4
+      },
+      {
+        "type": "choice",
+        "prompt": "د شمال او ختیځ تر منځ لوري ته څه وايي؟",
+        "options": [
+          "شمال لوېدیځ",
+          "جنوب ختیځ",
+          "شمال ختیځ",
+          "جنوب لوېدیځ"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

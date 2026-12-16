@@ -1,0 +1,67 @@
+/* Geography maps: tap a place to learn about it. Works without a network. */
+.geo-map-wrap { position: relative; max-width: 100%; margin: 0.5rem 0 1rem; }
+.geo-map { width: 100%; height: auto; display: block; border-radius: 8px; touch-action: manipulation; }
+.geo-map .sea { fill: #cfe6f5; }
+.geo-map .neighbour { fill: #ecebe4; stroke: #9a978a; stroke-width: 1; }
+.geo-map .region { fill: #f6e7b8; stroke: #6b5d33; stroke-width: 1.2; }
+.geo-map .region.land { fill: #e3d9a8; }
+.geo-map .region.ocean { fill: #b9dcf2; stroke: #8fb9d6; stroke-dasharray: 4 3; }
+.geo-map .region.jk { fill: #cfe8b0; }
+.geo-map .region.disputed { fill: url(#hatch); stroke: #6b5d33; stroke-dasharray: 5 3; }
+.geo-map .hatch-bg { fill: #cfe8b0; }
+.geo-map .hatch-line { stroke: #7fa35a; stroke-width: 2; }
+.geo-map .loc { fill: none; stroke: #d32f2f; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.geo-map .river-line { fill: none; stroke: #2d7fc1; stroke-width: 2.4; stroke-linecap: round; }
+.geo-map .river-hit { fill: none; stroke: transparent; stroke-width: 18; }
+.geo-map .hit { fill: transparent; }
+.geo-map .place-mark { fill: #c0392b; stroke: #fff; stroke-width: 2; }
+.geo-map .peak-mark { fill: #5d4037; stroke: #fff; stroke-width: 1.5; }
+.geo-map .area-mark { fill: #7a6a3a; opacity: 0.55; }
+.geo-map .grid { stroke: #8fb9d6; stroke-width: 0.8; }
+.geo-map .grid.equator, .geo-map .grid.meridian { stroke: #c0392b; stroke-width: 2; }
+.geo-map [data-key].active { cursor: pointer; }
+.geo-map .region.active:hover, .geo-map .region.chosen { fill: #ffd54f; }
+.geo-map .region.ocean.chosen { fill: #7fc4ee; }
+.geo-map .neighbour.active.chosen { fill: #d7d3c2; }
+.geo-map .river.chosen .river-line { stroke: #0d47a1; stroke-width: 4.5; }
+.geo-map .chosen .place-mark, .geo-map .chosen .peak-mark { fill: #ff9800; }
+.geo-map .label {
+  font: 600 15px "Noto Naskh Arabic", "Noto Sans", sans-serif; fill: #222;
+  paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none;
+}
+.geo-map .label.small { font-size: 12px; }
+.geo-fact { min-height: 4.5rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff8e1;
+  border: 1px solid #e0c46c; font-size: 1.15rem; line-height: 1.8; }
+.geo-fact h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.geo-note { font-size: 0.95rem; color: #5d4037; border-inline-start: 4px solid #b49a4c;
+  padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+.geo-flag { background: #fdecea; border: 1px solid #e57373; padding: 0.5rem 0.75rem; border-radius: 6px; }
+.geo-quiz-q { margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #f4f7fb; border-radius: 8px; }
+.geo-quiz-q.right { background: #e8f5e9; } .geo-quiz-q.wrong { background: #fdecea; }
+.geo-compass { width: 140px; height: 140px; }
+.geo-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+.geo-tile { display: block; padding: 0.9rem; border-radius: 10px; background: #fff; border: 1px solid #d8d2b8; text-decoration: none; color: inherit; }
+.geo-map .land-bg { fill: #ecebe4; }
+.geo-map .neighbour.disputed { fill: url(#hatch-grey); }
+.geo-map .hatch-grey-bg { fill: #ecebe4; }
+.geo-map .hatch-grey-line { stroke: #b5b1a0; stroke-width: 2; }
+.geo-map .village-grid { stroke: #6b8e4e; stroke-width: 1; opacity: 0.5; fill: none; }
+.geo-map .grid-num { font: 14px sans-serif; fill: #3e4a2e; }
+.geo-map .bldg.chosen .hit, .geo-map .area.chosen .hit { fill: #ffd54f; opacity: 0.55; }
+.geo-map .river-line.stream { stroke-width: 10; }
+.geo-map .road { fill: none; stroke: #c9b48a; stroke-width: 14; }
+.geo-map .road-mid { fill: none; stroke: #f3ead2; stroke-width: 2; stroke-dasharray: 8 8; }
+.geo-map .scale-bar { fill: none; stroke: #4e4430; stroke-width: 3; }
+.geo-map-wrap.picking { outline: 4px dashed #ff9800; outline-offset: 2px; }
+.geo-map [data-key].active:focus { outline: none; }
+.geo-map [data-key].active:focus-visible { outline: 3px solid #1565c0; }
+.geo-para { font-size: 1.2rem; line-height: 2; }
+.geo-list dl { columns: 2 18rem; }
+.geo-list dt { font-weight: 700; } .geo-list dd { margin: 0 0 0.5rem; }
+.geo-quiz select { font-size: 1.1rem; min-width: 12rem; }
+.geo-pick { margin-inline-start: 0.5rem; }
+/* Once the script runs, only the lesson's own places are tappable; other dots are hidden. */
+.geo-live .geo-map [data-key]:not(.active) { pointer-events: none; }
+.geo-live .geo-map .place:not(.active), .geo-live .geo-map .area:not(.active),
+.geo-live .geo-map .peak:not(.active) { display: none; }
+.geo-live .geo-map .river:not(.active) .river-line { opacity: 0.6; }
