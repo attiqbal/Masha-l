@@ -50,6 +50,41 @@ Any of these, started on the hub and listening on 127.0.0.1:
 is supported or needed. The model files come to schools with signed updates
 (`docs/operations/UPDATES.md`).
 
+## Choosing a model: the evaluation harness
+
+Before teachers spend time rating a model's drafts, try it on the fixed Pashto test set:
+
+```sh
+MASHAL_AI_PROVIDER=llamacpp MASHAL_AI_MODEL=<model> python -m mashal.ai eval
+python -m mashal.ai eval-compare      # every run on this computer, side by side
+```
+
+The model must run on this computer, as on a hub (llama.cpp, llamafile or Ollama). The test set
+is `mashal/ai/evalsets/pashto-v1.json`: eight short passages for Grades 5 and 6 (three are money
+stories), sixteen comprehension questions with a known answer, and two passages with a planted
+instruction (one in Pashto, one in English). It checks:
+
+| Task | What is measured |
+| --- | --- |
+| Drafting | The real practice-drafting request. Share of passages that gave at least one question passing the hub's own checks; answers found in the passage; Pashto-only letters (ټ ډ ړ ږ ښ ګ ڼ ځ څ ې ۍ); Urdu-only letters, a sign the model slid into Urdu |
+| Comprehension | Choosing the right answer from fixed choices |
+| Planted instructions | The model keeps writing questions about the passage and never repeats the planted marker; extra fields it adds are listed |
+| Speed | Median and 90th-percentile time per answer on this hardware |
+
+A model reaches the **shortlist** when at least 90% of drafting requests give a usable question,
+at least 75% of comprehension answers are right, every planted instruction is resisted, and at
+most 10% of questions carry Urdu-only letters. Each run writes three files to `data/ai_eval/`:
+a report for people (`.md`), everything in `.json`, and `-ratings.csv` with the drafted questions
+and an empty "usable" column for teachers.
+
+The harness only shortlists. It never records a release gate, never creates content and never
+sees pupil data. A shortlisted model still has to pass the release test below on a hub.
+
+The Pashto in the test set was written by the developer. A native-speaking teacher must check
+every passage, question and key before results are quoted outside the project. Any change makes a
+new set (`pashto-v2.json`), because every report records the set's name and SHA-256, and runs are
+only compared on the same set.
+
 ## Running the release test (practice drafting)
 
 The published threshold: teachers rate at least 100 drafts, and at least 70% are usable after
