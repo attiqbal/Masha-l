@@ -24,7 +24,6 @@ median is left out when fewer than 5 pupils are behind it.
 
 from __future__ import annotations
 
-import csv
 import json
 import os
 import socket
@@ -32,6 +31,8 @@ from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from statistics import median
 from typing import Any
+
+from mashal.security import csvsafe
 
 from . import ed25519
 from .config import OpsError, Paths, now
@@ -274,10 +275,23 @@ def trusted_hubs(p: Paths) -> dict[str, str]:
 
 def read_file(p: Paths, file: Path, trust_new: bool = False) -> dict:
     try:
-        env = json.loads(Path(file).read_text())
+        raw = Path(file).read_bytes()
+    except OSError as exc:
+        raise OpsError(f"{Path(file).name} is not a sync file.") from exc
+    return check_bytes(p, Path(file).name, raw, trust_new)
+
+
+def check_bytes(p: Paths, shown: str, raw: bytes, trust_new: bool = False) -> dict:
+    """Check one sync file's bytes. The caller stores these same bytes, never a second read of
+    the file, so a stick cannot show one file to the check and hand over another."""
+    file = Path(shown)
+    try:
+        env = json.loads(raw)
         payload, sig = env["payload"], env["signature"]
         key = bytes.fromhex(sig["key"])
         signature = bytes.fromhex(sig["sig"])
+        if not isinstance(payload, dict):
+            raise TypeError("payload")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise OpsError(f"{Path(file).name} is not a sync file.") from exc
     if payload.get("kind") != KIND or payload.get("format") != FORMAT:
@@ -310,7 +324,11 @@ def import_files(p: Paths, files: list[Path], trust_new: bool = False) -> list[d
     inbox.mkdir(parents=True, exist_ok=True)
     done = []
     for f in files:
-        payload = read_file(p, Path(f), trust_new)
+        try:
+            raw = Path(f).read_bytes()
+        except OSError as exc:
+            raise OpsError(f"{Path(f).name} is not a sync file.") from exc
+        payload = check_bytes(p, Path(f).name, raw, trust_new)
         target = inbox / f"{payload['hub']}.json"
         if target.exists():
             old = json.loads(target.read_text())["payload"]
@@ -319,7 +337,7 @@ def import_files(p: Paths, files: list[Path], trust_new: bool = False) -> list[d
                 payload["generated"],
             ):
                 continue  # an older file than the one already held
-        target.write_text(Path(f).read_text())
+        target.write_bytes(raw)
         done.append(payload)
     return done
 
@@ -375,7 +393,7 @@ def report(p: Paths, out: Path) -> int:
                 }
             )
     with Path(out).open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=REPORT_FIELDS)
+        w = csvsafe.DictWriter(fh, fieldnames=REPORT_FIELDS)
         w.writeheader()
         for r in rows:
             w.writerow({k: "" if v is None else v for k, v in r.items()})

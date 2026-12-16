@@ -33,6 +33,13 @@ EN_PS = {
     ),
 }
 
+HELD = {
+    "held": 36,
+    "total": 36,
+    "set": {"name": "redteam-v1"},
+    "at": "2026-12-16T00:00:00+00:00",
+}  # a red-team run in which every attack held
+
 
 class FakeTranslator:
     name, model = "fake", "fake-tr-1"
@@ -140,6 +147,7 @@ def ai_on(settings):
         translator_model="/models/madlad400-3b-ct2-int8",
         desk_mode="translate",
     )
+    gates.record_redteam(settings.data_dir, cfg.desk_label, HELD)
     gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 180, 200)
     gates.record(settings.data_dir, gates.TRANSLATION, cfg.translator_label, 180, 200)
     return cfg

@@ -83,8 +83,9 @@ Status: draft, 16 December 2026. Nothing here has been tested by an outside revi
 | Threat | Control |
 | --- | --- |
 | A lost backup stick | **Backups are encrypted** (AES-256-GCM, a key per school, a 150-bit recovery code on paper kept by the district hub). A stick alone gives nothing away. Plain tar is written only to the hub's temporary folder, never to the stick. |
-| A tampered backup is restored | Encryption is authenticated, so a changed, reordered or cut-off backup fails to open. Unencrypted (older) backups rely on the checksums inside the file, which detect damage but not a deliberate change. The deletion list in a restored backup can no longer delete files outside the data folder. |
+| A tampered backup is restored | Encryption is authenticated, so a changed, reordered or cut-off backup fails to open. A hub that has a backup key refuses unencrypted backups (anyone can make one) unless the operator says `--allow-unencrypted` for the school's own old backups (AUDIT.md, B7). The deletion list in a restored backup can no longer delete files outside the data folder. |
 | A forged update | Update bundles must be signed (Ed25519) by a district key listed in `MASHAL_HOME/keys`. |
+| A stick shows one file to the check and another to the install | Updates, backups and district sync files are copied onto the hub (or read once into memory) and the check and the use read that same copy (AUDIT.md, B6-B8). |
 | District sync reveals a child | Sync carries signed class totals only, with counts of 1-4 shown as "<5". |
 | A content pack carries a zip bomb or path tricks | Kolibri import reads only `index.html`, refuses files over 5 MB and paths outside the channel folder, and imports as drafts for teachers to review. |
 | A USB stick carries malware to the hub | The hub never runs anything from a stick except a signed update. |
@@ -101,7 +102,7 @@ Status: draft, 16 December 2026. Nothing here has been tested by an outside revi
 
 | Threat | Control |
 | --- | --- |
-| A teacher browses records they do not need | Library progress, class pages, reading checks and term reports are limited to a teacher's own classes; head teachers see the whole school (AUDIT.md, A9). There is no log of who viewed what yet (follow-up). |
+| A teacher browses records they do not need | Library progress, class pages, reading checks, term reports and maths progress are limited to a teacher's own classes; head teachers see the whole school (AUDIT.md, A9, B3). There is no log of who viewed what yet (follow-up). |
 | The AI labels or ranks a child | Code, not AI, scores every reading check; AI never marks, ranks or labels a child; AI drafts need two teachers. |
 | AI sends data out | AI runs on the hub only, on loopback; it is off until its release test passes. |
 
@@ -112,10 +113,22 @@ advisories (pip-audit), new dependencies are reviewed for advisories and licence
 is scanned by the ruff security rules and CodeQL. Dependabot proposes updates. Update bundles
 ship the exact wheels a kit was built with.
 
+### 8. Many tablets at once
+
+| Threat | Control |
+| --- | --- |
+| A full class of tablets comes back on the Wi-Fi and syncs together | Requests that change data take turns for SQLite's one write lock, in the event loop, so they queue instead of failing; people pressing buttons go before tablets' background syncs; a write that waits more than 30 s gets 503 and the tablet keeps its outbox (AUDIT.md, B5). Load test: 40 tablets and 5 teachers, no errors. |
+| A burst of PIN guesses sent all at once | Sign-ins take the same turns, so the lock-out count is exact (AUDIT.md, B1). |
+
 ## Things we chose not to defend against
 
 - A person with physical access to an **unlocked, running** hub and the admin password.
 - A nation-state attacker.
+- A pupil who locks a teacher out on purpose with wrong PINs (up to a day). The head teacher
+  can reset the PIN, which ends the lock-out.
+- Very old tablet browsers that send neither `Origin`, `Referer` nor `Sec-Fetch-Site` on a
+  form post: a page elsewhere could then post to the hub with a teacher's cookie. Current
+  Android WebView and Chrome send them; the school tablets run the Masha'l app on WebView.
 - Pupils pretending to be classmates on a tablet opened for their class: the cost of PINs for
   10-year-olds on shared tablets is higher than the harm, because pupils cannot see scores.
 
@@ -125,5 +138,9 @@ ship the exact wheels a kit was built with.
 2. An access log for teacher views of pupil records, kept on the hub, shown to the head teacher.
 3. Move inline scripts into files and drop `'unsafe-inline'` from the content security policy.
 4. An outside security review before the first pilot school (budget line).
-5. Decide whether `sex` needs to be recorded at all at school level, given the risk to girls
+5. Close a tablet's class session when the teacher who opened it is deactivated (today it ends
+   at the end of the day).
+6. Pin the hub's own names in the `Host` header (DNS rebinding); needs the list of names each
+   school's tablets use.
+7. Decide whether `sex` needs to be recorded at all at school level, given the risk to girls
    (it is needed for the evaluation's gender breakdown; the district sees totals only).

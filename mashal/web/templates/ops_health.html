@@ -1,22 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Hub health · Masha'l{% endblock %}
+{% set tone = {"ok": "ok", "warn": "attn", "fail": "bad", "unknown": ""} %}
 {% block content %}
-<h1>Hub health: <span class="ops-{{ rep.status }}">{{ words[rep.status] }}</span></h1>
-<p>Checked {{ rep.at }}.</p>
+<h1>Hub health</h1>
+{% if demo %}
+<div class="notice">
+  <p><strong>This is the demo hub, with sample data.</strong> Backups, disk encryption and updates
+  are set up when Masha'l is installed on a school's own computer, so on the demo some checks
+  below are expected to ask for that set-up. Nothing here needs fixing.</p>
+</div>
+{% else %}
+<p class="card status-line ops-summary">
+  <span>Overall: <span class="badge {{ tone[rep.status] }} ops-{{ rep.status }}">{{ words[rep.status] }}</span></span>
+  <span class="muted">Checked {{ at | local }}.</span>
+</p>
+{% endif %}
+{% if rep.details == "sign in" %}<p class="muted"><a href="/teacher/signin">Sign in as a teacher</a> to see each check.</p>{% endif %}
 <table class="ops-health">
+  <thead><tr><th>Check</th><th>State</th><th>What to do</th></tr></thead>
+  <tbody>
   {% for c in rep.checks %}
   <tr>
-    <td>{{ c.name }}</td>
-    <td><span class="ops-{{ c.status }}">{{ words[c.status] }}</span></td>
+    <td><strong>{{ c.name }}</strong></td>
+    <td>{% if demo and c.status in ("warn", "fail") %}<span class="badge info ops-demo">Set up at install</span>
+        {% else %}<span class="badge {{ tone[c.status] }} ops-{{ c.status }}">{{ words[c.status] }}</span>{% endif %}</td>
     <td>{{ c.message }}</td>
   </tr>
   {% endfor %}
+  </tbody>
 </table>
-<style>
-  .ops-health { border-collapse: collapse; width: 100%; }
-  .ops-health td { padding: .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
-  span[class^="ops-"] { color: #fff; border-radius: .3rem; padding: 0 .4rem; }
-  .ops-ok { background: #1b7f3b; } .ops-warn { background: #a86b00; }
-  .ops-fail { background: #b3261e; } .ops-unknown { background: #5f6368; }
-</style>
+{% if demo %}<p class="muted">Checked {{ at | local }}.</p>{% endif %}
 {% endblock %}

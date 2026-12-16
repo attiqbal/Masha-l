@@ -91,6 +91,10 @@ def _own_origin(scope: dict, headers: dict[str, str]) -> str | None:
 
 def cross_site(scope: dict, headers: dict[str, str]) -> bool:
     """True if a state-changing request plainly came from a page on another site."""
+    # Browsers since about 2020 say where a request comes from, even when a page has hidden
+    # its Origin and Referer (referrerpolicy="no-referrer").
+    if headers.get("sec-fetch-site") == "cross-site":
+        return True
     own = _own_origin(scope, headers)
     origin = headers.get("origin")
     if origin is not None:

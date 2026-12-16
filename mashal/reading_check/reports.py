@@ -13,7 +13,6 @@ Two kinds of export:
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import hmac
 import io
@@ -25,6 +24,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from mashal.core.models import Pupil, School, SchoolClass
+from mashal.security import csvsafe
 
 from . import roster
 from .models import EvaluationRound, ReadingCheckResult, ReadingTerm
@@ -139,7 +139,7 @@ def _fmt(v: float | None) -> str:
 def school_csv(school: School, term: ReadingTerm, classes: list[ClassTerm]) -> str:
     """One row per pupil, with names. For use in the school only."""
     buf = io.StringIO()
-    w = csv.writer(buf)
+    w = csvsafe.writer(buf)
     w.writerow(
         [
             "school",
@@ -193,7 +193,7 @@ def district_csv(school: School, term: ReadingTerm, classes: list[ClassTerm]) ->
     Medians are left blank where fewer than MIN_CELL pupils were checked.
     """
     buf = io.StringIO()
-    w = csv.writer(buf)
+    w = csvsafe.writer(buf)
     w.writerow(
         [
             "district",
@@ -376,7 +376,7 @@ def evaluation_csv(
     """Long format, one row per pupil and round, with pseudonymous codes and no names."""
     by_id = {r.id: r for r in rounds_}
     buf = io.StringIO()
-    w = csv.writer(buf)
+    w = csvsafe.writer(buf)
     w.writerow(
         [
             "district",

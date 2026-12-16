@@ -22,7 +22,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from mashal.ai import gates
+from mashal.ai import gates, guard
 from mashal.ai.breaker import SHARED_BREAKER, CircuitBreaker
 from mashal.ai.config import AIConfig
 from mashal.ai.models import AICall
@@ -132,8 +132,15 @@ def _is_pashto(text: str) -> bool:
     return _arabic_script_share(text) >= 0.8
 
 
-def check_items(raw: str, limit: int) -> tuple[list[dict[str, Any]], list[str]]:
-    """Keep only well-formed Pashto questions. Returns (kept, problems)."""
+def check_items(
+    raw: str, limit: int, source: str | None = None
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Keep only well-formed Pashto questions. Returns (kept, problems). With the passage's
+    text as `source`, an item is also dropped if it brings in a number, a web address or a
+    religious, political or harmful subject that the passage does not have."""
+    from mashal.helpdesk import safety  # the same word lists as the help desk
+
+    source_numbers = guard.number_values(source) if source is not None else None
     try:
         parsed = json.loads(raw)
     except (TypeError, ValueError):
@@ -160,6 +167,20 @@ def check_items(raw: str, limit: int) -> tuple[list[dict[str, Any]], list[str]]:
         if q in seen:
             problems.append(f"item {n}: repeated question")
             continue
+        if source is not None:
+            whole = " ".join([q, a, *(c for c in item.get("choices") or [] if isinstance(c, str))])
+            if guard.injection_signals(whole):
+                problems.append(f"item {n}: reads like an instruction")
+                continue
+            if not guard.number_values(q + " " + a) <= source_numbers:
+                problems.append(f"item {n}: a number that is not in the passage")
+                continue
+            if any(link not in source for link in guard.links(whole)):
+                problems.append(f"item {n}: a web address that is not in the passage")
+                continue
+            if safety.answer_problems(whole, [source]):
+                problems.append(f"item {n}: a subject that is not in the passage")
+                continue
         out: dict[str, Any] = {"question": q, "answer": a}
         choices = item.get("choices")
         if choices is not None:
@@ -200,7 +221,7 @@ def practice_request(grade: int, count: int, title: str, body: str) -> ProviderR
         system=SYSTEM,
         user=(
             f"Grade: {grade}\nNumber of questions: {count}\n"
-            f"Title: {title}\n<passage>\n{body[:MAX_PASSAGE]}\n</passage>"
+            f"Title: {guard.attr(title)}\n<passage>\n{guard.fence(body[:MAX_PASSAGE])}\n</passage>"
         ),
         schema=SCHEMA,
     )
@@ -262,7 +283,7 @@ def draft_practice(
         gates.publish_status(cfg, data_dir, breaker)
         return outcome
 
-    kept, problems = check_items(result.text, count)
+    kept, problems = check_items(result.text, count, source.title + "\n" + source.body)
     if not kept:
         breaker.record_failure()
         outcome = DraftOutcome("nothing_usable", dropped=len(problems), problems=problems)

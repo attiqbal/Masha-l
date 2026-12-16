@@ -25,6 +25,7 @@ from mashal.library import strings
 from mashal.library.elders import AUDIO_TYPES
 from mashal.library.language import text_hash
 from mashal.library.models import PupilPrefs, VoiceClip
+from mashal.security.uploads import audio_matches
 
 SIZES = (0, 1, 2)
 MAX_CLIP_BYTES = 2 * 1024 * 1024  # a label is a few seconds
@@ -109,6 +110,8 @@ def save_clip(
         raise ValueError("the recording is empty")
     if len(audio) > MAX_CLIP_BYTES:
         raise ValueError("the recording is too long for a label")
+    if not audio_matches(ext, audio):
+        raise ValueError(f"this file is not a {ext} sound file")
     name = f"{key}-{secrets.token_hex(4)}{ext}"
     folder = os.path.normpath(media_dir(data_dir))
     target = os.path.normpath(os.path.join(folder, name))

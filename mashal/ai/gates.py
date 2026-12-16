@@ -37,6 +37,10 @@ THRESHOLDS = {
     TRANSLATION: {"min_rated": 200, "min_share_usable": 0.80},
 }
 NOT_BUILT = ("reading_assist", "teacher_questions")
+# Features that also need a red-team run with the same model and mode in which every attack
+# held (`python -m mashal.ai eval-redteam --model`, mashal/ai/redteam.py). A later run that
+# does not hold switches the feature off again.
+NEEDS_REDTEAM = (COMMUNITY_QUESTIONS,)
 
 
 def label_for(feature: str, cfg: AIConfig) -> str:
@@ -63,6 +67,34 @@ def _write_json(path: Path, record: dict[str, Any]) -> None:
     tmp = path.with_name(f".{path.name}.tmp")
     tmp.write_text(json.dumps(record, indent=2, ensure_ascii=False))
     tmp.replace(path)
+
+
+def _redteam_file(data_dir: Path) -> Path:
+    return Path(data_dir) / "state" / "ai_redteam.json"
+
+
+def record_redteam(data_dir: Path, label: str, result: dict[str, Any]) -> dict[str, Any]:
+    """Keep the latest red-team result for a model label (with the help desk's mode)."""
+    try:
+        runs = json.loads(_redteam_file(data_dir).read_text())
+    except (OSError, ValueError):
+        runs = {}
+    runs[label] = {
+        "held": int(result["held"]),
+        "total": int(result["total"]),
+        "set": result["set"],
+        "at": result["at"],
+    }
+    _write_json(_redteam_file(data_dir), runs)
+    return runs[label]
+
+
+def redteam_held(data_dir: Path, label: str) -> bool:
+    try:
+        r = json.loads(_redteam_file(data_dir).read_text()).get(label) or {}
+    except (OSError, ValueError, AttributeError):
+        return False
+    return r.get("total", 0) > 0 and r.get("held") == r.get("total")
 
 
 def load(data_dir: Path) -> dict[str, Any]:
@@ -94,6 +126,10 @@ def record(
     passed = rated >= t["min_rated"] and usable >= t["min_share_usable"] * rated
     if "max_critical" in t and critical > t["max_critical"]:
         passed = False
+    redteam = None
+    if feature in NEEDS_REDTEAM:
+        redteam = redteam_held(data_dir, model_label)
+        passed = passed and redteam
     gates = load(data_dir)
     gates[feature] = {
         "passed": passed,
@@ -101,6 +137,7 @@ def record(
         "usable": usable,
         "rated": rated,
         "critical": critical,
+        **({"redteam_held": redteam} if redteam is not None else {}),
         "note": note,
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
@@ -110,7 +147,10 @@ def record(
 
 def passed(data_dir: Path, feature: str, model_label: str) -> bool:
     g = load(data_dir).get(feature) or {}
-    return bool(g.get("passed")) and g.get("model") == model_label
+    ok = bool(g.get("passed")) and g.get("model") == model_label
+    if ok and feature in NEEDS_REDTEAM:
+        ok = redteam_held(data_dir, model_label)
+    return ok
 
 
 def feature_state(

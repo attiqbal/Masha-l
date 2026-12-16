@@ -60,7 +60,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     upgrade_content_tables(engine)
 
-    app = FastAPI(title="Masha'l hub", version=__version__)
+    # No /docs, /redoc or /openapi.json: they would list every page and form to anyone on the
+    # school Wi-Fi, and nobody at a school needs them.
+    app = FastAPI(
+        title="Masha'l hub", version=__version__, docs_url=None, redoc_url=None, openapi_url=None
+    )
     app.state.settings = settings
     app.state.engine = engine
     app.state.sessionmaker = make_sessionmaker(engine)

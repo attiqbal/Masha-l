@@ -13,6 +13,8 @@ from collections import defaultdict, deque
 
 WINDOW_S = 15 * 60
 MAX_FAILURES = 20
+# Devices remembered at once; checking an address never adds it (only a failure does).
+MAX_DEVICES = 10_000
 
 
 class SignInThrottle:
@@ -23,9 +25,13 @@ class SignInThrottle:
         self._lock = threading.Lock()
 
     def _trim(self, key: str, now: float) -> deque[float]:
-        q = self._failures[key]
+        q = self._failures.get(key)
+        if q is None:
+            return deque()
         while q and now - q[0] > self.window_s:
             q.popleft()
+        if not q:
+            del self._failures[key]
         return q
 
     def blocked(self, key: str, now: float | None = None) -> bool:
@@ -36,11 +42,17 @@ class SignInThrottle:
     def failed(self, key: str, now: float | None = None) -> None:
         now = time.monotonic() if now is None else now
         with self._lock:
-            self._trim(key, now).append(now)
+            self._trim(key, now)
+            if key not in self._failures and len(self._failures) >= MAX_DEVICES:
+                # Many addresses at once (IPv6 privacy addresses, a scan): forget the oldest.
+                oldest = min(self._failures, key=lambda k: self._failures[k][-1])
+                del self._failures[oldest]
+            self._failures[key].append(now)
 
     def succeeded(self, key: str) -> None:
-        with self._lock:
-            self._failures.pop(key, None)
+        """A right PIN does not wipe the device's failures. Otherwise a teacher who knows their
+        own PIN (or a pupil who saw it) could guess 19 times at a colleague's PIN, sign in as
+        themselves, and start again."""
 
 
 def client_key(request) -> str:  # type: ignore[no-untyped-def]

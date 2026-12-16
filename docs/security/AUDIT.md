@@ -111,6 +111,97 @@ head teachers; not enforced, because the demo and training use 1234.
 - Backup tar extraction refuses absolute paths, `..` and links, and uses the `data` filter.
 - Update bundles are verified with Ed25519 before anything is unpacked.
 
+## Round 4: stress test (16 December 2026)
+
+An attempt to break the hub, on `main` at 0d57c39, with fixes on `security/stress-r4`.
+Method: every route called without a session, as a teacher of another class and as a teacher
+of another school (to find pages that skip the own-classes rule); 40 PIN guesses sent at the same
+moment; a fuzzer sending odd input (huge numbers, null bytes, 300-letter names, formulas) to every
+route as head teacher, pupil and nobody; a USB stick that changes its files between the check and
+the use; and a load test of 40 tablets syncing 250 entries five times each while 5 teachers open
+class pages, against a hub with 10 classes of 80 pupils. The tools are in `tests_stress/`, the
+regression tests in `tests/security/test_security_r4.py` and `tests/ops/test_ops_security_r4.py`.
+
+| # | Finding | Severity | Status |
+| --- | --- | --- | --- |
+| B1 | 40 PIN guesses sent at once were all checked, and the right one got in | High | Fixed |
+| B2 | A right PIN wiped the device's failure count | Low | Fixed |
+| B3 | Maths progress pages showed every class in the school to any teacher | Medium | Fixed |
+| B4 | Ids too large for the database crashed 30 pages (500) | Low | Fixed |
+| B5 | With 40 tablets, 1 sync in 4 failed with "database is locked" | High (availability) | Fixed |
+| B6 | An update was checked on the stick, then read from the stick again to install | Medium | Fixed |
+| B7 | A hub with a backup key still restored a plain backup, which anyone can make | High | Fixed |
+| B8 | A district sync file was checked, then read from the stick again to store | Medium | Fixed |
+| B9 | Names in CSV reports could run as spreadsheet formulas | Medium | Fixed |
+| B10 | Recordings of screen labels were not checked to be audio (missed by A8) | Low | Fixed |
+| B11 | `/docs`, `/redoc` and `/openapi.json` listed every page to anyone | Low | Fixed |
+| B12 | A page that hides its Origin and Referer passed the cross-site check | Low | Mitigated |
+| B13 | `/ops/health` told anyone on the Wi-Fi whether the disk is encrypted | Low | Fixed |
+| B14 | The sign-in throttle remembered every address for ever (memory) | Low | Fixed |
+| B15 | A bad content kind or a 300-letter audio name crashed two pages (500) | Low | Fixed |
+
+**B1. Parallel PIN guesses.** The lock-out read the failure count, checked the PIN (scrypt,
+about 50 ms) and wrote the count back. 40 guesses sent at once all read "0 failures", so all 40
+were checked; the count ended at 3, and the right PIN among them signed in. That is 40 guesses
+every 15 minutes instead of 5, with lock-outs that hardly grow. Now requests that change data
+take turns (B5) and start with `BEGIN IMMEDIATE`, so each guess sees the last one's count. Tested:
+of 41 guesses sent at once, 5 are checked and the rest are refused as locked.
+
+**B2.** `succeeded()` cleared the device's failures, so someone who knew one PIN could guess 19
+times at a colleague's, sign in as themselves and go again. Failures now age out only.
+
+**B3.** `/subjects/maths/teacher/pupil/{id}` and `/subjects/maths/teacher?class_id=` checked the
+school, not the class. They now use `reading_check.roster.may_see`, like the other pages.
+
+**B4, B15.** SQLite refuses integers over 2^63, and the error was a 500. It is now "not found"
+everywhere (one handler in `mashal/security/routes.py`). Unknown content kinds and grades outside
+1-12 now send the teacher back to the form; a file name too long for the disk is "not found".
+
+**B5. Many tablets.** SQLite has one writer. A request started as a reader and, if another
+tablet wrote first, its write was refused at once ("database is locked"; waiting cannot help).
+The first fix (start every write with `BEGIN IMMEDIATE`) made it worse: the server's 40 worker
+threads all waited for the lock, and the request holding it could not get a thread to finish,
+so the hub stalled for 30 s at a time. Now requests that change data queue for their turn in the
+event loop, after their body has arrived and before they use a thread (`mashal/db.py`,
+`WriteGate`); interactive posts go before tablets' background syncs; the database waits up to
+30 s for a lock and the connection pool has room for every thread. A write that still waits too
+long gets 503 with Retry-After, and the tablets keep their outbox on any 5xx, so no answers were
+lost even before the fix. Result, 40 tablets and 5 teachers: no errors; teacher sign-in median
+1.2 s (worst 2.7 s); class pages 0.4-0.5 s; library pages under 0.5 s; a 250-entry sync, queued
+behind 199 others, about 10 s. One sync of 250 entries costs about 0.4 s of hub time, so a hub
+takes about 600 entries a second; making sync cheaper is a follow-up.
+
+**B6, B8. Check, then use.** `update.install` verified the bundle, then opened the stick again
+to unpack it; `sync.import_files` verified a file, then read it again to store it. A stick (or a
+person) that changed the file in between got an unsigned update installed or unsigned totals into
+the district report. Now the bundle is copied onto the hub and only the copy is checked and
+unpacked, and the sync file is read once. `backup.restore` also unpacks a copy.
+
+**B7. Forged plain backups.** With a school key, restores now accept only encrypted backups. A
+plain backup is checked only by checksums inside it, so anyone could write a database with a
+head teacher whose PIN they know. The school's own plain backups from before the key: `mashal-ops
+restore FILE --allow-unencrypted`. Safety backups an update takes are still restored on
+rollback.
+
+**B9. Formulas in CSV.** Pupil names, class names and school names (which come from another hub
+in district sync) went into CSV files as typed. `=HYPERLINK(...)` in a name runs when the file is
+opened in Excel or LibreOffice. All report CSVs now go through `mashal/security/csvsafe.py`,
+which puts an apostrophe before cells that start with `= + - @`, a tab or a return, unless they
+are plain numbers.
+
+**B12. Hidden Origin.** A page can send a form with `referrerpolicy="no-referrer"`; current
+browsers still send `Origin` on a cross-site post, and now `Sec-Fetch-Site: cross-site` is
+refused too. Very old browsers that send none of the three remain open (THREAT_MODEL.md).
+
+**B13.** The health page is for operators. Without a teacher session (or from the hub itself,
+127.0.0.1) it now shows only the overall state.
+
+**Checked and fine in round 4:** reading checks, results, reports, library progress, consent and
+admin pages keep to own classes and own school; the sync API takes only pupils of the device's
+class; teacher uploads are stored under random names inside their folder and served with
+`nosniff`; update signatures, backup encryption and tar extraction; the language switch's
+redirect stays on the hub.
+
 ## Continuous checks
 
 `.github/workflows/security.yml`: pip-audit over every locked package (weekly too),

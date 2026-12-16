@@ -29,6 +29,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from mashal import orthography
+from mashal.ai import guard
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 
@@ -101,12 +102,35 @@ def is_guide(v: ContentVersion) -> bool:
     )
 
 
-def approved_guides(db: Session, school_id: int | None) -> list[ContentVersion]:
+def quarantine_reasons(title: str, body: str) -> list[str]:
+    """Why a guide must not reach the model: it carries text written as an instruction to an
+    AI (for example a web page pasted with a planted "ignore the question..."). Two teachers
+    approved it, but they read it as people, not as a model would."""
+    return guard.injection_signals(f"{title}\n{body}")
+
+
+def _all_guides(db: Session, school_id: int | None) -> list[ContentVersion]:
     return [
         v
         for v in wf.published(db, school_id=school_id, kind=KIND)
         if is_guide(v) and v.item.language in LANGUAGES
     ]
+
+
+def approved_guides(db: Session, school_id: int | None) -> list[ContentVersion]:
+    """Published adult guides the desk may search and the model may read. A guide in
+    quarantine (quarantine_reasons) is left out until a teacher edits the planted text away;
+    /helpdesk/needs lists it."""
+    return [v for v in _all_guides(db, school_id) if not quarantine_reasons(v.title, v.body)]
+
+
+def quarantined_guides(db: Session, school_id: int | None) -> list[tuple[ContentVersion, list]]:
+    out = []
+    for v in _all_guides(db, school_id):
+        reasons = quarantine_reasons(v.title, v.body)
+        if reasons:
+            out.append((v, reasons))
+    return out
 
 
 def _chunks(body: str) -> list[str]:
@@ -194,6 +218,11 @@ def check_pack(pack: Any) -> list[dict[str, Any]]:
             raise PackError(f"guide {n}: topic must be one of {', '.join(TOPICS)}")
         if g["language"] not in LANGUAGES:
             raise PackError(f"guide {n}: language must be en or ps")
+        planted = quarantine_reasons(str(g["title"]), str(g["body"]))
+        if planted:
+            raise PackError(
+                f"guide {n} has text written as an instruction to an AI: {planted[0]!r}"
+            )
         out.append(g)
     return out
 

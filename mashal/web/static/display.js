@@ -10,3 +10,17 @@
     document.documentElement.classList.add("epaper");
   }
 })();
+
+// Offline cue: when the tablet loses Wi-Fi, show the note under the app bar (base.html) so a
+// pupil or teacher knows why a page will not load. It changes nothing else and sends nothing.
+(function () {
+  function show() {
+    var off = navigator.onLine === false;
+    document.documentElement.classList.toggle("offline", off);
+    var note = document.querySelector("[data-offline-note]");
+    if (note) note.hidden = !off;
+  }
+  window.addEventListener("online", show);
+  window.addEventListener("offline", show);
+  document.addEventListener("DOMContentLoaded", show);
+})();

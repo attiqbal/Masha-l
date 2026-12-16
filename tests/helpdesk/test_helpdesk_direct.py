@@ -20,12 +20,20 @@ Q_ORS = "ماشوم مې نس ناستی لري، څه وکړم؟"
 PS_EN = {Q_ORS: "My child has diarrhoea, what should I do?"}
 A_ORS_PS = "ماشوم ته څښاک ورکوئ او ORS وکاروئ. لېډي هیلت ورکر یې د جوړولو لار ښيي."
 
+HELD = {
+    "held": 36,
+    "total": 36,
+    "set": {"name": "redteam-v1"},
+    "at": "2026-12-16T00:00:00+00:00",
+}  # a red-team run in which every attack held
+
 
 @pytest.fixture
 def direct(settings):
     """Direct mode, its release test passed. No translator configured at all."""
     cfg = AIConfig(enabled=True, provider="stub", model="gemma-test")
     assert cfg.desk_mode == "direct"
+    gates.record_redteam(settings.data_dir, cfg.desk_label, HELD)
     gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 180, 200)
     return cfg
 
@@ -99,8 +107,10 @@ def test_direct_needs_only_its_own_test_and_modes_never_share_one(settings):
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (False, "release_test_not_passed")
     # A pass in translate mode does not switch direct answers on.
     via = AIConfig(enabled=True, provider="stub", model="g", desk_mode="translate")
+    gates.record_redteam(settings.data_dir, via.desk_label, HELD)
     gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, via.desk_label, 190, 200)
     assert desk.ai_state(cfg, hcfg, settings.data_dir)[0] is False
+    gates.record_redteam(settings.data_dir, cfg.desk_label, HELD)
     gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 190, 200)
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (True, "on")  # no translator needed
     # Translate mode still needs the translator's own test too.

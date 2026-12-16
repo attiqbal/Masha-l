@@ -246,7 +246,19 @@ def _point_current(p: Paths, release: Path) -> None:
 
 
 def install(p: Paths, bundle: Path, allow_older: bool = False) -> dict:
-    """Verify, back up, unpack, migrate and switch to the new release. Stop the app first."""
+    """Verify, back up, unpack, migrate and switch to the new release. Stop the app first.
+
+    The bundle is copied onto the hub first, and the signature is checked on that copy, the
+    same bytes that are unpacked. Checking the file on the stick and then reading it again
+    would let a doctored stick (or a swap in between) install something nobody signed."""
+    p.releases.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".incoming-", dir=p.releases) as tmp:
+        copy = Path(tmp) / Path(bundle).name
+        shutil.copyfile(bundle, copy)
+        return _install_checked(p, copy, allow_older)
+
+
+def _install_checked(p: Paths, bundle: Path, allow_older: bool) -> dict:
     manifest = verify(p, bundle)
     version = manifest["version"]
     previous = current_version(p)
@@ -281,7 +293,7 @@ def install(p: Paths, bundle: Path, allow_older: bool = False) -> dict:
         if safety is not None:
             from .backup import restore
 
-            restore(p, safety)
+            restore(p, safety, allow_unencrypted=True)  # made by this hub a moment ago
         raise
     _point_current(p, target)
     record = {
@@ -309,7 +321,7 @@ def rollback(p: Paths, with_data: bool = False) -> dict:
             raise OpsError("The backup taken before the update is missing; code only rolled back.")
         from .backup import restore
 
-        restore(p, Path(last["safety_backup"]))
+        restore(p, Path(last["safety_backup"]), allow_unencrypted=True)  # this hub's own
     _point_current(p, prev)
     record = {
         "ok": True,

@@ -10,6 +10,8 @@ pupils who used the device earlier, so the hub accepts any pupil in the device's
 """
 
 import hashlib
+import os
+import re
 from dataclasses import replace
 from datetime import UTC, datetime
 from functools import cache
@@ -45,6 +47,7 @@ Db = Annotated[Session, Depends(get_db)]
 CurrentPupil = Annotated[Pupil, Depends(auth.current_pupil)]
 
 MAX_BATCH = 200
+AUDIO_FILE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}")
 NEW_PER_DECK = 4
 
 
@@ -233,8 +236,13 @@ def timing_tool(
 
 @router.get("/audio/{name}")
 def audio(name: str, pupil: CurrentPupil):
-    path = content.AUDIO_DIR / name
-    if "/" in name or "\\" in name or name.startswith(".") or not path.is_file():
+    # Only a plain file name inside the bundled audio folder (no folders, no dot files, not too
+    # long for the disk).
+    if not AUDIO_FILE.fullmatch(name):
+        raise HTTPException(404)
+    folder = os.path.normpath(content.AUDIO_DIR)
+    path = os.path.normpath(os.path.join(folder, name))
+    if not path.startswith(folder + os.sep) or not os.path.isfile(path):
         raise HTTPException(404)
     return FileResponse(path, headers={"Cache-Control": "private, max-age=604800"})
 

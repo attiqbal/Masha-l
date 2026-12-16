@@ -127,13 +127,20 @@ def contrast(a, b):
 def test_colours_meet_wcag_contrast():
     base = (STATIC_DIR / "base.css").read_text()
     lib = (STATIC_DIR / "library" / "library.css").read_text()
-    var = dict(re.findall(r"--([a-z]+): (#[0-9a-f]{3,6})\b", base.split("}")[0]))
+    root = base.split(":root {")[1].split("}")[0]
+    var = dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-f]{3,6})\b", root))
     var |= dict(re.findall(r"--([a-z]+): (#[0-9a-f]{3,6})\b", lib.split("\n")[2]))
-    # Normal text (AA, 4.5:1): ink and muted text on the page and on cards; white on buttons.
+    # Normal text (AA, 4.5:1): ink and muted text on the page and on cards; white on buttons
+    # and on the app bar; links on the page.
     assert contrast(var["ink"], var["bg"]) >= 4.5
     assert contrast(var["muted"], var["bg"]) >= 4.5
-    assert contrast(var["muted"], var["card"]) >= 4.5
-    assert contrast("#ffffff", var["accent"]) >= 4.5
+    assert contrast(var["muted"], var["surface"]) >= 4.5
+    assert contrast("#ffffff", var["brand"]) >= 4.5
+    assert contrast("#ffffff", var["brand-dark"]) >= 7
+    assert contrast(var["brand-dark"], var["bg"]) >= 4.5  # links
+    # State words on their own soft fills (badges and notes).
+    for state in ("ok", "info", "attn", "bad"):
+        assert contrast(var[state], var[f"{state}-soft"]) >= 4.5, state
     high = dict(
         re.findall(r"--([a-z]+): (#[0-9a-f]{3,6})", lib.split('[data-contrast="high"] {')[1])
     )
