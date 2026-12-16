@@ -1,0 +1,47 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "مهرباني او ځورونه",
+  "body": "احمد نوی زموږ ټولګي ته راغی. ځینې هلکانو هره ورځ پرې خندل او د هغه کتابچه یې غورځوله. احمد خفه و او ښوونځي ته یې نه غوښتل راشي.\n\nچې څوک یو بل څوک بیا بیا په قصد ځوروي، دې ته ځورونه وایي. ځورونه په لاسونو، په خبرو یا په ګرځنده تلیفون کېدی شي.\n\nکه څوک تا ځوروي، دا ستا ګناه نه ده. خپل مور، پلار، ښوونکي یا بل باوري لوی سړي ته ووایه.\n\nکه ګورې چې څوک بل ځوروي، د هغه ملګری شه، له ځان سره یې کېنوه او لوی سړي ته ووایه. سبا زینب او حسن له احمد سره کېناستل. اوس احمد خوشحاله دی.",
+  "data": {
+    "id": "health-g5-kindness",
+    "title_en": "Kindness and bullying",
+    "summary_en": "What bullying is, that it is never the child's fault, and how friends can help and include others.",
+    "topic": "kindness",
+    "order": 5,
+    "facts": [
+      {
+        "ps": "ځورونه دا ده چې څوک په قصد، بیا بیا او د زور له لارې بل ته تکلیف ورکړي.",
+        "en": "Bullying can usually be identified by three things: intent, repetition and power.",
+        "source": "unicef-bullying"
+      },
+      {
+        "ps": "که ماشوم ځورول کېږي، دا د هغه ګناه نه ده.",
+        "en": "Make sure a bullied child knows it is not their fault.",
+        "source": "unicef-bullying"
+      },
+      {
+        "ps": "ملګري کولی شي د ځورول شوي ملاتړ وکړي او له ټولو سره مهربان وي.",
+        "en": "Children who see bullying can stick up for the victim and offer support, and prevent it by being inclusive, respectful and kind.",
+        "source": "unicef-bullying"
+      },
+      {
+        "ps": "له باوري لوی سړي مرسته وغواړه.",
+        "en": "Seek help from someone you trust, such as a parent, close family member or another trusted adult.",
+        "source": "unicef-cyberbullying"
+      }
+    ],
+    "sources": [
+      "unicef-bullying",
+      "unicef-cyberbullying"
+    ],
+    "teacher_notes_en": "Never name a real pupil from your class as a bully or a victim in this lesson. Agree with the class who the trusted adults at school are. Follow up privately if a pupil tells you about bullying.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

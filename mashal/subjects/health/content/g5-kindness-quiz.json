@@ -1,0 +1,111 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "پوښتنې: مهرباني او ځورونه",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g5-kindness-quiz",
+    "title_en": "Quiz: Kindness and bullying",
+    "lesson": "health-g5-kindness",
+    "topic": "kindness",
+    "order": 5,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "که څوک تا ځوروي، دا د چا ګناه ده؟",
+        "prompt_en": "If someone bullies you, whose fault is it?",
+        "options": [
+          "زما ګناه ده",
+          "د ښوونځي ګناه ده",
+          "زما ګناه نه ده"
+        ],
+        "options_en": [
+          "It is my fault",
+          "It is the school's fault",
+          "It is not my fault"
+        ],
+        "answer": 2,
+        "source": "unicef-bullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "که څوک ځورول کېږي، څه وکړو؟",
+        "prompt_en": "If someone is being bullied, what should we do?",
+        "options": [
+          "چوپ پاتې شو او ولاړ شو",
+          "ملګری یې شو او لوی سړي ته ووایو",
+          "پرې وخاندو"
+        ],
+        "options_en": [
+          "Stay quiet and walk away",
+          "Be their friend and tell an adult",
+          "Laugh at them"
+        ],
+        "answer": 1,
+        "source": "unicef-bullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "ځورونه څه ده؟",
+        "prompt_en": "What is bullying?",
+        "options": [
+          "چې څوک بل بیا بیا په قصد ځوروي",
+          "یو ځل په ناڅاپي ډول ټکر",
+          "ګډه لوبه"
+        ],
+        "options_en": [
+          "Someone hurting another on purpose again and again",
+          "Bumping into someone once by accident",
+          "Playing together"
+        ],
+        "answer": 0,
+        "source": "unicef-bullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "له چا مرسته وغواړو؟",
+        "prompt_en": "Whom do we ask for help?",
+        "options": [
+          "له هېچا نه",
+          "یوازې له ځورونکي",
+          "له باوري لوی سړي"
+        ],
+        "options_en": [
+          "Nobody",
+          "Only the bully",
+          "A trusted adult"
+        ],
+        "answer": 2,
+        "source": "unicef-cyberbullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "زینب او حسن د احمد لپاره څه وکړل؟",
+        "prompt_en": "What did Zainab and Hassan do for Ahmad?",
+        "options": [
+          "کتابچه یې وغورځوله",
+          "له هغه سره کېناستل",
+          "پرې یې وخندل"
+        ],
+        "options_en": [
+          "Threw his notebook",
+          "Sat with him",
+          "Laughed at him"
+        ],
+        "answer": 1,
+        "source": "unicef-bullying"
+      }
+    ],
+    "sources": [
+      "unicef-bullying",
+      "unicef-cyberbullying"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

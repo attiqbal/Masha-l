@@ -1,0 +1,46 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "په کور کې خوندیتوب او سوځېدنه",
+  "body": "په کور کې اور، بخارۍ، ګرمې چای او جوش اوبه وي. وړوکي ماشومان ډېر ژر په ګرمو اوبو یا چای سوځي.\n\nوړوکي ورور او خور له اور او بخارۍ نه لرې وساتئ. د ګرمې چای کټوری د مېز په څنډه مه ږدئ.\n\nکه څوک وسوځي، سوځېدلی ځای ژر تر سړو روانو اوبو لاندې ونیسئ، نږدې شل دقیقې. یخ، غوړي، کوچ، تېل، د غاښونو پیسټ یا بل څه پرې مه لګوئ.\n\nهغه جامې چې په زخم پورې نښتې وي، مه یې باسئ. پوکاڼي مه ماتوئ. ژر یو لوی سړی خبر کړئ. که سوځېدنه لویه وي، روغتون ته یې ورسوئ.",
+  "data": {
+    "id": "health-g6-burns-home-safety",
+    "title_en": "Safety at home and burns",
+    "summary_en": "Keep small children away from fire, stoves and hot liquids; cool a burn under cool running water and never put butter, oil or toothpaste on it.",
+    "topic": "first_aid",
+    "order": 2,
+    "facts": [
+      {
+        "ps": "ماشومان په ګرمو اوبو او چای د سوځېدو له خطر سره مخ دي.",
+        "en": "Children are particularly at risk of scalds from hot liquids, cooking equipment and flames.",
+        "source": "who-burns"
+      },
+      {
+        "ps": "سوځېدنه ژر په سړو روانو اوبو یخه کړئ؛ وړو سوځېدنو ته نږدې شل دقیقې.",
+        "en": "Cool a thermal burn promptly with cool running water; about 20 minutes is commonly advised for smaller burns.",
+        "source": "who-burns"
+      },
+      {
+        "ps": "یخ، تېل، کوچ، د غاښونو پیسټ یا کورني ملهمونه پرې مه لګوئ.",
+        "en": "Do not apply ice, oils, butter, toothpaste, traditional pastes or other household substances to a burn.",
+        "source": "who-burns"
+      },
+      {
+        "ps": "نښتې جامې مه باسئ او پوکاڼي مه ماتوئ.",
+        "en": "Do not pull off clothing stuck to the wound, or deliberately break blisters.",
+        "source": "who-burns"
+      }
+    ],
+    "sources": [
+      "who-burns"
+    ],
+    "teacher_notes_en": "Many families use traditional remedies on burns; explain kindly that WHO advises cool running water instead, without mocking anyone. Pupils should call an adult; they should not handle fire or boiling water themselves. In emergencies in Khyber Pakhtunkhwa, Rescue 1122 can be called; confirm it covers your district before teaching this.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

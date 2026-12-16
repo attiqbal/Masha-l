@@ -1,0 +1,46 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "اسهال او او-آر-اېس",
+  "body": "اسهال د وړو ماشومانو لپاره ډېر خطرناک دی. د اسهال په وخت بدن ډېرې اوبه او مالګې له لاسه ورکوي.\n\nاسهال په پاکو اوبو، تشناب کارولو او په صابون د لاسونو مینځلو مخنیوی کېږي.\n\nکه ستا وړوکی ورور یا خور اسهال لري، ژر خپلې مور یا پلار ته ووایه. او-آر-اېس اوبه، مالګه او بوره ده. دا بدن ته ورکې شوې اوبه بېرته ورکوي. روغتیايي کارکوونکی او-آر-اېس او د زنک ګولۍ ورکوي.\n\nاو-آر-اېس تل په پاکو اوبو جوړېږي. پاکټ لویان د روغتیايي کارکوونکي د لارښوونې سره سم جوړوي.",
+  "data": {
+    "id": "health-g6-diarrhoea-ors",
+    "title_en": "Diarrhoea and ORS",
+    "summary_en": "Diarrhoea is dangerous for small children; it is prevented by safe water, toilets and handwashing, and treated with ORS and zinc from a health worker.",
+    "topic": "hygiene",
+    "order": 1,
+    "facts": [
+      {
+        "ps": "اسهال هر کال د پنځو کلونو نه کم عمر لرونکي نږدې ۴۴۰ زره ماشومان وژني.",
+        "en": "Each year diarrhoea kills around 443 832 children under 5.",
+        "source": "who-diarrhoea"
+      },
+      {
+        "ps": "پاکې اوبه، تشناب او په صابون لاس مینځل اسهال مخنیوی کوي.",
+        "en": "Safe drinking water, improved sanitation and handwashing with soap are key ways to prevent diarrhoea.",
+        "source": "who-diarrhoea"
+      },
+      {
+        "ps": "او-آر-اېس د پاکو اوبو، مالګې او بورې ګډوله ده.",
+        "en": "Diarrhoea should be treated with oral rehydration solution (ORS), a mixture of clean water, salt and sugar.",
+        "source": "who-diarrhoea"
+      },
+      {
+        "ps": "زنک د اسهال موده کموي.",
+        "en": "Zinc supplements reduce the duration of a diarrhoea episode by 25%.",
+        "source": "who-diarrhoea"
+      }
+    ],
+    "sources": [
+      "who-diarrhoea"
+    ],
+    "teacher_notes_en": "The lesson does not teach mixing amounts on purpose: ORS packets and zinc come from the Lady Health Worker or health centre, and adults follow their instructions. Ask the local Lady Health Worker to visit the class if possible.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

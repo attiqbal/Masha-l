@@ -1,0 +1,111 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "پوښتنې: پاکې اوبه",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g5-clean-water-quiz",
+    "title_en": "Quiz: Clean water",
+    "lesson": "health-g5-clean-water",
+    "topic": "clean_water",
+    "order": 2,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "له چټلو اوبو کومه ناروغي پیدا کېږي؟",
+        "prompt_en": "Which illness can come from dirty water?",
+        "options": [
+          "د غاښونو درد له خوږو",
+          "ماتې هډوکي",
+          "اسهال"
+        ],
+        "options_en": [
+          "Toothache from sweets",
+          "Broken bones",
+          "Diarrhoea"
+        ],
+        "answer": 2,
+        "source": "who-drinking-water"
+      },
+      {
+        "type": "choice",
+        "prompt": "چټلې اوبه څنګه پاکې کړو؟",
+        "prompt_en": "How can dirty water be made safe?",
+        "options": [
+          "لمر ته یې یو ساعت کېږدو",
+          "ښې یې جوش کړو",
+          "پکې بوره واچوو"
+        ],
+        "options_en": [
+          "Leave it in the sun for one hour",
+          "Boil it well",
+          "Add sugar"
+        ],
+        "answer": 1,
+        "source": "who-hwts"
+      },
+      {
+        "type": "choice",
+        "prompt": "د څښلو اوبو لوښی څنګه وساتو؟",
+        "prompt_en": "How do we keep the drinking-water pot?",
+        "options": [
+          "سر یې خلاص پرېږدو",
+          "سر یې پټ ساتو",
+          "په خاورو کې یې ږدو"
+        ],
+        "options_en": [
+          "Leave it open",
+          "Keep it covered",
+          "Put it in the soil"
+        ],
+        "answer": 1,
+        "source": "who-drinking-water"
+      },
+      {
+        "type": "choice",
+        "prompt": "د اوبو جوشول د چا کار دی؟",
+        "prompt_en": "Whose job is boiling water?",
+        "options": [
+          "د وړو ماشومانو",
+          "هېڅوک یې نه کوي",
+          "د لویانو"
+        ],
+        "options_en": [
+          "Small children's",
+          "Nobody does it",
+          "Adults'"
+        ],
+        "answer": 2,
+        "source": "who-hwts"
+      },
+      {
+        "type": "choice",
+        "prompt": "پټ لوښی اوبه له څه ساتي؟",
+        "prompt_en": "What does a covered pot protect water from?",
+        "options": [
+          "له رڼا",
+          "له چټلۍ او ماشیانو",
+          "له یخنۍ"
+        ],
+        "options_en": [
+          "Light",
+          "Dirt and mosquitoes",
+          "Cold"
+        ],
+        "answer": 1,
+        "source": "who-drinking-water"
+      }
+    ],
+    "sources": [
+      "who-drinking-water",
+      "who-hwts"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

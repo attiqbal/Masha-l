@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a>{% endblock %}
+{% block content %}
+<h1>Health and life skills: facts and sources</h1>
+<p>Every health fact in these lessons and quizzes comes from WHO or UNICEF. Before you approve a
+lesson, check its Pashto with a native speaker and its facts against the source. Sources were
+last checked on {{ accessed }}.</p>
+
+{% for lesson in lessons %}
+{% set quiz = quiz_for(lesson.id) %}
+<section class="card" id="{{ lesson.id }}">
+  <h2><span dir="rtl" lang="ps">{{ lesson.title }}</span> · {{ lesson.data.title_en }}
+    <small class="muted">Grade {{ lesson.grade }}</small></h2>
+  <p>{{ lesson.data.summary_en }}</p>
+  <p>
+    {% for e in [lesson, quiz] if e %}
+    {% set v = versions.get(e.id) %}
+    {{ e.kind | capitalize }}:
+    {% if v %}<a href="/teacher/content/{{ v.id }}">{{ v.status.replace("_", " ") }}, version {{ v.version }}</a>
+    {% else %}<span class="muted">not loaded on this hub yet</span>{% endif %}
+    {% if not loop.last %} · {% endif %}
+    {% endfor %}
+  </p>
+  <table>
+    <thead><tr><th>Fact (Pashto)</th><th>Fact (English)</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for fact in lesson.data.facts %}
+    {% set s = sources[fact.source] %}
+    <tr>
+      <td dir="rtl" lang="ps">{{ fact.ps }}</td>
+      <td>{{ fact.en }}</td>
+      <td><a href="#src-{{ s.id }}">{{ s.org }}: {{ s.title }}</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><strong>For the teacher:</strong> {{ lesson.data.teacher_notes_en }}</p>
+</section>
+{% endfor %}
+
+<h2>Sources</h2>
+<p class="muted">The hub has no internet; open these links on a connected phone or computer.</p>
+<ul>
+  {% for s in sources.values() %}
+  <li id="src-{{ s.id }}">{{ s.org }}, “{{ s.title }}”. <code>{{ s.url }}</code>
+    <span class="muted">Used in {{ cited_by[s.id] | length }} lessons and quizzes.</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

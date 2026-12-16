@@ -1,0 +1,52 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "په انټرنېټ کې خوندیتوب",
+  "body": "ډېری کورونو کې یو ګرځنده تلیفون وي چې ټوله کورنۍ یې کاروي. انټرنېټ ګټور دی، خو هلته باید محتاط واوسو.\n\nخپل د کور پته، د تلیفون نمبر او د ښوونځي نوم هغو خلکو ته مه ورکوئ چې په انټرنېټ کې یې پېژنئ. خپل پاسورډ هېچا ته مه وایئ، حتی نږدې ملګري ته هم.\n\nکه په انټرنېټ کې څه وګورئ یا څوک درته داسې څه ولیکي چې تاسو ووېروي یا خفه کړي، ژر خپل مور، پلار یا ښوونکي ته ووایئ. دا ستا ګناه نه ده او پټول یې مه.\n\nکه څوک په تلیفون کې بیا بیا ځوروي، هغه بلاک کړئ، د پیغامونو انځور وساتئ او لوی سړي ته یې وښایئ. په انټرنېټ کې هم مهربان اوسئ: د بل چا شرمونکي انځورونه مه خپروئ، حتی په ټوکو هم.",
+  "data": {
+    "id": "health-g6-digital-safety",
+    "title_en": "Staying safe online",
+    "summary_en": "Keep personal details and passwords private, tell a trusted adult when something online upsets you, and be kind online.",
+    "topic": "digital_safety",
+    "order": 5,
+    "facts": [
+      {
+        "ps": "خپل د کور پته، د تلیفون نمبر او د ښوونځي نوم مه ورکوئ.",
+        "en": "Don't give out personal details such as your address, telephone number or the name of your school.",
+        "source": "unicef-cyberbullying"
+      },
+      {
+        "ps": "خپل پاسورډ هېچا ته مه وایئ، حتی نږدې ملګرو ته.",
+        "en": "Keep passwords private; never share them, even with close friends.",
+        "source": "unicef-online-safety"
+      },
+      {
+        "ps": "که په انټرنېټ کې څه خفه کړي یا ووېروي، ژر باوري لوی سړي ته ووایئ.",
+        "en": "If something online makes a child upset, uncomfortable or scared, they should tell a trusted adult right away.",
+        "source": "unicef-online-safety"
+      },
+      {
+        "ps": "ځورونکی بلاک کړئ او شواهد لکه د پیغامونو انځورونه وساتئ.",
+        "en": "Block the bully, report them, and collect evidence such as messages and screenshots.",
+        "source": "unicef-cyberbullying"
+      },
+      {
+        "ps": "په انټرنېټ کې هم یو بل ته مهربان اوسئ.",
+        "en": "We need to be kind to one another online and in real life.",
+        "source": "unicef-cyberbullying"
+      }
+    ],
+    "sources": [
+      "unicef-cyberbullying",
+      "unicef-online-safety"
+    ],
+    "teacher_notes_en": "Many pupils use a parent's phone rather than their own. Frame the lesson around the family phone and asking a parent before talking to strangers or installing apps. The hub itself has no internet; this lesson is for life outside school.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

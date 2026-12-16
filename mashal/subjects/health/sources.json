@@ -1,0 +1,21 @@
+{
+  "accessed": "2026-12-16",
+  "note": "Every health fact in a lesson or quiz names one of these sources by id. Check a source again before each school year; WHO and UNICEF update their pages.",
+  "sources": [
+    {"id": "unicef-handwashing", "org": "UNICEF", "title": "How to teach your kids handwashing", "url": "https://www.unicef.org/parenting/health/how-to-teach-your-kids-handwashing"},
+    {"id": "who-drinking-water", "org": "WHO", "title": "Drinking-water (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"},
+    {"id": "who-hwts", "org": "WHO", "title": "Household water treatment and safe storage", "url": "https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/water-safety-and-quality/household-water-treatment-and-safe-storage"},
+    {"id": "who-diarrhoea", "org": "WHO", "title": "Diarrhoeal disease (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"},
+    {"id": "who-healthy-diet", "org": "WHO", "title": "Healthy diet (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"},
+    {"id": "who-road-traffic", "org": "WHO", "title": "Road traffic injuries (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"},
+    {"id": "unicef-road-safety", "org": "UNICEF", "title": "Road safety tips", "url": "https://www.unicef.org/parenting/safety/road-safety-tips"},
+    {"id": "who-burns", "org": "WHO", "title": "Burns (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/burns"},
+    {"id": "who-drowning", "org": "WHO", "title": "Drowning (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"},
+    {"id": "unicef-pakistan-floods-2022", "org": "UNICEF", "title": "More than three million children at risk as devastating floods hit Pakistan (press release, 31 August 2022)", "url": "https://www.unicef.org/press-releases/more-three-million-children-risk-devastating-floods-hit-pakistan"},
+    {"id": "who-climate-health", "org": "WHO", "title": "Climate change (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health"},
+    {"id": "who-heat", "org": "WHO", "title": "Climate change, heat and health (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"},
+    {"id": "unicef-online-safety", "org": "UNICEF", "title": "How to keep your child safe online", "url": "https://www.unicef.org/romania/how-keep-your-child-safe-online"},
+    {"id": "unicef-cyberbullying", "org": "UNICEF", "title": "Cyberbullying: What is it and how to stop it", "url": "https://www.unicef.org/stories/how-to-stop-cyberbullying"},
+    {"id": "unicef-bullying", "org": "UNICEF", "title": "How to talk to your children about bullying", "url": "https://www.unicef.org/end-violence/how-talk-your-children-about-bullying"}
+  ]
+}

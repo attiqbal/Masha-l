@@ -1,0 +1,100 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "پوښتنې: لاسونه مینځل",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g5-handwashing-quiz",
+    "title_en": "Quiz: Washing our hands",
+    "lesson": "health-g5-handwashing",
+    "topic": "hygiene",
+    "order": 1,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "لاسونه په څه ومینځو؟",
+        "prompt_en": "What do we wash our hands with?",
+        "options": [
+          "یوازې په اوبو",
+          "په صابون او اوبو",
+          "په خاورو"
+        ],
+        "options_en": [
+          "Only water",
+          "Soap and water",
+          "Soil"
+        ],
+        "answer": 1,
+        "source": "unicef-handwashing"
+      },
+      {
+        "type": "number",
+        "prompt": "لږ تر لږه څو ثانیې لاسونه ومښو؟",
+        "prompt_en": "For at least how many seconds do we scrub our hands?",
+        "answer": 20,
+        "source": "unicef-handwashing"
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم وخت لاسونه مینځل ډېر ضروري دي؟",
+        "prompt_en": "When is it most important to wash our hands?",
+        "options": [
+          "کله چې باران اوري",
+          "د تشناب نه وروسته",
+          "کله چې ویده کېږو"
+        ],
+        "options_en": [
+          "When it rains",
+          "After using the toilet",
+          "When we go to sleep"
+        ],
+        "answer": 1,
+        "source": "unicef-handwashing"
+      },
+      {
+        "type": "choice",
+        "prompt": "که صابون وي، کومې اوبه ښې دي؟",
+        "prompt_en": "If there is soap, which water is good?",
+        "options": [
+          "یوازې ګرمې اوبه",
+          "یوازې سړې اوبه",
+          "سړې او ګرمې دواړه"
+        ],
+        "options_en": [
+          "Only warm water",
+          "Only cold water",
+          "Both cold and warm"
+        ],
+        "answer": 2,
+        "source": "unicef-handwashing"
+      },
+      {
+        "type": "choice",
+        "prompt": "لاسونه په څه وچ کړو؟",
+        "prompt_en": "What do we dry our hands with?",
+        "options": [
+          "په خپلو چټلو جامو",
+          "په خاورو",
+          "په پاک ټوکر"
+        ],
+        "options_en": [
+          "Our dirty clothes",
+          "Soil",
+          "A clean cloth"
+        ],
+        "answer": 2,
+        "source": "unicef-handwashing"
+      }
+    ],
+    "sources": [
+      "unicef-handwashing"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "لاسونه مینځل",
+  "body": "زموږ په لاسونو کې ډېر کوچني میکروبونه وي. موږ یې په سترګو نه وینو، خو هغوی موږ ناروغه کولی شي.\n\nلاسونه په صابون او اوبو ومینځئ. لومړی لاسونه لانده کړئ. بیا صابون ولګوئ. د لاس شا، د ګوتو منځ او نوکان ښه ومښئ. لږ تر لږه شل ثانیې ومښئ. بیا یې په پاکو اوبو ووینځئ او په پاک ټوکر یې وچ کړئ.\n\nکله لاسونه ومینځو؟ د ډوډۍ نه مخکې او وروسته، د تشناب نه وروسته، د څارویو د لاس وهلو نه وروسته، د پوزې پاکولو یا ټوخي نه وروسته، او هر کله چې لاسونه چټل ښکاري.\n\nسړې اوبه او ګرمې اوبه دواړه ښې دي، خو صابون باید ورسره وي.",
+  "data": {
+    "id": "health-g5-handwashing",
+    "title_en": "Washing our hands",
+    "summary_en": "Why and when to wash hands, and the steps of washing with soap and water.",
+    "topic": "hygiene",
+    "order": 1,
+    "facts": [
+      {
+        "ps": "لاسونه لږ تر لږه شل ثانیې په صابون ومښئ.",
+        "en": "Wash hands with soap for at least 20-30 seconds.",
+        "source": "unicef-handwashing"
+      },
+      {
+        "ps": "د تشناب نه وروسته، د ډوډۍ نه مخکې او وروسته، او د څارویو د لاس وهلو نه وروسته لاسونه ومینځئ.",
+        "en": "Wash hands after the toilet, before and after eating, and after touching animals.",
+        "source": "unicef-handwashing"
+      },
+      {
+        "ps": "سړې او ګرمې اوبه یو شان ښې دي، که صابون ورسره وي.",
+        "en": "Cold and warm water work equally well, as long as you use soap.",
+        "source": "unicef-handwashing"
+      }
+    ],
+    "sources": [
+      "unicef-handwashing"
+    ],
+    "teacher_notes_en": "Practise the steps together at the school tap or with a jug and bucket. Counting to twenty slowly in Pashto is a good timer. Where there is no soap, tell the head teacher; do not shame a pupil whose home has none.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

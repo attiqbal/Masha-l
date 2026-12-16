@@ -1,0 +1,100 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "پوښتنې: په کور کې خوندیتوب او سوځېدنه",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g6-burns-home-safety-quiz",
+    "title_en": "Quiz: Safety at home and burns",
+    "lesson": "health-g6-burns-home-safety",
+    "topic": "first_aid",
+    "order": 2,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "سوځېدلی ځای په څه یخ کړو؟",
+        "prompt_en": "What do we cool a burn with?",
+        "options": [
+          "د غاښونو پیسټ",
+          "سړې روانې اوبه",
+          "کوچ"
+        ],
+        "options_en": [
+          "Toothpaste",
+          "Cool running water",
+          "Butter"
+        ],
+        "answer": 1,
+        "source": "who-burns"
+      },
+      {
+        "type": "number",
+        "prompt": "وړه سوځېدنه نږدې څو دقیقې تر اوبو لاندې ونیسو؟",
+        "prompt_en": "About how many minutes do we hold a small burn under water?",
+        "answer": 20,
+        "source": "who-burns"
+      },
+      {
+        "type": "choice",
+        "prompt": "په سوځېدنه څه مه لګوو؟",
+        "prompt_en": "What must we NOT put on a burn?",
+        "options": [
+          "سړې اوبه",
+          "هېڅ نه",
+          "یخ، تېل او کوچ"
+        ],
+        "options_en": [
+          "Cool water",
+          "Nothing",
+          "Ice, oil and butter"
+        ],
+        "answer": 2,
+        "source": "who-burns"
+      },
+      {
+        "type": "choice",
+        "prompt": "که جامې په زخم پورې نښتې وي، څه وکړو؟",
+        "prompt_en": "If clothing is stuck to the burn, what do we do?",
+        "options": [
+          "اور پرې ولګوو",
+          "مه یې باسو او لوی سړی خبر کړو",
+          "ژر یې کش کړو"
+        ],
+        "options_en": [
+          "Hold it near the fire",
+          "Leave it and call an adult",
+          "Pull it off quickly"
+        ],
+        "answer": 1,
+        "source": "who-burns"
+      },
+      {
+        "type": "choice",
+        "prompt": "وړوکي ماشومان له څه لرې وساتو؟",
+        "prompt_en": "What do we keep small children away from?",
+        "options": [
+          "اور، بخارۍ او ګرمه چای",
+          "کتابونه",
+          "اوبه چې یخې وي"
+        ],
+        "options_en": [
+          "Fire, stoves and hot tea",
+          "Books",
+          "Cool water"
+        ],
+        "answer": 0,
+        "source": "who-burns"
+      }
+    ],
+    "sources": [
+      "who-burns"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

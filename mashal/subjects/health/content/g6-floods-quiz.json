@@ -1,0 +1,111 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "پوښتنې: سېلاب او خوندیتوب",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g6-floods-quiz",
+    "title_en": "Quiz: Floods and staying safe",
+    "lesson": "health-g6-floods",
+    "topic": "climate",
+    "order": 3,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "په سېلابي اوبو کې څه وکړو؟",
+        "prompt_en": "What do we do in flood water?",
+        "options": [
+          "په کې نه ګرځو او نه لامبو وهو",
+          "په کې لوبې کوو",
+          "په کې لامبو وهو"
+        ],
+        "options_en": [
+          "We do not walk or swim in it",
+          "We play in it",
+          "We swim in it"
+        ],
+        "answer": 0,
+        "source": "who-drowning"
+      },
+      {
+        "type": "choice",
+        "prompt": "د سېلاب د خبرداري په وخت چېرته ولاړ شو؟",
+        "prompt_en": "Where do we go when there is a flood warning?",
+        "options": [
+          "سیند ته",
+          "په یوازې ځان کور کې پاتې شو",
+          "له کورنۍ سره لوړ او خوندي ځای ته"
+        ],
+        "options_en": [
+          "To the river",
+          "Stay home alone",
+          "To a high, safe place with our family"
+        ],
+        "answer": 2,
+        "source": "who-drowning"
+      },
+      {
+        "type": "choice",
+        "prompt": "په سېلابونو کې ډېری خلک څنګه مري؟",
+        "prompt_en": "How do most people die in floods?",
+        "options": [
+          "له لوږې",
+          "په اوبو کې ډوبېږي",
+          "له یخنۍ"
+        ],
+        "options_en": [
+          "From hunger",
+          "They drown",
+          "From cold"
+        ],
+        "answer": 1,
+        "source": "who-drowning"
+      },
+      {
+        "type": "choice",
+        "prompt": "له سېلاب وروسته کومې اوبه وڅښو؟",
+        "prompt_en": "Which water do we drink after a flood?",
+        "options": [
+          "پاکې یا جوش شوې اوبه",
+          "د سېلاب اوبه",
+          "د ویالې اوبه"
+        ],
+        "options_en": [
+          "Clean or boiled water",
+          "Flood water",
+          "Water from the stream"
+        ],
+        "answer": 0,
+        "source": "unicef-pakistan-floods-2022"
+      },
+      {
+        "type": "choice",
+        "prompt": "په ۲۰۲۲ کې په پاکستان کې نږدې څو میلیونه ماشومان له سېلابونو زیانمن شول؟",
+        "prompt_en": "About how many million children in Pakistan were affected by the 2022 floods?",
+        "options": [
+          "۲",
+          "۱۰۰",
+          "۱۶"
+        ],
+        "options_en": [
+          "2",
+          "100",
+          "16"
+        ],
+        "answer": 2,
+        "source": "unicef-pakistan-floods-2022"
+      }
+    ],
+    "sources": [
+      "unicef-pakistan-floods-2022",
+      "who-drowning"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

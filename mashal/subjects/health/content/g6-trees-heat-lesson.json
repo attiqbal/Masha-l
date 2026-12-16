@@ -1,0 +1,52 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "ونې، ګرمي او زموږ چاپېریال",
+  "body": "زموږ نړۍ ګرمېږي. د اقلیم د بدلون له امله سختې ګرمۍ او سېلابونه ډېرېږي او لوېږي. ماشومان له دې خطرونو ډېر زیانمنېږي.\n\nپه سخته ګرمۍ کې ډېرې اوبه وڅښئ، د ورځې په تر ټولو ګرم وخت کې بهر ډېر کار او منډې مه کوئ، او سیوري ته کېنئ. سیوری کولی شي تاسو ته له لسو درجو ډېر سړښت درکړي.\n\nونې سیوری ورکوي. د ښوونځي او کلي ونې زموږ ملګرې دي. موږ کولی شو له لویانو سره نوې ونې کېنوو او اوبه ورکړو.\n\nهېڅکله وړوکي ماشوم یا څاروی په ولاړ موټر کې مه پرېږدئ، ځکه هلته ډېره ژر ډېره ګرمي کېږي.",
+  "data": {
+    "id": "health-g6-trees-heat",
+    "title_en": "Trees, heat and our environment",
+    "summary_en": "Heatwaves and floods are growing with climate change; shade, water and resting at midday protect us; trees give shade.",
+    "topic": "climate",
+    "order": 4,
+    "facts": [
+      {
+        "ps": "د اقلیم بدلون سختې ګرمۍ او سېلابونه زیاتوي.",
+        "en": "Climate change contributes to emergencies from heatwaves, floods and storms, which are growing in scale, frequency and intensity.",
+        "source": "who-climate-health"
+      },
+      {
+        "ps": "ماشومان د اقلیم له روغتیايي خطرونو ډېر زیانمنېږي.",
+        "en": "Children are among the groups most affected by climate-sensitive health risks.",
+        "source": "who-climate-health"
+      },
+      {
+        "ps": "سیوری کولی شي تاسو ته له لسو درجو ډېر سړښت درکړي.",
+        "en": "Shade can reduce how hot you feel by more than 10 °C.",
+        "source": "who-heat"
+      },
+      {
+        "ps": "په ګرمۍ کې منظم اوبه وڅښئ او په تر ټولو ګرم وخت کې بهر مه وځئ.",
+        "en": "Drink water regularly, and avoid going outside and strenuous activity during the hottest time of day.",
+        "source": "who-heat"
+      },
+      {
+        "ps": "ماشومان هېڅکله په ولاړ موټر کې مه پرېږدئ.",
+        "en": "Never leave children or animals in parked vehicles for any amount of time.",
+        "source": "who-heat"
+      }
+    ],
+    "sources": [
+      "who-climate-health",
+      "who-heat"
+    ],
+    "teacher_notes_en": "A tree-planting or tree-watering activity with the class fits this lesson; agree it with the head teacher and village elders. The claim that trees give shade is common knowledge; the cooling figure is for shade in general.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}
