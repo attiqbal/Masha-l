@@ -1,0 +1,34 @@
+{
+  "id": "g5-l4-our-tree",
+  "title": "زموږ ونه",
+  "title_en": "Our tree",
+  "grade": 5,
+  "level": 4,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "everyday life",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "Pupils and their teacher look after the old tree in the school yard after a branch breaks.",
+  "word_count": 76,
+  "paragraphs": [
+    "زموږ د ښوونځي په انګړ کې یوه زړه ونه ده. زموږ ښوونکی وايي چې دا ونه د هغه د نیکه په وخت کې کرل شوې وه.",
+    "په دوبي کې ماشومان د ونې لاندې کېني او لوست وايي. مرغان په ښاخونو کې ځالې جوړوي.",
+    "پرون یو ښاخ مات شو. موږ ټولو له ښوونکي سره یوځای ښاخ پورته کړ او ونې ته مو اوبه ورکړې. ښوونکي وویل: که موږ د ونو ساتنه وکړو، ونې به زموږ ساتنه وکړي."
+  ],
+  "questions": [
+    {
+      "ps": "ماشومان په دوبي کې د ونې لاندې څه کوي؟",
+      "en": "What do the children do under the tree in summer?"
+    },
+    {
+      "ps": "ښوونکي د ونو په اړه څه وویل؟",
+      "en": "What did the teacher say about trees?"
+    }
+  ]
+}

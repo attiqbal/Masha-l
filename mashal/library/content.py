@@ -18,9 +18,13 @@ from pathlib import Path
 
 CONTENT_DIR = Path(__file__).parent / "content"
 STORIES_DIR = CONTENT_DIR / "stories"
+PASSAGES_DIR = CONTENT_DIR / "passages"
 AUDIO_DIR = CONTENT_DIR / "audio"
 
 KINDS = {"story", "money_story"}  # core content kinds the library shows
+PASSAGE_KIND = "passage"  # reading-check passages: imported like samples, never on the shelf
+SAMPLE_KINDS = KINDS | {PASSAGE_KIND}
+LEVELS = {1, 2, 3, 4, 5}  # catch-up levels (docs/teachers/SCOPE_AND_SEQUENCE.md)
 GRADES = {5, 6}
 STORY_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -164,8 +168,10 @@ def parse_sample(data: dict, audio_dir: Path = AUDIO_DIR) -> Sample:
     sid = data.get("id", "")
     if not STORY_ID.match(sid):
         raise ContentError(f"bad story id {sid!r}")
-    if data.get("kind") not in KINDS:
-        raise ContentError(f"{sid}: kind must be one of {sorted(KINDS)}")
+    if data.get("kind") not in SAMPLE_KINDS:
+        raise ContentError(f"{sid}: kind must be one of {sorted(SAMPLE_KINDS)}")
+    if "level" in data and data["level"] not in LEVELS:
+        raise ContentError(f"{sid}: level must be one of {sorted(LEVELS)}")
     if data.get("grade") not in GRADES:
         raise ContentError(f"{sid}: grade must be one of {sorted(GRADES)}")
     if not data.get("licence"):
@@ -185,6 +191,12 @@ def parse_sample(data: dict, audio_dir: Path = AUDIO_DIR) -> Sample:
         "questions": data.get("questions", []),
         "native_speaker_checked": bool(data.get("review", {}).get("native_speaker_checked")),
     }
+    if "level" in data:
+        extra["level"] = data["level"]
+    if data.get("credit"):
+        extra["credit"] = data["credit"]  # TASL credit line for adapted work
+    if data.get("review", {}).get("note"):
+        extra["review_note"] = data["review"]["note"]
     if data.get("audio"):
         words = sum(len(p) for p in paragraphs_of(body))
         a = check_audio(data["audio"], words, audio_dir, sid)
@@ -194,8 +206,10 @@ def parse_sample(data: dict, audio_dir: Path = AUDIO_DIR) -> Sample:
 
 @cache
 def samples() -> tuple[Sample, ...]:
+    """Bundled stories, money stories and levelled reading-check passages, in file order."""
     out = []
-    for path in sorted(STORIES_DIR.glob("*.json")):
+    paths = sorted(STORIES_DIR.glob("*.json")) + sorted(PASSAGES_DIR.glob("*.json"))
+    for path in paths:
         sample = parse_sample(json.loads(path.read_text(encoding="utf-8")))
         if sample.source_id != path.stem:
             raise ContentError(f"{path.name}: id {sample.source_id!r} must match the file name")

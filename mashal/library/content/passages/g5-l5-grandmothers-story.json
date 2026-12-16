@@ -1,0 +1,39 @@
+{
+  "id": "g5-l5-grandmothers-story",
+  "title": "د نیا کیسه",
+  "title_en": "Grandmother's story",
+  "grade": 5,
+  "level": 5,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "everyday life",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "On a winter night Grandmother tells the fable of the clever fox and the crow with the cheese.",
+  "word_count": 89,
+  "paragraphs": [
+    "د ژمي په شپو کې زموږ ټوله کورنۍ د اور خوا ته کېني، او نیا مې موږ ته کیسې کوي.",
+    "یوه شپه هغې د یوې هوښیارې ګیدړې کیسه وکړه. ګیدړه ډېره وږې وه. هغې د ونې په سر یو کارغه ولید چې په مښوکه کې یې د پنیرو یوه ټوټه وه.",
+    "ګیدړې ورته وویل: ستا غږ ډېر ښکلی دی، یوه سندره راته ووایه. کارغه خوله پرانیسته، او پنیر ځمکې ته ولوېد. ګیدړې پنیر واخیست او وتښتېده.",
+    "نیا وخندل او ویې ویل: د بل چا په خوږو خبرو مه غولېږئ."
+  ],
+  "questions": [
+    {
+      "ps": "کارغه په مښوکه کې څه درلودل؟",
+      "en": "What did the crow have in its beak?"
+    },
+    {
+      "ps": "پنیر ولې ځمکې ته ولوېد؟",
+      "en": "Why did the cheese fall to the ground?"
+    },
+    {
+      "ps": "نیا موږ ته کوم درس راکړ؟",
+      "en": "What lesson did Grandmother give?"
+    }
+  ]
+}

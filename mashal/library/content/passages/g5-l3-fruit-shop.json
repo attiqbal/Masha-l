@@ -1,0 +1,34 @@
+{
+  "id": "g5-l3-fruit-shop",
+  "title": "د مېوې دوکان",
+  "title_en": "The fruit shop",
+  "grade": 5,
+  "level": 3,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "money",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "Ahmad works out that the shopkeeper owes his father 200 rupees in change.",
+  "word_count": 67,
+  "paragraphs": [
+    "احمد له خپل پلار سره د مېوې دوکان ته لاړ. دوکاندار وویل: یو کیلو مڼې دوه سوه روپۍ دي، او یو کیلو کېله سل روپۍ دي.",
+    "پلار یو کیلو مڼې او یو کیلو کېله واخیستل او دوکاندار ته یې پنځه سوه روپۍ ورکړې.",
+    "احمد وشمېرل او ویې ویل: پلاره، دوکاندار باید موږ ته دوه سوه روپۍ بېرته راکړي. دوکاندار وخندل او ویې ویل: ته ښه حساب کوې."
+  ],
+  "questions": [
+    {
+      "ps": "مڼې او کېله ټول څو روپۍ کېږي؟",
+      "en": "How much do the apples and bananas cost together?"
+    },
+    {
+      "ps": "دوکاندار باید څو روپۍ بېرته ورکړي؟",
+      "en": "How much change should the shopkeeper give?"
+    }
+  ]
+}

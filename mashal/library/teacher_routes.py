@@ -23,6 +23,7 @@ CurrentTeacher = Annotated[Teacher, Depends(auth.current_teacher)]
 
 GROUPS = {
     "story": "Stories",
+    "passage": "Reading-check passages",
     "word": "Practice words",
     "letter": "Letter chart",
     "ui": "Screen labels",

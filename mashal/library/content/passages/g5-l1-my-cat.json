@@ -1,0 +1,33 @@
+{
+  "id": "g5-l1-my-cat",
+  "title": "زما پیشو",
+  "title_en": "My cat",
+  "grade": 5,
+  "level": 1,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "everyday life",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "A child describes their white cat, Gulabai, who drinks milk and sleeps in the sun.",
+  "word_count": 25,
+  "paragraphs": [
+    "زما یوه پیشو ده. د پیشو نوم ګلابۍ دی. ګلابۍ سپینه ده.",
+    "هغه شیدې څښي. هغه په لمر کې ویده کېږي. زه ګلابۍ ډېره خوښوم."
+  ],
+  "questions": [
+    {
+      "ps": "د پیشو نوم څه دی؟",
+      "en": "What is the cat's name?"
+    },
+    {
+      "ps": "پیشو څه څښي؟",
+      "en": "What does the cat drink?"
+    }
+  ]
+}

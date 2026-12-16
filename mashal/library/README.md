@@ -67,6 +67,12 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
   4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
   district-wide drafts; teachers then review and publish them through the core workflow like
   anything else.
+- `content/passages/*.json`: ten **levelled reading-check passages** (kind `passage`, Levels 1
+  to 5 for each of Grades 5 and 6, CC BY 4.0), imported by the same command as drafts. They are
+  never on the shelf; teachers use them in the reading check once published, and they appear
+  under "Reading-check passages" in the Pashto checks. Levels and word counts are in
+  [docs/teachers/SCOPE_AND_SEQUENCE.md](../../docs/teachers/SCOPE_AND_SEQUENCE.md); writing
+  rules in [CONTENT_STYLE_GUIDE.md](../../docs/teachers/CONTENT_STYLE_GUIDE.md).
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
   start time per word (make them with `/library/timing/<version>`). If the text is edited and
   the timings no longer fit, the recording is left out rather than highlighting wrong words.
@@ -121,6 +127,7 @@ text (a hash), so editing the text makes it unchecked again. Nobody checks their
 Everything in Pashto here was written by the developer and is **unchecked**:
 
 - the five sample stories and their questions (spelling, grammar, grade level);
+- the ten levelled passages in `content/passages/` and their questions;
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
 - the 66 practice words and the picture chosen for each;

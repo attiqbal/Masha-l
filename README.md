@@ -25,6 +25,7 @@ Children in Pakistan's merged districts are left out of AI twice. Cloud tools st
 | --- | --- |
 | [docs/PLAN.md](docs/PLAN.md) | Year-one plan: goals, milestones, budget, evaluation, risks |
 | [docs/DESIGN.md](docs/DESIGN.md) | Product design: users, screens, rules, AI release tests, architecture |
+| [docs/teachers/](docs/teachers/) | Teacher materials: reading catch-up scope and sequence, co-design workshop kit, quick start, content style guide |
 | [mockup/index.html](mockup/index.html) | Clickable mockup of the teacher and pupil screens (open in a browser) |
 
 ## Licences
