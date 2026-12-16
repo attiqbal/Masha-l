@@ -1,0 +1,84 @@
+{
+ "kind": "lesson",
+ "grade": 6,
+ "title": "انرژي",
+ "body": "انرژي د کار کولو توان دی. خواړه موږ ته انرژي راکوي چې منډه ووهو او فکر وکړو.\n\nد انرژۍ ډولونه: تودوخه، رڼا، غږ، حرکت او بریښنا. انرژي له یوه ډول بل ډول ته بدلیږي.\n\nلمر د ډیری انرژۍ سرچینه ده. بوټي د لمر انرژي خوړو ته اړوي، موږ بوټي خورو. لمریز تختې بریښنا جوړوي.",
+ "data": {
+  "key": "g6-energy",
+  "order": 11,
+  "title_en": "Energy",
+  "picture": "/static/subjects/science/energy.svg",
+  "sections": [
+   {
+    "ps": "انرژي د کار کولو توان دی. خواړه موږ ته انرژي راکوي چې منډه ووهو او فکر وکړو.",
+    "en": "Energy is the ability to do work. Food gives us energy to run and think."
+   },
+   {
+    "ps": "د انرژۍ ډولونه: تودوخه، رڼا، غږ، حرکت او بریښنا. انرژي له یوه ډول بل ډول ته بدلیږي.",
+    "en": "Kinds of energy: heat, light, sound, movement and electricity. Energy changes from one kind to another."
+   },
+   {
+    "ps": "لمر د ډیری انرژۍ سرچینه ده. بوټي د لمر انرژي خوړو ته اړوي، موږ بوټي خورو. لمریز تختې بریښنا جوړوي.",
+    "en": "The sun is the source of most energy. Plants turn sunlight into food, and we eat plants. Solar panels make electricity."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "تور او سپین بوتل په لمر کې",
+    "en": "Black and white bottles in the sun"
+   },
+   "materials": [
+    {
+     "ps": "دوه یو ډول بوتلونه",
+     "en": "two matching bottles"
+    },
+    {
+     "ps": "تور او سپین کاغذ یا ټوکر",
+     "en": "black and white paper or cloth"
+    },
+    {
+     "ps": "اوبه",
+     "en": "water"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "یو بوتل په تور او بل په سپین کاغذ کې ونغاړئ.",
+     "en": "Wrap one bottle in black and one in white."
+    },
+    {
+     "ps": "دواړه یو اندازه اوبو ډک کړئ او یو ساعت په لمر کې یې کېږدئ.",
+     "en": "Fill both with the same amount of water and leave them in the sun for an hour."
+    },
+    {
+     "ps": "په لاس یې اوبه وازمویئ: کومې تودې دي؟",
+     "en": "Test the water with your hand: which is warmer?"
+    }
+   ],
+   "result": {
+    "ps": "په تور بوتل کې اوبه تودې وي، ځکه تور رنګ د لمر ډیره انرژي جذبوي.",
+    "en": "The water in the black bottle is warmer, because black takes in more of the sun's energy."
+   },
+   "safety": {
+    "ps": "اوبه یوازې ګرمې دي، نه سوځونکې؛ بیا هم ورو یې لمس کړئ.",
+    "en": "The water gets warm, not burning, but still touch it gently."
+   }
+  },
+  "vocab": [
+   "energy",
+   "heat",
+   "solar",
+   "movement",
+   "source"
+  ],
+  "quiz": "g6-energy-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 6, Unit 8: Energy"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

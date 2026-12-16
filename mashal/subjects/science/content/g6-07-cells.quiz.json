@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: حجرې: د ژوند خښتې",
+ "body": "",
+ "data": {
+  "key": "g6-cells-quiz",
+  "lesson": "g6-cells",
+  "title_en": "Quiz: Cells: the building blocks of life",
+  "picture": "/static/subjects/science/cells.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "ټول ژوندي شیان له څه جوړ دي؟",
+    "prompt_en": "What are all living things made of?",
+    "options": [
+     "حجرې",
+     "ډبرې",
+     "اوبه یوازې"
+    ],
+    "options_en": [
+     "cells",
+     "stones",
+     "only water"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "د حجرې کار څوک سموي؟",
+    "prompt_en": "What controls the cell?",
+    "options": [
+     "هسته",
+     "دیوال",
+     "اوبه"
+    ],
+    "options_en": [
+     "the nucleus",
+     "the wall",
+     "water"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "یوازې نباتي حجره کلوروپلاست لري.",
+    "prompt_en": "Only plant cells have chloroplasts.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "ډیرې حجرې یوځای څه جوړوي؟",
+    "prompt_en": "Many cells together make a ...",
+    "options": [
+     "نسج",
+     "ډبره",
+     "باران"
+    ],
+    "options_en": [
+     "tissue",
+     "stone",
+     "rain"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "حجره په سترګو اسانه لیدل کیږي.",
+    "prompt_en": "A cell is easy to see with our eyes alone.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

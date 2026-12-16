@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: متوازن خواړه",
+ "body": "",
+ "data": {
+  "key": "g6-balanced-diet-quiz",
+  "lesson": "g6-balanced-diet",
+  "title_en": "Quiz: A balanced diet",
+  "picture": "/static/subjects/science/balanced-plate.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "ډوډۍ کومه ډله ده؟",
+    "prompt_en": "Which group is bread?",
+    "options": [
+     "انرژي ورکوونکي",
+     "ساتونکي",
+     "هیڅ"
+    ],
+    "options_en": [
+     "energy food",
+     "protective food",
+     "none"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "دال او هګۍ بدن ته څه ورکوي؟",
+    "prompt_en": "What do lentils and eggs give the body?",
+    "options": [
+     "وده",
+     "یوازې خوږوالی",
+     "هیڅ"
+    ],
+    "options_en": [
+     "growth",
+     "only sweetness",
+     "nothing"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "میوه او سبزي موږ له ناروغیو ساتي.",
+    "prompt_en": "Fruit and vegetables help protect us from illness.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "ډیره بوره غاښونو ته ګټه رسوي.",
+    "prompt_en": "Lots of sugar is good for teeth.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "کومې اوبه وڅښو؟",
+    "prompt_en": "Which water should we drink?",
+    "options": [
+     "پاکې یا جوش شوې",
+     "د ویالې خړې",
+     "هره یوه"
+    ],
+    "options_en": [
+     "clean or boiled",
+     "muddy stream water",
+     "any water"
+    ],
+    "answer": 0
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

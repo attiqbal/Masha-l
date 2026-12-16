@@ -1,0 +1,32 @@
+{% extends "subjects/science/_layout.html" %}
+{% block title %}{{ lesson.title }} · مشعل{% endblock %}
+{% block content %}
+  <article>
+    <h1>{{ lesson.title }} <span class="en">{{ lesson.title_en }}</span></h1>
+    {% if lesson.picture %}<img class="sci-figure" src="{{ lesson.picture }}" alt="{{ lesson.title_en }}">{% endif %}
+    {% for s in lesson.sections %}
+      <div class="sci-section"><p>{{ s.ps }}</p>{% if s.en %}<span class="en">{{ s.en }}</span>{% endif %}</div>
+    {% endfor %}
+    {% set ex = lesson.experiment %}
+    {% if ex %}
+    <section class="experiment">
+      <h2>🧪 تجربه: {{ ex.title.ps }} <span class="en">Try it: {{ ex.title.en }}</span></h2>
+      <h3>توکي <span class="en">You need</span></h3>
+      <ul>{% for m in ex.materials %}<li>{{ m.ps }} <span class="en">{{ m.en }}</span></li>{% endfor %}</ul>
+      <h3>ګامونه <span class="en">Steps</span></h3>
+      <ol>{% for s in ex.steps %}<li>{{ s.ps }} <span class="en">{{ s.en }}</span></li>{% endfor %}</ol>
+      <p class="safety">⚠️ {{ ex.safety.ps }} <span class="en">{{ ex.safety.en }}</span></p>
+      <details><summary>څه پیښیږي؟ <span class="en">What happens?</span></summary><p>{{ ex.result.ps }} <span class="en">{{ ex.result.en }}</span></p></details>
+    </section>
+    {% endif %}
+    {% if lesson.words %}
+    <section>
+      <h2>📖 نوي لغتونه <span class="en">New words</span></h2>
+      <ul class="words">{% for t in lesson.words %}<li><b>{{ t.ps }}</b> <span class="en">{{ t.en }}</span> {{ t.meaning_ps }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    <p>{% if lesson.quiz_version_id %}<a class="button" href="/subjects/science/quiz/{{ lesson.quiz_version_id }}">✅ پوښتنې <span class="en">Quiz</span></a>{% endif %}
+       <a href="/subjects/science/home">← ساینس</a></p>
+    <footer class="note">{{ lesson.unit }}.{% if lesson.needs_language_check %} Sample text: not yet checked by a native Pashto speaker.{% endif %}</footer>
+  </article>
+{% endblock %}

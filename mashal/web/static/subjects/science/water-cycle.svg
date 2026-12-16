@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Sun warms a river, vapour rises to clouds over hills, rain falls back">
+<title>The water cycle</title>
+<rect width="320" height="200" fill="#e6f3ff"/>
+<path d="M0 170L70 90L130 150L190 80L260 160L320 120V200H0z" fill="#8aa66b"/><path d="M0 180q80-15 160 0t160 0V200H0z" fill="#3e8ed0"/>
+<circle cx="40" cy="35" r="20" fill="#ffc83d"/>
+<g fill="#fff"><circle cx="200" cy="40" r="18"/><circle cx="225" cy="35" r="22"/><circle cx="250" cy="42" r="16"/></g>
+<g stroke="#3e8ed0" stroke-width="3" stroke-linecap="round"><path d="M210 65l-4 10M228 65l-4 10M246 65l-4 10M219 82l-4 10M237 82l-4 10"/></g>
+<g fill="none" stroke="#9cc6ea" stroke-width="3" stroke-dasharray="4 5"><path d="M100 178q-10-50 80-120"/></g>
+<path d="M176 56l8 -2l-4 8z" fill="#9cc6ea"/>
+</svg>

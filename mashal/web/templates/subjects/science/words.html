@@ -1,0 +1,12 @@
+{% extends "subjects/science/_layout.html" %}
+{% block title %}د ساینس لغتونه · مشعل{% endblock %}
+{% block content %}
+  <h1>د ساینس لغتونه <span class="en">Science words</span></h1>
+  <form method="get" class="row"><input name="q" value="{{ q }}" maxlength="40" aria-label="Search"><button type="submit">🔍 لټون</button></form>
+  {% if not terms %}<p class="muted">هیڅ ونه موندل شو. <span class="en">Nothing found.</span></p>{% endif %}
+  <ul class="words">
+  {% for t in terms %}
+    <li><b>{{ t.ps }}</b> <span class="en"><b>{{ t.en }}</b></span>{{ t.meaning_ps }}<span class="en">{{ t.meaning_en }}</span></li>
+  {% endfor %}
+  </ul>
+{% endblock %}

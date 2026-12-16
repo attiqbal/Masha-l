@@ -1,0 +1,89 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: بوټي، ګلونه او تخمونه",
+ "body": "",
+ "data": {
+  "key": "g5-plants-quiz",
+  "lesson": "g5-plants",
+  "title_en": "Quiz: Plants, flowers and seeds",
+  "picture": "/static/subjects/science/plant-parts.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "ریښې څه کوي؟",
+    "prompt_en": "What do roots do?",
+    "options": [
+     "له خاورې اوبه اخلي",
+     "ګرده جوړوي",
+     "رڼا ورکوي"
+    ],
+    "options_en": [
+     "take water from the soil",
+     "make pollen",
+     "give light"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "بوټي خپل خواړه چیرته جوړوي؟",
+    "prompt_en": "Where does a plant make its food?",
+    "options": [
+     "په ریښو کې",
+     "په پاڼو کې",
+     "په تخم کې"
+    ],
+    "options_en": [
+     "in the roots",
+     "in the leaves",
+     "in the seed"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "تخم د زرغونیدو لپاره اوبو ته اړتیا لري.",
+    "prompt_en": "A seed needs water to germinate.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "څوک ګرده له یوه ګل بل ته وړي؟",
+    "prompt_en": "Who carries pollen from flower to flower?",
+    "options": [
+     "مچۍ",
+     "کبان",
+     "ډبرې"
+    ],
+    "options_en": [
+     "bees",
+     "fish",
+     "stones"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "short",
+    "prompt": "د بوټي کومه برخه اوبه پاڼو ته وړي؟",
+    "prompt_en": "Which part of a plant carries water to the leaves?",
+    "answers": [
+     "ډډ",
+     "stem"
+    ]
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

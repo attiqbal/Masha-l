@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A plant with roots, stem, leaves, a flower and seeds">
+<title>Parts of a plant</title>
+<rect width="320" height="200" fill="#eef7ff"/><rect y="130" width="320" height="70" fill="#a77b4f"/>
+<path d="M160 130v-80" stroke="#3f8f3a" stroke-width="7"/>
+<path d="M160 100q-40-20-55 5q35 10 55-5zM160 85q40-22 58 2q-36 12-58-2z" fill="#4caf50"/>
+<g fill="#f2b705"><circle cx="160" cy="38" r="10"/></g>
+<g fill="#e94e77"><circle cx="160" cy="22" r="10"/><circle cx="176" cy="38" r="10"/><circle cx="144" cy="38" r="10"/><circle cx="160" cy="54" r="9"/></g>
+<circle cx="160" cy="38" r="8" fill="#f2b705"/>
+<path d="M160 130l-25 40M160 130l25 42M160 130v55M148 150l-18 8M172 152l18 6" stroke="#f1e3c8" stroke-width="3" fill="none"/>
+<g fill="#6b4423"><ellipse cx="250" cy="170" rx="8" ry="5"/><ellipse cx="270" cy="175" rx="8" ry="5"/><ellipse cx="260" cy="160" rx="8" ry="5"/></g>
+<circle cx="272" cy="30" r="18" fill="#ffd54a"/>
+</svg>

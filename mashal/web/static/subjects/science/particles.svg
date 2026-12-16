@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Particles packed in a solid, close but loose in a liquid, spread out in a gas">
+<title>Particles in solids, liquids and gases</title>
+<rect width="320" height="200" fill="#f8f8ff"/>
+<g fill="none" stroke="#666" stroke-width="3"><rect x="15" y="50" width="90" height="100"/><rect x="115" y="50" width="90" height="100"/><rect x="215" y="50" width="90" height="100"/></g>
+<g fill="#5c6bc0">
+<circle cx="26" cy="62" r="8"/>
+<circle cx="43" cy="62" r="8"/>
+<circle cx="60" cy="62" r="8"/>
+<circle cx="77" cy="62" r="8"/>
+<circle cx="94" cy="62" r="8"/>
+<circle cx="26" cy="81" r="8"/>
+<circle cx="43" cy="81" r="8"/>
+<circle cx="60" cy="81" r="8"/>
+<circle cx="77" cy="81" r="8"/>
+<circle cx="94" cy="81" r="8"/>
+<circle cx="26" cy="100" r="8"/>
+<circle cx="43" cy="100" r="8"/>
+<circle cx="60" cy="100" r="8"/>
+<circle cx="77" cy="100" r="8"/>
+<circle cx="94" cy="100" r="8"/>
+<circle cx="26" cy="119" r="8"/>
+<circle cx="43" cy="119" r="8"/>
+<circle cx="60" cy="119" r="8"/>
+<circle cx="77" cy="119" r="8"/>
+<circle cx="94" cy="119" r="8"/>
+<circle cx="26" cy="138" r="8"/>
+<circle cx="43" cy="138" r="8"/>
+<circle cx="60" cy="138" r="8"/>
+<circle cx="77" cy="138" r="8"/>
+<circle cx="94" cy="138" r="8"/>
+</g>
+<g fill="#29b6f6"><circle cx="128" cy="140" r="8"/><circle cx="146" cy="138" r="8"/><circle cx="165" cy="141" r="8"/><circle cx="185" cy="139" r="8"/><circle cx="135" cy="122" r="8"/><circle cx="156" cy="120" r="8"/><circle cx="176" cy="123" r="8"/><circle cx="196" cy="124" r="8"/><circle cx="145" cy="104" r="8"/><circle cx="168" cy="105" r="8"/></g>
+<g fill="#ef5350"><circle cx="230" cy="65" r="8"/><circle cx="285" cy="80" r="8"/><circle cx="250" cy="120" r="8"/><circle cx="292" cy="135" r="8"/><circle cx="240" cy="95" r="8"/></g>
+<g stroke="#ef5350" stroke-width="2"><path d="M238 65l10-4M293 80l8 3M258 120l8 5M232 95l-8-5"/></g>
+</svg>

@@ -1,0 +1,90 @@
+{
+ "kind": "lesson",
+ "grade": 6,
+ "title": "حجرې: د ژوند خښتې",
+ "body": "ټول ژوندي شیان له حجرو جوړ دي. حجره دومره کوچنۍ ده چې په سترګو نه لیدل کیږي.\n\nحیواني حجره پرده، سایتوپلازم او هسته لري. هسته د حجرې کار سموي.\n\nنباتي حجره سربیره پر دې، کلک دیوال او شین کلوروپلاست هم لري چې خواړه جوړوي.\n\nډیرې حجرې یوځای نسج جوړوي، نسجونه غړي جوړوي، لکه زړه او پاڼه.",
+ "data": {
+  "key": "g6-cells",
+  "order": 7,
+  "title_en": "Cells: the building blocks of life",
+  "picture": "/static/subjects/science/cells.svg",
+  "sections": [
+   {
+    "ps": "ټول ژوندي شیان له حجرو جوړ دي. حجره دومره کوچنۍ ده چې په سترګو نه لیدل کیږي.",
+    "en": "All living things are made of cells. A cell is so small we cannot see it with our eyes alone."
+   },
+   {
+    "ps": "حیواني حجره پرده، سایتوپلازم او هسته لري. هسته د حجرې کار سموي.",
+    "en": "An animal cell has a membrane, cytoplasm and a nucleus. The nucleus controls the cell."
+   },
+   {
+    "ps": "نباتي حجره سربیره پر دې، کلک دیوال او شین کلوروپلاست هم لري چې خواړه جوړوي.",
+    "en": "A plant cell also has a stiff cell wall and green chloroplasts that make food."
+   },
+   {
+    "ps": "ډیرې حجرې یوځای نسج جوړوي، نسجونه غړي جوړوي، لکه زړه او پاڼه.",
+    "en": "Many cells together make a tissue, and tissues make organs, like the heart or a leaf."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "د اوبو څاڅکی د غټوونکې شیشې په توګه",
+    "en": "A water drop magnifier"
+   },
+   "materials": [
+    {
+     "ps": "روښانه پلاستیک",
+     "en": "clear plastic"
+    },
+    {
+     "ps": "د اوبو څاڅکی",
+     "en": "a drop of water"
+    },
+    {
+     "ps": "د پیاز نری پوستکی",
+     "en": "a thin onion skin"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "د پیاز نری پوستکی په کاغذ کېږدئ.",
+     "en": "Lay a thin onion skin on paper."
+    },
+    {
+     "ps": "پر روښانه پلاستیک یو څاڅکی اوبه واچوئ او پر پوستکي یې ونیسئ.",
+     "en": "Put a drop of water on clear plastic and hold it over the skin."
+    },
+    {
+     "ps": "د څاڅکي له لارې وګورئ او هغه څه چې وینئ، انځور کړئ.",
+     "en": "Look through the drop and draw what you see."
+    }
+   ],
+   "result": {
+    "ps": "څاڅکی شیان غټ ښيي. په ښوونځي کې د مایکروسکوپ په مرسته کوچنۍ خونې (حجرې) لیدل کیږي.",
+    "en": "The drop makes things look bigger. With a school microscope you can see the tiny boxes (cells)."
+   },
+   "safety": {
+    "ps": "چاقو یوازې ښوونکی کاروي.",
+    "en": "Only the teacher uses the knife."
+   }
+  },
+  "vocab": [
+   "cell",
+   "nucleus",
+   "membrane",
+   "cell_wall",
+   "chloroplast",
+   "tissue",
+   "organ"
+  ],
+  "quiz": "g6-cells-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 6, Unit 1: Cellular organisation"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

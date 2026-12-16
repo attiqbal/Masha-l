@@ -1,0 +1,87 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "ژوندي او بې‌ژوندي شیان",
+ "body": "ژوندي شیان خوړل کوي، ساه اخلي، لویږي او بچي راوړي. انسان، غوا، چرګه، ونه او واښه ژوندي دي.\n\nبې‌ژوندي شیان نه خوري، نه ساه اخلي او نه لویږي. ډبره، اوبه، کټ او قلم بې‌ژوندي دي.\n\nځناور په دوو ډلو ویشو: د ملا تیر لرونکي، لکه کب، چونګښه، مار، مرغه او غوا؛ او بې د ملا تیره، لکه چینجی، مچ، چنجه او مکوړه.\n\nد ملا تیر لرونکي پنځه ډلې لري: کبان، اوبه‌وچه‌ژوي، خزنده، مرغان او تي لرونکي.",
+ "data": {
+  "key": "g5-living-things",
+  "order": 1,
+  "title_en": "Living and non-living things",
+  "picture": "/static/subjects/science/living-things.svg",
+  "sections": [
+   {
+    "ps": "ژوندي شیان خوړل کوي، ساه اخلي، لویږي او بچي راوړي. انسان، غوا، چرګه، ونه او واښه ژوندي دي.",
+    "en": "Living things eat, breathe, grow and have young. People, cows, hens, trees and grass are living."
+   },
+   {
+    "ps": "بې‌ژوندي شیان نه خوري، نه ساه اخلي او نه لویږي. ډبره، اوبه، کټ او قلم بې‌ژوندي دي.",
+    "en": "Non-living things do not eat, breathe or grow. A stone, water, a bed and a pen are non-living."
+   },
+   {
+    "ps": "ځناور په دوو ډلو ویشو: د ملا تیر لرونکي، لکه کب، چونګښه، مار، مرغه او غوا؛ او بې د ملا تیره، لکه چینجی، مچ، چنجه او مکوړه.",
+    "en": "We sort animals into two groups: with a backbone (vertebrates), like fish, frogs, snakes, birds and cows; and without a backbone (invertebrates), like worms, flies, snails and spiders."
+   },
+   {
+    "ps": "د ملا تیر لرونکي پنځه ډلې لري: کبان، اوبه‌وچه‌ژوي، خزنده، مرغان او تي لرونکي.",
+    "en": "Vertebrates have five groups: fish, amphibians, reptiles, birds and mammals."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "د ښوونځي په انګړ کې لټون",
+    "en": "A hunt in the school yard"
+   },
+   "materials": [
+    {
+     "ps": "کاغذ",
+     "en": "paper"
+    },
+    {
+     "ps": "پنسل",
+     "en": "pencil"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "په انګړ کې لس شیان ومومئ.",
+     "en": "Find ten things in the school yard."
+    },
+    {
+     "ps": "هر یو په دوو لیکو کې ولیکئ: ژوندی یا بې‌ژوندی.",
+     "en": "Write each in one of two lists: living or non-living."
+    },
+    {
+     "ps": "د ځناورو لپاره وګورئ: د ملا تیر لري که نه؟",
+     "en": "For each animal, ask: does it have a backbone?"
+    }
+   ],
+   "result": {
+    "ps": "ونې، واښه او حشرات ژوندي دي؛ ډبرې او خاوره بې‌ژوندي دي.",
+    "en": "Trees, grass and insects are living; stones and soil are non-living."
+   },
+   "safety": {
+    "ps": "مچۍ او لړم مه لمسوئ. یوازې وګورئ.",
+    "en": "Do not touch bees or scorpions. Only look."
+   }
+  },
+  "vocab": [
+   "living",
+   "non_living",
+   "vertebrate",
+   "invertebrate",
+   "mammal",
+   "reptile",
+   "amphibian",
+   "classify"
+  ],
+  "quiz": "g5-living-things-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 1: Classification of living things"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}
