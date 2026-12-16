@@ -1,62 +1,15 @@
 import csv
 import json
-from datetime import UTC, date, datetime
+from datetime import date
 
 import pytest
-from sqlalchemy import select
 
-from mashal.core import admin
-from mashal.core import content as wf
-from mashal.core.models import Pupil, SchoolClass, Teacher
-from mashal.library.models import ReadingEvent
 from mashal.ops import sync
 from mashal.ops.config import OpsError, Paths
-from mashal.reading_check import results
-from mashal.reading_check.scoring import score_check
 
 GIRLS = ["ملالۍ", "زرغونه", "پلوشه", "نازو", "ګلالۍ", "شبنم"]
 BOYS = ["احمد", "خوشحال", "ایمل"]
 START, END = date(2027, 9, 1), date(2028, 3, 31)
-
-
-@pytest.fixture
-def school(db, demo):
-    """Grade 5 with 6 girls and 3 boys checked twice; Grade 6 left as the demo made it."""
-    cls = db.scalars(select(SchoolClass).where(SchoolClass.grade == 5)).one()
-    for p in db.scalars(select(Pupil).where(Pupil.class_id == cls.id)):
-        p.is_active = False
-    for n in GIRLS:
-        admin.add_pupil(db, cls, n, "girl")
-    for n in BOYS:
-        admin.add_pupil(db, cls, n, "boy")
-    teacher = db.scalars(select(Teacher).where(Teacher.name == "Teacher A")).one()
-    passage = wf.create_item(db, wf.Actor.of(teacher), kind="passage", title="ک", body="یو دوه")
-    db.commit()
-    pupils = list(db.scalars(select(Pupil).where(Pupil.class_id == cls.id, Pupil.is_active)))
-    for i, p in enumerate(pupils):
-        for month, extra in ((9, 0), (3, 10)):
-            year = 2027 if month == 9 else 2028
-            score = score_check(100, 30 + i * 5 + extra, [])
-            results.save(
-                db,
-                pupil=p,
-                passage=passage,
-                teacher=teacher,
-                score=score,
-                checked_at=datetime(year, month, 10, 9, tzinfo=UTC),
-            )
-        db.add(
-            ReadingEvent(
-                key=f"e{p.id}",
-                pupil_id=p.id,
-                version_id=passage.id,
-                kind="listen",
-                seconds=600,
-                received_at=datetime(2027, 10, 1),
-            )
-        )
-    db.commit()
-    return pupils
 
 
 @pytest.fixture

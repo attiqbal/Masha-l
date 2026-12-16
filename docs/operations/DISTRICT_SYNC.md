@@ -40,3 +40,25 @@ The first time, run `mashal-ops sync key` and give the district the short check 
    for the steering group and the evaluation team.
 
 The district keeps only the newest file from each hub.
+
+## The district dashboard
+
+On the district hub, a head teacher account can open **`/ops/district`** in a browser
+(`https://<district-hub>:8443/ops/district`). It shows:
+
+- **USB stick**: every sync file on the plugged-in stick, each checked before anything is
+  imported: new, already imported, older than the one held, from a hub not registered yet, or
+  refused (changed after export). One button imports the new files from registered hubs.
+  A hub's first file is never imported from the page: check its key code with the school, then
+  use `mashal-ops sync import FILE --trust-new` at the command line.
+- **By grade**: classes, girls and boys on roll, pupils checked, reading bands, the middle of the
+  classes' own medians at the first and latest check, and how many classes give girls clearly
+  less device time than boys (under 80% of the boys' minutes per pupil).
+- **By class**: the same per class, with the change in median words correct per minute.
+- **Schools**: each school's period, when its file was made, and what content and AI drafts it
+  published. A file older than 120 days is marked, so the district can ask for a new one.
+
+A total that includes a "<5" cell is shown as a range ("7 to 10"), never as one number, so
+adding classes up cannot undo the schools' small-number protection. Each held file's signature is
+checked again every time the page loads; a file changed on the district hub is listed as a
+problem and not counted. The page has a CSV download, the same as `mashal-ops sync report`.
