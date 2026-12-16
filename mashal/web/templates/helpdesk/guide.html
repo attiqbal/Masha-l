@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set dir = "rtl" if v.item.language == "ps" else "ltr" %}{% set lang = v.item.language %}
+{% block nav %}<a href="/helpdesk">Help desk</a>{% endblock %}
+{% block content %}
+<h1>{{ v.title }}</h1>
+<p class="muted" dir="ltr" lang="en">Topic: {{ meta.topic }}. Source: {{ meta.source }}{% if meta.source_url %} ({{ meta.source_url }}){% endif %}{% if meta.accessed %}, checked {{ meta.accessed }}{% endif %}. Approved by two teachers at your school or district.</p>
+<div class="body">{% for para in v.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block nav %}<a href="/helpdesk">Help desk</a> <a href="/teacher/content/new">Write a guide</a>{% endblock %}
+{% block content %}
+<h1>What people need</h1>
+<p>{{ n.total }} questions in the log (kept for 180 days, no names).</p>
+<h2>By topic</h2>
+<ul>{% for t, c in n.topics.items() %}<li>{{ t }}: {{ c }}</li>{% endfor %}</ul>
+<h2>By outcome</h2>
+<ul>{% for o, c in n.outcomes.items() %}<li>{{ o.replace("_", " ") }}: {{ c }}</li>{% endfor %}</ul>
+<h2>Questions no guide answers yet</h2>
+<p class="muted">Write a guide as a "knowledge page" for adults (topics: {{ topics | join(", ") }}),
+  name its source, and have it approved like any other content. The desk uses it as soon as it is
+  published.</p>
+{% if n.gaps %}
+<ul>{% for g in n.gaps %}<li>{% if g.question %}<span dir="rtl" lang="ps">{{ g.question }}</span>{% endif %}
+  {% if g.question_en %}<span class="muted"> · {{ g.question_en }}</span>{% endif %}
+  <span class="muted"> ({{ g.at.date() }})</span></li>{% endfor %}</ul>
+{% else %}<p>None so far.</p>{% endif %}
+{% endblock %}

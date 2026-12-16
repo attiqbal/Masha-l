@@ -29,6 +29,7 @@ FEATURE_PACKAGES = (
     "security",
     "tablet",
     "subjects",
+    "helpdesk",
 )
 
 
