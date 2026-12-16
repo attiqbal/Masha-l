@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Guidance") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("What to do for pupils in each band") }}</h1>
+<ul>{% for g in general %}<li>{{ t(g) }}</li>{% endfor %}</ul>
+{% for b in BANDS %}{% set g = guidance[b] %}
+<div class="card">
+  <h2><span class="band {{ b }}">{{ t(BAND_LABELS[b]) }}</span></h2>
+  <p>{{ t(g.means) }}</p>
+  <ul>{% for d in g.do %}<li>{{ t(d) }}</li>{% endfor %}</ul>
+  <p class="muted">{{ t(g.recheck) }}</p>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

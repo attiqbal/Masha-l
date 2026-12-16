@@ -18,9 +18,32 @@
   {% if words %}
   <p class="ps">{% for w in words %}{% set i = loop.index %}<span class="word{% if i in r.error_positions %} miss{% endif %}{% if i > r.words_attempted %} after{% endif %}">{{ w }}</span> {% endfor %}</p>
   {% endif %}
+  {% if missed %}<p><strong>{{ t("Words to practise") }}:</strong> <span class="ps" style="font-size:22px">{% for w in missed %}<bdi>{{ w }}</bdi>{% if not loop.last %} · {% endif %}{% endfor %}</span></p>{% endif %}
   {% if r.note %}<p><strong>{{ t("Note") }}:</strong> {{ r.note }}</p>{% endif %}
   <p class="muted">{{ t("Checked {when}", when=r.checked_at.strftime('%Y-%m-%d %H:%M')) }}{% if checker %} · {{ t("by {name}", name=checker.name) }}{% endif %} · {{ t("Scoring rules {version}", version=r.rules_version) }}{% if passage %} · {{ t("Passage") }}: <bdi>{{ passage.title }}</bdi> (v{{ passage.version }}){% endif %}</p>
 </div>
+<div class="card">
+  <h2>{{ t("Comprehension") }}</h2>
+  {% if comp.asked %}
+    <p class="stat"><bdi>{{ comp.right }} / {{ comp.asked }}</bdi> <span class="num">({{ comp.pct }}%)</span> <span class="band">{{ t(COMP_LABELS[comp.level]) }}</span></p>
+    <ul>{% for a in answers %}<li><span class="ps" style="font-size:20px"><bdi>{{ a.question }}</bdi></span> · {{ t("Right") if a.correct else t("Wrong") }}{% if a.response and a.qtype == "short" %} (<bdi>{{ a.response }}</bdi>){% endif %} <span class="muted">· {{ t("marked by the teacher") if a.marked_by == "teacher" else t("marked by fixed rules") }}</span></li>{% endfor %}</ul>
+  {% endif %}
+  {% if n_questions %}
+    <a class="btn" href="{{ url_for('rc_comp', result_id=r.id) }}">{{ t("Change answers") if comp.asked else t("Ask the questions") }}</a>
+  {% else %}
+    <p class="muted">{{ t("This passage has no questions yet.") }}{% if passage and passage.status == "published" %} <a href="{{ url_for('rc_questions', version_id=passage.id) }}">{{ t("Add questions") }}</a>{% endif %}</p>
+  {% endif %}
+</div>
+{% if guide %}
+<div class="card">
+  <h2>{{ t("What to do next") }}: {{ t(BAND_LABELS[r.band]) }}</h2>
+  <p>{{ t(guide.means) }}</p>
+  <ul>{% for d in guide.do %}<li>{{ t(d) }}</li>{% endfor %}</ul>
+  <p class="muted">{{ t(guide.recheck) }}</p>
+  {% if suggested %}<p><strong>{{ t("Passages to try next") }}:</strong> {% for s in suggested %}<a href="{{ url_for('rc_run') }}?pupil_id={{ r.pupil_id }}&amp;passage_id={{ s.v.id }}"><bdi>{{ s.v.title }}</bdi></a> ({{ t("Level {n}", n=s.level) }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <p><a href="{{ url_for('rc_guidance') }}">{{ t("Guidance for all bands") }}</a></p>
+</div>
+{% endif %}
 <a class="btn dark" href="{{ url_for('rc_class', class_id=r.class_id) }}">{{ t("Back to class") }}</a>
 </div>
 {% endblock %}

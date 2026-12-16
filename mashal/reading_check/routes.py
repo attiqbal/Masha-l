@@ -16,7 +16,7 @@ from mashal.core.content_models import ContentVersion
 from mashal.core.models import Teacher
 from mashal.db import get_db
 
-from . import i18n, reports, results, roster
+from . import comp_routes, comprehension, guidance, i18n, levelling, reports, results, roster
 from .models import ReadingCheckResult
 from .progress import chart_points
 from .scoring import (
@@ -88,7 +88,11 @@ def pupil_page(
         klass=pupil.school_class,
         results=list(reversed(rs)),
         chart=chart_points([r.wcpm for r in rs]),
-        passages=roster.list_passages(db, teacher, pupil.school_class.grade),
+        passages=[
+            (v, levelling.measure(v.body))
+            for v in roster.list_passages(db, teacher, pupil.school_class.grade)
+        ],
+        comp_by_result={r.id: comp_routes.summary(comp_routes.answers_for(db, r.id)) for r in rs},
     )
 
 
@@ -157,16 +161,46 @@ def result_page(
     r = _own_result(db, teacher, result_id)
     # The exact version that was read, even if it has since been replaced or retired.
     passage = db.get(ContentVersion, r.passage_version_id)
+    words = split_words(passage.body) if passage else []
+    pupil = roster.get_pupil(db, teacher, r.pupil_id)
+    answers = comp_routes.answers_for(db, r.id)
+    try:
+        n_questions = len(comprehension.parse_questions(passage.data if passage else None))
+    except comprehension.QuestionError:
+        n_questions = 0
     return _page(
         request,
         "result.html",
         r=r,
-        pupil=roster.get_pupil(db, teacher, r.pupil_id),
+        pupil=pupil,
         passage=passage,
         checker=db.get(Teacher, r.teacher_id),
-        words=split_words(passage.body) if passage else [],
+        words=words,
+        missed=[words[p - 1] for p in r.error_positions if 0 < p <= len(words)],
         next_step=NEXT_STEPS.get(r.band, ""),
+        guide=guidance.GUIDANCE.get(r.band),
+        answers=answers,
+        comp=comp_routes.summary(answers),
+        n_questions=n_questions,
+        suggested=_suggested(db, teacher, pupil, passage, r.band),
     )
+
+
+def _suggested(db, teacher, pupil, passage, band) -> list[dict]:
+    """Published passages for the pupil's grade at the level the band points to."""
+    if pupil is None or passage is None:
+        return []
+    here = levelling.measure(passage.body)
+    if here is None:
+        return []
+    step = {"independent": 1, "instructional": 0}.get(band, -1)
+    want = min(5, max(1, here.level + step))
+    out = []
+    for v in roster.list_passages(db, teacher, pupil.school_class.grade):
+        lv = levelling.measure(v.body)
+        if lv and lv.level == want and v.id != passage.id:
+            out.append({"v": v, "level": lv.level})
+    return out[:5]
 
 
 @router.get("/lang", name="rc_lang")
@@ -231,3 +265,4 @@ def api_class_summary(
 from .report_routes import router as _reports_router  # noqa: E402
 
 router.include_router(_reports_router)
+router.include_router(comp_routes.router)

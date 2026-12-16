@@ -482,5 +482,353 @@
   "Endline": {
     "text": "وروستۍ ازموینه",
     "status": "draft"
+  },
+  "Passages": {
+    "text": "متنونه",
+    "status": "draft"
+  },
+  "Guidance": {
+    "text": "لارښوونه",
+    "status": "draft"
+  },
+  "Comprehension": {
+    "text": "پوهېدنه",
+    "status": "draft"
+  },
+  "Ask each question aloud after the reading. Mark open questions yourself; choice and short answers are marked by fixed rules. Leave a question as Not asked if you skipped it.": {
+    "text": "له لوستلو وروسته هره پوښتنه په لوړ غږ وپوښتئ. پرانیستې پوښتنې پخپله نښه کړئ؛ انتخابي او لنډ ځوابونه د ټاکلو قاعدو له مخې نښه کېږي. که مو کومه پوښتنه پرېښوده، هغه «ونه پوښتل شوه» پرېږدئ.",
+    "status": "draft"
+  },
+  "This passage has no questions yet.": {
+    "text": "دې متن ته تر اوسه پوښتنې نه دي ورکړل شوې.",
+    "status": "draft"
+  },
+  "Not asked": {
+    "text": "ونه پوښتل شوه",
+    "status": "draft"
+  },
+  "Right": {
+    "text": "سم",
+    "status": "draft"
+  },
+  "Wrong": {
+    "text": "ناسم",
+    "status": "draft"
+  },
+  "No answer": {
+    "text": "ځواب یې ورنه کړ",
+    "status": "draft"
+  },
+  "Pupil chose": {
+    "text": "زده کوونکي وټاکه",
+    "status": "draft"
+  },
+  "Pupil said": {
+    "text": "زده کوونکي وویل",
+    "status": "draft"
+  },
+  "Save answers": {
+    "text": "ځوابونه خوندي کړئ",
+    "status": "draft"
+  },
+  "What to do for pupils in each band": {
+    "text": "په هره کچه کې د زده کوونکو لپاره څه وکړو",
+    "status": "draft"
+  },
+  "Passages and levels": {
+    "text": "متنونه او کچې",
+    "status": "draft"
+  },
+  "Levels 1 (easiest) to 5 come from fixed rules: word length, long words, sentence length and rare letters. They help you choose passages; they are starting values for teachers to check.": {
+    "text": "کچې له ۱ (تر ټولو اسانه) تر ۵ پورې د ټاکلو قاعدو له مخې دي: د کلمو اوږدوالی، اوږدې کلمې، د جملو اوږدوالی او لږ کارېدونکي توري. دا تاسو سره د متن په ټاکلو کې مرسته کوي؛ دا لومړني ارزښتونه دي چې ښوونکي یې باید وګوري.",
+    "status": "draft"
+  },
+  "Grade": {
+    "text": "ټولګی",
+    "status": "draft"
+  },
+  "Level": {
+    "text": "کچه",
+    "status": "draft"
+  },
+  "Score": {
+    "text": "نمره",
+    "status": "draft"
+  },
+  "Words": {
+    "text": "کلمې",
+    "status": "draft"
+  },
+  "Letters per word": {
+    "text": "په هره کلمه کې توري",
+    "status": "draft"
+  },
+  "Rare letters": {
+    "text": "لږ کارېدونکي توري",
+    "status": "draft"
+  },
+  "Questions": {
+    "text": "پوښتنې",
+    "status": "draft"
+  },
+  "Needs fixing": {
+    "text": "سمون ته اړتیا لري",
+    "status": "draft"
+  },
+  "Edit questions": {
+    "text": "پوښتنې سمې کړئ",
+    "status": "draft"
+  },
+  "No published passages yet.": {
+    "text": "تر اوسه کوم خپور شوی متن نشته.",
+    "status": "draft"
+  },
+  "Level a new text": {
+    "text": "د نوي متن کچه معلومه کړئ",
+    "status": "draft"
+  },
+  "Work out the level": {
+    "text": "کچه معلومه کړئ",
+    "status": "draft"
+  },
+  "Level {n}": {
+    "text": "کچه {n}",
+    "status": "draft"
+  },
+  "score": {
+    "text": "نمره",
+    "status": "draft"
+  },
+  "sentences": {
+    "text": "جملې",
+    "status": "draft"
+  },
+  "Words per sentence": {
+    "text": "په هره جمله کې کلمې",
+    "status": "draft"
+  },
+  "Long words": {
+    "text": "اوږدې کلمې",
+    "status": "draft"
+  },
+  "No words found.": {
+    "text": "هیڅ کلمه ونه موندل شوه.",
+    "status": "draft"
+  },
+  "Rare letters counted": {
+    "text": "شمېرل شوي لږ کارېدونکي توري",
+    "status": "draft"
+  },
+  "Level thresholds": {
+    "text": "د کچو پولې",
+    "status": "draft"
+  },
+  "Understanding": {
+    "text": "پوهېدنه",
+    "status": "draft"
+  },
+  "Saving makes a new draft version of the passage with these questions. Another teacher approves it before pupils are asked.": {
+    "text": "خوندي کول د متن یوه نوې مسوده له دې پوښتنو سره جوړوي. مخکې له دې چې له زده کوونکو وپوښتل شي، بل ښوونکی یې تاییدوي.",
+    "status": "draft"
+  },
+  "Passage text": {
+    "text": "د متن لیک",
+    "status": "draft"
+  },
+  "Question in Pashto": {
+    "text": "پوښتنه په پښتو",
+    "status": "draft"
+  },
+  "In English (optional)": {
+    "text": "په انګلیسي (اختیاري)",
+    "status": "draft"
+  },
+  "Type": {
+    "text": "ډول",
+    "status": "draft"
+  },
+  "Open: the teacher marks it": {
+    "text": "پرانیستې: ښوونکی یې نښه کوي",
+    "status": "draft"
+  },
+  "Choice: marked by rule": {
+    "text": "انتخابي: د قاعدې له مخې نښه کېږي",
+    "status": "draft"
+  },
+  "Short answer: marked by rule": {
+    "text": "لنډ ځواب: د قاعدې له مخې نښه کېږي",
+    "status": "draft"
+  },
+  "Right choice number": {
+    "text": "د سم انتخاب شمېره",
+    "status": "draft"
+  },
+  "Choices or accepted answers, one per line": {
+    "text": "انتخابونه یا منل شوي ځوابونه، په هره کرښه کې یو",
+    "status": "draft"
+  },
+  "To remove a question, clear its text.": {
+    "text": "د پوښتنې د لرې کولو لپاره یې لیک پاک کړئ.",
+    "status": "draft"
+  },
+  "Save as a draft for approval": {
+    "text": "د تایید لپاره د مسودې په توګه خوندي کړئ",
+    "status": "draft"
+  },
+  "Words to practise": {
+    "text": "د تمرین کلمې",
+    "status": "draft"
+  },
+  "marked by the teacher": {
+    "text": "ښوونکي نښه کړې",
+    "status": "draft"
+  },
+  "marked by fixed rules": {
+    "text": "د ټاکلو قاعدو له مخې نښه شوې",
+    "status": "draft"
+  },
+  "Change answers": {
+    "text": "ځوابونه بدل کړئ",
+    "status": "draft"
+  },
+  "Ask the questions": {
+    "text": "پوښتنې وپوښتئ",
+    "status": "draft"
+  },
+  "Add questions": {
+    "text": "پوښتنې ورزیاتې کړئ",
+    "status": "draft"
+  },
+  "What to do next": {
+    "text": "بیا څه وکړو",
+    "status": "draft"
+  },
+  "Passages to try next": {
+    "text": "بل ځل د هڅې لپاره متنونه",
+    "status": "draft"
+  },
+  "Guidance for all bands": {
+    "text": "د ټولو کچو لارښوونه",
+    "status": "draft"
+  },
+  "The band describes how hard this passage was for the pupil today, not the pupil.": {
+    "text": "کچه ښيي چې نن دا متن زده کوونکي ته څومره سخت و، نه دا چې زده کوونکی څنګه دی.",
+    "status": "draft"
+  },
+  "Always compare a pupil with their own earlier checks, not with other pupils.": {
+    "text": "زده کوونکی تل د هغه له خپلو پخوانیو ازموینو سره پرتله کړئ، نه له نورو زده کوونکو سره.",
+    "status": "draft"
+  },
+  "The pupil reads this passage accurately on their own.": {
+    "text": "زده کوونکی دا متن پخپله په سمه توګه لولي.",
+    "status": "draft"
+  },
+  "Move up one passage level next time.": {
+    "text": "بل ځل یوه کچه لوړ متن ورکړئ.",
+    "status": "draft"
+  },
+  "Ask about the story: who, what, why. Accurate reading should come with understanding.": {
+    "text": "د کیسې په اړه وپوښتئ: څوک، څه، ولې. سم لوستل باید له پوهېدو سره یوځای وي.",
+    "status": "draft"
+  },
+  "Work on expression: reading with the right pauses and tone, not just speed.": {
+    "text": "په څرګندونه کار وکړئ: په سمو تمځایونو او غږ لوستل، نه یوازې چټکتیا.",
+    "status": "draft"
+  },
+  "Let the pupil read with a classmate who finds reading harder, as the stronger reader.": {
+    "text": "پرېږدئ چې زده کوونکی د غښتلي لوستونکي په توګه له داسې ټولګیوال سره ولولي چې لوستل ورته سخت دي.",
+    "status": "draft"
+  },
+  "Check again in 4 to 6 weeks.": {
+    "text": "له ۴ تر ۶ اونیو وروسته بیا یې وازمویئ.",
+    "status": "draft"
+  },
+  "This passage is at the right level for teaching: hard enough to learn from, easy enough to follow.": {
+    "text": "دا متن د تدریس لپاره په سمه کچه دی: دومره سخت چې ترې زده کړه وشي، او دومره اسانه چې تعقیب یې کړای شي.",
+    "status": "draft"
+  },
+  "Stay at this passage level for daily guided reading.": {
+    "text": "د ورځني لارښوونې لوستلو لپاره په همدې کچه پاتې شئ.",
+    "status": "draft"
+  },
+  "Read the passage aloud first, then have the pupil read it after you (echo reading).": {
+    "text": "لومړی متن په لوړ غږ ولولئ، بیا زده کوونکی ستاسو وروسته ولولي (انعکاسي لوستل).",
+    "status": "draft"
+  },
+  "Have the pupil reread the same passage 3 or 4 times over the week.": {
+    "text": "زده کوونکی دې په اونۍ کې همدا متن ۳ یا ۴ ځله بیا ولولي.",
+    "status": "draft"
+  },
+  "Practise the words the pupil missed, in and out of the passage.": {
+    "text": "هغه کلمې چې زده کوونکي ترې تېرې کړې، د متن دننه او بهر تمرین کړئ.",
+    "status": "draft"
+  },
+  "Check again in 3 to 4 weeks.": {
+    "text": "له ۳ تر ۴ اونیو وروسته بیا یې وازمویئ.",
+    "status": "draft"
+  },
+  "This passage is too hard for the pupil just now. Reading it alone will not build skill and can knock confidence.": {
+    "text": "دا متن اوس مهال زده کوونکي ته ډېر سخت دی. یوازې یې لوستل مهارت نه جوړوي او ډاډ یې کمولای شي.",
+    "status": "draft"
+  },
+  "Move down one passage level for practice.": {
+    "text": "د تمرین لپاره یوه کچه ټیټ متن ورکړئ.",
+    "status": "draft"
+  },
+  "Practise the missed words and their letter sounds; use the library's letter and word practice.": {
+    "text": "پاتې شوې کلمې او د هغو د تورو غږونه تمرین کړئ؛ د کتابتون د تورو او کلمو تمرین وکاروئ.",
+    "status": "draft"
+  },
+  "Keep sessions short and daily: about 10 minutes.": {
+    "text": "ناستې لنډې او هره ورځ وساتئ: نږدې ۱۰ دقیقې.",
+    "status": "draft"
+  },
+  "Pair the pupil with a stronger reader for shared reading.": {
+    "text": "د ګډ لوستلو لپاره زده کوونکی له یو غښتلي لوستونکي سره جوړه کړئ.",
+    "status": "draft"
+  },
+  "Praise effort and each word read correctly.": {
+    "text": "د هڅې او هرې سمې لوستل شوې کلمې ستاینه وکړئ.",
+    "status": "draft"
+  },
+  "Check again in about 2 weeks, on an easier passage.": {
+    "text": "نږدې ۲ اونۍ وروسته په یو اسانه متن بیا یې وازمویئ.",
+    "status": "draft"
+  },
+  "The pupil did not read any words of this passage.": {
+    "text": "زده کوونکي د دې متن هیڅ کلمه ونه لوستله.",
+    "status": "draft"
+  },
+  "Sit with the pupil and find out what they can do: name letters, sound them, read single words.": {
+    "text": "له زده کوونکي سره کېنئ او معلومه کړئ چې څه کولای شي: د تورو نومونه، د هغو غږونه، یوازې کلمې لوستل.",
+    "status": "draft"
+  },
+  "Start from letters and short words in the library practice.": {
+    "text": "د کتابتون په تمرین کې له تورو او لنډو کلمو پیل وکړئ.",
+    "status": "draft"
+  },
+  "Read short passages together, with the pupil joining in on words they know.": {
+    "text": "لنډ متنونه یوځای ولولئ، او زده کوونکی دې په هغو کلمو کې ګډون وکړي چې پېژني یې.",
+    "status": "draft"
+  },
+  "Repeat the check soon, on the easiest passage, with support.": {
+    "text": "ازموینه ژر په تر ټولو اسانه متن، له مرستې سره، تکرار کړئ.",
+    "status": "draft"
+  },
+  "Understood well": {
+    "text": "ښه پوه شو",
+    "status": "draft"
+  },
+  "Understood some": {
+    "text": "یو څه پوه شو",
+    "status": "draft"
+  },
+  "Understood little": {
+    "text": "لږ پوه شو",
+    "status": "draft"
+  },
+  "No questions asked": {
+    "text": "هیڅ پوښتنه ونه شوه",
+    "status": "draft"
   }
 }
