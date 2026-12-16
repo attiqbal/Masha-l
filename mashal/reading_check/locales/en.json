@@ -361,5 +361,266 @@
   },
   "Endline": {
     "text": "Endline"
+  },
+  "Passages": {
+    "text": "Passages"
+  },
+  "Guidance": {
+    "text": "Guidance"
+  },
+  "Comprehension": {
+    "text": "Comprehension"
+  },
+  "Ask each question aloud after the reading. Mark open questions yourself; choice and short answers are marked by fixed rules. Leave a question as Not asked if you skipped it.": {
+    "text": "Ask each question aloud after the reading. Mark open questions yourself; choice and short answers are marked by fixed rules. Leave a question as Not asked if you skipped it."
+  },
+  "This passage has no questions yet.": {
+    "text": "This passage has no questions yet."
+  },
+  "Not asked": {
+    "text": "Not asked"
+  },
+  "Right": {
+    "text": "Right"
+  },
+  "Wrong": {
+    "text": "Wrong"
+  },
+  "No answer": {
+    "text": "No answer"
+  },
+  "Pupil chose": {
+    "text": "Pupil chose"
+  },
+  "Pupil said": {
+    "text": "Pupil said"
+  },
+  "Save answers": {
+    "text": "Save answers"
+  },
+  "What to do for pupils in each band": {
+    "text": "What to do for pupils in each band"
+  },
+  "Passages and levels": {
+    "text": "Passages and levels"
+  },
+  "Levels 1 (easiest) to 5 come from fixed rules: word length, long words, sentence length and rare letters. They help you choose passages; they are starting values for teachers to check.": {
+    "text": "Levels 1 (easiest) to 5 come from fixed rules: word length, long words, sentence length and rare letters. They help you choose passages; they are starting values for teachers to check."
+  },
+  "Grade": {
+    "text": "Grade"
+  },
+  "Level": {
+    "text": "Level"
+  },
+  "Score": {
+    "text": "Score"
+  },
+  "Words": {
+    "text": "Words"
+  },
+  "Letters per word": {
+    "text": "Letters per word"
+  },
+  "Rare letters": {
+    "text": "Rare letters"
+  },
+  "Questions": {
+    "text": "Questions"
+  },
+  "Needs fixing": {
+    "text": "Needs fixing"
+  },
+  "Edit questions": {
+    "text": "Edit questions"
+  },
+  "No published passages yet.": {
+    "text": "No published passages yet."
+  },
+  "Level a new text": {
+    "text": "Level a new text"
+  },
+  "Work out the level": {
+    "text": "Work out the level"
+  },
+  "Level {n}": {
+    "text": "Level {n}"
+  },
+  "score": {
+    "text": "score"
+  },
+  "sentences": {
+    "text": "sentences"
+  },
+  "Words per sentence": {
+    "text": "Words per sentence"
+  },
+  "Long words": {
+    "text": "Long words"
+  },
+  "No words found.": {
+    "text": "No words found."
+  },
+  "Rare letters counted": {
+    "text": "Rare letters counted"
+  },
+  "Level thresholds": {
+    "text": "Level thresholds"
+  },
+  "Understanding": {
+    "text": "Understanding"
+  },
+  "Saving makes a new draft version of the passage with these questions. Another teacher approves it before pupils are asked.": {
+    "text": "Saving makes a new draft version of the passage with these questions. Another teacher approves it before pupils are asked."
+  },
+  "Passage text": {
+    "text": "Passage text"
+  },
+  "Question in Pashto": {
+    "text": "Question in Pashto"
+  },
+  "In English (optional)": {
+    "text": "In English (optional)"
+  },
+  "Type": {
+    "text": "Type"
+  },
+  "Open: the teacher marks it": {
+    "text": "Open: the teacher marks it"
+  },
+  "Choice: marked by rule": {
+    "text": "Choice: marked by rule"
+  },
+  "Short answer: marked by rule": {
+    "text": "Short answer: marked by rule"
+  },
+  "Right choice number": {
+    "text": "Right choice number"
+  },
+  "Choices or accepted answers, one per line": {
+    "text": "Choices or accepted answers, one per line"
+  },
+  "To remove a question, clear its text.": {
+    "text": "To remove a question, clear its text."
+  },
+  "Save as a draft for approval": {
+    "text": "Save as a draft for approval"
+  },
+  "Words to practise": {
+    "text": "Words to practise"
+  },
+  "marked by the teacher": {
+    "text": "marked by the teacher"
+  },
+  "marked by fixed rules": {
+    "text": "marked by fixed rules"
+  },
+  "Change answers": {
+    "text": "Change answers"
+  },
+  "Ask the questions": {
+    "text": "Ask the questions"
+  },
+  "Add questions": {
+    "text": "Add questions"
+  },
+  "What to do next": {
+    "text": "What to do next"
+  },
+  "Passages to try next": {
+    "text": "Passages to try next"
+  },
+  "Guidance for all bands": {
+    "text": "Guidance for all bands"
+  },
+  "The band describes how hard this passage was for the pupil today, not the pupil.": {
+    "text": "The band describes how hard this passage was for the pupil today, not the pupil."
+  },
+  "Always compare a pupil with their own earlier checks, not with other pupils.": {
+    "text": "Always compare a pupil with their own earlier checks, not with other pupils."
+  },
+  "The pupil reads this passage accurately on their own.": {
+    "text": "The pupil reads this passage accurately on their own."
+  },
+  "Move up one passage level next time.": {
+    "text": "Move up one passage level next time."
+  },
+  "Ask about the story: who, what, why. Accurate reading should come with understanding.": {
+    "text": "Ask about the story: who, what, why. Accurate reading should come with understanding."
+  },
+  "Work on expression: reading with the right pauses and tone, not just speed.": {
+    "text": "Work on expression: reading with the right pauses and tone, not just speed."
+  },
+  "Let the pupil read with a classmate who finds reading harder, as the stronger reader.": {
+    "text": "Let the pupil read with a classmate who finds reading harder, as the stronger reader."
+  },
+  "Check again in 4 to 6 weeks.": {
+    "text": "Check again in 4 to 6 weeks."
+  },
+  "This passage is at the right level for teaching: hard enough to learn from, easy enough to follow.": {
+    "text": "This passage is at the right level for teaching: hard enough to learn from, easy enough to follow."
+  },
+  "Stay at this passage level for daily guided reading.": {
+    "text": "Stay at this passage level for daily guided reading."
+  },
+  "Read the passage aloud first, then have the pupil read it after you (echo reading).": {
+    "text": "Read the passage aloud first, then have the pupil read it after you (echo reading)."
+  },
+  "Have the pupil reread the same passage 3 or 4 times over the week.": {
+    "text": "Have the pupil reread the same passage 3 or 4 times over the week."
+  },
+  "Practise the words the pupil missed, in and out of the passage.": {
+    "text": "Practise the words the pupil missed, in and out of the passage."
+  },
+  "Check again in 3 to 4 weeks.": {
+    "text": "Check again in 3 to 4 weeks."
+  },
+  "This passage is too hard for the pupil just now. Reading it alone will not build skill and can knock confidence.": {
+    "text": "This passage is too hard for the pupil just now. Reading it alone will not build skill and can knock confidence."
+  },
+  "Move down one passage level for practice.": {
+    "text": "Move down one passage level for practice."
+  },
+  "Practise the missed words and their letter sounds; use the library's letter and word practice.": {
+    "text": "Practise the missed words and their letter sounds; use the library's letter and word practice."
+  },
+  "Keep sessions short and daily: about 10 minutes.": {
+    "text": "Keep sessions short and daily: about 10 minutes."
+  },
+  "Pair the pupil with a stronger reader for shared reading.": {
+    "text": "Pair the pupil with a stronger reader for shared reading."
+  },
+  "Praise effort and each word read correctly.": {
+    "text": "Praise effort and each word read correctly."
+  },
+  "Check again in about 2 weeks, on an easier passage.": {
+    "text": "Check again in about 2 weeks, on an easier passage."
+  },
+  "The pupil did not read any words of this passage.": {
+    "text": "The pupil did not read any words of this passage."
+  },
+  "Sit with the pupil and find out what they can do: name letters, sound them, read single words.": {
+    "text": "Sit with the pupil and find out what they can do: name letters, sound them, read single words."
+  },
+  "Start from letters and short words in the library practice.": {
+    "text": "Start from letters and short words in the library practice."
+  },
+  "Read short passages together, with the pupil joining in on words they know.": {
+    "text": "Read short passages together, with the pupil joining in on words they know."
+  },
+  "Repeat the check soon, on the easiest passage, with support.": {
+    "text": "Repeat the check soon, on the easiest passage, with support."
+  },
+  "Understood well": {
+    "text": "Understood well"
+  },
+  "Understood some": {
+    "text": "Understood some"
+  },
+  "Understood little": {
+    "text": "Understood little"
+  },
+  "No questions asked": {
+    "text": "No questions asked"
   }
 }

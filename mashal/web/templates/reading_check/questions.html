@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Questions") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p><a href="{{ url_for('rc_passages') }}">{{ back }} {{ t("Passages") }}</a></p>
+<h1>{{ t("Questions") }}: <bdi>{{ v.title }}</bdi> <span class="muted">v{{ v.version }}</span></h1>
+<p class="muted">{{ t("Saving makes a new draft version of the passage with these questions. Another teacher approves it before pupils are asked.") }}</p>
+<details class="card"><summary>{{ t("Passage text") }}</summary><p class="ps">{{ v.body }}</p></details>
+{% if error %}<p class="down">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('rc_questions_save', version_id=v.id) }}">
+{% macro row(i, q) %}
+  <div class="card">
+    <label>{{ t("Question in Pashto") }} <input name="ps{{ i }}" dir="rtl" lang="ps" style="width:100%" value="{{ q.ps if q else '' }}"></label>
+    <label>{{ t("In English (optional)") }} <input name="en{{ i }}" dir="ltr" lang="en" style="width:100%" value="{{ q.en if q else '' }}"></label>
+    <div class="row">
+      <label>{{ t("Type") }} <select name="type{{ i }}">
+        {% for k, label in [("open", t("Open: the teacher marks it")), ("choice", t("Choice: marked by rule")), ("short", t("Short answer: marked by rule"))] %}<option value="{{ k }}" {% if q and q.type == k %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <label>{{ t("Right choice number") }} <input type="number" min="1" max="8" name="answer{{ i }}" value="{{ q.answer + 1 if q and q.answer is not none else '' }}" style="width:5em"></label>
+    </div>
+    <label>{{ t("Choices or accepted answers, one per line") }}<br><textarea name="opts{{ i }}" rows="3" dir="rtl" lang="ps" style="width:100%">{% if q %}{{ (q.choices if q.type == "choice" else q.answers)|join("\n") }}{% endif %}</textarea></label>
+  </div>
+{% endmacro %}
+{% for q in existing %}{{ row(q.index, q) }}{% endfor %}
+{% for i in blanks %}{{ row(i, none) }}{% endfor %}
+  <p class="muted">{{ t("To remove a question, clear its text.") }}</p>
+  <button class="btn primary" type="submit">{{ t("Save as a draft for approval") }}</button>
+</form>
+</div>
+{% endblock %}

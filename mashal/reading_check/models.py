@@ -12,6 +12,7 @@ from datetime import date, datetime
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -92,3 +93,32 @@ class EvaluationRound(Base):
     name: Mapped[str] = mapped_column(String(100))
     starts_on: Mapped[date] = mapped_column(Date)
     ends_on: Mapped[date] = mapped_column(Date)
+
+
+class ComprehensionAnswer(Base):
+    """One question asked after a reading check, and how it was marked.
+
+    The question text is copied, so the record stays readable if the passage changes.
+    ``marked_by`` is "rule" for choice and short-answer questions (comprehension.py,
+    ``rules_version``) and "teacher" for open questions. Never AI.
+    """
+
+    __tablename__ = "reading_comprehension_answers"
+    __table_args__ = (
+        CheckConstraint("marked_by in ('rule','teacher')", name="ck_comp_marked_by"),
+        CheckConstraint("qtype in ('open','choice','short')", name="ck_comp_qtype"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    result_id: Mapped[int] = mapped_column(
+        ForeignKey("reading_check_results.id", ondelete="CASCADE"), index=True
+    )
+    question_index: Mapped[int] = mapped_column(Integer)
+    question: Mapped[str] = mapped_column(Text)
+    qtype: Mapped[str] = mapped_column(String(10))
+    response: Mapped[str] = mapped_column(Text, default="")
+    correct: Mapped[bool] = mapped_column(Boolean)
+    marked_by: Mapped[str] = mapped_column(String(10))
+    rules_version: Mapped[str] = mapped_column(String(20))
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
+    marked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
