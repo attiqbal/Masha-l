@@ -400,5 +400,115 @@
    "en": "bear",
    "picture": "🐻"
   }
+ ],
+ "sets": [
+  {
+   "id": "words-home",
+   "title": "کور او کورنۍ",
+   "title_en": "Home and family",
+   "words": [
+    "house",
+    "door",
+    "key",
+    "mother",
+    "father",
+    "baby",
+    "girl",
+    "boy",
+    "bag",
+    "watch",
+    "money",
+    "hat",
+    "shoe"
+   ]
+  },
+  {
+   "id": "words-food",
+   "title": "خواړه",
+   "title_en": "Food",
+   "words": [
+    "apple",
+    "bread",
+    "egg",
+    "milk",
+    "water",
+    "tea",
+    "onion",
+    "grapes",
+    "watermelon",
+    "orange",
+    "carrot",
+    "potato"
+   ]
+  },
+  {
+   "id": "words-animals",
+   "title": "ژوي",
+   "title_en": "Animals",
+   "words": [
+    "cat",
+    "rooster",
+    "elephant",
+    "lion",
+    "dog",
+    "horse",
+    "fish",
+    "bird",
+    "cow",
+    "goat",
+    "sheep",
+    "mouse",
+    "butterfly",
+    "snake",
+    "camel",
+    "bear"
+   ]
+  },
+  {
+   "id": "words-nature",
+   "title": "طبیعت او اسمان",
+   "title_en": "Nature and sky",
+   "words": [
+    "sun",
+    "mountain",
+    "flower",
+    "rain",
+    "tree",
+    "moon",
+    "star",
+    "cloud",
+    "snow",
+    "fire"
+   ]
+  },
+  {
+   "id": "words-body",
+   "title": "بدن",
+   "title_en": "The body",
+   "words": [
+    "eye",
+    "hand",
+    "ear",
+    "nose",
+    "tooth",
+    "foot",
+    "heart"
+   ]
+  },
+  {
+   "id": "words-school-town",
+   "title": "ښوونځی او ښار",
+   "title_en": "School and town",
+   "words": [
+    "book",
+    "pen",
+    "school",
+    "car",
+    "ball",
+    "bicycle",
+    "bus",
+    "mosque"
+   ]
+  }
  ]
 }

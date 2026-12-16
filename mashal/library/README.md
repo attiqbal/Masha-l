@@ -13,6 +13,7 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+| `/library/teacher/practice` | teacher | Practice word and letter sets: what pupils get, skipped lines, start a new set |
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 | `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
 | `/library/teacher/pupils/<id>` | teacher | One pupil: reading, listening, practice by kind, items still being learned |
@@ -70,7 +71,15 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
   start time per word (make them with `/library/timing/<version>`). If the text is edited and
   the timings no longer fit, the recording is left out rather than highlighting wrong words.
-- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words.
+- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words,
+  grouped into six themed sets. They are not used directly either: the same command imports
+  them as **practice sets** (content kind `exercise`, `data.practice` = `words` or `letters`),
+  which teachers check and publish like stories (`mashal/library/exercises.py`). Pupils
+  practise only with published sets, and the letter chart shows the published letters. A set's
+  text is one entry per line, `Pashto word | English | picture` or `letter | example | English`,
+  so teachers edit it on the ordinary content page; a line that doesn't fit is skipped and shown
+  on `/library/teacher/practice`. A word's id comes from its English name, so a pupil's practice
+  history survives edits.
 - Font: Noto Naskh Arabic (SIL OFL), cut down to Arabic-script and Pashto letters, in
   `mashal/web/static/fonts/` (47 KB per weight) and linked from `base.html` for every page.
 
@@ -113,8 +122,10 @@ text (a hash), so editing the text makes it unchecked again. Nobody checks their
 
 - A story that needs a fix is hidden from pupils until a corrected version is published (core
   content workflow) and checked.
-- A practice word or letter that needs a fix leaves practice.
-- Suggested fixes to bundled words, letters and labels download as JSON for the developers.
+- A practice word or letter that needs a fix leaves practice until a teacher edits its set
+  (a new version, approved and published) or a checker marks it ok.
+- Suggested fixes to words, letters and labels download as JSON (labels are fixed by the
+  developers).
 
 ## Needs a native Pashto speaker
 
@@ -123,7 +134,7 @@ Everything in Pashto here was written by the developer and is **unchecked**:
 - the five sample stories and their questions (spelling, grammar, grade level);
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
-- the 66 practice words and the picture chosen for each;
+- the 66 practice words, the picture chosen for each, and the six set titles;
 - every screen label in `strings.py`.
 
 Each sample is marked `native_speaker_checked: false` and shows "sample · not yet checked"

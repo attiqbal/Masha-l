@@ -61,6 +61,7 @@ def build_demo_hub(db: Session) -> dict[str, int]:
     from mashal.core import content as wf
     from mashal.core.consent import record_consent
     from mashal.core.models import Pupil, Teacher
+    from mashal.library.exercises import import_sets
     from mashal.library.samples import import_samples
     from mashal.reading_check import results
     from mashal.reading_check.scoring import score_check, split_words
@@ -103,6 +104,9 @@ def build_demo_hub(db: Session) -> dict[str, int]:
     # Sample stories: system drafts, submitted by a class teacher, approved by the head.
     stories = import_samples(db)
     for v in stories:
+        _approve_and_publish(db, v, a, head)
+    # Practice words and the letter chart: the same, so practice works from the start.
+    for v in import_sets(db):
         _approve_and_publish(db, v, a, head)
 
     # Reading-check passages: one per grade, from the sample stories of that grade.

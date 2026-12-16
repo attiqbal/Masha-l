@@ -27,7 +27,7 @@ from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, elders, language, practice, strings
+from mashal.library import content, elders, exercises, language, practice, strings
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -151,8 +151,13 @@ def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
 
 
 @router.get("/letters", response_class=HTMLResponse)
-def letter_chart(request: Request, pupil: CurrentPupil):
-    return _page(request, "letters.html", pupil, letters=content.letters())
+def letter_chart(request: Request, db: Db, pupil: CurrentPupil):
+    return _page(
+        request,
+        "letters.html",
+        pupil,
+        letters=exercises.pool(db, pupil.school_class.school_id).letters,
+    )
 
 
 @router.get("/practice", response_class=HTMLResponse)
@@ -207,17 +212,18 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         s.item_id: s
         for s in db.scalars(select(PracticeState).where(PracticeState.pupil_id == pupil.id))
     }
-    hidden = language.hidden_practice(db)
+    pool = exercises.pool(db, pupil.school_class.school_id)
+    hidden = language.hidden_practice(db, pupil.school_class.school_id)
     due = sorted((s for s in states.values() if s.due_at <= now), key=lambda s: s.due_at)
-    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden) is not None]
+    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden, pool) is not None]
     ids = due_ids[:limit]
     if len(ids) < limit:
-        fresh = [i for i in practice.curriculum(hidden) if i not in states]
+        fresh = [i for i in practice.curriculum(hidden, pool) if i not in states]
         ids += fresh[: min(NEW_PER_DECK, limit - len(ids))]
     items = [
         it.as_dict() | {"box": states[i].box if i in states else 0}
         for i in ids
-        if (it := practice.item(i, hidden)) is not None
+        if (it := practice.item(i, hidden, pool)) is not None
     ]
     return {
         "pupil": pupil.id,
@@ -252,9 +258,9 @@ Status = Literal["ok", "duplicate", "rejected"]
 
 
 def _apply_answer(
-    db: Session, a: AnswerIn, pupils: set[int], now: datetime
+    db: Session, a: AnswerIn, pupils: set[int], pool: exercises.Pool, now: datetime
 ) -> tuple[Status, bool | None]:
-    it = practice.item(a.item)
+    it = practice.item(a.item, pool=pool)
     if it is None or a.pupil not in pupils:
         return "rejected", None
     correct = practice.mark(it, a.answer)
@@ -329,10 +335,11 @@ def sync(body: SyncIn, db: Db, cls: Annotated[SchoolClass | None, Depends(auth.d
     if cls is None:
         raise HTTPException(401, "This device is not open for a class")
     pupils = {p.id for p in auth.class_list(db, cls)}
+    pool = exercises.pool(db, cls.school_id)
     now = _now()
     out: dict[str, dict] = {}
     for a in body.answers:
-        status, correct = _apply_answer(db, a, pupils, now)
+        status, correct = _apply_answer(db, a, pupils, pool, now)
         out[a.key] = {"status": status} | ({"correct": correct} if correct is not None else {})
     for e in body.events:
         out[e.key] = {"status": _apply_event(db, e, pupils, cls.school_id, now)}

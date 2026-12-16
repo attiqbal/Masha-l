@@ -240,3 +240,16 @@ def words() -> dict[str, Word]:
             split_letters(item["word"]),
         )
     return out
+
+
+@cache
+def word_sets() -> tuple[dict, ...]:
+    """The bundled words grouped into themed sets; every word is in exactly one set."""
+    data = json.loads((CONTENT_DIR / "words.json").read_text(encoding="utf-8"))
+    seen: list[str] = []
+    for s in data["sets"]:
+        check_pashto(s["title"], f"set {s['id']}")
+        seen += s["words"]
+    if sorted(seen) != sorted(words()):
+        raise ContentError("every bundled word must be in exactly one set")
+    return tuple(data["sets"])

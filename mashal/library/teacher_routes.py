@@ -12,9 +12,10 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Resp
 from sqlalchemy.orm import Session
 
 from mashal.core import auth
+from mashal.core import content as wf
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import elders, language, progress
+from mashal.library import elders, exercises, language, progress
 from mashal.web import templates
 
 router = APIRouter(prefix="/teacher")
@@ -158,8 +159,45 @@ def language_check(
 
 @router.get("/language/fixes.json")
 def language_fixes(teacher: CurrentTeacher, db: Db):
-    """Suggested fixes to the bundled words, letters and labels, for the developers."""
-    return Response(language.export_fixes(db), media_type="application/json")
+    """Suggested fixes to practice words, letters and labels."""
+    return Response(language.export_fixes(db, teacher.school_id), media_type="application/json")
+
+
+# ---- practice sets ---------------------------------------------------------------------------
+
+
+@router.get("/practice", response_class=HTMLResponse)
+def practice_sets(request: Request, teacher: CurrentTeacher, db: Db):
+    """Every practice set not retired, with what pupils get from it and any lines skipped."""
+    rows = [
+        (v, exercises.parse_version(v))
+        for v in exercises.sets(db, teacher.school_id, status=None)
+        if v.status != "retired"
+    ]
+    pool = exercises.pool(db, teacher.school_id)
+    return _page(
+        request,
+        "practice_sets.html",
+        teacher,
+        rows=rows,
+        words=len(pool.words),
+        letters=len(pool.letters),
+    )
+
+
+@router.post("/practice/new")
+def practice_new(
+    teacher: CurrentTeacher,
+    db: Db,
+    practice: Annotated[str, Form()],
+    title: Annotated[str, Form()],
+    title_en: Annotated[str, Form()] = "",
+):
+    if practice not in exercises.PRACTICE_KINDS or not title.strip():
+        raise HTTPException(400, "A word or letter set needs a title")
+    v = exercises.new_set(db, wf.Actor.of(teacher), practice, title.strip(), title_en.strip())
+    db.commit()
+    return _go(f"/teacher/content/{v.id}")
 
 
 # ---- elders' stories ------------------------------------------------------------------------
