@@ -15,7 +15,9 @@ mashal/
   reading_check/   teacher-marked reading checks and fixed scoring
   ops/             backup, restore, signed updates, health page
   ai/              local model runner and release tests (off by default)
+  tablet/          web app manifest, hub identity and display test page for tablets
 tests/
+tablet/android/    Android kiosk app for pupils' tablets (Java, Gradle; see tablet/README.md)
 ```
 
 ## Adding a feature area

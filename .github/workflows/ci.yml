@@ -18,3 +18,15 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+  tablet-core:
+    # The tablet app's shared logic (hub CA check, discovery, URL lock). The Android app itself
+    # is built by hand with the "Tablet APK" workflow.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: ./gradlew --no-daemon -PcoreOnly=true test
+        working-directory: tablet/android
