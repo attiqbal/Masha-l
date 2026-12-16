@@ -9,3 +9,5 @@ data/
 *.db-shm
 dist/
 demo-data/
+site/
+test-results/
