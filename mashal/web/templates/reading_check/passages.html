@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Passages") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<h1>{{ t("Passages and levels") }}</h1>
+<p class="muted">{{ t("Levels 1 (easiest) to 5 come from fixed rules: word length, long words, sentence length and rare letters. They help you choose passages; they are starting values for teachers to check.") }}</p>
+<div class="card">
+<table>
+  <thead><tr><th>{{ t("Passage") }}</th><th class="num">{{ t("Grade") }}</th><th class="num">{{ t("Level") }}</th><th class="num">{{ t("Score") }}</th><th class="num">{{ t("Words") }}</th><th class="num">{{ t("Letters per word") }}</th><th class="num">{{ t("Rare letters") }}</th><th>{{ t("Questions") }}</th></tr></thead>
+  <tbody>
+  {% for row in rows %}{% set v = row.v %}{% set lv = row.level %}
+    <tr>
+      <td><bdi>{{ v.title }}</bdi> <span class="muted">v{{ v.version }}</span></td>
+      <td class="num">{{ v.item.grade }}</td>
+      <td class="num"><strong>{{ lv.level if lv else "–" }}</strong></td>
+      <td class="num">{{ lv.score if lv else "–" }}</td>
+      <td class="num">{{ lv.words if lv else 0 }}</td>
+      <td class="num">{{ lv.mean_word_letters if lv else "–" }}</td>
+      <td class="num"><bdi>{{ lv.rare_letter_pct if lv else "–" }}%</bdi></td>
+      <td>{% if row.questions < 0 %}<span class="down">{{ t("Needs fixing") }}</span>{% else %}{{ row.questions }}{% endif %} · <a href="{{ url_for('rc_questions', version_id=v.id) }}">{{ t("Edit questions") }}</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="muted">{{ t("No published passages yet.") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="card">
+  <h2>{{ t("Level a new text") }}</h2>
+  <form method="post" action="{{ url_for('rc_measure') }}">
+    <textarea name="text" rows="5" dir="rtl" lang="ps" class="ps" style="width:100%;font-size:22px">{{ text }}</textarea>
+    <button class="btn dark" type="submit">{{ t("Work out the level") }}</button>
+  </form>
+  {% if measured %}
+  <p class="stat">{{ t("Level {n}", n=measured.level) }} <span class="muted">({{ t("score") }} {{ measured.score }})</span></p>
+  <p class="muted"><bdi>{{ measured.words }}</bdi> {{ t("Words") }} · <bdi>{{ measured.sentences }}</bdi> {{ t("sentences") }} · {{ t("Letters per word") }} <bdi>{{ measured.mean_word_letters }}</bdi> · {{ t("Words per sentence") }} <bdi>{{ measured.mean_sentence_words }}</bdi> · {{ t("Long words") }} <bdi>{{ measured.long_word_pct }}%</bdi> · {{ t("Rare letters") }} <bdi>{{ measured.rare_letter_pct }}%</bdi></p>
+  {% elif text %}<p class="muted">{{ t("No words found.") }}</p>{% endif %}
+  <p class="muted">{{ t("Rare letters counted") }}: <span class="ps" style="font-size:20px">{{ rare }}</span> · {{ t("Level thresholds") }}: <bdi>{{ thresholds|join(" / ") }}</bdi> · {{ RULES_LEVEL }}</p>
+</div>
+</div>
+{% endblock %}

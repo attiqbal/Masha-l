@@ -37,6 +37,9 @@ On the tablet, open `http://<hub name>.local:8000/ops/enrol` and follow the page
    General, About, Certificate Trust Settings, and switch the hub on.
 3. Open `https://<hub name>.local:8443/` and add it to the home screen.
 
+With the Masha'l kiosk app on the tablet, use the app's own set-up instead: it finds the hub,
+shows the fingerprint to compare and installs the certificate ([TABLET.md](../TABLET.md)).
+
 ## Looking after it
 
 - The hub certificate lasts 800 days (Apple's limit is 825). The health page warns 30 days

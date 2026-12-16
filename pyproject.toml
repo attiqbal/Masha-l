@@ -11,10 +11,15 @@ dependencies = [
   "sqlalchemy>=2.0",
   "jinja2>=3.1",
   "python-multipart>=0.0.9",
+  "cryptography>=44",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+e2e = [
+    "playwright>=1.48",
+    "pytest-playwright>=0.5",
+]
 
 [project.scripts]
 mashal = "mashal.cli:main"
@@ -39,6 +44,7 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Form"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "S105", "S106"]
+"tests_e2e/*" = ["S101", "S105", "S106"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

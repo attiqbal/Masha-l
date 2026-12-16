@@ -27,6 +27,12 @@
 #   --port N         web port for the school Wi-Fi (default 8000)
 #   --https          also make the hub's own HTTPS certificate (docs/operations/HTTPS.md)
 #   --no-service     do not set up start-at-boot or the nightly job (for tests)
+#   --disk-encryption on|off
+#                    the school's choice on full-disk encryption (asked if not given; default
+#                    on). On: a stolen hub gives nothing away, but after a power cut that
+#                    empties the battery someone types the hub's password before the website
+#                    comes back. Off: the hub restarts by itself, and a thief can read the
+#                    pupils' records. See docs/security/THREAT_MODEL.md.
 set -euo pipefail
 
 die() { echo "Error: $*" >&2; exit 2; }
@@ -40,6 +46,7 @@ user=""
 port=8000
 service=1
 https=0
+diskenc=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --kit) kit="$2"; shift 2 ;;
@@ -48,7 +55,8 @@ while [ $# -gt 0 ]; do
     --port) port="$2"; shift 2 ;;
     --no-service) service=0; shift ;;
     --https) https=1; shift ;;
-    -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
+    --disk-encryption) diskenc="$2"; shift 2 ;;
+    -h|--help) sed -n '2,38p' "$0"; exit 0 ;;
     *) die "unknown option $1 (see --help)" ;;
   esac
 done
@@ -137,8 +145,47 @@ if [ "$https" = 1 ]; then
   fi
 fi
 
+ops_env() { MASHAL_HOME="$home" MASHAL_DATA_DIR="$home/data" "$release/venv/bin/mashal-ops" "$@"; }
+
+say "Disk encryption"
+if [ -z "$diskenc" ]; then
+  if [ -t 0 ]; then
+    cat <<'ASK'
+Turn on full-disk encryption? (the school decides)
+  on:  a stolen hub gives nothing away. After a power cut long enough to empty the battery,
+       the head teacher types the hub's password before the school website comes back.
+  off: the hub always restarts by itself, but whoever takes it can read pupils' records.
+ASK
+    read -r -p "Type on or off [on]: " diskenc
+  fi
+  diskenc="${diskenc:-on}"
+fi
+case "$diskenc" in on|off) ;; *) die "--disk-encryption must be on or off" ;; esac
+ops_env disk-encryption "$diskenc" --note "chosen at install"
+if [ "$diskenc" = on ] && [ "$os" = Darwin ] && ! fdesetup status | grep -q "FileVault is On"; then
+  if [ -t 0 ]; then
+    echo "Turning on FileVault. Write the recovery key it shows on the hub's key card."
+    fdesetup enable || echo "Note: FileVault was not turned on; the health page will show it."
+  else
+    echo "Note: turn on FileVault with: sudo fdesetup enable"
+  fi
+elif [ "$diskenc" = on ] && [ "$os" != Darwin ]; then
+  echo "On Linux, disk encryption (LUKS) is chosen when the operating system is installed."
+fi
+
+say "Backup key"
+if ops_env backup-key show >/dev/null 2>&1; then
+  echo "The hub already has its backup key; keeping it."
+else
+  ops_env backup-key init
+fi
+
 if [ "$service" = 1 ]; then
   chown -R "$user" "$home/data"
+  if [ -f "$home/keys/backup-key.json" ]; then
+    chown "$user" "$home/keys/backup-key.json"
+    chmod 600 "$home/keys/backup-key.json"
+  fi
   if [ -d "$home/tls" ]; then chown -R "$user" "$home/tls"; fi
   chmod 700 "$home/data"
   chown "$user" "$env_file"
@@ -147,7 +194,7 @@ if [ "$service" = 1 ]; then
     # A hub must come back by itself: never sleep, and power on again after a power cut.
     pmset -a sleep 0 disksleep 0 autorestart 1 womp 1 || echo "Note: could not set power options."
     mkdir -p "$home/data/logs" && chown "$user" "$home/data/logs"
-    for name in org.mashal.hub org.mashal.nightly; do
+    for name in org.mashal.hub org.mashal.nightly org.mashal.mdns; do
       sed -e "s#@HOME@#$home#g" -e "s#@USER@#$user#g" -e "s#@PORT@#$port#g" \
         "$here/service/$name.plist" > "/Library/LaunchDaemons/$name.plist"
       chmod 644 "/Library/LaunchDaemons/$name.plist"
@@ -155,12 +202,18 @@ if [ "$service" = 1 ]; then
       launchctl bootstrap system "/Library/LaunchDaemons/$name.plist"
     done
   else
-    for unit in mashal.service mashal-nightly.service mashal-nightly.timer; do
+    for unit in mashal.service mashal-nightly.service mashal-nightly.timer mashal-mdns.service; do
       sed -e "s#@HOME@#$home#g" -e "s#@USER@#$user#g" -e "s#@PORT@#$port#g" \
         "$here/service/$unit" > "/etc/systemd/system/$unit"
     done
     systemctl daemon-reload
     systemctl enable --now mashal.service mashal-nightly.timer
+    # Tablets find the hub by mDNS; needs Avahi (avahi-utils). Without it, type the address.
+    if command -v avahi-publish-service >/dev/null 2>&1; then
+      systemctl enable --now mashal-mdns.service
+    else
+      echo "Note: avahi-publish-service is missing; tablets will not find the hub by themselves."
+    fi
   fi
   sleep 3
 fi

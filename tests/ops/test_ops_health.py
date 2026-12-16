@@ -72,7 +72,11 @@ def test_nightly_copy_on_the_hub_is_not_a_usb_backup(hub, monkeypatch):
     assert checks["Restore test"]["status"] == "ok"
 
 
-def test_unknown_checks_do_not_hide_an_ok_hub(hub, usb):
+def test_unknown_checks_do_not_hide_an_ok_hub(hub, usb, monkeypatch):
+    from mashal.security import backup_crypto, disk
+
+    monkeypatch.setattr(disk, "status", lambda _data: "on")
+    backup_crypto.init_key(hub.home)
     bk.backup(hub, usb)
     bk.restore_test(hub, usb)
     write_state(hub, "retention", {"ok": True, "mode": "apply"})

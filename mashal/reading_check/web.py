@@ -8,6 +8,8 @@ from fastapi.responses import HTMLResponse
 from mashal.web import templates
 
 from . import i18n
+from .comprehension import LEVEL_LABELS as COMP_LEVEL_LABELS
+from .levelling import LEVEL_RULES_VERSION
 from .scoring import BAND_LABELS, BANDS, CHECK_SECONDS, RULES_VERSION
 
 PAGE = {
@@ -16,6 +18,8 @@ PAGE = {
     "RULES_VERSION": RULES_VERSION,
     "CHECK_SECONDS": CHECK_SECONDS,
     "ROUND_LABELS": {"baseline": "Baseline", "midline": "Mid-point", "endline": "Endline"},
+    "COMP_LABELS": COMP_LEVEL_LABELS,
+    "RULES_LEVEL": LEVEL_RULES_VERSION,
     "LANGS": {code: name for code, (name, _) in i18n.LANGS.items()},
 }
 

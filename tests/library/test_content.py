@@ -8,7 +8,7 @@ from mashal.library import content
 def test_sample_stories_load_and_are_cc_by():
     samples = content.samples()
     assert len(samples) >= 5
-    assert {s.kind for s in samples} == {"story", "money_story"}
+    assert {s.kind for s in samples} == {"story", "money_story", "passage"}
     for s in samples:
         assert s.data["licence"] == "CC-BY-4.0"
         assert sum(len(p) for p in content.paragraphs_of(s.body)) > 20
@@ -67,3 +67,26 @@ def test_story_needs_a_licence_and_known_kind():
         content.parse_sample(_sample(grade=9))
     with pytest.raises(content.ContentError, match="kind"):
         content.parse_sample(_sample(kind="quiz"))
+
+
+def test_levelled_passages_cover_both_grades_and_every_level():
+    passages = [s for s in content.samples() if s.kind == content.PASSAGE_KIND]
+    assert len(passages) >= 10
+    for grade in (5, 6):
+        assert {p.data["level"] for p in passages if p.grade == grade} == content.LEVELS
+    for p in passages:
+        assert p.data["native_speaker_checked"] is False
+        assert "native" in p.data["review_note"]
+
+
+def test_passage_word_counts_rise_with_level():
+    passages = [s for s in content.samples() if s.kind == content.PASSAGE_KIND]
+    for grade in (5, 6):
+        ladder = sorted((p for p in passages if p.grade == grade), key=lambda p: p.data["level"])
+        counts = [sum(len(w) for w in content.paragraphs_of(p.body)) for p in ladder]
+        assert counts == sorted(counts)
+
+
+def test_unknown_level_is_refused():
+    with pytest.raises(content.ContentError, match="level"):
+        content.parse_sample(_sample(level=9))

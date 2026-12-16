@@ -53,6 +53,26 @@ strings are **drafts** (`"status": "draft"`) until a Pashto-speaking teacher che
 and changes the status to `"reviewed"`. `/reading-check/translations` lists them side by
 side. Tests fail if a page uses a string that is missing from either file.
 
+## Comprehension, passage levels and guidance
+
+- **Comprehension questions** (`comprehension.py`, rules "comp-1"). Questions live in the
+  passage's content version (`data["questions"]`), so they go through the same teacher
+  approval as the passage. Teachers add them at `/reading-check/passages/{id}/questions`;
+  saving makes a new draft version. After a check, `/reading-check/results/{id}/comprehension`
+  records the answers. Open questions are marked right or wrong by the teacher. Choice and
+  short answers are marked by fixed rules: the choice index, or an exact match after
+  normalising (look-alike letters, vowel marks, digits, punctuation). No fuzzy matching.
+  Level: understood well from 80%, some from 50%, little below; questions not asked are
+  left out.
+- **Passage levels** (`levelling.py`, rules "level-1"), at `/reading-check/passages`. Score =
+  10 x letters per word + 1.5 x words per sentence + 100 x rare-letter share + 30 x long-word
+  share; levels 1 to 5 at 42 / 50 / 58 / 66. Weights, rare letters (ث ح ذ ص ض ط ظ ع غ ق ژ)
+  and thresholds are starting values to check against teachers' own ordering of real
+  passages. A level describes a text, never a child.
+- **Guidance** (`guidance.py`, `/reading-check/guidance`): what to do for pupils in each band,
+  shown on every result with the missed words and passages one level up, the same or one
+  down. All of it is translated through `t()`; the Pashto is draft until a teacher reviews it.
+
 ## Where the data comes from
 
 Classes and pupils are the core models (`mashal/core/models.py`). Passages are published

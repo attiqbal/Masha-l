@@ -1,0 +1,43 @@
+{
+  "id": "g6-l2-market-day",
+  "title": "بازار ته تګ",
+  "title_en": "Going to the market",
+  "grade": 6,
+  "level": 2,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "money",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "A child buys a notebook and a pen for thirty rupees and counts the money right.",
+  "word_count": 48,
+  "paragraphs": [
+    "نن جمعه ده. زه او زما ماما بازار ته ځو. ماما غواړي چې بوټونه واخلي. زه یوه کتابچه او یو قلم غواړم.",
+    "کتابچه شل روپۍ کېږي او قلم لس روپۍ کېږي. ټولټال دېرش روپۍ کېږي. زه دوکاندار ته دېرش روپۍ ورکوم. ماما وايي چې ته پیسې ښې شمېرې."
+  ],
+  "questions": [
+    {
+      "ps": "کتابچه څو روپۍ کېږي؟",
+      "en": "How much does the notebook cost?",
+      "type": "short",
+      "answers": [
+        "20",
+        "شل"
+      ]
+    },
+    {
+      "ps": "ماشوم ټولې څو روپۍ ورکوي؟",
+      "en": "How much does the child pay altogether?",
+      "type": "short",
+      "answers": [
+        "30",
+        "دېرش"
+      ]
+    }
+  ]
+}

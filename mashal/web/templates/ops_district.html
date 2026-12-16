@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}District results · Masha'l{% endblock %}
+{% block content %}
+<h1>District results</h1>
+<p>
+  From {{ s.schools|length }} school hub(s), as of {{ s.at }}.
+  Class totals only: no names and no single pupil's result.
+  A count from 1 to {{ min_cell - 1 }} arrives as "&lt;{{ min_cell }}", so a total that
+  includes one is shown as a range. A median from fewer than {{ min_cell }} pupils is left blank.
+</p>
+{% if msg %}<p class="dd-msg" role="status">{{ msg }}</p>{% endif %}
+
+{% for f in s.problems %}
+<p class="dd-bad" role="alert">{{ f.hub }}: {{ f.problem }} This file is not counted.</p>
+{% endfor %}
+
+<h2>USB stick</h2>
+{% if not stick %}
+<p>No sync files on a plugged-in stick.</p>
+{% else %}
+<table class="dd">
+  <tr><th>File</th><th>School hub</th><th>Up to</th><th>State</th></tr>
+  {% for f in stick %}
+  <tr>
+    <td dir="ltr">{{ f.path.name }}</td>
+    <td>{{ f.hub }}</td>
+    <td>{{ f.period_until }}</td>
+    <td>
+      {% if f.status == "new-data" %}New: ready to import
+      {% elif f.status == "already-held" %}Already imported
+      {% elif f.status == "older" %}Older than the file already held
+      {% elif f.status == "unregistered" %}A school hub not registered yet. Check its key code
+        with the school by phone, then run <code>mashal-ops sync import FILE --trust-new</code>.
+      {% else %}<span class="dd-bad">Refused: {{ f.message }}</span>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% if stick|selectattr("status", "equalto", "new-data")|list %}
+<form method="post" action="/ops/district/import"><button>Import the new files</button></form>
+{% endif %}
+{% endif %}
+
+<h2>By grade</h2>
+{% if not s.grades %}
+<p>No school files yet. See <code>docs/operations/DISTRICT_SYNC.md</code>.</p>
+{% else %}
+<table class="dd">
+  <tr>
+    <th>Grade</th><th>Classes</th><th>Girls</th><th>Boys</th><th>Pupils checked</th>
+    {% for b in s.bands %}<th>{{ b|capitalize }}</th>{% endfor %}
+    <th>Middle class median, first check</th><th>Middle class median, latest</th>
+    <th>Classes where girls get less device time</th>
+  </tr>
+  {% for g in s.grades %}
+  <tr>
+    <td>{{ g.grade }}</td><td>{{ g.classes }}</td><td>{{ g.girls }}</td><td>{{ g.boys }}</td>
+    <td>{{ g.checked }}</td>
+    {% for b in s.bands %}<td>{{ g.bands.get(b, "0") }}</td>{% endfor %}
+    <td>{{ g.median_of_class_first if g.median_of_class_first is not none else "" }}</td>
+    <td>{{ g.median_of_class_latest if g.median_of_class_latest is not none else "" }}</td>
+    <td>{{ g.access_gaps }} of {{ g.access_judged }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="dd-note">
+  Medians are words correct per minute. "Middle class median" is the median of the classes'
+  own medians, not of all pupils, because the district never sees single results.
+  Girls get "less device time" when their minutes per girl are under
+  {{ (access_ratio * 100)|int }}% of the boys' minutes per boy; it is only judged where both groups are
+  big enough for the school to send their minutes.
+</p>
+{% endif %}
+
+{% if s.rows %}
+<h2>By class</h2>
+<table class="dd">
+  <tr>
+    <th>School</th><th>Class</th><th>Grade</th><th>Girls</th><th>Boys</th><th>Checked</th>
+    <th>Median first</th><th>Median latest</th><th>Change</th>
+    <th>Latest, girls</th><th>Latest, boys</th>
+    <th>Device minutes, girls</th><th>Device minutes, boys</th><th>Practice correct</th>
+  </tr>
+  {% for c in s.rows %}
+  <tr{% if c.access_gap %} class="dd-gap"{% endif %}>
+    <td>{{ c.school }}</td><td>{{ c.name }}</td><td>{{ c.grade }}</td>
+    <td>{{ c.girls }}</td><td>{{ c.boys }}</td><td>{{ c.checked }}</td>
+    <td>{{ c.first if c.first is not none else "" }}</td>
+    <td>{{ c.latest if c.latest is not none else "" }}</td>
+    <td>{% if c.gain is not none %}{{ "%+.1f"|format(c.gain) }}{% endif %}</td>
+    <td>{{ c.latest_girls if c.latest_girls is not none else "" }}</td>
+    <td>{{ c.latest_boys if c.latest_boys is not none else "" }}</td>
+    <td>{{ c.minutes_girls|int if c.minutes_girls is not none else "" }}</td>
+    <td>{{ c.minutes_boys|int if c.minutes_boys is not none else "" }}</td>
+    <td>{% if c.share_correct is not none %}{{ (c.share_correct * 100)|round|int }}%{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if s.schools %}
+<h2>Schools</h2>
+<table class="dd">
+  <tr>
+    <th>School</th><th>Hub</th><th>Period</th><th>Made</th>
+    <th>Content published</th><th>AI drafts made / published</th>
+  </tr>
+  {% for f in s.schools %}
+  <tr{% if f.stale %} class="dd-stale"{% endif %}>
+    <td>{{ f.school }}</td><td>{{ f.hub }}</td>
+    <td>{{ f.period_from }} to {{ f.period_until }}
+      {% if f.stale %}<br><strong>Older than {{ stale_days }} days: ask for a new file.</strong>{% endif %}
+    </td>
+    <td>{{ f.generated[:10] }}</td>
+    <td>{% for k, v in f.content.get("published_by_kind", {}).items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    <td>{{ f.content.get("ai_drafts_made", 0) }} / {{ f.content.get("ai_drafts_published", 0) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a href="/ops/district.csv">Download the table (CSV)</a></p>
+{% endif %}
+
+<style>
+  .dd { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+  .dd th, .dd td { padding: .35rem .5rem; border-bottom: 1px solid #ddd; text-align: start; vertical-align: top; }
+  .dd-gap td, .dd-stale td { background: #fff4e0; }
+  .dd-bad { color: #b3261e; }
+  .dd-msg { background: #e8f3ec; padding: .5rem; }
+  .dd-note { font-size: .9rem; color: #444; }
+</style>
+{% endblock %}

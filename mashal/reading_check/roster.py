@@ -1,6 +1,7 @@
 """Classes, pupils and passages a signed-in teacher may use for reading checks.
 
-A teacher sees only their own school. Passages are published content versions of kind
+A teacher sees only the classes they teach; the head teacher sees every class in the school
+(decided 16 Dec 2026, docs/security/AUDIT.md A9). Passages are published content versions of kind
 "passage" (``mashal.core.content``), for the class's grade, district-wide or this school's.
 """
 
@@ -16,18 +17,22 @@ from mashal.core.models import Pupil, SchoolClass, Teacher
 PASSAGE_KIND = "passage"
 
 
+def may_see(teacher: Teacher, cls: SchoolClass) -> bool:
+    return cls.school_id == teacher.school_id and (teacher.role == "head" or cls in teacher.classes)
+
+
 def list_classes(db: Session, teacher: Teacher) -> list[SchoolClass]:
     stmt = (
         select(SchoolClass)
         .where(SchoolClass.school_id == teacher.school_id, SchoolClass.is_active.is_(True))
         .order_by(SchoolClass.grade, SchoolClass.name)
     )
-    return list(db.scalars(stmt))
+    return [c for c in db.scalars(stmt) if may_see(teacher, c)]
 
 
 def get_class(db: Session, teacher: Teacher, class_id: int) -> SchoolClass | None:
     cls = db.get(SchoolClass, class_id)
-    return cls if cls is not None and cls.school_id == teacher.school_id else None
+    return cls if cls is not None and may_see(teacher, cls) else None
 
 
 def list_pupils(db: Session, cls: SchoolClass) -> list[Pupil]:
@@ -41,7 +46,7 @@ def list_pupils(db: Session, cls: SchoolClass) -> list[Pupil]:
 
 def get_pupil(db: Session, teacher: Teacher, pupil_id: int) -> Pupil | None:
     pupil = db.get(Pupil, pupil_id)
-    if pupil is None or pupil.school_class.school_id != teacher.school_id:
+    if pupil is None or not may_see(teacher, pupil.school_class):
         return None
     return pupil
 

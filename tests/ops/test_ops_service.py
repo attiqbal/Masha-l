@@ -15,13 +15,15 @@ def fill(text):
     )
 
 
-@pytest.mark.parametrize("name", ["org.mashal.hub.plist", "org.mashal.nightly.plist"])
+@pytest.mark.parametrize(
+    "name", ["org.mashal.hub.plist", "org.mashal.nightly.plist", "org.mashal.mdns.plist"]
+)
 def test_launchd_jobs_are_valid_plists(name):
     job = plistlib.loads(fill((OPS / "service" / name).read_text()).encode())
     assert job["Label"] == name.removesuffix(".plist")
     assert job["UserName"] == "hub"
     cmd = job["ProgramArguments"][-1]
-    assert ". /usr/local/mashal/mashal.env" in cmd and "/current/venv/bin/mashal-ops" in cmd
+    assert ". /usr/local/mashal/mashal.env" in cmd and "/current/venv/bin/" in cmd
 
 
 def test_hub_job_restarts_and_starts_at_boot():

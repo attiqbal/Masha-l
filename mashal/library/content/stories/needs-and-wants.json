@@ -1,0 +1,38 @@
+{
+  "id": "needs-and-wants",
+  "title": "اړتیا او غوښتنه",
+  "title_en": "Need and want",
+  "grade": 5,
+  "kind": "money_story",
+  "money_topic": "needs-wants",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Wali has 50 rupees. He wants a ball but needs a notebook for school. He buys the notebook for 30 and keeps 20 to save towards the ball.",
+  "paragraphs": [
+    "ولي پنځوس روپۍ لري. هغه بازار ته ځي.",
+    "په یوه دوکان کې یو ښکلی توپ دی. توپ پنځوس روپۍ دی.",
+    "ولي ته د ښوونځي لپاره کتابچه هم پکار ده. کتابچه دېرش روپۍ ده.",
+    "ولي فکر کوي: کتابچه زما اړتیا ده، توپ زما غوښتنه ده.",
+    "هغه کتابچه اخلي. شل روپۍ ورته پاتې کېږي. هغه یې ساتي، چې د توپ لپاره سپما وکړي."
+  ],
+  "questions": [
+    {
+      "ps": "ولي ولې کتابچه واخیسته؟",
+      "en": "Why did Wali buy the notebook?"
+    },
+    {
+      "ps": "ولي ته څو روپۍ پاتې شوې؟",
+      "en": "How many rupees did Wali have left?"
+    },
+    {
+      "ps": "خپله یوه اړتیا او یوه غوښتنه ووایه.",
+      "en": "Say one of your needs and one of your wants."
+    }
+  ]
+}

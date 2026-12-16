@@ -22,7 +22,7 @@
   <form method="get" action="{{ url_for('rc_run') }}" class="row">
     <input type="hidden" name="pupil_id" value="{{ pupil.id }}">
     <select name="passage_id" aria-label="{{ t('Passage') }}">
-      {% for p in passages %}<option value="{{ p.id }}">{{ p.title }} (v{{ p.version }})</option>{% endfor %}
+      {% for p, lv in passages %}<option value="{{ p.id }}">{{ p.title }} (v{{ p.version }}){% if lv %} · {{ t("Level {n}", n=lv.level) }}{% endif %}</option>{% endfor %}
     </select>
     <button class="btn dark" type="submit">{{ t("Open passage") }}</button>
   </form>
@@ -33,17 +33,19 @@
 <div class="card">
   <h2>{{ t("All checks") }}</h2>
   <table>
-    <thead><tr><th>{{ t("Date") }}</th><th>{{ t("WCPM") }}</th><th>{{ t("Accuracy") }}</th><th>{{ t("Errors") }}</th><th>{{ t("Seconds") }}</th><th>{{ t("Band") }}</th><th></th></tr></thead>
+    <thead><tr><th>{{ t("Date") }}</th><th>{{ t("WCPM") }}</th><th>{{ t("Accuracy") }}</th><th>{{ t("Errors") }}</th><th>{{ t("Seconds") }}</th><th>{{ t("Band") }}</th><th>{{ t("Understanding") }}</th><th></th></tr></thead>
     <tbody>
     {% for r in results %}
       <tr>
         <td><bdi>{{ r.checked_at.strftime('%Y-%m-%d') }}</bdi></td><td>{{ r.wcpm }}</td>
         <td><bdi>{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</bdi></td>
         <td><bdi>{{ r.errors }} / {{ r.words_attempted }}</bdi></td><td>{{ r.seconds }}</td>
-        <td>{{ band(r.band) }}</td><td><a href="{{ url_for('rc_result', result_id=r.id) }}">{{ t("Details") }}</a></td>
+        <td>{{ band(r.band) }}</td>
+        <td>{% set c = comp_by_result[r.id] %}{% if c.asked %}<bdi>{{ c.right }} / {{ c.asked }}</bdi>{% else %}–{% endif %}</td>
+        <td><a href="{{ url_for('rc_result', result_id=r.id) }}">{{ t("Details") }}</a></td>
       </tr>
     {% else %}
-      <tr><td colspan="7" class="muted">{{ t("No checks yet.") }}</td></tr>
+      <tr><td colspan="8" class="muted">{{ t("No checks yet.") }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

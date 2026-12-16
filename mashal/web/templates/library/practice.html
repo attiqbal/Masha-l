@@ -1,4 +1,5 @@
 {% extends "library/_layout.html" %}
+{% from "library/_say.html" import say with context %}
 {% block title %}{{ t("practice") }} · مشعل{% endblock %}
 {% block scripts %}<script src="/static/library/practice.js?v={{ v }}" defer></script>{% endblock %}
 {% block content %}
@@ -9,7 +10,9 @@
            data-t-which-letter="{{ t('which_letter') }}" data-t-well-done="{{ t('well_done') }}"
            data-t-answer-was="{{ t('answer_was') }}" data-t-next="{{ t('next') }}"
            data-t-clear="{{ t('clear') }}" data-t-check="{{ t('check') }}"
-           data-t-nothing-due="{{ t('nothing_due') }}">
+           data-t-nothing-due="{{ t('nothing_due') }}"
+           {%- for k in ("which_word", "which_picture", "first_letter", "missing_letter", "which_letter", "build_word", "well_done") %}
+           {%- if voices.get(k) %} data-v-{{ k | replace("_", "-") }}="{{ voices[k] }}"{% endif %}{% endfor %}>
     <noscript>This page needs JavaScript.</noscript>
     <div data-stage></div>
     <p class="muted" data-status></p>

@@ -20,6 +20,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from mashal.security import backup_crypto, disk
+
 from .config import OpsError, Paths, now, read_state
 from .update import current_version
 
@@ -178,6 +180,45 @@ def check_https(p: Paths, t: datetime) -> dict:
     return _check("HTTPS", "ok", f"On. Certificate valid until {ends:%Y-%m-%d}.")
 
 
+def check_disk_encryption(p: Paths, state: str | None = None) -> dict:
+    name = "Disk encryption"
+    state = state or disk.status(p.data)
+    choice = disk.read_choice(p.home)
+    if state == "on":
+        return _check(name, "ok", "The disk is encrypted: a stolen hub gives nothing away.")
+    if state == "unknown":
+        return _check(name, "unknown", "Cannot tell whether the disk is encrypted.")
+    if choice == "off":
+        return _check(
+            name,
+            "warn",
+            "The school chose to run without disk encryption: if the hub is stolen, pupils' "
+            "records can be read. Keep it in the locked cabinet.",
+        )
+    return _check(
+        name,
+        "fail",
+        "The disk is not encrypted. Turn on FileVault (docs/security/THREAT_MODEL.md) or "
+        "record the school's choice with the installer.",
+    )
+
+
+def check_backup_encryption(p: Paths) -> dict:
+    name = "Backup encryption"
+    try:
+        key = backup_crypto.load_key(p.home)
+    except (OSError, ValueError):
+        return _check(name, "fail", "The backup key is damaged. Call the district hub.")
+    if key is None:
+        return _check(
+            name,
+            "warn",
+            "Backups are not encrypted: a lost USB stick gives away pupils' records. "
+            "Run: sudo mashal-ops backup-key init",
+        )
+    return _check(name, "ok", "Backups are encrypted with the school's key.")
+
+
 def check_app(url: str | None) -> dict:
     if not url:
         return _check("App", "unknown", "Not checked (MASHAL_APP_URL is not set).")
@@ -208,6 +249,8 @@ def report(
         check_version(p),
         check_https(p, t),
         check_ai(p),
+        check_disk_encryption(p),
+        check_backup_encryption(p),
     ]
     known = [c["status"] for c in checks if c["status"] != "unknown"]
     worst = max(known, key=ORDER.__getitem__) if known else "unknown"

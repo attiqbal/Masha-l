@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from mashal.core import auth
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
+from mashal.security import throttle as signin_throttle
 from mashal.web import templates
 
 router = APIRouter()
@@ -102,15 +103,23 @@ def teacher_signin(
     pin: str = Form(...),
     db: Session = Depends(get_db),
 ):
+    # One device guessing PINs across all teachers is slowed down too (mashal.security).
+    throttle, device = signin_throttle.for_app(request.app), signin_throttle.client_key(request)
+    if throttle.blocked(device):
+        return _go("/teacher/signin?error=locked")
     teacher = db.get(Teacher, teacher_id)
     if teacher is None or not teacher.is_active:
+        throttle.failed(device)
         return _go("/teacher/signin?error=wrong")
     try:
         ok = auth.check_teacher_pin(db, teacher, pin)
     except auth.PinLocked:
+        throttle.failed(device)
         return _go("/teacher/signin?error=locked")
     if not ok:
+        throttle.failed(device)
         return _go("/teacher/signin?error=wrong")
+    throttle.succeeded(device)
     response = _go("/teacher")
     auth.sign_in_teacher(request, response, teacher)
     return response

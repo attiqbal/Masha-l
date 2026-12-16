@@ -80,7 +80,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (correct) {
       fb.append(el("p", "big-msg", "✓ " + T.tWellDone));
       box.append(fb);
-      setTimeout(next, 900);
+      if (T.vWellDone && M.talking()) {
+        M.say(T.vWellDone);
+        setTimeout(next, 1800); // let "well done" finish before the next question speaks
+      } else {
+        setTimeout(next, 900);
+      }
     } else {
       fb.append(el("p", "", T.tAnswerWas + " "), el("p", "ps-answer", item.answer));
       const b = el("button", "", T.tNext);
@@ -106,7 +111,22 @@ document.addEventListener("DOMContentLoaded", () => {
       build: [T.tBuildWord, ""],
     };
     const [question, promptClass] = KIND[item.kind] || ["", "word-prompt"];
-    box.append(el("p", "q", question));
+    const q = el("p", "q", question);
+    box.append(q);
+    // Talking buttons: read the question aloud, and let the child hear it again.
+    const VOICE = {
+      picture: T.vWhichWord, match: T.vWhichPicture, first: T.vFirstLetter,
+      missing: T.vMissingLetter, shape: T.vWhichLetter, build: T.vBuildWord,
+    };
+    const qVoice = VOICE[item.kind];
+    if (qVoice) {
+      const sb = el("button", "say", "🔊");
+      sb.type = "button";
+      sb.dataset.say = qVoice;
+      sb.setAttribute("aria-label", "Listen to the question");
+      q.append(" ", sb);
+      if (M.talking()) M.say(qVoice, sb);
+    }
     if (item.prompt) box.append(el("div", promptClass, item.prompt));
 
     if (item.kind === "build") {

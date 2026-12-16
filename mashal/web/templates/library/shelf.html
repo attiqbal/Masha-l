@@ -1,12 +1,6 @@
 {% extends "library/_layout.html" %}
-{% block title %}{{ t("library") }} · مشعل  {% if elder_stories %}<h1>{{ t("elders") }} <span class="en">{{ t_en("elders") }}</span></h1>
-  <div class="shelf">{% for e in elder_stories %}
-    <a class="book elder" href="/library/elders/{{ e.id }}">
-      <span class="book-title">🎙️ {{ e.title }}</span>
-      {% if e.title_en %}<span class="en">{{ e.title_en }}</span>{% endif %}
-      {% if e.village %}<span class="tags"><span class="tag">{{ e.village }}</span></span>{% endif %}
-    </a>{% endfor %}</div>{% endif %}
-{% endblock %}
+{% from "library/_say.html" import say with context %}
+{% block title %}{{ t("library") }} · مشعل{% endblock %}
 {% macro book(s) %}
   <a class="book" href="/library/read/{{ s.id }}" data-keep{% if s.audio %} data-audio="/library/audio/{{ s.audio.file }}"{% endif %}>
     <span class="book-title">{{ s.title }}</span>
@@ -19,12 +13,19 @@
   </a>
 {% endmacro %}
 {% block content %}
-  {% if not stories and not money and not elder_stories %}<p class="muted">{{ t("no_stories") }} <span class="en">{{ t_en("no_stories") }}</span></p>{% endif %}
-  {% if stories %}<h1>{{ t("stories") }} <span class="en">{{ t_en("stories") }}</span></h1>
+  {% if not stories and not money and not elder_stories %}<p class="muted">{{ t("no_stories") }} {{ say("no_stories") }} <span class="en">{{ t_en("no_stories") }}</span></p>{% endif %}
+  {% if stories %}<h1>{{ t("stories") }} {{ say("stories") }} <span class="en">{{ t_en("stories") }}</span></h1>
   <div class="shelf">{% for s in stories %}{{ book(s) }}{% endfor %}</div>{% endif %}
-  {% if money %}<h1>{{ t("money_stories") }} <span class="en">{{ t_en("money_stories") }}</span></h1>
+  {% if money %}<h1>{{ t("money_stories") }} {{ say("money_stories") }} <span class="en">{{ t_en("money_stories") }}</span></h1>
+  {% if money_steps %}{% set nxt = money_steps | selectattr("is_next") | first %}
+  <a class="path-banner" href="/library/money">
+    <span class="book-title">🪙 {{ t("money_path") }}</span>
+    <span class="en">{{ t_en("money_path") }}</span>
+    {% if nxt %}<span class="tags"><span class="tag">{{ t("next_step") }}: {{ nxt.step.title }}</span></span>
+    {% else %}<span class="tags"><span class="tag">✓ {{ t("all_steps_done") }}</span></span>{% endif %}
+  </a>{% endif %}
   <div class="shelf">{% for s in money %}{{ book(s) }}{% endfor %}</div>{% endif %}
-  {% if elder_stories %}<h1>{{ t("elders") }} <span class="en">{{ t_en("elders") }}</span></h1>
+  {% if elder_stories %}<h1>{{ t("elders") }} {{ say("elders") }} <span class="en">{{ t_en("elders") }}</span></h1>
   <div class="shelf">{% for e in elder_stories %}
     <a class="book elder" href="/library/elders/{{ e.id }}">
       <span class="book-title">🎙️ {{ e.title }}</span>

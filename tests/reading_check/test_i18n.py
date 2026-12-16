@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from mashal.reading_check import i18n
+from mashal.reading_check import comprehension, guidance, i18n
 from mashal.reading_check.scoring import BAND_LABELS, NEXT_STEPS
 from mashal.reading_check.web import PAGE
 
@@ -19,7 +19,8 @@ def used_strings() -> set[str]:
     for f in TEMPLATES.glob("*.html"):
         for m in CALL.finditer(f.read_text(encoding="utf-8")):
             found.add(m.group(1) if m.group(1) is not None else m.group(2))
-    extra = set(BAND_LABELS.values()) | set(NEXT_STEPS.values())
+    extra = set(BAND_LABELS.values()) | set(NEXT_STEPS.values()) | set(guidance.strings())
+    extra |= set(comprehension.LEVEL_LABELS.values())
     return found | extra | set(PAGE["ROUND_LABELS"].values())
 
 

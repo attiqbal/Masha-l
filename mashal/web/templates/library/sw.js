@@ -15,13 +15,14 @@ const PAGES = "mashal-pages-"; // + pupil id
 const META = "mashal-meta";
 const PRECACHE = [
   "/static/base.css", "/static/fonts/fonts.css",
+  "/static/display.css", "/static/display.js",
   "/static/fonts/NotoNaskhArabic-Regular.subset.woff2",
   "/static/fonts/NotoNaskhArabic-Bold.subset.woff2",
   "/static/library/library.css?v={{ v }}", "/static/library/common.js?v={{ v }}",
   "/static/library/reader.js?v={{ v }}", "/static/library/practice.js?v={{ v }}",
   "/static/library/letters.js?v={{ v }}",
 ];
-const PUPIL_PAGE = /^\/library\/(|practice|letters|read\/\d+)$/;
+const PUPIL_PAGE = /^\/library\/(|practice|letters|money|read\/\d+)$/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -162,7 +163,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.startsWith("/static/") || url.pathname.startsWith("/library/audio/")) {
+  if (url.pathname.startsWith("/static/") || url.pathname.startsWith("/library/audio/") ||
+      url.pathname.startsWith("/library/voice/")) {
     e.respondWith(cacheFirst(req));
   } else if (req.mode === "navigate" && PUPIL_PAGE.test(url.pathname)) {
     e.respondWith(page(req));

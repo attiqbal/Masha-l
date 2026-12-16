@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from mashal.library import practice
+from mashal.library import content, practice
 
 NOW = datetime(2027, 9, 1, 9, 0)
 
@@ -20,7 +20,7 @@ def test_every_curriculum_item_builds_and_its_answer_is_a_choice():
         assert it is not None
         if it.kind == "build":
             assert "".join(it.choices) != it.answer
-            assert sorted(it.choices) == sorted(practice.words()[it.word_id].letters)
+            assert sorted(it.choices) == sorted(content.words()[it.word_id].letters)
         else:
             assert it.answer in it.choices
             assert len(set(it.choices)) == len(it.choices)

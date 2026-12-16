@@ -3,7 +3,7 @@ from sqlalchemy import select
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, Teacher
-from mashal.library import practice
+from mashal.library import exercises, practice
 from mashal.library.models import PracticeState, ReadingEvent
 from mashal.library.samples import import_samples
 
@@ -96,7 +96,7 @@ def test_service_worker_keeps_only_pupil_pages_and_forgets_on_sign_out(client):
     assert 'msg.type === "signed-out"' in sw
     assert "opaqueredirect" in sw  # sent back to sign-in: forget the pupil's pages
     # Only the shelf, practice, letters and stories are kept as pages.
-    assert r"^\/library\/(|practice|letters|read\/\d+)$" in sw
+    assert r"^\/library\/(|practice|letters|money|read\/\d+)$" in sw
 
 
 def test_story_with_recording_gets_player_and_timings(
@@ -140,10 +140,12 @@ def test_timing_tool_is_for_teachers(client, db, published):
     assert r.status_code == 200 and "data-words=" in r.text
 
 
-def test_deck_starts_with_new_items_in_curriculum_order(client, pupil):
+def test_deck_starts_with_new_items_in_curriculum_order(client, db, pupil):
     d = client.get("/library/api/deck").json()
     assert d["pupil"] == pupil.id
-    assert [i["id"] for i in d["items"]] == practice.curriculum()[:4]
+    pool = exercises.pool(db, pupil.school_class.school_id)
+    assert [i["id"] for i in d["items"]] == practice.curriculum(pool=pool)[:4]
+    assert d["items"][0]["id"] == "picture:house"  # the first published set: home and family
     assert d["rules_version"] == practice.RULES_VERSION
 
 
@@ -241,3 +243,20 @@ def test_sync_refuses_malformed_batches(client, pupil):
         json={"events": [{"key": "short", "pupil": pupil.id, "story": 1, "kind": "open"}]},
     )
     assert r.status_code == 422
+
+
+def test_levelled_passages_go_to_reading_checks_not_the_shelf(client, db, pupil, published):
+    from mashal.reading_check import roster
+
+    teacher = db.scalars(select(Teacher).filter_by(name="Teacher A")).one()
+    titles = {v.title for v in roster.list_passages(db, teacher, 5)}
+    assert "زما پیشو" in titles and "د مېوې دوکان" in titles
+    assert "زموږ چرګه" not in titles  # a grade 6 passage
+    assert "زما پیشو" not in client.get("/library/").text
+
+
+def test_passages_wait_for_a_native_speaker_check(client, db, published):
+    head = db.scalars(select(Teacher).filter_by(name="Head Teacher")).one()
+    client.post("/teacher/signin", data={"teacher_id": head.id, "pin": "1234"})
+    r = client.get("/library/teacher/language")
+    assert "Reading-check passages" in r.text and "My cat" in r.text

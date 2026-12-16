@@ -121,3 +121,46 @@ class ElderStoryEvent(Base):
     teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
     note: Mapped[str] = mapped_column(Text, default="")
     at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class MoneyTopic(Base):
+    """A teacher's choice of money-path step for a money story, at their school. ``topic``
+    None takes the story off the path. Without a row, the story's own ``data.money_topic``
+    counts (bundled samples carry one)."""
+
+    __tablename__ = "library_money_topic"
+
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), primary_key=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("content_items.id"), primary_key=True)
+    topic: Mapped[str | None] = mapped_column(String(40))
+    set_by_teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id"))
+    set_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class PupilPrefs(Base):
+    """How a pupil's pages look and sound: text size, high contrast, talking buttons.
+    Set by the pupil on any tablet, or by a teacher who knows the child reads better that way.
+    Kept on the hub so they follow the pupil to whichever tablet they pick up."""
+
+    __tablename__ = "library_pupil_prefs"
+
+    pupil_id: Mapped[int] = mapped_column(ForeignKey("pupils.id"), primary_key=True)
+    text_size: Mapped[int] = mapped_column(Integer, default=0)  # 0 normal, 1 large, 2 larger
+    high_contrast: Mapped[bool] = mapped_column(Boolean, default=False)
+    talking: Mapped[bool] = mapped_column(Boolean, default=False)
+    set_by: Mapped[str] = mapped_column(String(10), default="pupil")  # pupil | teacher
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class VoiceClip(Base):
+    """A teacher's recording of one screen label, for talking buttons. Tied to the label's
+    text (a hash): if the label changes, the clip is no longer played until re-recorded."""
+
+    __tablename__ = "library_voice_clip"
+
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    file: Mapped[str] = mapped_column(String(80))
+    mime: Mapped[str] = mapped_column(String(40))
+    text_hash: Mapped[str] = mapped_column(String(64))
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
+    recorded_at: Mapped[datetime] = mapped_column(DateTime)

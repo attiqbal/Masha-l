@@ -6,7 +6,8 @@ to the exact text it saw (a hash), so editing the text makes it unchecked again.
 
 What a "needs a fix" does:
 - a story is hidden from pupils until a new version is published and checked;
-- a practice word or letter is taken out of practice;
+- a practice word or letter is taken out of practice until its set is edited (a new version,
+  approved and published) or a checker marks it ok;
 - a screen label is listed for the developers to change (labels live in strings.py).
 
 Any teacher at the school can check, since teachers are the native speakers on site, but not
@@ -23,7 +24,7 @@ from sqlalchemy.orm import Session
 
 from mashal.core.content_models import ContentItem, ContentVersion
 from mashal.core.models import Teacher
-from mashal.library import content, strings
+from mashal.library import content, exercises, strings
 from mashal.library.models import LanguageCheck
 
 VERDICTS = ("ok", "needs_fix")
@@ -56,12 +57,13 @@ def version_text(v: ContentVersion) -> str:
 
 
 def story_targets(db: Session, school_id: int) -> list[Target]:
-    """Every version of a story or money story not yet retired, for this school or district-wide."""
+    """Every story, money story or reading-check passage version not yet retired, for this
+    school or district-wide."""
     rows = db.scalars(
         select(ContentVersion)
         .join(ContentItem)
         .where(
-            ContentItem.kind.in_(content.KINDS),
+            ContentItem.kind.in_(content.SAMPLE_KINDS),
             ContentVersion.status != "retired",
             (ContentItem.school_id.is_(None)) | (ContentItem.school_id == school_id),
         )
@@ -70,7 +72,7 @@ def story_targets(db: Session, school_id: int) -> list[Target]:
     return [
         Target(
             f"version:{v.id}",
-            "story",
+            "passage" if v.item.kind == content.PASSAGE_KIND else "story",
             f"{(v.data or {}).get('title_en') or v.title} (v{v.version}, {v.status})",
             version_text(v),
             v.author_teacher_id,
@@ -79,20 +81,37 @@ def story_targets(db: Session, school_id: int) -> list[Target]:
     ]
 
 
-def bundled_targets() -> list[Target]:
-    out = [Target(f"word:{w.id}", "word", w.en, w.word) for w in content.words().values()]
-    out += [
-        Target(
-            f"letter:{x.letter}", "letter", f"{x.letter}: {x.example_en}", f"{x.letter} {x.example}"
-        )
-        for x in content.letters()
-    ]
-    out += [Target(f"ui:{k}", "ui", en, ps) for k, (ps, en) in strings.UI.items()]
+def practice_targets(db: Session, school_id: int) -> list[Target]:
+    """Each word and letter of the published practice sets (exercises.pool)."""
+    out: list[Target] = []
+    seen: set[str] = set()
+    for v in exercises.sets(db, school_id):
+        parsed = exercises.parse_version(v)
+        for w in parsed.words:
+            if f"word:{w.id}" not in seen:
+                seen.add(f"word:{w.id}")
+                out.append(Target(f"word:{w.id}", "word", w.en, w.word, v.author_teacher_id))
+        for x in parsed.letters:
+            if f"letter:{x.letter}" not in seen:
+                seen.add(f"letter:{x.letter}")
+                out.append(
+                    Target(
+                        f"letter:{x.letter}",
+                        "letter",
+                        f"{x.letter}: {x.example_en}",
+                        f"{x.letter} {x.example}",
+                        v.author_teacher_id,
+                    )
+                )
     return out
 
 
+def ui_targets() -> list[Target]:
+    return [Target(f"ui:{k}", "ui", en, ps) for k, (ps, en) in strings.UI.items()]
+
+
 def all_targets(db: Session, school_id: int) -> list[Target]:
-    return story_targets(db, school_id) + bundled_targets()
+    return story_targets(db, school_id) + practice_targets(db, school_id) + ui_targets()
 
 
 def find_target(db: Session, school_id: int, key: str) -> Target | None:
@@ -167,16 +186,17 @@ def version_states(db: Session, versions: list[ContentVersion]) -> dict[int, str
     return out
 
 
-def hidden_practice(db: Session) -> frozenset[str]:
+def hidden_practice(db: Session, school_id: int) -> frozenset[str]:
     """Word ids and letters whose current check says they need a fix."""
-    targets = [t for t in bundled_targets() if t.group in ("word", "letter")]
+    targets = practice_targets(db, school_id)
     return frozenset(
         s.target.key.split(":", 1)[1] for s in statuses(db, targets) if s.state == "needs_fix"
     )
 
 
-def export_fixes(db: Session) -> str:
-    """Suggested fixes for the bundled files, as JSON for the developers."""
+def export_fixes(db: Session, school_id: int) -> str:
+    """Suggested fixes to practice words, letters and screen labels, as JSON. Teachers fix
+    words and letters by editing their set; labels are fixed by the developers."""
     out = [
         {
             "target": s.target.key,
@@ -184,7 +204,7 @@ def export_fixes(db: Session) -> str:
             "suggestion": s.last.suggestion,
             "note": s.last.note,
         }
-        for s in statuses(db, bundled_targets())
+        for s in statuses(db, practice_targets(db, school_id) + ui_targets())
         if s.state == "needs_fix" and s.last is not None
     ]
     return json.dumps(out, ensure_ascii=False, indent=1)

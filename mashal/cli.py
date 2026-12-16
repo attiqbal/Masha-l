@@ -37,6 +37,13 @@ def _demo(args: argparse.Namespace) -> None:
     """Build the demo hub in its own data folder (never the school's real data), then serve."""
     import os
 
+    if args.static:
+        from mashal.core.static_demo import build_static_demo
+
+        n = build_static_demo(args.static, args.base)
+        print(f"Static demo written to {args.static} ({n} files), served under {args.base}")
+        return
+
     data_dir = Path(args.data_dir or os.environ.get("MASHAL_DEMO_DIR", "demo-data")).resolve()
     os.environ["MASHAL_DATA_DIR"] = str(data_dir)
     os.environ.pop("MASHAL_DATABASE_URL", None)
@@ -111,6 +118,13 @@ def _parser() -> argparse.ArgumentParser:
     )
     demo.add_argument("--no-serve", action="store_true", help="build it, but do not serve")
     demo.add_argument("--port", type=int, default=8000)
+    demo.add_argument(
+        "--static",
+        metavar="OUT_DIR",
+        type=Path,
+        help="write a static click-through copy (for GitHub Pages) instead",
+    )
+    demo.add_argument("--base", default="/", help="URL path the static copy is served under")
     return parser
 
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Device owner (set once with adb, see tablet/README.md): lock the tablet to this app and
+     install the hub's certificate without Settings. No other policies are used. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

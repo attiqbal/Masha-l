@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The torch from mashal/web/static/tablet/icon.svg, inside the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.6" android:scaleY="0.6" android:translateX="24" android:translateY="24">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M50 12 C62 30 74 40 72 56 C70 70 60 76 50 76 C40 76 30 70 28 56 C27 44 38 36 42 24 C46 32 46 38 50 42 C54 34 54 22 50 12Z" />
+        <path android:fillColor="#B45309"
+            android:pathData="M51 46 C58 54 62 60 60 66 C58 72 54 73 50 73 C45 73 41 70 41 64 C41 58 46 54 51 46Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M42 78H58L54 92H46Z" />
+    </group>
+</vector>

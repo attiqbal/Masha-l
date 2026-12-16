@@ -1,4 +1,5 @@
-"""Import the bundled CC BY sample stories as drafts for teachers to review.
+"""Import the bundled CC BY sample stories, levelled passages, practice words and letter
+chart as drafts for teachers to review.
 
     python -m mashal.library.samples
 
@@ -13,11 +14,12 @@ from sqlalchemy.orm import Session
 from mashal.core import content as wf
 from mashal.core.content_models import ContentItem, ContentVersion
 from mashal.library import content
+from mashal.library.exercises import import_sets
 
 
 def imported_source_ids(db: Session) -> set[str]:
     rows = db.scalars(
-        select(ContentVersion).join(ContentItem).where(ContentItem.kind.in_(content.KINDS))
+        select(ContentVersion).join(ContentItem).where(ContentItem.kind.in_(content.SAMPLE_KINDS))
     )
     return {v.data["source_id"] for v in rows if v.data and v.data.get("source_id")}
 
@@ -52,8 +54,12 @@ def main() -> None:
     create_app(settings)  # creates the tables if this is a new hub
     with make_sessionmaker(make_engine(settings.database_url))() as db:
         made = import_samples(db)
+        sets = import_sets(db)
         db.commit()
-    print(f"Imported {len(made)} sample stories as drafts. Teachers review them under /teacher.")
+    print(
+        f"Imported {len(made)} sample stories and passages and {len(sets)} practice sets as "
+        "drafts. Teachers review them under /teacher/content."
+    )
 
 
 if __name__ == "__main__":

@@ -5,6 +5,22 @@
 <p><a href="/library/teacher/classes/{{ pupil.school_class.id }}">← {{ pupil.school_class.name }}</a></p>
 <h1><span class="ps" dir="rtl" lang="ps">{{ pupil.display_name }}</span></h1>
 <p><a href="/reading-check/pupils/{{ pupil.id }}">Reading checks for this pupil</a></p>
+
+<h2>Reading comfort</h2>
+<p class="muted">For a child who struggles to read the screen. These follow the pupil to any tablet; the pupil can
+also change them from the “Aa” button. Talking buttons play your recordings of the screen labels
+(<a href="/library/teacher/voices">record them here</a>).
+{% if prefs.updated_at %}Last set by the {{ prefs.set_by }}.{% endif %}</p>
+{% if request.query_params.get("saved") %}<p class="ok">Saved.</p>{% endif %}
+<form method="post" action="/library/teacher/pupils/{{ pupil.id }}/prefs" class="stack">
+  <label>Text size
+    <select name="text_size">{% for n, label in [(0, "Normal"), (1, "Large"), (2, "Larger")] %}
+      <option value="{{ n }}"{% if prefs.text_size == n %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+  <label><input type="checkbox" name="high_contrast" value="true"{% if prefs.high_contrast %} checked{% endif %}> High contrast (black on white)</label>
+  <label><input type="checkbox" name="talking" value="true"{% if prefs.talking %} checked{% endif %}> Talking buttons (labels and practice questions read aloud)</label>
+  <button type="submit">Save</button>
+</form>
 <table class="progress">
   <tr><th>Stories opened</th><td>{{ use.stories_opened | length }}</td></tr>
   <tr><th>Stories finished</th><td>{{ use.stories_finished | length }}</td></tr>

@@ -9,6 +9,10 @@ A backup is one file, `mashal-backup-<hub>-<UTC time>.tar`, holding:
                       unless --with-pupil-audio is given; see docs/BACKUP_RESTORE.md)
     deletions.jsonl   ids deleted by the retention job, replayed after a restore
 
+If the hub has a backup key (`mashal-ops backup-key init`), the tar is encrypted before it
+reaches the stick and the file is named `.tar.enc` (mashal/security/backup_crypto.py). The
+plain tar is only ever written to the hub's own temporary folder.
+
 `restore` never overwrites without a safety copy: the live database is first backed up to
 data/backups/, then the restored file replaces it in one rename. The old file is also kept as
 mashal.db.before-restore until the next restore.
@@ -29,7 +33,10 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from mashal.security import backup_crypto
+
 from .config import OpsError, Paths, now, stamp, write_state
+from .config import paths as default_paths
 
 FORMAT = 1
 PREFIX = "mashal-backup-"
@@ -146,7 +153,8 @@ def backup(
             "tables": counts,
             "files": {arc: {"sha256": _sha256(f), "bytes": f.stat().st_size} for arc, f in members},
         }
-        part = dest_dir / (name + ".part")
+        key = _backup_key(p.home)
+        part = tmp / name if key else dest_dir / (name + ".part")
         with tarfile.open(part, "w") as tar:
             data = json.dumps(manifest, indent=2, ensure_ascii=False).encode()
             info = tarfile.TarInfo("manifest.json")
@@ -154,10 +162,16 @@ def backup(
             tar.addfile(info, io.BytesIO(data))
             for arc, f in members:
                 tar.add(f, arcname=arc, recursive=False)
-        with part.open("rb") as fh:
-            os.fsync(fh.fileno())
-        final = dest_dir / name
-        part.replace(final)
+        if key:
+            final = dest_dir / (name + ".enc")
+            enc_part = dest_dir / (name + ".enc.part")
+            backup_crypto.encrypt_file(part, enc_part, key)
+            enc_part.replace(final)
+        else:
+            with part.open("rb") as fh:
+                os.fsync(fh.fileno())
+            final = dest_dir / name
+            part.replace(final)
     _prune(dest_dir, keep)
     result = BackupResult(final, final.stat().st_size, len(counts), sum(counts.values()))
     write_state(
@@ -166,6 +180,7 @@ def backup(
         {
             "ok": True,
             "file": str(final),
+            "encrypted": key is not None,
             "bytes": result.bytes,
             "tables": result.tables,
             "rows": result.rows,
@@ -174,8 +189,16 @@ def backup(
     return result
 
 
+def _backup_key(home: Path) -> backup_crypto.BackupKey | None:
+    try:
+        return backup_crypto.load_key(home)
+    except (OSError, ValueError) as exc:
+        raise OpsError(f"The hub's backup key cannot be read ({exc}).") from exc
+
+
 def list_backups(folder: Path) -> list[Path]:
-    return sorted(Path(folder).glob(f"{PREFIX}*.tar"), key=lambda f: f.name)
+    files = [*Path(folder).glob(f"{PREFIX}*.tar"), *Path(folder).glob(f"{PREFIX}*.tar.enc")]
+    return sorted(files, key=lambda f: f.name)
 
 
 def _prune(folder: Path, keep: int) -> None:
@@ -195,10 +218,26 @@ def _safe_members(tar: tarfile.TarFile) -> list[tarfile.TarInfo]:
     return out
 
 
-def unpack(file: Path, into: Path) -> dict:
-    """Unpack and check every checksum. Returns the manifest."""
+def unpack(file: Path, into: Path, home: Path | None = None) -> dict:
+    """Unpack and check every checksum. Returns the manifest. An encrypted backup is first
+    decrypted (and authenticated) into a temporary file next to `into`."""
+    file = Path(file)
+    if file.is_file() and backup_crypto.is_encrypted(file):
+        with tempfile.TemporaryDirectory(prefix="mashal-dec-", dir=Path(into).parent) as dtmp:
+            plain = Path(dtmp) / "backup.tar"
+            try:
+                key = backup_crypto.find_key(file, home or default_paths().home)
+                backup_crypto.decrypt_file(file, plain, key)
+            except backup_crypto.BackupKeyError as exc:
+                raise OpsError(str(exc)) from exc
+            return _unpack_tar(plain, into, file.name)
+    return _unpack_tar(file, into, file.name)
+
+
+def _unpack_tar(tar_file: Path, into: Path, shown: str) -> dict:
+    file = Path(shown)
     try:
-        with tarfile.open(file, "r") as tar:
+        with tarfile.open(tar_file, "r") as tar:
             members = _safe_members(tar)
             tar.extractall(into, members=members, filter="data")
     except tarfile.TarError as exc:
@@ -219,11 +258,11 @@ def unpack(file: Path, into: Path) -> dict:
     return manifest
 
 
-def verify(file: Path) -> dict:
+def verify(file: Path, home: Path | None = None) -> dict:
     """Check a backup without touching the hub: checksums, database integrity, row counts."""
     with tempfile.TemporaryDirectory(prefix="mashal-verify-") as tmp:
         tmp = Path(tmp)
-        manifest = unpack(Path(file), tmp)
+        manifest = unpack(Path(file), tmp, home)
         check = integrity(tmp / "mashal.db")
         if check != "ok":
             raise OpsError(f"The database in {Path(file).name} failed its check ({check}).")
@@ -239,7 +278,7 @@ def restore_test(p: Paths, folder: Path) -> dict:
     try:
         if not files:
             raise OpsError(f"No backup found in {folder}.")
-        manifest = verify(files[-1])
+        manifest = verify(files[-1], p.home)
     except OpsError as exc:
         write_state(p, "restore_test", {"ok": False, "error": str(exc)})
         raise
@@ -259,7 +298,7 @@ def restore(p: Paths, file: Path, replay: Callable[[Paths], int] | None = None) 
     p.data.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="mashal-restore-", dir=p.data) as tmp:
         tmp = Path(tmp)
-        manifest = unpack(file, tmp)
+        manifest = unpack(file, tmp, p.home)
         check = integrity(tmp / "mashal.db")
         if check != "ok":
             raise OpsError(f"The database in {file.name} failed its check ({check}).")

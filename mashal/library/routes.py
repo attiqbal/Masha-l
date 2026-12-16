@@ -20,14 +20,23 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Resp
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.dialects.sqlite import insert
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from mashal.core import auth
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, elders, language, practice, strings
+from mashal.library import (
+    comfort,
+    content,
+    elders,
+    exercises,
+    language,
+    money,
+    practice,
+    strings,
+)
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -47,7 +56,9 @@ def _now() -> datetime:
 def asset_version() -> str:
     """Changes whenever a library static file or font changes, to bust device caches."""
     h = hashlib.sha256()
-    for path in sorted([*(STATIC_DIR / "library").rglob("*"), *(STATIC_DIR / "fonts").glob("*")]):
+    shared = [STATIC_DIR / "base.css", STATIC_DIR / "display.css", STATIC_DIR / "display.js"]
+    files = [*(STATIC_DIR / "library").rglob("*"), *(STATIC_DIR / "fonts").glob("*"), *shared]
+    for path in sorted(files):
         if path.is_file():
             h.update(path.name.encode())
             h.update(path.read_bytes())
@@ -55,10 +66,22 @@ def asset_version() -> str:
 
 
 def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTMLResponse:
+    db = object_session(pupil) if pupil is not None else None
+    prefs = comfort.prefs_of(db, pupil) if db is not None and pupil is not None else None
+    # Talking buttons: label key -> recording, only when this pupil has them on.
+    voices = comfort.voice_urls(db) if db is not None and prefs and prefs.talking else {}
     response = templates.TemplateResponse(
         request,
         f"library/{name}",
-        {"t": strings.ps, "t_en": strings.en, "v": asset_version(), "pupil": pupil, **ctx},
+        {
+            "t": strings.ps,
+            "t_en": strings.en,
+            "v": asset_version(),
+            "pupil": pupil,
+            "prefs": prefs,
+            "voices": voices,
+            **ctx,
+        },
     )
     if pupil is not None:
         # One pupil's page: never kept by a shared browser cache. The offline cache (sw.js)
@@ -104,6 +127,7 @@ def shelf(request: Request, db: Db, pupil: CurrentPupil):
         pupil,
         stories=[s for s in stories if s.kind == "story"],
         money=[s for s in stories if s.kind == "money_story"],
+        money_steps=money.path(db, pupil.school_class.school_id, pupil),
         elder_stories=_shared_elders(db, pupil),
     )
 
@@ -138,6 +162,19 @@ def elder_audio(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
     )
 
 
+@router.get("/voice/{file}")
+def voice_clip(request: Request, file: str, db: Db, pupil: CurrentPupil):
+    """A teacher's recording of a screen label. A new recording gets a new file name, so this
+    one never changes and may be kept for good."""
+    found = comfort.clip_path(db, request.app.state.settings.data_dir, file)
+    if found is None:
+        raise HTTPException(404)
+    path, mime = found
+    return FileResponse(
+        path, media_type=mime, headers={"Cache-Control": "private, max-age=31536000, immutable"}
+    )
+
+
 @router.get("/read/{version_id}", response_class=HTMLResponse)
 def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
     v = wf.get_published(db, version_id)
@@ -147,12 +184,24 @@ def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
     if state == "needs_fix":
         raise HTTPException(404, "No such story")
     story = replace(content.story_from_version(v), native_speaker_checked=state == "ok")
-    return _page(request, "read.html", pupil, story=story)
+    step = money.step_of(db, pupil.school_class.school_id, v)
+    return _page(request, "read.html", pupil, story=story, money_step=step)
+
+
+@router.get("/money", response_class=HTMLResponse)
+def money_path(request: Request, db: Db, pupil: CurrentPupil):
+    steps = money.path(db, pupil.school_class.school_id, pupil)
+    return _page(request, "money.html", pupil, steps=steps)
 
 
 @router.get("/letters", response_class=HTMLResponse)
-def letter_chart(request: Request, pupil: CurrentPupil):
-    return _page(request, "letters.html", pupil, letters=content.letters())
+def letter_chart(request: Request, db: Db, pupil: CurrentPupil):
+    return _page(
+        request,
+        "letters.html",
+        pupil,
+        letters=exercises.pool(db, pupil.school_class.school_id).letters,
+    )
 
 
 @router.get("/practice", response_class=HTMLResponse)
@@ -207,17 +256,18 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         s.item_id: s
         for s in db.scalars(select(PracticeState).where(PracticeState.pupil_id == pupil.id))
     }
-    hidden = language.hidden_practice(db)
+    pool = exercises.pool(db, pupil.school_class.school_id)
+    hidden = language.hidden_practice(db, pupil.school_class.school_id)
     due = sorted((s for s in states.values() if s.due_at <= now), key=lambda s: s.due_at)
-    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden) is not None]
+    due_ids = [s.item_id for s in due if practice.item(s.item_id, hidden, pool) is not None]
     ids = due_ids[:limit]
     if len(ids) < limit:
-        fresh = [i for i in practice.curriculum(hidden) if i not in states]
+        fresh = [i for i in practice.curriculum(hidden, pool) if i not in states]
         ids += fresh[: min(NEW_PER_DECK, limit - len(ids))]
     items = [
         it.as_dict() | {"box": states[i].box if i in states else 0}
         for i in ids
-        if (it := practice.item(i, hidden)) is not None
+        if (it := practice.item(i, hidden, pool)) is not None
     ]
     return {
         "pupil": pupil.id,
@@ -225,6 +275,27 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         "schedule_version": practice.SCHEDULE_VERSION,
         "items": items,
     }
+
+
+class PrefsIn(BaseModel):
+    text_size: Literal[0, 1, 2] | None = None
+    high_contrast: bool | None = None
+    talking: bool | None = None
+
+
+@router.post("/api/prefs")
+def save_prefs(body: PrefsIn, db: Db, pupil: CurrentPupil):
+    """The pupil changed text size, contrast or talking buttons in the "Aa" panel."""
+    row = comfort.set_prefs(
+        db,
+        pupil,
+        text_size=body.text_size,
+        high_contrast=body.high_contrast,
+        talking=body.talking,
+        by="pupil",
+    )
+    db.commit()
+    return {"text_size": row.text_size, "high_contrast": row.high_contrast, "talking": row.talking}
 
 
 class AnswerIn(BaseModel):
@@ -252,9 +323,9 @@ Status = Literal["ok", "duplicate", "rejected"]
 
 
 def _apply_answer(
-    db: Session, a: AnswerIn, pupils: set[int], now: datetime
+    db: Session, a: AnswerIn, pupils: set[int], pool: exercises.Pool, now: datetime
 ) -> tuple[Status, bool | None]:
-    it = practice.item(a.item)
+    it = practice.item(a.item, pool=pool)
     if it is None or a.pupil not in pupils:
         return "rejected", None
     correct = practice.mark(it, a.answer)
@@ -329,10 +400,11 @@ def sync(body: SyncIn, db: Db, cls: Annotated[SchoolClass | None, Depends(auth.d
     if cls is None:
         raise HTTPException(401, "This device is not open for a class")
     pupils = {p.id for p in auth.class_list(db, cls)}
+    pool = exercises.pool(db, cls.school_id)
     now = _now()
     out: dict[str, dict] = {}
     for a in body.answers:
-        status, correct = _apply_answer(db, a, pupils, now)
+        status, correct = _apply_answer(db, a, pupils, pool, now)
         out[a.key] = {"status": status} | ({"correct": correct} if correct is not None else {})
     for e in body.events:
         out[e.key] = {"status": _apply_event(db, e, pupils, cls.school_id, now)}

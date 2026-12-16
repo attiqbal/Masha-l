@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="{{ lang | default('ps') }}" dir="{{ dir | default('rtl') }}">
+<html lang="{{ lang | default('ps') }}" dir="{{ dir | default('rtl') }}"{% block html_attrs %}{% endblock %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b45309">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/tablet/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/tablet/icon-192.png">
+  <script src="/static/display.js"></script>
   <title>{% block title %}مشعل · Masha'l{% endblock %}</title>
   <link rel="stylesheet" href="/static/fonts/fonts.css">
   <link rel="stylesheet" href="/static/base.css">
+  <link rel="stylesheet" href="/static/display.css">
   {% block head %}{% endblock %}
 </head>
 <body>

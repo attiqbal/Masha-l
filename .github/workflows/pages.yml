@@ -1,0 +1,41 @@
+name: Demo site
+# Builds a static click-through copy of the demo hub (invented school and data) and, once
+# GitHub Pages is switched on for this repository with "GitHub Actions" as the source,
+# publishes it at https://<owner>.github.io/<repo>/.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run mashal demo --static site --base "/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    # Only from main, and only once Pages is set up (Settings > Pages > Source: GitHub Actions)
+    # and the repository variable DEMO_SITE is set to "on".
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEMO_SITE == 'on'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

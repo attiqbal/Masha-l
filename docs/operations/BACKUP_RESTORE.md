@@ -14,6 +14,19 @@ One file, `mashal-backup-<hub>-<date and time>.tar`:
 Every backup is read back and checked before the command says it is done. A damaged or
 tampered file is refused by `verify`, `restore` and `restore-test`.
 
+## Encryption
+
+Backups are encrypted with the school's backup key, so a lost stick gives nothing away. The
+installer makes the key (`sudo mashal-ops backup-key init`) and shows a **recovery code** once:
+30 letters and digits in 6 groups. Write it on the backup-key card, seal it in an envelope and
+give it to the district hub. Never keep it with the hub or the sticks.
+
+Encrypted backups end in `.tar.enc`. On the same hub nothing changes: backup, verify and restore
+open them by themselves. On a **new hub** (the old one lost or stolen), first give it the key:
+`sudo mashal-ops backup-key recover --from /Volumes/<stick>/mashal-backup-....tar.enc` and type
+the recovery code. Older backups made before the key existed (`.tar`) still restore as before.
+The health page warns while a hub has no backup key.
+
 ## Where backups are kept
 
 | Copy | When | Where | Kept |

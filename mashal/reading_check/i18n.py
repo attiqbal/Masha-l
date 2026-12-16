@@ -22,12 +22,17 @@ LOCALES_DIR = Path(__file__).parent / "locales"
 DEFAULT_LANG = "en"
 LANGS = {"en": ("English", "ltr"), "ps": ("پښتو", "rtl")}
 COOKIE = "mashal_rc_lang"
+# Locale files by language code: a fixed table, so a code from a request never becomes a path.
+LOCALE_FILES = {"ps": "ps.json"}
 
 
 @lru_cache
 def catalogue(lang: str) -> dict[str, dict[str, str]]:
-    path = LOCALES_DIR / f"{lang}.json"
-    if lang == DEFAULT_LANG or not path.exists():
+    filename = LOCALE_FILES.get(lang)
+    if filename is None:
+        return {}
+    path = LOCALES_DIR / filename
+    if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Comprehension") }}{% endblock %}
+{% block nav %}{% include "reading_check/_nav.html" %}{% endblock %}
+{% block content %}
+{% include "reading_check/_style.html" %}
+<div class="rc">
+<p><a href="{{ url_for('rc_result', result_id=r.id) }}">{{ back }} {{ t("Result") }}</a></p>
+<h1>{{ t("Comprehension") }}: <bdi>{{ pupil.display_name if pupil else "" }}</bdi></h1>
+<p class="muted">{{ t("Ask each question aloud after the reading. Mark open questions yourself; choice and short answers are marked by fixed rules. Leave a question as Not asked if you skipped it.") }}</p>
+{% if error %}<p class="down">{{ error }}</p>{% endif %}
+{% if not questions %}
+  <p class="muted">{{ t("This passage has no questions yet.") }}</p>
+{% else %}
+<form method="post" action="{{ url_for('rc_comp_save', result_id=r.id) }}">
+{% for q in questions %}{% set prev = previous.get(q.index) %}
+  <div class="card">
+    <p class="ps" style="font-size:24px"><bdi>{{ q.ps }}</bdi></p>
+    {% if q.en %}<p class="muted" dir="ltr" lang="en">{{ q.en }}</p>{% endif %}
+    {% if q.type == "open" %}
+      <div class="row" role="radiogroup">
+        <label><input type="radio" name="q{{ q.index }}_status" value="skip" {% if not prev %}checked{% endif %}> {{ t("Not asked") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="right" {% if prev and prev.correct %}checked{% endif %}> {{ t("Right") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="wrong" {% if prev and not prev.correct %}checked{% endif %}> {{ t("Wrong") }}</label>
+      </div>
+    {% elif q.type == "choice" %}
+      <div class="row" role="radiogroup">
+        <label><input type="radio" name="q{{ q.index }}_status" value="skip" {% if not prev %}checked{% endif %}> {{ t("Not asked") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="no_answer" {% if prev and not prev.response %}checked{% endif %}> {{ t("No answer") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="answered" {% if prev and prev.response %}checked{% endif %}> {{ t("Pupil chose") }}:</label>
+        <select name="q{{ q.index }}" aria-label="{{ t('Pupil chose') }}">{% for c in q.choices %}<option value="{{ loop.index0 }}" {% if prev and prev.response == loop.index0|string %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+      </div>
+    {% else %}
+      <div class="row" role="radiogroup">
+        <label><input type="radio" name="q{{ q.index }}_status" value="skip" {% if not prev %}checked{% endif %}> {{ t("Not asked") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="no_answer" {% if prev and not prev.response %}checked{% endif %}> {{ t("No answer") }}</label>
+        <label><input type="radio" name="q{{ q.index }}_status" value="answered" {% if prev and prev.response %}checked{% endif %}> {{ t("Pupil said") }}:</label>
+        <input type="text" name="q{{ q.index }}" dir="auto" maxlength="200" value="{{ prev.response if prev else '' }}" aria-label="{{ t('Pupil said') }}">
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}
+  <button class="btn primary" type="submit">{{ t("Save answers") }}</button>
+</form>
+{% endif %}
+</div>
+{% endblock %}
