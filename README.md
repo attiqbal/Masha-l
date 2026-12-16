@@ -1,29 +1,33 @@
 # Masha'l (مشعل)
 
-**Community-owned, offline Pashto reading for village schools, with AI only where it has earned its place.**
+**Offline, community-owned AI for Pashto literacy. A village school buys it once, owns it, and keeps its children's data at home.**
 
 Masha'l ("torch" in Pashto) is a small server that a village school owns and runs itself. It sits in the school, needs no internet and no cloud account, and serves a Pashto library, reading practice and teacher tools to shared tablets over the school's own Wi-Fi. Teachers stay in charge of everything children see.
 
-> **Status: early working prototype.** The hub software in this repository runs end to end on a laptop (try the demo below). It has not yet been used in a school, and the sample Pashto texts still need checking by a native speaker and a teacher. Year one (June 2027 to May 2028) pilots it in Khyber, subject to funding through the Mozilla Foundation Fellowship. No partner has been contacted yet.
+> **Status: working prototype, not yet in a school.** Everything one person can build is built and public: the hub software runs end to end (try the demo below) and has 808 automated tests. What it needs now is to be put to work: hardware, Pashto review by native speakers, teacher training and a six-school pilot in Khyber from June 2027, for which a Mozilla Foundation Fellowship application has been made. The sample Pashto texts still need checking by a native speaker and a teacher. No partner has been contacted yet; partners will be named only once they agree.
 
 **For reviewers, in 30 seconds**
 
-- **What:** an offline school server that gives Grade 5-6 pupils in Khyber Pashto reading practice on shared tablets, with teachers approving everything children see.
+- **Why:** in 2023 only 44% of children tested in Khyber Pakhtunkhwa could read a Grade 2 story, down from 59% in 2019 (ASER, [region profile](docs/context/REGION_PROFILE.md#learning-levels)). In Khyber the internet is patchy and open speech models handle Pashto poorly, so cloud AI tutors are no answer.
+- **What:** an offline school server that gives Grade 5-6 pupils in Khyber Pashto reading practice on shared tablets, with teachers approving everything children see. Literacy first, so every subject gets easier.
+- **Owned, not rented:** a Mac mini or any Linux mini-PC per school, open models, no subscriptions, about $8 per pupil a year ([cost per pupil](docs/COST.md)).
 - **What exists today:** working hub software with tests, documentation and a clickable demo ([walkthrough](#see-it-in-30-seconds), [what's built](#whats-built)).
 - **Who has a say:** teachers approve all content; a Pashto language panel, education NGOs and village advisory councils review content and AI quality, and can stop an AI feature going live ([governance](docs/GOVERNANCE.md)).
 - **How it keeps running:** two local operators per school, a monthly maintenance round by a local IT team, signed updates by USB, a spare hub ([maintenance](docs/MAINTENANCE.md)).
-- **How we will know it works:** baseline, mid-point and endline reading checks in pilot and comparison schools, with a target gain set in advance ([evaluation](docs/EVALUATION.md)).
-- **Plan and costs:** [year-one plan](docs/PLAN.md), [cost per pupil](docs/COST.md).
+- **How we will know it works:** independent baseline and endline reading checks in three pilot and three comparison schools; the target, set in advance, is 10 more words correct per minute than comparison pupils ([evaluation](docs/EVALUATION.md)).
+- **Plan and budget:** [year-one plan, milestones and $25,000 budget](docs/PLAN.md).
+- **Contact:** Muhammad Atif Iqbal, [github.com/attiqbal](https://github.com/attiqbal), or open an [issue](https://github.com/attiqbal/Masha-l/issues).
 
 <p align="center">
-  <img src="docs/screenshots/05-library.png" width="32%" alt="Pupil library, right to left">
-  <img src="docs/screenshots/08-reading-check.png" width="32%" alt="Teacher marking a one-minute reading check">
-  <img src="docs/screenshots/03-review.png" width="32%" alt="Teacher approving a story">
+  <img src="docs/screenshots/new-ui/pupil-home.png" width="24%" alt="Pupil home page in Pashto, right to left, with subject tiles">
+  <img src="docs/screenshots/new-ui/reader.png" width="24%" alt="A pupil reading a teacher-approved Pashto story">
+  <img src="docs/screenshots/new-ui/reading-check.png" width="24%" alt="Teacher marking a one-minute reading check; the hub scores it by fixed rules">
+  <img src="docs/screenshots/new-ui/teacher-approval.png" width="24%" alt="A second teacher approving a story before pupils see it">
 </p>
 
 ## See it in 30 seconds
 
-<p align="center"><img src="docs/screenshots/walkthrough.gif" width="420" alt="Walkthrough: tablet, pupil library, Pashto reader, teacher home, story approval, reading check, class progress, guardian consent"></p>
+<p align="center"><img src="docs/screenshots/demo-walkthrough.gif" width="420" alt="Walkthrough, 26 seconds: closed tablet, teacher sign-in, story approval, pupils tap their name, pupil home, Pashto library and reader, a subject quiz, class reading progress, a one-minute reading check, hub health"></p>
 
 All names and results are invented demo data. The sample Pashto still needs a native speaker's check.
 
@@ -42,7 +46,7 @@ Children in Pakistan's merged districts are left out of AI twice. Cloud tools st
 
 ## What Masha'l does
 
-- **One hub per school.** A Mac mini serves a local website to shared reading devices over the school's Wi-Fi. Lessons never need the internet; updates arrive signed, by USB.
+- **One hub per school.** A Mac mini (or any Linux mini-PC) serves a local website to shared reading devices over the school's Wi-Fi. Lessons never need the internet; updates arrive signed, by USB.
 - **Pashto reading first.** Year one is for Grade 5-6 pupils in Khyber who are behind in reading Pashto, with money stories for early financial literacy.
 - **Teachers decide.** Nothing reaches a child until a teacher approves it; a teacher never approves their own writing, and an AI draft needs two teachers. The database itself refuses anything else.
 - **Code, not AI, scores reading.** The one-minute reading check is marked by the teacher and scored by fixed, versioned rules. AI never marks, ranks or labels a child.
