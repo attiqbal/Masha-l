@@ -52,6 +52,8 @@ _STYLE = """body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif;font-s
 line-height:2;margin:1.5rem auto;max-width:40rem;padding:0 1rem;background:#fffbf5;color:#1f2933}
 h1{font-size:1.8rem}ol.questions{margin-top:2rem}"""
 
+MAX_PAGE_BYTES = 5 * 1024 * 1024
+
 
 def _page(version: ContentVersion) -> str:
     lang = html.escape(version.item.language or "ps")
@@ -229,6 +231,10 @@ def import_channel(
             continue
         try:
             with zipfile.ZipFile(file) as z:
+                # A tiny zip can unpack to gigabytes; a story page is never this big.
+                if z.getinfo("index.html").file_size > MAX_PAGE_BYTES:
+                    report.skipped.append(f"{path}: index.html is too large")
+                    continue
                 page = z.read("index.html").decode("utf-8")
         except (zipfile.BadZipFile, KeyError, UnicodeDecodeError):
             report.skipped.append(f"{path}: no readable index.html")
