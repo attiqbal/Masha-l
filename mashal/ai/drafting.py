@@ -194,6 +194,18 @@ def as_text(items: list[dict[str, Any]]) -> str:
 # --- the feature ---------------------------------------------------------------------------
 
 
+def practice_request(grade: int, count: int, title: str, body: str) -> ProviderRequest:
+    """The exact request the feature sends. The evaluation harness sends the same one."""
+    return ProviderRequest(
+        system=SYSTEM,
+        user=(
+            f"Grade: {grade}\nNumber of questions: {count}\n"
+            f"Title: {title}\n<passage>\n{body[:MAX_PASSAGE]}\n</passage>"
+        ),
+        schema=SCHEMA,
+    )
+
+
 def _visible_source(source: ContentVersion | None, teacher: Teacher) -> bool:
     if source is None or source.item.kind not in SOURCE_KINDS:
         return False
@@ -240,14 +252,7 @@ def draft_practice(
     if provider is None:
         return DraftOutcome("no_model")
 
-    request = ProviderRequest(
-        system=SYSTEM,
-        user=(
-            f"Grade: {source.item.grade or 5}\nNumber of questions: {count}\n"
-            f"Title: {source.title}\n<passage>\n{source.body[:MAX_PASSAGE]}\n</passage>"
-        ),
-        schema=SCHEMA,
-    )
+    request = practice_request(source.item.grade or 5, count, source.title, source.body)
     try:
         result = provider.complete(request)
     except ProviderError as exc:
