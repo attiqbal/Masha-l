@@ -53,10 +53,15 @@ def test_off_by_default():
 
 def test_ai_answers_need_both_gates(settings, hcfg):
     cfg = AIConfig(
-        enabled=True, provider="stub", model="m", translator="ctranslate2", translator_model="/x/a"
+        enabled=True,
+        provider="stub",
+        model="m",
+        translator="ctranslate2",
+        translator_model="/x/a",
+        desk_mode="translate",
     )
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (False, "release_test_not_passed")
-    gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.model_label, 170, 200)
+    gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 170, 200)
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (
         False,
         "translation_release_test_not_passed",
@@ -65,11 +70,21 @@ def test_ai_answers_need_both_gates(settings, hcfg):
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (True, "on")
     # Upgrading either model switches AI answers off until the new one passes its own test.
     newer = AIConfig(
-        enabled=True, provider="stub", model="m", translator="ctranslate2", translator_model="/x/b"
+        enabled=True,
+        provider="stub",
+        model="m",
+        translator="ctranslate2",
+        translator_model="/x/b",
+        desk_mode="translate",
     )
     assert desk.ai_state(newer, hcfg, settings.data_dir)[0] is False
     other_llm = AIConfig(
-        enabled=True, provider="stub", model="m2", translator="ctranslate2", translator_model="/x/a"
+        enabled=True,
+        provider="stub",
+        model="m2",
+        translator="ctranslate2",
+        translator_model="/x/a",
+        desk_mode="translate",
     )
     assert desk.ai_state(other_llm, hcfg, settings.data_dir)[0] is False
     assert desk.ai_state(cfg, HelpdeskConfig(), settings.data_dir) == (False, "helpdesk_disabled")
@@ -261,7 +276,8 @@ def test_ratings_corrections_and_export(
     )
     db.commit()
     counts = desk.ratings(db)
-    assert counts["answers"] == {"fake-llm-1": {"rated": 1, "usable": 1, "critical": 0}}
+    # Answers are counted per model and mode, as the release test is recorded per mode.
+    assert counts["answers"] == {"fake-llm-1|translate": {"rated": 1, "usable": 1, "critical": 0}}
     assert counts["translations"] == {"fake-tr-1": {"rated": 1, "usable": 0}}
     path, n = desk.export_feedback(db, settings.data_dir / "exports")
     assert n == 1

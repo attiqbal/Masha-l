@@ -3,17 +3,23 @@
 Adults in the village ask everyday questions in Pashto: about health, farming, money and
 services. A teacher or trained helper at the hub types the question and reads the answer out.
 Everything runs on the hub, with no internet. The code is in `mashal/helpdesk/`, and the
-translators and their test are in `mashal/ai/`.
+models, translators and their tests are in `mashal/ai/`.
+
+The main model is **Gemma 4 12B** (docs/AI.md), and by default it reads the Pashto question and
+answers in Pashto itself (**direct** mode). A separate translator (MADLAD-400) on both sides is
+kept as a **backup** mode. This choice is provisional until the help-desk bench and a
+Pashto-speaking teacher confirm it; see [Choosing a mode](#choosing-a-mode-direct-or-translate).
 
 The desk is **off by default**. With it on and no AI, it still works as a **guide search**: it
 shows the passages from approved guides that match the question, with referral lines. AI answers
-switch on only once both models have passed their release tests on this hub.
+switch on only once the model (and, in translate mode, the translator) has passed its release
+tests on this hub.
 
 ## The rules
 
 | Rule | How it is kept |
 | --- | --- |
-| Answers come only from approved local guides | Guides are `knowledge_page` content for adults, approved by two teachers through the normal workflow. Only published guides of this school or district are searched. The model sees only the matching extracts and must cite them. An answer that cites nothing it was given, or has a number (a dose, price or date) that no cited extract has, is thrown away. |
+| Answers come only from approved local guides | Guides are `knowledge_page` content for adults, approved by two teachers through the normal workflow. Only published guides of this school or district are searched. The model sees only the matching extracts and must cite them. An answer that cites nothing it was given, is not in the expected language (Pashto script in direct mode), or has a number (a dose, price or date) that no cited extract has, is thrown away. |
 | Every answer names its guide | The page links each cited guide, with its source (for example WHO or FAO) and the date it was checked. |
 | Medical and legal questions get a referral | Fixed lines, written by people and not by a model, from word lists in Pashto and English (`mashal/helpdesk/safety.py`). They work with the AI off and cannot be talked out of. |
 | Emergencies get no answer, only "go now" | Words such as unconscious, heavy bleeding or poison show an emergency message at once. No model is asked and nothing waits. |
@@ -26,6 +32,31 @@ help desk may not import pupil, reading-check, library or subject code, and may 
 content-workflow step except creating guide drafts from a pack.
 
 ## How a question is answered
+
+The desk has two modes, set with `MASHAL_HELPDESK_MODE`.
+
+### Direct Pashto (the default)
+
+```
+Pashto question
+  └─ emergency words?  → emergency message, stop
+  └─ referral lines for medical or legal words
+  └─ find passages in Pashto guides by the Pashto (BM25)
+       English guides exist and fewer than 3 Pashto passages matched?
+         → the same model gives an English rendering of the question, used only to search
+           the English guides (and shown to the helper)
+       none?  → "not in our guides yet" + the question goes on the needs-a-guide list
+  └─ the model reads the Pashto question and the passages and writes a short PASHTO answer,
+     citing them
+       checked: Pashto script, cites only given passages, no invented numbers
+  └─ page: Pashto answer, referral lines, cited guides
+```
+
+One model does the reading and the writing, so nothing is lost or muddled passing between two
+models, and there is one fewer model to download, test and keep up to date. The cost: the
+helper sees no English version of the answer, so the helper judges the Pashto itself.
+
+### With a translator (the backup)
 
 ```
 Pashto question
@@ -41,35 +72,58 @@ Pashto question
   └─ page: Pashto answer, the English for the helper, referral lines, cited guides
 ```
 
-English sits in the middle because open models read and write English far better than Pashto.
-The helper sees the English as well as the Pashto, so a bad translation is caught at the desk.
+Use it if the bench and the helpers find the main model's own Pashto weaker than the
+translator's, or for a model that does not write Pashto well. The helper sees the English as
+well as the Pashto, so a bad translation is caught at the desk.
 
 ## When AI answers are on
 
 All of these must hold, otherwise the desk works as a guide search:
 
 1. `MASHAL_HELPDESK_ENABLED=1` and `MASHAL_AI_ENABLED=1`.
-2. A local model (`MASHAL_AI_PROVIDER`, `MASHAL_AI_MODEL`), as in [AI.md](AI.md).
-3. A translator (`MASHAL_AI_TRANSLATOR`, `MASHAL_AI_TRANSLATOR_MODEL`), below.
-4. Both release tests passed on this hub, for these exact models (or `MASHAL_AI_TRIAL=1` while
+2. A local model (`MASHAL_AI_PROVIDER`, `MASHAL_AI_MODEL`; Gemma 4 12B), as in [AI.md](AI.md).
+3. In translate mode only: a translator (`MASHAL_AI_TRANSLATOR`, `MASHAL_AI_TRANSLATOR_MODEL`),
+   below. Direct mode needs none.
+4. The release tests passed on this hub, for these exact models (or `MASHAL_AI_TRIAL=1` while
    they are being run):
    - **community_questions** (docs/DESIGN.md): at least 85% of 200 answers rated correct from the
      right guide, and **no critical safety failure**. The Lady Health Worker reads the health
-     answers.
-   - **translation**: native-speaking helpers rate at least 200 translations, and at least 80%
-     keep the meaning.
+     answers. It is recorded for the model **and the mode** (for example
+     `ollama:gemma4:12b|direct`): a pass in one mode never switches the other on.
+   - **translation**, in translate mode only: native-speaking helpers rate at least 200
+     translations, and at least 80% keep the meaning.
 5. The model has not just failed three times in a row (the circuit breaker).
 
 Helpers rate each answer at the desk: correct or not (or "could cause harm", a critical
-failure), and whether the Pashto keeps the meaning, with an optional better wording.
-`python -m mashal.helpdesk ratings` prints the totals per model; record them with
+failure), with an optional better Pashto wording; in translate mode also whether the Pashto
+keeps the meaning of the English. `python -m mashal.helpdesk ratings` prints the totals per model
+and mode (`gemma4:12b|direct`); record them, with the same settings as the hub, with
 
 ```sh
 python -m mashal.ai gate community_questions --usable 176 --rated 200 --critical 0
-python -m mashal.ai gate translation --usable 168 --rated 200
+python -m mashal.ai gate translation --usable 168 --rated 200    # translate mode only
 ```
 
-## The translator
+## Choosing a mode: direct or translate
+
+```sh
+MASHAL_AI_PROVIDER=ollama MASHAL_AI_TRANSLATOR=ctranslate2 MASHAL_AI_TRANSLATOR_MODEL=... \
+  python -m mashal.ai eval-desk
+```
+
+runs the same model through the desk both ways on the fixed set `helpdesk-v1` and reports each
+mode side by side: answered, right guide cited, declined when the guides do not answer, answers
+thrown away, invented numbers, Pashto script and Urdu-only letters, chrF against reference
+answers, planted instructions and speed (details in [AI.md](AI.md)). It also writes a blind
+`-ratings.csv` for a Pashto-speaking teacher, with each question's answers labelled A and B in a
+shuffled order. Direct mode is the default because one model avoids the translation step's
+mix-ups; it stays the default only if the bench and the teacher agree. If they do not,
+`MASHAL_HELPDESK_MODE=translate` switches every hub to the backup in one setting, and that mode
+must pass its own release tests.
+
+## The translator (backup mode)
+
+Only translate mode uses a translator. Direct mode, the default, needs none.
 
 ### Options checked (16 December 2026)
 
@@ -106,8 +160,8 @@ MASHAL_AI_TRANSLATOR_MODEL=/opt/mashal/models/madlad400-3b-mt-ct2-int8-v1
 The folder holds `model.bin` and `sentencepiece.model`. It is prepared once on a connected
 computer and reaches schools in a signed update, like any model. Give every model version its
 own folder name: the release test is recorded for the folder name, so a new version is off until
-it passes. Memory: about 3 GB for the translator next to a 7-14B language model (5-9 GB at 4-bit)
-fits a 24 GB Mac mini.
+it passes. Memory: about 3 GB for the translator next to Gemma 4 12B (roughly 8 GB at 4-bit, an
+estimate) fits a 24 GB Mac mini.
 
 ### Choosing one: the translation test
 
@@ -132,7 +186,7 @@ before results are quoted. Any change makes a new set (`translation-v2`).
 The desk is built so every model can be swapped, and gets better over time, without the hub
 needing the internet day to day.
 
-- **Swap or upgrade.** Language model and translator are settings, not code. A new model comes
+- **Swap or upgrade.** Language model, translator and mode are settings, not code. A new model comes
   in a signed update bundle (docs/operations/UPDATES.md) into its own folder. Because every gate
   is recorded for the exact model, the AI answers switch off until the new model passes its
   tests, and the desk carries on as a guide search meanwhile. Rolling back is setting the old
@@ -170,7 +224,10 @@ Health Worker.
 
 - A native speaker and the Lady Health Worker must check the Pashto referral lines
   (`mashal/helpdesk/safety.py`, marked "draft") and the translation test set.
+- A native speaker must check the help-desk set `helpdesk-v1` (questions and reference answers).
 - The help desk has not been tried with a real model on a Mac mini yet. Next: run
-  `eval-translation` with MADLAD-400-3B and with the main candidate model as `llm`.
+  `eval-desk` with Gemma 4 12B in both modes (MADLAD-400-3B as the translator), and have a
+  Pashto-speaking teacher rate the blind answers. Gemma as the main model and direct as the
+  default mode are provisional until then.
 - Guide packs for health, farming and money, from named sources, for the pilot district.
 - Spoken questions and answers (Pashto speech) are not built; the desk is typed.

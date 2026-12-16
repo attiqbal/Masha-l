@@ -1,7 +1,9 @@
 """Pashto <-> English translation on the hub, for the community help desk.
 
-The help desk works in English in the middle (most open models read and write English far better
-than Pashto), with a translator on both sides:
+Used only by the help desk's backup mode (MASHAL_HELPDESK_MODE=translate). The default, direct
+mode, has the main model (Gemma 4 12B) read and answer in Pashto itself, with no translator; the
+bench `python -m mashal.ai eval-desk` compares the two. In translate mode the desk works in
+English in the middle, with a translator on both sides:
 
     Pashto question -> [translator] -> English -> local model + approved guides -> English answer
                                                                -> [translator] -> Pashto answer

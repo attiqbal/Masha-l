@@ -131,15 +131,16 @@ def hcfg():
 
 @pytest.fixture
 def ai_on(settings):
-    """AI on, with model and translator gates passed on this hub."""
+    """AI on in translate mode (the backup path), with model and translator gates passed."""
     cfg = AIConfig(
         enabled=True,
         provider="stub",
         model="stub-1",
         translator="ctranslate2",
         translator_model="/models/madlad400-3b-ct2-int8",
+        desk_mode="translate",
     )
-    gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.model_label, 180, 200)
+    gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 180, 200)
     gates.record(settings.data_dir, gates.TRANSLATION, cfg.translator_label, 180, 200)
     return cfg
 

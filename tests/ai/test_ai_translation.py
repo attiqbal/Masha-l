@@ -127,7 +127,11 @@ def test_translator_config_and_labels():
     llm = AIConfig(provider="ollama", model="qwen", translator="llm")
     assert llm.translator_label == "llm:ollama:qwen"
     assert gates.label_for(gates.TRANSLATION, llm) == "llm:ollama:qwen"
-    assert gates.label_for(gates.COMMUNITY_QUESTIONS, llm) == "ollama:qwen"
+    # The help desk's test is recorded for the model and the mode it is used in.
+    assert gates.label_for(gates.COMMUNITY_QUESTIONS, llm) == "ollama:qwen|direct"
+    via = AIConfig(provider="ollama", model="qwen", translator="llm", desk_mode="translate")
+    assert gates.label_for(gates.COMMUNITY_QUESTIONS, via) == "ollama:qwen|translate"
+    assert gates.label_for(gates.PRACTICE_DRAFTING, via) == "ollama:qwen"
     assert AIConfig.from_env({}).translator == "none"
     with pytest.raises(AIConfigError):
         AIConfig.from_env({"MASHAL_AI_TRANSLATOR": "google"})

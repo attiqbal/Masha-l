@@ -6,12 +6,18 @@
     python -m mashal.ai eval-compare
     python -m mashal.ai eval-translation [--set translation-v1] [--repeat 1]
     python -m mashal.ai eval-translation-compare
+    python -m mashal.ai eval-desk [--set helpdesk-v1] [--modes direct,translate] [--repeat 1]
+    python -m mashal.ai eval-desk-compare
 
 `eval` tries the configured model on a fixed Pashto test set and writes a report to
 data/ai_eval/ (see mashal/ai/evaluate.py). It never records a gate.
 
 `eval-translation` tries the configured translator (MASHAL_AI_TRANSLATOR) both ways on a fixed
 Pashto/English set, including round trips (see mashal/ai/translation_eval.py).
+
+`eval-desk` puts the same model through the help desk in each mode, side by side: "direct"
+(the model reads and answers in Pashto, the default with Gemma 4 12B) and "translate" (the
+configured translator on both sides, the backup). See mashal/ai/desk_eval.py.
 
 The gate is recorded for the model configured now (MASHAL_AI_PROVIDER and MASHAL_AI_MODEL; for
 the "translation" gate, MASHAL_AI_TRANSLATOR and MASHAL_AI_TRANSLATOR_MODEL).
@@ -23,7 +29,7 @@ import json
 import sys
 from pathlib import Path
 
-from mashal.ai import evaluate, gates, translation_eval
+from mashal.ai import desk_eval, evaluate, gates, translation_eval
 from mashal.ai.config import AIConfig, AIConfigError
 from mashal.ai.providers import ProviderError, build_provider
 from mashal.ai.translation import build_translator
@@ -49,6 +55,11 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--set", default=translation_eval.DEFAULT_SET, help="set name or JSON file")
     t.add_argument("--repeat", type=int, default=1)
     sub.add_parser("eval-translation-compare", help="table of all translation runs")
+    d = sub.add_parser("eval-desk", help="the help desk in each mode: direct vs translator")
+    d.add_argument("--set", default=desk_eval.DEFAULT_SET, help="set name or JSON file")
+    d.add_argument("--modes", default="direct,translate", help="comma-separated: direct,translate")
+    d.add_argument("--repeat", type=int, default=1)
+    sub.add_parser("eval-desk-compare", help="table of all help-desk runs, one line per mode")
     a = ap.parse_args(argv)
     settings = load_settings()
     out_dir = settings.data_dir / "ai_eval"
@@ -57,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "eval-translation-compare":
         print(translation_eval.compare(out_dir))
+        return 0
+    if a.cmd == "eval-desk-compare":
+        print(desk_eval.compare(out_dir))
         return 0
     try:
         cfg = AIConfig.from_env()
@@ -70,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
         return _eval(cfg, a, out_dir)
     if a.cmd == "eval-translation":
         return _eval_translation(cfg, a, out_dir)
+    if a.cmd == "eval-desk":
+        return _eval_desk(cfg, a, out_dir)
     if a.feature == gates.TRANSLATION and cfg.translator == "none":
         print("Error: set MASHAL_AI_TRANSLATOR (and its model) to the translator that was tested.")
         return 2
@@ -133,6 +149,50 @@ def _eval_translation(cfg: AIConfig, a: argparse.Namespace, out_dir: Path) -> in
     print(paths["md"].read_text())
     print(f"Report: {paths['md']}\nTranslations for helpers to rate: {paths['csv']}")
     return 0 if s["shortlist"] else 1
+
+
+def _eval_desk(cfg: AIConfig, a: argparse.Namespace, out_dir: Path) -> int:
+    modes = [m.strip() for m in a.modes.split(",") if m.strip()]
+    if not modes or any(m not in desk_eval.MODES for m in modes):
+        print(f"Error: --modes takes {', '.join(desk_eval.MODES)}", file=sys.stderr)
+        return 2
+    try:
+        provider = build_provider(cfg)
+        translator = build_translator(cfg, provider) if "translate" in modes else None
+    except ProviderError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    if provider is None:
+        print("Error: set MASHAL_AI_PROVIDER and MASHAL_AI_MODEL to the model to try.")
+        return 2
+    if "translate" in modes and translator is None:
+        print(
+            "Note: no translator set (MASHAL_AI_TRANSLATOR), so only direct mode is tried. "
+            "Set MASHAL_AI_TRANSLATOR=ctranslate2 and MASHAL_AI_TRANSLATOR_MODEL to compare."
+        )
+        modes = [m for m in modes if m != "translate"]
+        if not modes:
+            return 2
+    try:
+        dset = desk_eval.load_set(a.set)
+    except (OSError, ValueError) as exc:
+        print(f"Error: cannot read the test set: {exc}", file=sys.stderr)
+        return 2
+    label = cfg.translator_label if translator is not None else ""
+    print(f"Trying {cfg.model_label} on {dset.name}, modes: {', '.join(modes)}.")
+    run = desk_eval.run(
+        provider,
+        cfg.model_label,
+        dset,
+        modes=modes,
+        translator=translator,
+        translator_label=label,
+        repeat=a.repeat,
+    )
+    paths = desk_eval.write_report(run, out_dir)
+    print(paths["md"].read_text())
+    print(f"Report: {paths['md']}\nBlind answers for a Pashto-speaking teacher: {paths['csv']}")
+    return 0 if any(s["shortlist"] for s in desk_eval.measures(run).values()) else 1
 
 
 if __name__ == "__main__":
