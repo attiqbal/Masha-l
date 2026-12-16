@@ -344,6 +344,9 @@ def _elder(db: Session, teacher: Teacher, story_id: int):
 
 
 def _go(url: str) -> RedirectResponse:
+    # Only ever a path on this hub, never another site.
+    if not url.startswith("/") or url.startswith("//") or "\\" in url:
+        raise HTTPException(400, "Bad redirect")
     return RedirectResponse(url, status_code=303)
 
 

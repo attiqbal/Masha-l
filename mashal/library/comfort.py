@@ -12,6 +12,7 @@ Preferences are kept per pupil on the hub, so they follow the child to any table
 changes them from the "Aa" panel; a teacher can set them on the pupil's page.
 """
 
+import os
 import secrets
 from datetime import UTC, datetime
 from pathlib import Path
@@ -109,7 +110,11 @@ def save_clip(
     if len(audio) > MAX_CLIP_BYTES:
         raise ValueError("the recording is too long for a label")
     name = f"{key}-{secrets.token_hex(4)}{ext}"
-    (media_dir(data_dir) / name).write_bytes(audio)
+    folder = os.path.normpath(media_dir(data_dir))
+    target = os.path.normpath(os.path.join(folder, name))
+    if not target.startswith(folder + os.sep):
+        raise ValueError("no such label")
+    Path(target).write_bytes(audio)
     old = db.get(VoiceClip, key)
     if old is not None:
         (media_dir(data_dir) / old.file).unlink(missing_ok=True)
