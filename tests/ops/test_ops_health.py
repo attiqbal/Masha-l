@@ -55,7 +55,9 @@ def test_html_escapes(hub):
     assert "<script>x" not in page and "&lt;script&gt;" in page
 
 
-def test_health_page_in_app(client, demo):
+def test_health_page_in_app(client, db, demo):
+    demo.name = "Real School"  # not the demo hub, which shows everyone its checks
+    db.commit()
     # Anyone on the Wi-Fi sees only the overall state, not disk encryption or backup dates.
     r = client.get("/ops/health")
     assert r.status_code == 200 and "Hub health" in r.text and "Sign in as a teacher" in r.text

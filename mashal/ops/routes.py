@@ -33,9 +33,13 @@ LOCAL_ADDRESSES = {"127.0.0.1", "::1"}
 def _may_see_details(request: Request, teacher: Teacher | None) -> bool:
     """The full health report says whether the disk is encrypted and when the last backup was
     made, which helps someone planning to take the hub. Teachers and the hub itself (scripts on
-    127.0.0.1) see it all; anyone else on the Wi-Fi sees only the overall state."""
+    127.0.0.1) see it all; anyone else on the Wi-Fi sees only the overall state. The demo hub
+    holds only sample data, so everyone sees its checks."""
     host = request.client.host if request.client else ""
-    return teacher is not None or host in LOCAL_ADDRESSES
+    if teacher is not None or host in LOCAL_ADDRESSES:
+        return True
+    with request.app.state.sessionmaker() as db:
+        return is_demo_hub(db)
 
 
 def _report(request: Request, teacher: Teacher | None = None) -> dict:

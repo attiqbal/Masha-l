@@ -7,7 +7,7 @@ from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
 from fastapi import HTTPException, Request
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine, create_engine, event, make_url
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 # How long a request waits for another one's write to finish before giving up.
@@ -27,8 +27,9 @@ def make_engine(database_url: str) -> Engine:
     connect_args = {"check_same_thread": False, "timeout": BUSY_TIMEOUT_S} if sqlite else {}
     # One connection per worker thread (the server runs up to 40), so a request waits for
     # SQLite's write lock, not for a free connection.
-    pool = {"pool_size": 10, "max_overflow": 40, "pool_timeout": BUSY_TIMEOUT_S} if sqlite else {}
-    if ":memory:" in database_url:
+    in_memory = sqlite and make_url(database_url).database in (None, "", ":memory:")
+    pool = {"pool_size": 10, "max_overflow": 40, "pool_timeout": BUSY_TIMEOUT_S}
+    if not sqlite or in_memory:
         pool = {}
     engine = create_engine(database_url, connect_args=connect_args, **pool)
 
