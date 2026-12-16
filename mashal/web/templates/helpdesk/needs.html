@@ -8,6 +8,14 @@
 <ul>{% for t, c in n.topics.items() %}<li>{{ t }}: {{ c }}</li>{% endfor %}</ul>
 <h2>By outcome</h2>
 <ul>{% for o, c in n.outcomes.items() %}<li>{{ o.replace("_", " ") }}: {{ c }}</li>{% endfor %}</ul>
+{% if quarantined %}
+<h2>Guides kept from the AI</h2>
+<p class="error">These published guides contain text written as an instruction to an AI (often
+  from a pasted web page). The desk does not search them until a teacher edits that text out
+  and the guide is approved again.</p>
+<ul>{% for v, why in quarantined %}<li><a href="/teacher/content/{{ v.id }}"{% if v.item.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ v.title }}</a>
+  <span class="muted">· found: “{{ why | join("”, “") }}”</span></li>{% endfor %}</ul>
+{% endif %}
 <h2>Questions no guide answers yet</h2>
 <p class="muted">Write a guide as a "knowledge page" for adults (topics: {{ topics | join(", ") }}),
   name its source, and have it approved like any other content. The desk uses it as soon as it is

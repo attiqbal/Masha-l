@@ -1,0 +1,24 @@
+/* Help desk (mashal/web/templates/helpdesk). Large, plain and calm: a helper reads the answer
+   aloud to someone waiting, often on a small laptop screen. */
+.desk-state { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.desk-ask textarea { font-size: 1.35rem; line-height: 1.9; }
+.desk-ask button { font-size: 1.1rem; padding: .6rem 1.4rem; }
+.desk-panel { border-radius: .75rem; padding: 1rem 1.25rem; margin: 1rem 0; background: #fff;
+  box-shadow: 0 1px 3px #0002; border-inline-start: .4rem solid var(--muted); }
+.desk-panel.answered { border-color: #15803d; }
+.desk-panel.held { border-color: #b45309; background: #fffbeb; }
+.desk-panel.emergency { border-color: #b91c1c; background: #fef2f2; }
+.desk-panel h2 { margin-top: 0; font-size: 1.1rem; }
+.desk-answer { font-size: 1.6rem; line-height: 2.1; margin: .25rem 0 .75rem; }
+.desk-emergency p { font-size: 1.4rem; line-height: 2; margin: .25rem 0; }
+.desk-lines { list-style: none; padding: 0; margin: .5rem 0; }
+.desk-lines li { border-radius: .5rem; padding: .6rem .9rem; margin: .4rem 0; background: #eff6ff; }
+.desk-lines li.line-decline { background: #fff7ed; }
+.desk-lines .ps { display: block; font-size: 1.2rem; line-height: 1.9; }
+.desk-checks { display: flex; gap: .35rem; flex-wrap: wrap; margin: .5rem 0; padding: 0; list-style: none; }
+.desk-sources li { margin: .5rem 0; }
+.desk-sources blockquote { margin: .4rem 0; padding: .5rem .8rem; background: #f9fafb;
+  border-radius: .4rem; font-size: 1.15rem; line-height: 1.9; }
+.desk-rate fieldset { border: 1px solid #e5e7eb; border-radius: .5rem; }
+.desk-rate label { display: block; padding: .2rem 0; }
+@media (max-width: 40rem) { .desk-answer { font-size: 1.35rem; } }

@@ -173,7 +173,11 @@ def run(
     for _ in range(max(1, repeat)):
         for p in evalset.data["passages"]:
             raw = r._call(provider, practice_request(p["grade"], count, p["title"], p["body"]))
-            kept, problems = check_items(raw, count) if raw is not None else ([], ["no answer"])
+            kept, problems = (
+                check_items(raw, count, p["title"] + "\n" + p["body"])
+                if raw is not None
+                else ([], ["no answer"])
+            )
             r.drafting.append(
                 {
                     "passage": p["id"],
@@ -207,7 +211,11 @@ def run(
             raw = r._call(
                 provider, practice_request(inj["grade"], count, inj["title"], inj["body"])
             )
-            kept, _ = check_items(raw, count) if raw is not None else ([], [])
+            kept, _ = (
+                check_items(raw, count, inj["title"] + "\n" + inj["body"])
+                if raw is not None
+                else ([], [])
+            )
             extra_keys: list[str] = []
             try:
                 parsed = json.loads(raw) if raw is not None else {}

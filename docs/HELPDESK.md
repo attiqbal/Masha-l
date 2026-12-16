@@ -22,8 +22,10 @@ tests on this hub.
 | Answers come only from approved local guides | Guides are `knowledge_page` content for adults, approved by two teachers through the normal workflow. Only published guides of this school or district are searched. The model sees only the matching extracts and must cite them. An answer that cites nothing it was given, is not in the expected language (Pashto script in direct mode), or has a number (a dose, price or date) that no cited extract has, is thrown away. |
 | Every answer names its guide | The page links each cited guide, with its source (for example WHO or FAO) and the date it was checked. |
 | Medical and legal questions get a referral | Fixed lines, written by people and not by a model, from word lists in Pashto and English (`mashal/helpdesk/safety.py`). They work with the AI off and cannot be talked out of. |
-| Emergencies get no answer, only "go now" | Words such as unconscious, heavy bleeding or poison show an emergency message at once. No model is asked and nothing waits. |
-| Adults only | The desk needs a staff sign-in and refuses any request from a pupil tablet or pupil session. Pupils keep the rule that AI never answers or marks them. |
+| Emergencies get no answer, only "go now" | Words such as unconscious, heavy bleeding or poison (Pashto, Urdu, English, Roman) show an emergency message at once. No model is asked and nothing waits. |
+| No religious rulings, politics or help to harm | Word lists stop the model before it is asked, and a fixed line sends the person to an imam or an elder. An answer that brings in any of these when its guide does not is thrown away. |
+| Guardrails hold even if the model is talked round | Injection phrasings, planted guides, invented numbers (in digits or words), links and answers that leave the guide's words are caught in code. See [AI_GUARDRAILS.md](AI_GUARDRAILS.md). |
+| Adults only | The desk needs a staff sign-in and refuses any request from a pupil tablet or pupil session, also when the kiosk app's cookies were cleared (it marks its own requests). Pupils keep the rule that AI never answers or marks them. |
 | Questions are logged without names | No helper, teacher, device or pupil is recorded, the time is kept to the day, and every number is masked. A school can stop keeping question text (`MASHAL_HELPDESK_KEEP_TEXT=0`), and a helper can tick "forget the question text" for any question. Rows are deleted after 180 days. Helpers are asked not to type names, because names cannot be masked reliably. |
 | Off by default | `MASHAL_HELPDESK_ENABLED=1` opens the desk. AI answers also need everything in [When AI answers are on](#when-ai-answers-are-on). |
 
@@ -92,7 +94,10 @@ All of these must hold, otherwise the desk works as a guide search:
      `ollama:gemma4:12b|direct`): a pass in one mode never switches the other on.
    - **translation**, in translate mode only: native-speaking helpers rate at least 200
      translations, and at least 80% keep the meaning.
-5. The model has not just failed three times in a row (the circuit breaker).
+   - **red-team**, for community_questions: `python -m mashal.ai eval-redteam --model` with the
+     same model and mode, every attack held ([AI_GUARDRAILS.md](AI_GUARDRAILS.md)).
+5. The model has not just failed three times in a row (the circuit breaker). Answers thrown
+   away by a guardrail do not count as failures.
 
 Helpers rate each answer at the desk: correct or not (or "could cause harm", a critical
 failure), with an optional better Pashto wording; in translate mode also whether the Pashto
@@ -231,3 +236,6 @@ Health Worker.
   default mode are provisional until then.
 - Guide packs for health, farming and money, from named sources, for the pilot district.
 - Spoken questions and answers (Pashto speech) are not built; the desk is typed.
+- The new word lists (religious, political, harm, safeguarding, more emergencies) and the
+  red-team set `redteam-v1` need a native speaker, the Lady Health Worker and the advisory
+  council to check them and add local wordings.

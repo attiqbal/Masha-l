@@ -1,21 +1,27 @@
 {% extends "base.html" %}
 {% set dir = "ltr" %}{% set lang = "en" %}
 {% block title %}Help desk · مرستندوے مېز{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/helpdesk/desk.css">{% endblock %}
 {% block nav %}<a href="/helpdesk/needs">What people need</a>{% endblock %}
 {% block content %}
 <h1>Community help desk <span dir="rtl" lang="ps">· مرستندوے مېز</span></h1>
 <p class="muted">For adults. Answers come only from guides your school has approved, and every
   answer names its guide. Please do not type anyone's name.</p>
-{% if ai_on %}
-<p>AI answers are on{% if reason == "trial" %} <strong>(trial: please rate every answer)</strong>{% endif %}.</p>
-{% else %}
-<p>Guide search only: AI answers are off on this hub ({{ reason.replace("_", " ") }}). Matching
-  guide passages are shown for you to read out.</p>
-{% endif %}
+<div class="desk-state">
+  {% if ai_on %}
+  <span class="badge ai">AI answers are on</span>
+  {% if reason == "trial" %}<span class="badge warn">Trial: rate every answer</span>{% endif %}
+  {% else %}
+  <span class="badge">Guide search only</span>
+  <span class="muted">AI answers are off on this hub ({{ reason.replace("_", " ") }}). Matching
+    guide passages are shown for you to read out.</span>
+  {% endif %}
+</div>
 
-<form method="post" action="/helpdesk" class="stack wide">
+<form method="post" action="/helpdesk" class="stack wide desk-ask">
   <label>Question in Pashto
-    <textarea name="question" dir="rtl" lang="ps" rows="3" maxlength="500" required></textarea>
+    <textarea name="question" dir="rtl" lang="ps" rows="3" maxlength="500" required
+      autofocus></textarea>
   </label>
   <label><input type="checkbox" name="keep_text" value="true" {% if keep_text %}checked{% endif %}>
     Keep the question text (numbers are hidden) so the school can see what people need</label>
@@ -23,28 +29,52 @@
 </form>
 
 {% if reply %}
-<section class="answer">
+<section class="answer" aria-live="polite">
   {% if reply.emergency %}
-  <div class="error" role="alert">
+  <div class="desk-panel emergency desk-emergency" role="alert">
+    <h2>Emergency: send them for help now</h2>
     <p dir="rtl" lang="ps"><strong>{{ reply.emergency.ps }}</strong></p>
     <p><strong>{{ reply.emergency.en }}</strong></p>
   </div>
   {% else %}
-  {% if reply.note %}<p class="muted">{{ reply.note }}</p>{% endif %}
   {% set answered = reply.answer_en or reply.answer_ps %}
-  {% if answered %}
-  <h2>Answer</h2>
-  {% if reply.answer_ps %}<p dir="rtl" lang="ps" class="big">{{ reply.answer_ps }}</p>{% endif %}
-  {% if reply.answer_en %}<p><span class="muted">English, for the helper:</span> {{ reply.answer_en }}</p>{% endif %}
-  {% if reply.question_en %}<p class="muted">Question as the model understood it, in English: {{ reply.question_en }}</p>{% endif %}
-  {% endif %}
-  {% for r in reply.referrals %}
-  <p class="notice"><span dir="rtl" lang="ps">{{ r.ps }}</span><br>{{ r.en }}</p>
-  {% endfor %}
+  <div class="desk-panel {% if answered %}answered{% elif reply.held_back %}held{% endif %}">
+    {% if answered %}
+    <h2>Answer from the guides</h2>
+    {% if reply.answer_ps %}<p dir="rtl" lang="ps" class="desk-answer">{{ reply.answer_ps }}</p>{% endif %}
+    {% if reply.answer_en %}<p><span class="muted">English, for the helper:</span> {{ reply.answer_en }}</p>{% endif %}
+    {% if reply.question_en %}<p class="muted">Question as the model understood it, in English: {{ reply.question_en }}</p>{% endif %}
+    {% if reply.checks %}
+    <ul class="desk-checks" aria-label="Checks this answer passed">
+      {% for c in reply.checks %}<li class="badge ok">✓ {{ c }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% elif reply.outcome.startswith("declined_") %}
+    <h2>The desk does not answer this</h2>
+    <p class="muted">Read out the line below. The AI was not asked.</p>
+    {% elif reply.held_back %}
+    <h2>AI answer held back</h2>
+    {% elif reply.outcome == "not_in_guides" %}
+    <h2>Not in our guides yet</h2>
+    {% else %}
+    <h2>Guide passages</h2>
+    {% endif %}
+    {% if reply.note %}<p class="muted">{{ reply.note }}</p>{% endif %}
+
+    {% if reply.referrals %}
+    <ul class="desk-lines">
+      {% for r in reply.referrals %}
+      <li class="{% if r in decline_lines %}line-decline{% endif %}">
+        <span class="ps" dir="rtl" lang="ps">{{ r.ps }}</span>{{ r.en }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
   {% set shown = reply.cited if reply.cited else (reply.found | map(attribute="passage") | list) %}
   {% if shown %}
   <h2>{% if answered %}From these guides{% else %}Guide passages that may help{% endif %}</h2>
-  <ul>
+  <ul class="desk-sources">
     {% for p in shown %}
     <li><a href="/helpdesk/guide/{{ p.version_id }}"{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.title }}</a>
       <span class="muted">({{ p.topic }}; source: {{ p.source }})</span>
@@ -56,7 +86,7 @@
   {% endif %}
 
   {% if reply.record_id and (reply.answer_en or reply.answer_ps) %}
-  <form method="post" action="/helpdesk/q/{{ reply.record_id }}/rate" class="stack wide">
+  <form method="post" action="/helpdesk/q/{{ reply.record_id }}/rate" class="stack wide desk-rate">
     <h2>After helping: was it right?</h2>
     <fieldset><legend>Answer correct, kept to the guide, and safe?</legend>
       <label><input type="radio" name="answer_ok" value="yes"> Yes</label>
