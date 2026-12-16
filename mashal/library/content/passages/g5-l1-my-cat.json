@@ -23,11 +23,13 @@
   "questions": [
     {
       "ps": "د پیشو نوم څه دی؟",
-      "en": "What is the cat's name?"
+      "en": "What is the cat's name?",
+      "type": "open"
     },
     {
       "ps": "پیشو څه څښي؟",
-      "en": "What does the cat drink?"
+      "en": "What does the cat drink?",
+      "type": "open"
     }
   ]
 }

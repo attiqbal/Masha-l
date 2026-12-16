@@ -23,11 +23,21 @@
   "questions": [
     {
       "ps": "کتابچه څو روپۍ کېږي؟",
-      "en": "How much does the notebook cost?"
+      "en": "How much does the notebook cost?",
+      "type": "short",
+      "answers": [
+        "20",
+        "شل"
+      ]
     },
     {
       "ps": "ماشوم ټولې څو روپۍ ورکوي؟",
-      "en": "How much does the child pay altogether?"
+      "en": "How much does the child pay altogether?",
+      "type": "short",
+      "answers": [
+        "30",
+        "دېرش"
+      ]
     }
   ]
 }

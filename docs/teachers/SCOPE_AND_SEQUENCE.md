@@ -31,8 +31,8 @@ Pupils are placed and moved by the teacher-marked reading check that is already 
 | 1 | Letters and sounds | name and sound all Pashto letters, including the ones Urdu does not have (ټ ډ ړ ږ ښ ځ څ ګ ڼ ې ۍ ئ), and recognise each letter's joined shapes | Letter chart, single words, 25 to 30-word passages | reads the Level 1 passage at 95% or more |
 | 2 | Words and sentences | blend letters into words, read short sentences, know about 150 common words on sight | 40 to 50-word passages, short sentences, practice words | Level 2 passage at 95% or more |
 | 3 | Paragraphs | read a paragraph smoothly, use full stops and commas, answer "who, what, where" questions | 60 to 70-word passages; money stories about buying and change | Level 3 passage at 95% or more and 2 of 2 questions right |
-| 4 | Short stories | read a story with several paragraphs, retell it in order, explain "why" | 75 to 90-word stories; money stories about saving | Level 4 passage at 95% or more and 2 of 3 questions right |
-| 5 | Grade-level text | read Grade 5 to 6 textbook-like text, find the main idea, give an opinion, read information and numbers in text | 90 to 120-word stories and information texts; money stories about planning and trust | Level 5 passage at 95% or more: the pupil leaves catch-up and stays in the library for free reading |
+| 4 | Short stories | read a story with several paragraphs, retell it in order, explain "why" | 85 to 100-word stories; money stories about saving | Level 4 passage at 95% or more and 2 of 3 questions right |
+| 5 | Grade-level text | read Grade 5 to 6 textbook-like text, find the main idea, give an opinion, read information and numbers in text | 110 to 130-word stories and information texts; money stories about planning and trust | Level 5 passage at 95% or more: the pupil leaves catch-up and stays in the library for free reading |
 
 Words-correct-per-minute (WCPM) is recorded with every check, but **there is no published
 Pashto fluency standard for Grade 5 to 6** that we could find. For reference only, Khyber
@@ -108,15 +108,21 @@ longer a fair check.
 | Id | Grade | Level | Words | Theme |
 | --- | --- | --- | ---: | --- |
 | `g5-l1-my-cat` | 5 | 1 | 25 | everyday life |
-| `g5-l2-rain` | 5 | 2 | 40 | everyday life |
-| `g5-l3-fruit-shop` | 5 | 3 | 67 | money |
-| `g5-l4-our-tree` | 5 | 4 | 76 | everyday life |
-| `g5-l5-grandmothers-story` | 5 | 5 | 89 | everyday life (a fable) |
-| `g6-l1-our-cow` | 6 | 1 | 28 | everyday life |
+| `g5-l2-rain` | 5 | 2 | 46 | everyday life |
+| `g5-l3-fruit-shop` | 5 | 3 | 64 | money |
+| `g5-l4-our-tree` | 5 | 4 | 97 | everyday life |
+| `g5-l5-grandmothers-story` | 5 | 5 | 124 | everyday life (a fable) |
+| `g6-l1-our-hen` | 6 | 1 | 26 | everyday life |
 | `g6-l2-market-day` | 6 | 2 | 48 | money |
 | `g6-l3-the-flood` | 6 | 3 | 67 | everyday life |
-| `g6-l4-savings-group` | 6 | 4 | 76 | money |
-| `g6-l5-my-uncles-bees` | 6 | 5 | 104 | money |
+| `g6-l4-savings-group` | 6 | 4 | 86 | money |
+| `g6-l5-my-uncles-bees` | 6 | 5 | 117 | money |
+
+Each passage's level also matches the reading check's fixed difficulty rules (`level-1`:
+word length, sentence length, rare letters and long words; branch `rc-comprehension`), so
+the hub's suggested level and this table agree. Those rules are starting values to check with
+teachers at the workshop. Money questions are `short` questions with accepted answers (marked
+by the fixed `comp-1` rules); the others are `open`, marked by the teacher.
 
 The two sets are written to be similar in length and difficulty at each level, but they are
 **not equated**. Before they are used to compare one pupil's baseline and endline, teachers

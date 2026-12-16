@@ -24,11 +24,13 @@
   "questions": [
     {
       "ps": "خلکو خپل ماشومان او څاروي چېرته یوړل؟",
-      "en": "Where did people take their children and animals?"
+      "en": "Where did people take their children and animals?",
+      "type": "open"
     },
     {
       "ps": "د سېلاب نه وروسته خلکو څه وکړل؟",
-      "en": "What did people do after the flood?"
+      "en": "What did people do after the flood?",
+      "type": "open"
     }
   ]
 }

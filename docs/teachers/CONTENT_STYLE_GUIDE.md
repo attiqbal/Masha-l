@@ -22,11 +22,17 @@ Levels are described in the [scope and sequence](SCOPE_AND_SEQUENCE.md).
 
 | Level | Words in the text | Sentences | Words to use |
 | --- | ---: | --- | --- |
-| 1 | 25 to 30 | 3 to 6 words; one idea each; repeat words | Very common words a 7-year-old knows when spoken |
-| 2 | 40 to 50 | up to 8 words; simple joins with او (and) | Common words; one or two new words |
-| 3 | 60 to 70 | up to 12 words; چې, خو, کله چې allowed | A few new words, explained by the story |
-| 4 | 75 to 90 | some longer sentences; short dialogue | New words a Grade 4 to 5 textbook uses |
-| 5 | 90 to 120 | mixed lengths; dialogue; information sentences | Grade 5 to 6 textbook words, numbers in text |
+| 1 | 25 to 30 | 3 to 6 words (about 4 on average); one idea each; repeat words | Very common words a 7-year-old knows when spoken |
+| 2 | 40 to 50 | about 6 to 9 words on average; simple joins with او (and) | Common words; one or two new words |
+| 3 | 60 to 70 | about 8 to 10 words on average; چې, خو, کله چې allowed | A few new words, explained by the story |
+| 4 | 85 to 100 | about 16 words on average; short dialogue | New words a Grade 4 to 5 textbook uses |
+| 5 | 110 to 130 | about 20 or more on average; dialogue; information sentences | Grade 5 to 6 textbook words, numbers in text |
+
+For reading-check passages, the hub's fixed difficulty rules (`level-1`) also suggest a level
+from word length, sentence length, long words and the rarer letters (ث ح ذ ص ض ط ظ ع غ ق ژ).
+Aim for the passage to land on the level you wrote it for; if it does not, shorten or join
+sentences rather than change the story. Note that a colon or comma does not end a sentence
+for these rules.
 
 Every text:
 
@@ -43,7 +49,9 @@ Every text:
 **Questions.** Two questions at Levels 1 to 3, three at Levels 4 to 5: one "who, what,
 where" question answered in the text, one "why" or "what do you think" question, and in a
 money story one sum. Write each question in Pashto, with an English line for non-Pashto
-reviewers.
+reviewers. In a reading-check passage, mark each question `"type": "open"` (the teacher
+judges the spoken answer) or, for a sum, `"type": "short"` with the accepted answers, in
+figures and in words: `"answers": ["300", "درې سوه"]`.
 
 ## 3. Money stories
 

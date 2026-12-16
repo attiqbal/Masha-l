@@ -249,7 +249,7 @@ def test_levelled_passages_go_to_reading_checks_not_the_shelf(client, db, pupil,
     teacher = db.scalars(select(Teacher).filter_by(name="Teacher A")).one()
     titles = {v.title for v in roster.list_passages(db, teacher, 5)}
     assert "زما پیشو" in titles and "د مېوې دوکان" in titles
-    assert "زموږ غوا" not in titles  # a grade 6 passage
+    assert "زموږ چرګه" not in titles  # a grade 6 passage
     assert "زما پیشو" not in client.get("/library/").text
 
 

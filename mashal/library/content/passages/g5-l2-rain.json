@@ -15,19 +15,21 @@
   },
   "audio": null,
   "summary_en": "Rain keeps two children indoors; when it stops in the evening they play in the water.",
-  "word_count": 40,
+  "word_count": 46,
   "paragraphs": [
-    "نن باران اوري. اسمان تور دی. زه او زما ورور په کور کې یو. مور مو ډوډۍ پخوي.",
-    "موږ کړکۍ ته ګورو. په کوڅه کې اوبه بهېږي. ماښام باران ودرېږي. موږ بهر ته ځو او په اوبو کې لوبې کوو."
+    "نن ټوله ورځ باران اوري او اسمان تور دی. زه او زما ورور په کور کې یو او مور مو ډوډۍ پخوي.",
+    "موږ له کړکۍ نه ګورو چې په کوڅه کې اوبه بهېږي. ماښام باران ودرېږي. موږ بهر ته ځو او په اوبو کې لوبې کوو."
   ],
   "questions": [
     {
       "ps": "ماشومان ولې په کور کې دي؟",
-      "en": "Why are the children at home?"
+      "en": "Why are the children at home?",
+      "type": "open"
     },
     {
       "ps": "ماښام څه کېږي؟",
-      "en": "What happens in the evening?"
+      "en": "What happens in the evening?",
+      "type": "open"
     }
   ]
 }
