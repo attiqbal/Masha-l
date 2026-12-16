@@ -71,6 +71,7 @@ def cmd_verify(p: Paths, a: argparse.Namespace) -> int:
 
 def cmd_restore(p: Paths, a: argparse.Namespace) -> int:
     file = Path(a.file)
+    bk.check_restorable(p, file, a.allow_unencrypted)
     m = bk.verify(file, p.home)
     _confirm(
         f"This REPLACES everything on this hub with the backup of hub {m['hub']} "
@@ -78,7 +79,9 @@ def cmd_restore(p: Paths, a: argparse.Namespace) -> int:
         "RESTORE",
         a.yes,
     )
-    _stopped(lambda: bk.restore(p, file, replay=retention.replay))
+    _stopped(
+        lambda: bk.restore(p, file, replay=retention.replay, allow_unencrypted=a.allow_unencrypted)
+    )
     print(f"Restored. A copy of the data from before the restore is in {p.local_backups}.")
     return 0
 
@@ -306,6 +309,11 @@ def parser() -> argparse.ArgumentParser:
     r = sub.add_parser("restore", help="replace the hub's data with a backup")
     r.add_argument("file")
     r.add_argument("--yes", action="store_true", help="do not ask to confirm")
+    r.add_argument(
+        "--allow-unencrypted",
+        action="store_true",
+        help="restore a plain backup on a hub that has a backup key (only your own old backups)",
+    )
     rt = sub.add_parser("restore-test", help="prove the newest backup restores")
     rt.add_argument("--from", dest="from_", help="folder with backups (default data/backups)")
     rn = sub.add_parser("retention", help="data clean-up")

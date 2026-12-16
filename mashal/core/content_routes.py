@@ -75,18 +75,22 @@ def create(
     teacher: Teacher = Depends(current_teacher),
 ):
     spec = registry.subjects().get(subject)
-    if spec is None:
+    if spec is None or kind not in CONTENT_KINDS or (grade is not None and not 1 <= grade <= 12):
         return _go("/teacher/content/new")
-    version = wf.create_item(
-        db,
-        wf.Actor.of(teacher),
-        kind=kind,
-        title=title.strip(),
-        body=body,
-        grade=grade,
-        subject=subject,
-        language=spec.lang,
-    )
+    try:
+        version = wf.create_item(
+            db,
+            wf.Actor.of(teacher),
+            kind=kind,
+            title=title.strip(),
+            body=body,
+            grade=grade,
+            subject=subject,
+            language=spec.lang,
+        )
+    except wf.WorkflowError:
+        db.rollback()
+        return _go("/teacher/content/new")
     db.commit()
     return _go(f"/teacher/content/{version.id}")
 

@@ -48,6 +48,7 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Form"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "S105", "S106"]
+"tests_stress/*" = ["S", "E501"]
 "tests_e2e/*" = ["S101", "S105", "S106"]
 
 [tool.pytest.ini_options]

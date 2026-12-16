@@ -234,7 +234,11 @@ def timing_tool(
 @router.get("/audio/{name}")
 def audio(name: str, pupil: CurrentPupil):
     path = content.AUDIO_DIR / name
-    if "/" in name or "\\" in name or name.startswith(".") or not path.is_file():
+    try:
+        found = not ("/" in name or "\\" in name or name.startswith(".")) and path.is_file()
+    except OSError:  # a name too long for the file system
+        found = False
+    if not found:
         raise HTTPException(404)
     return FileResponse(path, headers={"Cache-Control": "private, max-age=604800"})
 

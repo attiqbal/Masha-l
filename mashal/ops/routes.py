@@ -1,8 +1,9 @@
 """Operator pages inside the app.
 
 /ops/health and /ops/health.json show hub state only (disk, database, backups, updates, AI),
-never pupil data. /ops/enrol helps set up tablets for HTTPS. /ops/district is the district
-hub's dashboard of the signed class totals that schools bring in on USB sticks.
+never pupil data. The details need a signed-in teacher or a request from the hub itself.
+/ops/enrol helps set up tablets for HTTPS. /ops/district is the district hub's dashboard of
+the signed class totals that schools bring in on USB sticks.
 """
 
 import tempfile
@@ -13,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from mashal.core.admin_routes import current_head
+from mashal.core.auth import optional_teacher
 from mashal.core.models import Teacher
 from mashal.ops import district, health, sync, tls, usb
 from mashal.ops.config import OpsError, paths_from_settings
@@ -23,21 +25,37 @@ router = APIRouter(prefix="/ops", tags=["ops"])
 _WORDS = {"ok": "OK", "warn": "Check soon", "fail": "Act now", "unknown": "Not known"}
 
 
-def _report(request: Request) -> dict:
-    return health.report(paths_from_settings(request.app.state.settings), in_app=True)
+LOCAL_ADDRESSES = {"127.0.0.1", "::1"}
+
+
+def _may_see_details(request: Request, teacher: Teacher | None) -> bool:
+    """The full health report says whether the disk is encrypted and when the last backup was
+    made, which helps someone planning to take the hub. Teachers and the hub itself (scripts on
+    127.0.0.1) see it all; anyone else on the Wi-Fi sees only the overall state."""
+    host = request.client.host if request.client else ""
+    return teacher is not None or host in LOCAL_ADDRESSES
+
+
+def _report(request: Request, teacher: Teacher | None = None) -> dict:
+    rep = health.report(paths_from_settings(request.app.state.settings), in_app=True)
+    if not _may_see_details(request, teacher):
+        rep = {"status": rep["status"], "at": rep["at"], "checks": [], "details": "sign in"}
+    return rep
 
 
 @router.get("/health", response_class=HTMLResponse)
-def health_page(request: Request) -> HTMLResponse:
-    rep = _report(request)
+def health_page(
+    request: Request, teacher: Teacher | None = Depends(optional_teacher)
+) -> HTMLResponse:
+    rep = _report(request, teacher)
     return templates.TemplateResponse(
         request, "ops_health.html", {"rep": rep, "words": _WORDS, "lang": "en", "dir": "ltr"}
     )
 
 
 @router.get("/health.json")
-def health_json(request: Request) -> dict:
-    return _report(request)
+def health_json(request: Request, teacher: Teacher | None = Depends(optional_teacher)) -> dict:
+    return _report(request, teacher)
 
 
 # --- setting up a tablet for HTTPS (docs/operations/HTTPS.md) --------------------------------

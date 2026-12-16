@@ -291,14 +291,44 @@ def restore_test(p: Paths, folder: Path) -> dict:
     return manifest
 
 
-def restore(p: Paths, file: Path, replay: Callable[[Paths], int] | None = None) -> dict:
+def check_restorable(p: Paths, file: Path, allow_unencrypted: bool = False) -> None:
+    """A hub with a backup key restores only encrypted backups, unless told otherwise.
+
+    A plain backup has checksums but no key, so anyone can make one: a forged file on a stick
+    could add a head teacher with a PIN they know. Plain backups from before the school made its
+    key can still be restored with ``--allow-unencrypted``."""
+    if allow_unencrypted or _backup_key(p.home) is None:
+        return
+    if not (Path(file).is_file() and backup_crypto.is_encrypted(file)):
+        raise OpsError(
+            f"{Path(file).name} is not encrypted, but this hub has a backup key, so anyone could "
+            "have made or changed it. If you are sure it is this school's own backup from before "
+            "the key was made, restore it with --allow-unencrypted."
+        )
+
+
+def restore(
+    p: Paths,
+    file: Path,
+    replay: Callable[[Paths], int] | None = None,
+    allow_unencrypted: bool = False,
+) -> dict:
     """Replace the hub's database and media with a backup. The app must be stopped first
-    (the CLI does that). Returns the manifest."""
+    (the CLI does that). Returns the manifest.
+
+    The file is copied onto the hub first and only that copy is checked and unpacked, so a
+    USB stick cannot hand over one file to be checked and another to be restored."""
     file = Path(file)
+    check_restorable(p, file, allow_unencrypted)
     p.data.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="mashal-restore-", dir=p.data) as tmp:
         tmp = Path(tmp)
-        manifest = unpack(file, tmp, p.home)
+        copy = tmp / ("incoming" + "".join(file.suffixes[-2:]))
+        shutil.copyfile(file, copy)
+        check_restorable(p, copy, allow_unencrypted)
+        tmp = tmp / "unpacked"
+        tmp.mkdir()
+        manifest = unpack(copy, tmp, p.home)
         check = integrity(tmp / "mashal.db")
         if check != "ok":
             raise OpsError(f"The database in {file.name} failed its check ({check}).")

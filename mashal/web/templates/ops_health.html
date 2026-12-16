@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Hub health: <span class="ops-{{ rep.status }}">{{ words[rep.status] }}</span></h1>
 <p>Checked {{ rep.at }}.</p>
+{% if rep.details == "sign in" %}<p><a href="/teacher/signin">Sign in as a teacher</a> to see each check.</p>{% endif %}
 <table class="ops-health">
   {% for c in rep.checks %}
   <tr>

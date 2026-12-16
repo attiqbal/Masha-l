@@ -16,8 +16,9 @@ from sqlalchemy.orm import Session
 from mashal.core import auth
 from mashal.core import content as wf
 from mashal.core.content_models import ContentItem, ContentVersion
-from mashal.core.models import Pupil, SchoolClass, Teacher
+from mashal.core.models import Pupil, Teacher
 from mashal.db import get_db
+from mashal.reading_check import roster
 from mashal.subjects.maths import (
     SUBJECT,
     curriculum,
@@ -332,8 +333,9 @@ def _teacher_ctx(teacher: Teacher, **kw: object) -> dict:
 
 
 def _school_pupil(db: Session, teacher: Teacher, pupil_id: int) -> Pupil:
+    # Only the pupil's own class teachers and the head teacher (reading_check.roster.may_see).
     pupil = db.get(Pupil, pupil_id)
-    if pupil is None or pupil.school_class.school_id != teacher.school_id:
+    if pupil is None or not roster.may_see(teacher, pupil.school_class):
         raise HTTPException(404, "Not found")
     return pupil
 
@@ -345,13 +347,7 @@ def teacher_home(
     db: Session = Depends(get_db),
     teacher: Teacher = Depends(auth.current_teacher),
 ):
-    classes = list(
-        db.scalars(
-            select(SchoolClass)
-            .where(SchoolClass.school_id == teacher.school_id)
-            .order_by(SchoolClass.grade, SchoolClass.name)
-        )
-    )
+    classes = roster.list_classes(db, teacher)
     chosen = next((c for c in classes if c.id == class_id), None)
     grid = None
     if chosen is not None:
