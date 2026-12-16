@@ -16,11 +16,14 @@ from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
 
+from mashal import orthography
+
 CONTENT_DIR = Path(__file__).parent / "content"
 STORIES_DIR = CONTENT_DIR / "stories"
 PASSAGES_DIR = CONTENT_DIR / "passages"
 AUDIO_DIR = CONTENT_DIR / "audio"
 
+BUNDLED = orthography.BUNDLED  # the spelling of the content shipped in content/
 KINDS = {"story", "money_story"}  # core content kinds the library shows
 PASSAGE_KIND = "passage"  # reading-check passages: imported like samples, never on the shelf
 SAMPLE_KINDS = KINDS | {PASSAGE_KIND}
@@ -30,13 +33,15 @@ STORY_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # Arabic-script code points that look like Pashto letters but are not the Pashto ones. Text
 # pasted from Arabic or Urdu keyboards often carries them, and they break search and matching.
+# ے and ۀ are not here: they are Pashto letters in Peshawar spelling (mashal/orthography.py), and
+# only a hub set to Afghan spelling refuses them.
 WRONG_LOOKALIKES = {
     "ك": "Arabic kaf (use ک)",
     "گ": "Persian gaf (use ګ)",
     "ہ": "Urdu heh goal (use ه)",
     "ھ": "Urdu do-chashmi heh (use ه)",
     "ى": "Arabic alef maksura (use ی or ي)",
-    "ے": "Urdu yeh barree (use ې)",
+    "ۂ": "Urdu heh goal with hamza (use ۀ or ه)",
 }
 
 
@@ -98,10 +103,18 @@ def paragraphs_of(body: str) -> tuple[tuple[str, ...], ...]:
     return tuple(w for line in body.splitlines() if (w := words_of(line)))
 
 
-def check_pashto(text: str, where: str) -> None:
+def check_pashto(text: str, where: str, spelling: str | None = None) -> None:
+    """Refuse look-alike letters, and letters the house spelling does not use.
+
+    ``spelling`` is an orthography (``peshawar`` or ``afghan``); by default the hub's setting.
+    Bundled content passes ``orthography.BUNDLED``, the spelling it is written in.
+    """
+    refused = orthography.refused_letters(spelling)
     for ch in text:
         if ch in WRONG_LOOKALIKES:
             raise ContentError(f"{where}: {WRONG_LOOKALIKES[ch]} in {text!r}")
+        if ch in refused:
+            raise ContentError(f"{where}: {refused[ch]} in {text!r}")
     if unicodedata.normalize("NFC", text) != text:
         raise ContentError(f"{where}: text is not NFC-normalised")
 
@@ -176,11 +189,11 @@ def parse_sample(data: dict, audio_dir: Path = AUDIO_DIR) -> Sample:
         raise ContentError(f"{sid}: grade must be one of {sorted(GRADES)}")
     if not data.get("licence"):
         raise ContentError(f"{sid}: licence is required")
-    check_pashto(data["title"], f"{sid} title")
+    check_pashto(data["title"], f"{sid} title", BUNDLED)
     for i, para in enumerate(data["paragraphs"]):
-        check_pashto(para, f"{sid} paragraph {i + 1}")
+        check_pashto(para, f"{sid} paragraph {i + 1}", BUNDLED)
     for q in data.get("questions", []):
-        check_pashto(q["ps"], f"{sid} question")
+        check_pashto(q["ps"], f"{sid} question", BUNDLED)
     body = "\n".join(data["paragraphs"])
     extra = {
         "source_id": sid,
@@ -228,7 +241,7 @@ def letters() -> tuple[Letter, ...]:
     data = json.loads((CONTENT_DIR / "letters.json").read_text(encoding="utf-8"))
     out = []
     for item in data["letters"]:
-        check_pashto(item["example"], f"letter {item['letter']}")
+        check_pashto(item["example"], f"letter {item['letter']}", BUNDLED)
         if item["letter"] not in item["example"]:
             raise ContentError(f"example {item['example']!r} lacks letter {item['letter']!r}")
         out.append(Letter(item["letter"], item["example"], item["example_en"], item["joins_left"]))
@@ -251,7 +264,7 @@ def words() -> dict[str, Word]:
     data = json.loads((CONTENT_DIR / "words.json").read_text(encoding="utf-8"))
     out: dict[str, Word] = {}
     for item in data["words"]:
-        check_pashto(item["word"], f"word {item['id']}")
+        check_pashto(item["word"], f"word {item['id']}", BUNDLED)
         out[item["id"]] = Word(
             item["id"],
             item["word"],
@@ -268,7 +281,7 @@ def word_sets() -> tuple[dict, ...]:
     data = json.loads((CONTENT_DIR / "words.json").read_text(encoding="utf-8"))
     seen: list[str] = []
     for s in data["sets"]:
-        check_pashto(s["title"], f"set {s['id']}")
+        check_pashto(s["title"], f"set {s['id']}", BUNDLED)
         seen += s["words"]
     if sorted(seen) != sorted(words()):
         raise ContentError("every bundled word must be in exactly one set")
@@ -283,5 +296,5 @@ def money_track() -> dict:
     if len(set(topics)) != len(topics):
         raise ContentError("money track topics must be unique")
     for s in data["steps"]:
-        check_pashto(s["title"], f"money step {s['topic']}")
+        check_pashto(s["title"], f"money step {s['topic']}", BUNDLED)
     return data

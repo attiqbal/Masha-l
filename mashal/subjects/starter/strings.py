@@ -7,11 +7,11 @@ NEEDS NATIVE-SPEAKER REVIEW: written by the developer; spelling and word choice 
 from mashal.library import strings as library
 
 UI = {
-    "starter": ("لومړي ګامونه", "First steps"),
+    "starter": ("لومړی ګامونه", "First steps"),
     "cards": ("کارتونه", "Cards"),
-    "what_next": ("له دې وروسته څه راځي؟", "What comes next?"),
+    "what_next": ("لۀ دې وروسته څۀ راځی؟", "What comes next?"),
     "listen_pick": ("واوره او سم یې وټاکه", "Listen and pick"),
-    "which_is_it": ("دا کوم یو دی؟", "Which one is this?"),
+    "which_is_it": ("دا کوم یو دے؟", "Which one is this?"),
     "right_of": ("سم ځوابونه", "Right answers"),
     "again": ("بیا", "Again"),
     "letter_forms": ("د تورو بڼې", "Letter shapes"),

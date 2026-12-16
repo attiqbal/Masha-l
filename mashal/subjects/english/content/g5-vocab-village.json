@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Words: home and village",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🏠 house | کور | Our house has two rooms.\n🚪 door | دروازه | Close the door, please.\n🪟 window | کړکۍ | The window is open.\n🛏️ room | کوټه | This room is warm.\n🏚️ roof | چت | We sit on the roof in summer.\n🪣 well | کوهی | We get water from the well.\n🏞️ river | سیند | The river is cold.\n⛰️ mountain | غر | The mountain is very high.\n🕌 mosque | جومات | The mosque is near our house.\n🌾 field | پټی | Wheat grows in the field.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🏠 house | کور | Our house has two rooms.\n🚪 door | دروازه | Close the door, please.\n🪟 window | کړکۍ | The window is open.\n🛏️ room | کوټه | This room is warm.\n🏚️ roof | چت | We sit on the roof in summer.\n🪣 well | کوهے | We get water from the well.\n🏞️ river | سیند | The river is cold.\n⛰️ mountain | غر | The mountain is very high.\n🕌 mosque | جومات | The mosque is near our house.\n🌾 field | پټے | Wheat grows in the field.",
   "data": {
     "strand": "vocabulary",
     "icon": "🏡",
@@ -40,7 +40,7 @@
       },
       {
         "en": "well",
-        "ps": "کوهی",
+        "ps": "کوهے",
         "picture": "🪣",
         "example": "We get water from the well."
       },
@@ -64,7 +64,7 @@
       },
       {
         "en": "field",
-        "ps": "پټی",
+        "ps": "پټے",
         "picture": "🌾",
         "example": "Wheat grows in the field."
       }

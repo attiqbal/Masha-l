@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د افادې ارزښت",
-  "body": "د «د افادې ارزښت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nValue of an expression practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Algebra.",
+  "body": "د «د افادې ارزښت» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nValue of an expression practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Algebra.",
   "data": {
     "maths": {
       "skill": "g6-evaluate",
       "count": 10
     },
-    "prompt_ps": "که x = {x} وي، د {expr} ارزښت څو دی؟",
+    "prompt_ps": "کۀ x = {x} وی، د {expr} ارزښت څو دے؟",
     "prompt_en": "If x = {x}, what is {expr}?",
     "review": {
       "native_speaker_checked": false,

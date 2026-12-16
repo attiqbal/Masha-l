@@ -11,11 +11,11 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "موږ د ځمکې په کوم پوړ اوسیږو؟",
+    "prompt": "موږ د ځمکې پۀ کوم پوړ اوسیږو؟",
     "prompt_en": "Which layer of the Earth do we live on?",
     "options": [
-     "پوستکی",
-     "زړه",
+     "پوستکے",
+     "زړۀ",
      "ګوشته"
     ],
     "options_en": [
@@ -27,11 +27,11 @@
    },
    {
     "type": "choice",
-    "prompt": "وریځې له څه جوړیږي؟",
+    "prompt": "وریځې لۀ څۀ جوړیږی؟",
     "prompt_en": "What are clouds made from?",
     "options": [
      "د اوبو بړاس",
-     "لوګی",
+     "لوګے",
      "خاوره"
     ],
     "options_en": [
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "لمر اوبه تودوي او بړاس یې کوي.",
+    "prompt": "لمر اوبۀ تودوی او بړاس یې کوی.",
     "prompt_en": "The sun warms water and turns it to vapour.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,11 +57,11 @@
    },
    {
     "type": "choice",
-    "prompt": "ونې سیلاب زیاتوي.",
+    "prompt": "ونې سیلاب زیاتوی.",
     "prompt_en": "Trees make floods worse.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -71,7 +71,7 @@
    },
    {
     "type": "choice",
-    "prompt": "کوم یو د هوا ډول نه دی؟",
+    "prompt": "کوم یو د هوا ډول نۀ دے؟",
     "prompt_en": "Which one is NOT a kind of weather?",
     "options": [
      "باران",

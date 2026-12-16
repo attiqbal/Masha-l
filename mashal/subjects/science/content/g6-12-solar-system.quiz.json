@@ -11,10 +11,10 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "لمر څه دی؟",
+    "prompt": "لمر څۀ دے؟",
     "prompt_en": "What is the sun?",
     "options": [
-     "ستوری",
+     "ستورے",
      "سیاره",
      "سپوږمۍ"
     ],
@@ -27,11 +27,11 @@
    },
    {
     "type": "choice",
-    "prompt": "ورځ او شپه ولې راځي؟",
+    "prompt": "ورځ او شپه ولې راځی؟",
     "prompt_en": "Why do we have day and night?",
     "options": [
-     "ځمکه په خپل محور څرخي",
-     "لمر مړ کیږي",
+     "ځمکه پۀ خپل محور څرخی",
+     "لمر مړ کیږی",
      "وریځې"
     ],
     "options_en": [
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "سپوږمۍ خپله رڼا لري.",
+    "prompt": "سپوږمۍ خپله رڼا لری.",
     "prompt_en": "The moon makes its own light.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,7 +57,7 @@
    },
    {
     "type": "choice",
-    "prompt": "ځمکه د لمر شاوخوا په څومره وخت کې یو ځل ګرځي؟",
+    "prompt": "ځمکه د لمر شاوخوا پۀ څومره وخت کې یو ځل ګرځی؟",
     "prompt_en": "How long does the Earth take to go round the sun once?",
     "options": [
      "یو کال",
@@ -73,7 +73,7 @@
    },
    {
     "type": "number",
-    "prompt": "لمریز نظام څو سیارې لري؟ (شمیره)",
+    "prompt": "لمریز نظام څو سیارې لری؟ (شمیره)",
     "prompt_en": "How many planets are in the solar system? (number)",
     "answer": 8
    }

@@ -29,7 +29,7 @@ Pupils sign in by picking their name on a device a teacher opened for the class
 
 ## Rules it keeps
 
-- Practice is marked by a fixed rule (exact match, `practice-rules-v2`), never by AI, and it
+- Practice is marked by a fixed rule (exact match once Peshawar and Afghan spellings are folded, `practice-rules-v3`), never by AI, and it
   is a study aid: it is not a reading score and never ranks a child.
 - Review times follow a fixed five-box schedule (`leitner-v1`). Both versions are stored with
   every answer and state, so any result can be explained later.

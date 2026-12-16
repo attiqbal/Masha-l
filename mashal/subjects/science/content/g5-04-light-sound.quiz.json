@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "کوم یو رڼا ورکوي؟",
+    "prompt": "کوم یو رڼا ورکوی؟",
     "prompt_en": "Which one gives light?",
     "options": [
      "لمر",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "سیوری کله جوړیږي؟",
+    "prompt": "سیورے کله جوړیږی؟",
     "prompt_en": "When does a shadow form?",
     "options": [
-     "کله چې یو شی د رڼا مخه ونیسي",
-     "کله چې باران وریږي",
-     "کله چې غږ وي"
+     "کله چې یو شے د رڼا مخه ونیسی",
+     "کله چې باران وریږی",
+     "کله چې غږ وی"
     ],
     "options_en": [
      "when an object blocks light",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "غرمه سیوری تر ټولو لنډ وي.",
+    "prompt": "غرمه سیورے تر ټولو لنډ وی.",
     "prompt_en": "At noon shadows are shortest.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,12 +57,12 @@
    },
    {
     "type": "choice",
-    "prompt": "غږ څنګه جوړیږي؟",
+    "prompt": "غږ څنګه جوړیږی؟",
     "prompt_en": "How is sound made?",
     "options": [
-     "د رپیدو له امله",
-     "د رنګ له امله",
-     "د تودوخې له امله"
+     "د رپیدو لۀ امله",
+     "د رنګ لۀ امله",
+     "د تودوخې لۀ امله"
     ],
     "options_en": [
      "by vibration",
@@ -73,11 +73,11 @@
    },
    {
     "type": "choice",
-    "prompt": "غږ په اوبو کې نه ځي.",
+    "prompt": "غږ پۀ اوبو کې نۀ ځی.",
     "prompt_en": "Sound cannot travel through water.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",

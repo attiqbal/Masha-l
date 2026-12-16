@@ -2,7 +2,7 @@
   "kind": "quiz",
   "grade": 6,
   "title": "پوښتنې: سېلاب او خوندیتوب",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g6-floods-quiz",
     "title_en": "Quiz: Floods and staying safe",
@@ -12,12 +12,12 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "په سېلابي اوبو کې څه وکړو؟",
+        "prompt": "پۀ سېلابی اوبو کې څۀ وکړو؟",
         "prompt_en": "What do we do in flood water?",
         "options": [
-          "په کې نه ګرځو او نه لامبو وهو",
-          "په کې لوبې کوو",
-          "په کې لامبو وهو"
+          "پۀ کې نۀ ګرځو او نۀ لامبو وهو",
+          "پۀ کې لوبې کوو",
+          "پۀ کې لامبو وهو"
         ],
         "options_en": [
           "We do not walk or swim in it",
@@ -29,12 +29,12 @@
       },
       {
         "type": "choice",
-        "prompt": "د سېلاب د خبرداري په وخت چېرته ولاړ شو؟",
+        "prompt": "د سېلاب د خبرداری پۀ وخت چېرته ولاړ شو؟",
         "prompt_en": "Where do we go when there is a flood warning?",
         "options": [
           "سیند ته",
-          "په یوازې ځان کور کې پاتې شو",
-          "له کورنۍ سره لوړ او خوندي ځای ته"
+          "پۀ یوازې ځان کور کې پاتې شو",
+          "لۀ کورنۍ سره لوړ او خوندی ځاے ته"
         ],
         "options_en": [
           "To the river",
@@ -46,12 +46,12 @@
       },
       {
         "type": "choice",
-        "prompt": "په سېلابونو کې ډېری خلک څنګه مري؟",
+        "prompt": "پۀ سېلابونو کې ډېرے خلک څنګه مری؟",
         "prompt_en": "How do most people die in floods?",
         "options": [
-          "له لوږې",
-          "په اوبو کې ډوبېږي",
-          "له یخنۍ"
+          "لۀ لوږې",
+          "پۀ اوبو کې ډوبېږی",
+          "لۀ یخنۍ"
         ],
         "options_en": [
           "From hunger",
@@ -63,12 +63,12 @@
       },
       {
         "type": "choice",
-        "prompt": "له سېلاب وروسته کومې اوبه وڅښو؟",
+        "prompt": "لۀ سېلاب وروسته کومې اوبۀ وڅښو؟",
         "prompt_en": "Which water do we drink after a flood?",
         "options": [
-          "پاکې یا جوش شوې اوبه",
-          "د سېلاب اوبه",
-          "د ویالې اوبه"
+          "پاکې یا جوش شوې اوبۀ",
+          "د سېلاب اوبۀ",
+          "د ویالې اوبۀ"
         ],
         "options_en": [
           "Clean or boiled water",
@@ -80,7 +80,7 @@
       },
       {
         "type": "choice",
-        "prompt": "په ۲۰۲۲ کې په پاکستان کې نږدې څو میلیونه ماشومان له سېلابونو زیانمن شول؟",
+        "prompt": "پۀ ۲۰۲۲ کې پۀ پاکستان کې نږدې څو میلیونه ماشومان لۀ سېلابونو زیانمن شول؟",
         "prompt_en": "About how many million children in Pakistan were affected by the 2022 floods?",
         "options": [
           "۲",

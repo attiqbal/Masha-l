@@ -2,7 +2,7 @@
  "kind": "exercise",
  "grade": null,
  "title": "شکلونه",
- "body": "دایره | circle | circle\nمربع | square | square\nمثلث | triangle | triangle\nمستطیل | rectangle | rectangle\nستوری | star | star\nبیضوي | oval | oval\nزړه | heart | heart\n",
+ "body": "دایره | circle | circle\nمربع | square | square\nمثلث | triangle | triangle\nمستطیل | rectangle | rectangle\nستورے | star | star\nبیضوی | oval | oval\nزړۀ | heart | heart\n",
  "data": {
   "starter": "shapes",
   "title_en": "Shapes",

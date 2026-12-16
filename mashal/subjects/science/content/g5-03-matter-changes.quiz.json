@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "یخ کوم حالت دی؟",
+    "prompt": "یخ کوم حالت دے؟",
     "prompt_en": "What state is ice?",
     "options": [
      "جامد",
@@ -27,7 +27,7 @@
    },
    {
     "type": "choice",
-    "prompt": "کله چې اوبه جوش شي، څه جوړیږي؟",
+    "prompt": "کله چې اوبۀ جوش شی، څۀ جوړیږی؟",
     "prompt_en": "What forms when water boils?",
     "options": [
      "یخ",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "یخ په لمر کې تر سیوري ژر ویلې کیږي.",
+    "prompt": "یخ پۀ لمر کې تر سیوری ژر ویلې کیږی.",
     "prompt_en": "Ice melts faster in the sun than in the shade.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -62,7 +62,7 @@
     "options": [
      "ډبره",
      "شیدې",
-     "لرګی"
+     "لرګے"
     ],
     "options_en": [
      "a stone",
@@ -73,7 +73,7 @@
    },
    {
     "type": "number",
-    "prompt": "ماده څو حالتونه لري؟ (شمیره ولیکئ)",
+    "prompt": "ماده څو حالتونه لری؟ (شمیره ولیکئ)",
     "prompt_en": "How many states does matter have? (write the number)",
     "answer": 3
    }

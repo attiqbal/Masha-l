@@ -57,7 +57,7 @@ def test_needs_fix_hides_a_story_from_pupils(client, db, published, signin):
     r = _check(client, db, key, "needs_fix", t.school_id, note="ککړه spelling")
     assert r.status_code == 303
     signin("ملالۍ")
-    assert "د کلي چینه" not in client.get("/library/").text
+    assert "د کلی چینه" not in client.get("/library/").text
     assert client.get(f"/library/read/{published['village-spring']}").status_code == 404
 
 
@@ -111,5 +111,5 @@ def test_word_needing_a_fix_leaves_practice_and_is_exported(client, db, publishe
 def test_item_page_escapes_key(client, db, published):
     _sign_in_teacher(client, db)
     r = client.get("/library/teacher/language/item?key=" + quote("letter:ښ"))
-    assert r.status_code == 200 and "ښوونځی" in r.text
+    assert r.status_code == 200 and "ښوونځے" in r.text
     assert client.get("/library/teacher/language/item?key=nope").status_code == 404

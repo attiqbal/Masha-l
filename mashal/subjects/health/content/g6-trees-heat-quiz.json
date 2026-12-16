@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 6,
-  "title": "پوښتنې: ونې، ګرمي او زموږ چاپېریال",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "title": "پوښتنې: ونې، ګرمی او زموږ چاپېریال",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g6-trees-heat-quiz",
     "title_en": "Quiz: Trees, heat and our environment",
@@ -12,12 +12,12 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "په سخته ګرمۍ کې څه وکړو؟",
+        "prompt": "پۀ سخته ګرمۍ کې څۀ وکړو؟",
         "prompt_en": "What do we do in a heatwave?",
         "options": [
-          "د غرمې په لمر کې منډې وهو",
-          "اوبه ونه څښو",
-          "اوبه وڅښو او سیوري ته کېنو"
+          "د غرمې پۀ لمر کې منډې وهو",
+          "اوبۀ ونه څښو",
+          "اوبۀ وڅښو او سیوری ته کېنو"
         ],
         "options_en": [
           "Run in the midday sun",
@@ -29,18 +29,18 @@
       },
       {
         "type": "number",
-        "prompt": "سیوری تاسو ته له څو درجو ډېر سړښت درکولی شي؟",
+        "prompt": "سیورے تاسو ته لۀ څو درجو ډېر سړښت درکولے شی؟",
         "prompt_en": "Shade can make you feel cooler by more than how many degrees?",
         "answer": 10,
         "source": "who-heat"
       },
       {
         "type": "choice",
-        "prompt": "د اقلیم د بدلون له امله څه ډېرېږي؟",
+        "prompt": "د اقلیم د بدلون لۀ امله څۀ ډېرېږی؟",
         "prompt_en": "What is increasing because of climate change?",
         "options": [
           "سختې ګرمۍ او سېلابونه",
-          "د ښوونځي رخصتۍ",
+          "د ښوونځی رخصتۍ",
           "د ونو شمېر"
         ],
         "options_en": [
@@ -53,12 +53,12 @@
       },
       {
         "type": "choice",
-        "prompt": "ونې موږ ته څه راکوي؟",
+        "prompt": "ونې موږ ته څۀ راکوی؟",
         "prompt_en": "What do trees give us?",
         "options": [
-          "سخته ګرمي",
+          "سخته ګرمی",
           "سېلاب",
-          "سیوری"
+          "سیورے"
         ],
         "options_en": [
           "Heatwaves",
@@ -70,12 +70,12 @@
       },
       {
         "type": "choice",
-        "prompt": "ولې ماشوم په ولاړ موټر کې نه پرېږدو؟",
+        "prompt": "ولې ماشوم پۀ ولاړ موټر کې نۀ پرېږدو؟",
         "prompt_en": "Why do we never leave a child in a parked car?",
         "options": [
-          "هلته ډېره یخني کېږي",
-          "هلته ډېره ژر ګرمي کېږي",
-          "موټر ورته خفه کېږي"
+          "هلته ډېره یخنی کېږی",
+          "هلته ډېره ژر ګرمی کېږی",
+          "موټر ورته خفه کېږی"
         ],
         "options_en": [
           "It gets very cold",

@@ -3,7 +3,7 @@
   "grade": 6,
   "language": "en",
   "title": "Words: animals on the farm",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🐄 cow | غوا | The cow eats grass.\n🐐 goat | وزه | The goat climbs the rocks.\n🐑 sheep | پسه | The sheep have thick wool.\n🐔 hen | چرګه | The hen sits on her eggs.\n🐕 dog | سپی | The dog guards the house.\n🐈 cat | پیشو | The cat sleeps in the sun.\n🐎 horse | آس | The horse runs fast.\n🫏 donkey | خر | The donkey carries wood.\n🐦 bird | مرغۍ | A bird sings in the tree.\n🐟 fish | کب | Fish live in the river.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🐄 cow | غوا | The cow eats grass.\n🐐 goat | وزه | The goat climbs the rocks.\n🐑 sheep | پسه | The sheep have thick wool.\n🐔 hen | چرګه | The hen sits on her eggs.\n🐕 dog | سپے | The dog guards the house.\n🐈 cat | پیشو | The cat sleeps in the sun.\n🐎 horse | آس | The horse runs fast.\n🫏 donkey | خر | The donkey carries wood.\n🐦 bird | مرغۍ | A bird sings in the tree.\n🐟 fish | کب | Fish live in the river.",
   "data": {
     "strand": "vocabulary",
     "icon": "🐄",
@@ -34,7 +34,7 @@
       },
       {
         "en": "dog",
-        "ps": "سپی",
+        "ps": "سپے",
         "picture": "🐕",
         "example": "The dog guards the house."
       },

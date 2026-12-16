@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from mashal import orthography
 from mashal.library.content import ContentError, check_pashto
 
 CONTENT_DIR = Path(__file__).parent / "content"
@@ -106,7 +107,7 @@ def _check_question(q: dict, where: str) -> None:
 def _pashto(text: str, where: str) -> None:
     if not text.strip():
         raise ContentError(f"{where}: the Pashto is empty")
-    check_pashto(text, where)
+    check_pashto(text, where, orthography.BUNDLED)
 
 
 def check(pack: Pack) -> None:

@@ -42,9 +42,9 @@ connect to the money strand.
 
 ## Marking: fixed rules, no AI
 
-- Unit quizzes are marked by the framework's `quiz-1` rules, which also save the attempt.
+- Unit quizzes are marked by the framework's `quiz-2` rules, which also save the attempt.
 - Practice on readers, listening and word rounds is marked by `english-check-1` (`marking.py`).
-  These rules match `quiz-1`:
+  These rules match the framework quiz rules for English answers:
   - a choice is right if the chosen option is the answer;
   - a short answer is right if it matches an accepted answer after trimming spaces, ignoring
     capitals and dropping a final full stop;

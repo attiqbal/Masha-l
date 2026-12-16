@@ -3,7 +3,7 @@
 {% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
 {% block content %}
 <h1>📈 زما پرمختګ <span class="en">My maths progress</span></h1>
-<p class="muted">له وروستیو لسو ځوابونو. <span class="en">From your last ten answers on each skill.</span></p>
+<p class="muted">لۀ وروستیو لسو ځوابونو. <span class="en">From your last ten answers on each skill.</span></p>
 <table class="maths-progress">
 {% for strand, group in rows | groupby("skill.strand") %}
   <tr><th colspan="3">{{ strands[strand][1] }} <span class="en">{{ strands[strand][0] }}</span></th></tr>

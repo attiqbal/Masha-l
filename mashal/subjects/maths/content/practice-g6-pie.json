@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د کلچې ګراف زاویې",
-  "body": "د «د کلچې ګراف زاویې» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nPie graph angles practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Information handling.",
+  "body": "د «د کلچې ګراف زاویې» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nPie graph angles practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Information handling.",
   "data": {
     "maths": {
       "skill": "g6-pie",
       "count": 10
     },
-    "prompt_ps": "په یوه ټولګي کې {total} زده کوونکي دي او {part} یې پلي ښوونځي ته راځي. د کلچې په ګراف کې د دوی زاویه څو درجې ده؟",
+    "prompt_ps": "پۀ یوه ټولګی کې {total} زده کوونکی دی او {part} یې پلی ښوونځی ته راځی. د کلچې پۀ ګراف کې د دوی زاویه څو درجې ده؟",
     "prompt_en": "In a class of {total} pupils, {part} walk to school. What angle do they get in a pie graph?",
     "review": {
       "native_speaker_checked": false,

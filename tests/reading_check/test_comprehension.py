@@ -1,4 +1,4 @@
-"""Comprehension questions: the fixed "comp-1" marking rules and the teacher pages."""
+"""Comprehension questions: the fixed "comp-2" marking rules and the teacher pages."""
 
 import pytest
 from sqlalchemy import select
@@ -158,7 +158,7 @@ def test_saving_marks_by_rule_and_by_teacher(signed_in, db, teachers, result_id)
         (1, False, "rule"),
         (2, True, "teacher"),
     ]
-    assert {a.rules_version for a in got} == {"comp-1"}
+    assert {a.rules_version for a in got} == {"comp-2"}
     assert got[0].teacher_id == teachers[0].id
     page = signed_in.get(f"/reading-check/results/{result_id}").text
     assert "Understood some" in page and "2 / 3" in page and "(67%)" in page

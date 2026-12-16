@@ -32,11 +32,11 @@
     "status": "draft"
   },
   "Pupils checked": {
-    "text": "ازمویل شوي زده کوونکي",
+    "text": "ازمویل شوی زده کوونکی",
     "status": "draft"
   },
   "Median words correct per minute (latest)": {
-    "text": "په یوه دقیقه کې د سمو کلمو منځنۍ شمېره (وروستۍ)",
+    "text": "پۀ یوه دقیقه کې د سمو کلمو منځنۍ شمېره (وروستۍ)",
     "status": "draft"
   },
   "Girls": {
@@ -48,7 +48,7 @@
     "status": "draft"
   },
   "Pupil": {
-    "text": "زده کوونکی",
+    "text": "زده کوونکے",
     "status": "draft"
   },
   "Checks": {
@@ -56,15 +56,15 @@
     "status": "draft"
   },
   "Latest WCPM": {
-    "text": "وروستۍ سمې کلمې په دقیقه کې",
+    "text": "وروستۍ سمې کلمې پۀ دقیقه کې",
     "status": "draft"
   },
   "Change since first": {
-    "text": "له لومړۍ ازموینې راهیسې بدلون",
+    "text": "لۀ لومړۍ ازموینې راهیسې بدلون",
     "status": "draft"
   },
   "Accuracy": {
-    "text": "سموالی",
+    "text": "سموالے",
     "status": "draft"
   },
   "Band": {
@@ -76,19 +76,19 @@
     "status": "draft"
   },
   "No pupils in this class yet.": {
-    "text": "په دې ټولګي کې تر اوسه زده کوونکي نشته.",
+    "text": "پۀ دې ټولګی کې تر اوسه زده کوونکی نشته.",
     "status": "draft"
   },
   "Bands: independent from 95% accuracy, instructional 90% to under 95%, frustration under 90%. Counts use each pupil's latest check.": {
-    "text": "کچې: خپلواکه له 95٪ سموالي څخه، لارښوونیزه له 90٪ تر 95٪ لږ، ستونزمنه له 90٪ لږ. شمېرې د هر زده کوونکي وروستۍ ازموینه کاروي.",
+    "text": "کچې: خپلواکه لۀ 95٪ سموالی څخه، لارښوونیزه لۀ 90٪ تر 95٪ لږ، ستونزمنه لۀ 90٪ لږ. شمېرې د هر زده کوونکی وروستۍ ازموینه کاروی.",
     "status": "draft"
   },
   "Evaluation: baseline to endline": {
-    "text": "ارزونه: له پیلنۍ تر وروستۍ ازموینې",
+    "text": "ارزونه: لۀ پیلنۍ تر وروستۍ ازموینې",
     "status": "draft"
   },
   "Only checks saved for an evaluation round count here. Each pupil's latest check in a round is used. This is a descriptive summary for the school; the pilot's analysis, which compares pilot and comparison schools with schools as clusters, is done separately.": {
-    "text": "دلته یوازې هغه ازموینې شمېرل کېږي چې د ارزونې د یوه پړاو لپاره خوندي شوې وي. په هر پړاو کې د هر زده کوونکي وروستۍ ازموینه کارول کېږي. دا د ښوونځي لپاره یوه تشریحي لنډیز دی؛ د ازمېښتي پروګرام تحلیل، چې ازمېښتي او پرتلیز ښوونځي د ډلو په توګه پرتله کوي، جلا ترسره کېږي.",
+    "text": "دلته یوازې هغه ازموینې شمېرل کېږی چې د ارزونې د یوه پړاو لپاره خوندی شوې وی. پۀ هر پړاو کې د هر زده کوونکی وروستۍ ازموینه کارول کېږی. دا د ښوونځی لپاره یوه تشریحی لنډیز دے؛ د ازمېښتی پروګرام تحلیل، چې ازمېښتی او پرتلیز ښوونځی د ډلو پۀ توګه پرتله کوی، جلا ترسره کېږی.",
     "status": "draft"
   },
   "Rounds": {
@@ -108,7 +108,7 @@
     "status": "draft"
   },
   "Not set up": {
-    "text": "نه دی جوړ شوی",
+    "text": "نۀ دے جوړ شوے",
     "status": "draft"
   },
   "Assessor CSV (pseudonymous codes, no names)": {
@@ -116,23 +116,23 @@
     "status": "draft"
   },
   "Print or save as PDF": {
-    "text": "چاپ یې کړئ یا د PDF په توګه یې خوندي کړئ",
+    "text": "چاپ یې کړئ یا د PDF پۀ توګه یې خوندی کړئ",
     "status": "draft"
   },
   "Baseline / endline / both": {
-    "text": "پیلنۍ / وروستۍ / دواړه",
+    "text": "پیلنۍ / وروستۍ / دواړۀ",
     "status": "draft"
   },
   "of {n} pupils": {
-    "text": "له {n} زده کوونکو څخه",
+    "text": "لۀ {n} زده کوونکو څخه",
     "status": "draft"
   },
   "Median WCPM, baseline → endline": {
-    "text": "په دقیقه کې د سمو کلمو منځنۍ شمېره، پیلنۍ → وروستۍ",
+    "text": "پۀ دقیقه کې د سمو کلمو منځنۍ شمېره، پیلنۍ → وروستۍ",
     "status": "draft"
   },
   "Median change": {
-    "text": "منځنی بدلون",
+    "text": "منځنے بدلون",
     "status": "draft"
   },
   "Mean change": {
@@ -140,31 +140,31 @@
     "status": "draft"
   },
   "median change": {
-    "text": "منځنی بدلون",
+    "text": "منځنے بدلون",
     "status": "draft"
   },
   "{n} with both": {
-    "text": "{n} چې دواړه لري",
+    "text": "{n} چې دواړۀ لری",
     "status": "draft"
   },
   "Band at baseline (rows) and endline (columns)": {
-    "text": "په پیلنۍ ازموینه کې کچه (کرښې) او په وروستۍ کې (ستنې)",
+    "text": "پۀ پیلنۍ ازموینه کې کچه (کرښې) او پۀ وروستۍ کې (ستنې)",
     "status": "draft"
   },
   "{n} pupils have a baseline check but no endline check yet.": {
-    "text": "{n} زده کوونکي پیلنۍ ازموینه لري خو تر اوسه یې وروستۍ ازموینه نه ده شوې.",
+    "text": "{n} زده کوونکی پیلنۍ ازموینه لری خو تر اوسه یې وروستۍ ازموینه نه ده شوې.",
     "status": "draft"
   },
   "Choose a class to see results or start a check.": {
-    "text": "د پایلو لیدلو یا ازموینې پیلولو لپاره یو ټولګی وټاکئ.",
+    "text": "د پایلو لیدلو یا ازموینې پیلولو لپاره یو ټولګے وټاکئ.",
     "status": "draft"
   },
   "No classes yet.": {
-    "text": "تر اوسه ټولګي نشته.",
+    "text": "تر اوسه ټولګی نشته.",
     "status": "draft"
   },
   "Class": {
-    "text": "ټولګی",
+    "text": "ټولګے",
     "status": "draft"
   },
   "Progress": {
@@ -172,7 +172,7 @@
     "status": "draft"
   },
   "Words correct per minute, oldest on the left.": {
-    "text": "په دقیقه کې سمې کلمې، تر ټولو زړه ازموینه کیڼ اړخ ته.",
+    "text": "پۀ دقیقه کې سمې کلمې، تر ټولو زړۀ ازموینه کیڼ اړخ ته.",
     "status": "draft"
   },
   "No checks yet.": {
@@ -192,7 +192,7 @@
     "status": "draft"
   },
   "No published passages for this grade yet. Teachers add and approve them under Content.": {
-    "text": "د دې درجې لپاره تر اوسه خپاره شوي متنونه نشته. ښوونکي یې د منځپانګې برخه کې ورزیاتوي او تاییدوي.",
+    "text": "د دې درجې لپاره تر اوسه خپاره شوی متنونه نشته. ښوونکی یې د منځپانګې برخه کې ورزیاتوی او تاییدوی.",
     "status": "draft"
   },
   "All checks": {
@@ -204,7 +204,7 @@
     "status": "draft"
   },
   "WCPM": {
-    "text": "سمې کلمې په دقیقه کې",
+    "text": "سمې کلمې پۀ دقیقه کې",
     "status": "draft"
   },
   "Errors": {
@@ -220,7 +220,7 @@
     "status": "draft"
   },
   "First WCPM": {
-    "text": "لومړۍ سمې کلمې په دقیقه کې",
+    "text": "لومړۍ سمې کلمې پۀ دقیقه کې",
     "status": "draft"
   },
   "Change": {
@@ -228,11 +228,11 @@
     "status": "draft"
   },
   "No terms yet. The head teacher adds them under Terms and rounds.": {
-    "text": "تر اوسه دورې نشته. مشر ښوونکی یې د «دورې او پړاوونه» برخه کې ورزیاتوي.",
+    "text": "تر اوسه دورې نشته. مشر ښوونکے یې د «دورې او پړاوونه» برخه کې ورزیاتوی.",
     "status": "draft"
   },
   "School CSV (with names)": {
-    "text": "د ښوونځي CSV (له نومونو سره)",
+    "text": "د ښوونځی CSV (لۀ نومونو سره)",
     "status": "draft"
   },
   "District CSV (no names)": {
@@ -252,15 +252,15 @@
     "status": "draft"
   },
   "Boys checked": {
-    "text": "ازمویل شوي هلکان",
+    "text": "ازمویل شوی هلکان",
     "status": "draft"
   },
   "First and latest are each pupil's first and latest check in this term. Change counts only pupils checked at least twice. Bands use the latest check.": {
-    "text": "لومړۍ او وروستۍ په دې دوره کې د هر زده کوونکي لومړۍ او وروستۍ ازموینه ده. بدلون یوازې هغه زده کوونکي شمېري چې لږ تر لږه دوه ځله ازمویل شوي وي. کچې وروستۍ ازموینه کاروي.",
+    "text": "لومړۍ او وروستۍ پۀ دې دوره کې د هر زده کوونکی لومړۍ او وروستۍ ازموینه ده. بدلون یوازې هغه زده کوونکی شمېری چې لږ تر لږه دوه ځله ازمویل شوی وی. کچې وروستۍ ازموینه کاروی.",
     "status": "draft"
   },
   "The district CSV has no names or pupil ids, and leaves medians blank for groups of fewer than {n} pupils.": {
-    "text": "د ولسوالۍ CSV نومونه یا د زده کوونکو شمېرې نه لري، او د {n} څخه د لږو زده کوونکو ډلو لپاره منځنۍ شمېرې تشې پرېږدي.",
+    "text": "د ولسوالۍ CSV نومونه یا د زده کوونکو شمېرې نۀ لری، او د {n} څخه د لږو زده کوونکو ډلو لپاره منځنۍ شمېرې تشې پرېږدی.",
     "status": "draft"
   },
   "Result": {
@@ -268,11 +268,11 @@
     "status": "draft"
   },
   "Saved": {
-    "text": "خوندي شو",
+    "text": "خوندی شو",
     "status": "draft"
   },
   "Words correct per minute": {
-    "text": "په دقیقه کې سمې کلمې",
+    "text": "پۀ دقیقه کې سمې کلمې",
     "status": "draft"
   },
   "Words read · errors · seconds": {
@@ -300,11 +300,11 @@
     "status": "draft"
   },
   "Back to class": {
-    "text": "ټولګي ته بېرته",
+    "text": "ټولګی ته بېرته",
     "status": "draft"
   },
   "Press Start as the pupil begins. Tap each word read wrongly or skipped (tap again to undo). A self-corrected word is correct. When time ends, tap the last word the pupil reached.": {
-    "text": "کله چې زده کوونکی لوستل پیلوي، «پیل» کېکاږئ. هره هغه کلمه چې غلطه ولوستل شوه یا پرېښودل شوه، کېکاږئ (د بېرته اخیستو لپاره یې بیا کېکاږئ). هغه کلمه چې زده کوونکی یې پخپله سمه کړي، سمه ګڼل کېږي. کله چې وخت پای ته ورسېږي، هغه وروستۍ کلمه کېکاږئ چې زده کوونکی ورته ورسېد.",
+    "text": "کله چې زده کوونکے لوستل پیلوی، «پیل» کېکاږئ. هره هغه کلمه چې غلطه ولوستل شوه یا پرېښودل شوه، کېکاږئ (د بېرته اخیستو لپاره یې بیا کېکاږئ). هغه کلمه چې زده کوونکے یې پخپله سمه کړی، سمه ګڼل کېږی. کله چې وخت پاے ته ورسېږی، هغه وروستۍ کلمه کېکاږئ چې زده کوونکے ورته ورسېد.",
     "status": "draft"
   },
   "Start": {
@@ -320,15 +320,15 @@
     "status": "draft"
   },
   "What a tap does": {
-    "text": "کېکاږل څه کوي",
+    "text": "کېکاږل څۀ کوی",
     "status": "draft"
   },
   "Tap marks an error": {
-    "text": "کېکاږل تېروتنه په نښه کوي",
+    "text": "کېکاږل تېروتنه پۀ نښه کوی",
     "status": "draft"
   },
   "Tap sets last word": {
-    "text": "کېکاږل وروستۍ کلمه ټاکي",
+    "text": "کېکاږل وروستۍ کلمه ټاکی",
     "status": "draft"
   },
   "Words read": {
@@ -344,23 +344,23 @@
     "status": "draft"
   },
   "Routine check": {
-    "text": "عادي ازموینه",
+    "text": "عادی ازموینه",
     "status": "draft"
   },
   "Only checks saved for an evaluation round count in the evaluation view.": {
-    "text": "یوازې هغه ازموینې چې د ارزونې د یوه پړاو لپاره خوندي شي، په ارزونه کې شمېرل کېږي.",
+    "text": "یوازې هغه ازموینې چې د ارزونې د یوه پړاو لپاره خوندی شی، پۀ ارزونه کې شمېرل کېږی.",
     "status": "draft"
   },
   "Note (optional)": {
-    "text": "یادونه (اختیاري)",
+    "text": "یادونه (اختیاری)",
     "status": "draft"
   },
   "Save result": {
-    "text": "پایله خوندي کړئ",
+    "text": "پایله خوندی کړئ",
     "status": "draft"
   },
   "The score shown is a preview. It is worked out again by the same rules when saved.": {
-    "text": "دا نمره یوازې مخکتنه ده. د خوندي کولو پر مهال د همدې قواعدو له مخې بیا حسابېږي.",
+    "text": "دا نمره یوازې مخکتنه ده. د خوندی کولو پر مهال د همدې قواعدو لۀ مخې بیا حسابېږی.",
     "status": "draft"
   },
   "{n} s": {
@@ -380,7 +380,7 @@
     "status": "draft"
   },
   "From": {
-    "text": "له",
+    "text": "لۀ",
     "status": "draft"
   },
   "To": {
@@ -400,7 +400,7 @@
     "status": "draft"
   },
   "Add the plan's rounds (baseline Sep-Nov 2027, mid-point Dec 2027-Feb 2028, endline Mar-May 2028)": {
-    "text": "د پلان پړاوونه ورزیات کړئ (پیلنۍ: سپتمبر-نومبر 2027، منځنۍ: دسمبر 2027-فبروري 2028، وروستۍ: مارچ-مۍ 2028)",
+    "text": "د پلان پړاوونه ورزیات کړئ (پیلنۍ: سپتمبر-نومبر 2027، منځنۍ: دسمبر 2027-فبروری 2028، وروستۍ: مارچ-مۍ 2028)",
     "status": "draft"
   },
   "Add round": {
@@ -408,7 +408,7 @@
     "status": "draft"
   },
   "Only the head teacher can add terms and rounds.": {
-    "text": "یوازې مشر ښوونکی کولی شي دورې او پړاوونه ورزیات کړي.",
+    "text": "یوازې مشر ښوونکے کولے شی دورې او پړاوونه ورزیات کړی.",
     "status": "draft"
   },
   "Translations": {
@@ -416,11 +416,11 @@
     "status": "draft"
   },
   "Pashto wording for the reading-check pages. Drafts need a Pashto-speaking teacher to check them before they are marked reviewed.": {
-    "text": "د لوستلو ازموینې د پاڼو پښتو متن. مسودې باید یو پښتو ویونکی ښوونکی وګوري، بیا کتل شوې نښه شي.",
+    "text": "د لوستلو ازموینې د پاڼو پښتو متن. مسودې باید یو پښتو ویونکے ښوونکے وګوری، بیا کتل شوې نښه شی.",
     "status": "draft"
   },
   "Drafts to review: {n} of {total}": {
-    "text": "د کتلو لپاره مسودې: {n} له {total} څخه",
+    "text": "د کتلو لپاره مسودې: {n} لۀ {total} څخه",
     "status": "draft"
   },
   "Status": {
@@ -452,7 +452,7 @@
     "status": "draft"
   },
   "Not scored": {
-    "text": "نمره نه ده ورکړل شوې",
+    "text": "نمره نۀ ده ورکړل شوې",
     "status": "draft"
   },
   "Try a harder passage next time.": {
@@ -460,15 +460,15 @@
     "status": "draft"
   },
   "Keep practising at this level.": {
-    "text": "په همدې کچه تمرین ته دوام ورکړئ.",
+    "text": "پۀ همدې کچه تمرین ته دوام ورکړئ.",
     "status": "draft"
   },
   "Practise with an easier passage.": {
-    "text": "له یوه اسانه متن سره تمرین وکړئ.",
+    "text": "لۀ یوه اسانه متن سره تمرین وکړئ.",
     "status": "draft"
   },
   "Repeat the check with the teacher's support.": {
-    "text": "ازموینه د ښوونکي په مرسته بیا وکړئ.",
+    "text": "ازموینه د ښوونکی پۀ مرسته بیا وکړئ.",
     "status": "draft"
   },
   "Baseline": {
@@ -496,11 +496,11 @@
     "status": "draft"
   },
   "Ask each question aloud after the reading. Mark open questions yourself; choice and short answers are marked by fixed rules. Leave a question as Not asked if you skipped it.": {
-    "text": "له لوستلو وروسته هره پوښتنه په لوړ غږ وپوښتئ. پرانیستې پوښتنې پخپله نښه کړئ؛ انتخابي او لنډ ځوابونه د ټاکلو قاعدو له مخې نښه کېږي. که مو کومه پوښتنه پرېښوده، هغه «ونه پوښتل شوه» پرېږدئ.",
+    "text": "لۀ لوستلو وروسته هره پوښتنه پۀ لوړ غږ وپوښتئ. پرانیستې پوښتنې پخپله نښه کړئ؛ انتخابی او لنډ ځوابونه د ټاکلو قاعدو لۀ مخې نښه کېږی. کۀ مو کومه پوښتنه پرېښوده، هغه «ونه پوښتل شوه» پرېږدئ.",
     "status": "draft"
   },
   "This passage has no questions yet.": {
-    "text": "دې متن ته تر اوسه پوښتنې نه دي ورکړل شوې.",
+    "text": "دې متن ته تر اوسه پوښتنې نه دی ورکړل شوې.",
     "status": "draft"
   },
   "Not asked": {
@@ -520,19 +520,19 @@
     "status": "draft"
   },
   "Pupil chose": {
-    "text": "زده کوونکي وټاکه",
+    "text": "زده کوونکی وټاکه",
     "status": "draft"
   },
   "Pupil said": {
-    "text": "زده کوونکي وویل",
+    "text": "زده کوونکی وویل",
     "status": "draft"
   },
   "Save answers": {
-    "text": "ځوابونه خوندي کړئ",
+    "text": "ځوابونه خوندی کړئ",
     "status": "draft"
   },
   "What to do for pupils in each band": {
-    "text": "په هره کچه کې د زده کوونکو لپاره څه وکړو",
+    "text": "پۀ هره کچه کې د زده کوونکو لپاره څۀ وکړو",
     "status": "draft"
   },
   "Passages and levels": {
@@ -540,11 +540,11 @@
     "status": "draft"
   },
   "Levels 1 (easiest) to 5 come from fixed rules: word length, long words, sentence length and rare letters. They help you choose passages; they are starting values for teachers to check.": {
-    "text": "کچې له ۱ (تر ټولو اسانه) تر ۵ پورې د ټاکلو قاعدو له مخې دي: د کلمو اوږدوالی، اوږدې کلمې، د جملو اوږدوالی او لږ کارېدونکي توري. دا تاسو سره د متن په ټاکلو کې مرسته کوي؛ دا لومړني ارزښتونه دي چې ښوونکي یې باید وګوري.",
+    "text": "کچې لۀ ۱ (تر ټولو اسانه) تر ۵ پورې د ټاکلو قاعدو لۀ مخې دی: د کلمو اوږدوالے، اوږدې کلمې، د جملو اوږدوالے او لږ کارېدونکی توری. دا تاسو سره د متن پۀ ټاکلو کې مرسته کوی؛ دا لومړنی ارزښتونه دی چې ښوونکی یې باید وګوری.",
     "status": "draft"
   },
   "Grade": {
-    "text": "ټولګی",
+    "text": "ټولګے",
     "status": "draft"
   },
   "Level": {
@@ -560,11 +560,11 @@
     "status": "draft"
   },
   "Letters per word": {
-    "text": "په هره کلمه کې توري",
+    "text": "پۀ هره کلمه کې توری",
     "status": "draft"
   },
   "Rare letters": {
-    "text": "لږ کارېدونکي توري",
+    "text": "لږ کارېدونکی توری",
     "status": "draft"
   },
   "Questions": {
@@ -572,7 +572,7 @@
     "status": "draft"
   },
   "Needs fixing": {
-    "text": "سمون ته اړتیا لري",
+    "text": "سمون ته اړتیا لری",
     "status": "draft"
   },
   "Edit questions": {
@@ -580,11 +580,11 @@
     "status": "draft"
   },
   "No published passages yet.": {
-    "text": "تر اوسه کوم خپور شوی متن نشته.",
+    "text": "تر اوسه کوم خپور شوے متن نشته.",
     "status": "draft"
   },
   "Level a new text": {
-    "text": "د نوي متن کچه معلومه کړئ",
+    "text": "د نوی متن کچه معلومه کړئ",
     "status": "draft"
   },
   "Work out the level": {
@@ -604,7 +604,7 @@
     "status": "draft"
   },
   "Words per sentence": {
-    "text": "په هره جمله کې کلمې",
+    "text": "پۀ هره جمله کې کلمې",
     "status": "draft"
   },
   "Long words": {
@@ -616,7 +616,7 @@
     "status": "draft"
   },
   "Rare letters counted": {
-    "text": "شمېرل شوي لږ کارېدونکي توري",
+    "text": "شمېرل شوی لږ کارېدونکی توری",
     "status": "draft"
   },
   "Level thresholds": {
@@ -628,7 +628,7 @@
     "status": "draft"
   },
   "Saving makes a new draft version of the passage with these questions. Another teacher approves it before pupils are asked.": {
-    "text": "خوندي کول د متن یوه نوې مسوده له دې پوښتنو سره جوړوي. مخکې له دې چې له زده کوونکو وپوښتل شي، بل ښوونکی یې تاییدوي.",
+    "text": "خوندی کول د متن یوه نوې مسوده لۀ دې پوښتنو سره جوړوی. مخکې لۀ دې چې لۀ زده کوونکو وپوښتل شی، بل ښوونکے یې تاییدوی.",
     "status": "draft"
   },
   "Passage text": {
@@ -636,11 +636,11 @@
     "status": "draft"
   },
   "Question in Pashto": {
-    "text": "پوښتنه په پښتو",
+    "text": "پوښتنه پۀ پښتو",
     "status": "draft"
   },
   "In English (optional)": {
-    "text": "په انګلیسي (اختیاري)",
+    "text": "پۀ انګلیسی (اختیاری)",
     "status": "draft"
   },
   "Type": {
@@ -648,15 +648,15 @@
     "status": "draft"
   },
   "Open: the teacher marks it": {
-    "text": "پرانیستې: ښوونکی یې نښه کوي",
+    "text": "پرانیستې: ښوونکے یې نښه کوی",
     "status": "draft"
   },
   "Choice: marked by rule": {
-    "text": "انتخابي: د قاعدې له مخې نښه کېږي",
+    "text": "انتخابی: د قاعدې لۀ مخې نښه کېږی",
     "status": "draft"
   },
   "Short answer: marked by rule": {
-    "text": "لنډ ځواب: د قاعدې له مخې نښه کېږي",
+    "text": "لنډ ځواب: د قاعدې لۀ مخې نښه کېږی",
     "status": "draft"
   },
   "Right choice number": {
@@ -664,7 +664,7 @@
     "status": "draft"
   },
   "Choices or accepted answers, one per line": {
-    "text": "انتخابونه یا منل شوي ځوابونه، په هره کرښه کې یو",
+    "text": "انتخابونه یا منل شوی ځوابونه، پۀ هره کرښه کې یو",
     "status": "draft"
   },
   "To remove a question, clear its text.": {
@@ -672,7 +672,7 @@
     "status": "draft"
   },
   "Save as a draft for approval": {
-    "text": "د تایید لپاره د مسودې په توګه خوندي کړئ",
+    "text": "د تایید لپاره د مسودې پۀ توګه خوندی کړئ",
     "status": "draft"
   },
   "Words to practise": {
@@ -680,11 +680,11 @@
     "status": "draft"
   },
   "marked by the teacher": {
-    "text": "ښوونکي نښه کړې",
+    "text": "ښوونکی نښه کړې",
     "status": "draft"
   },
   "marked by fixed rules": {
-    "text": "د ټاکلو قاعدو له مخې نښه شوې",
+    "text": "د ټاکلو قاعدو لۀ مخې نښه شوې",
     "status": "draft"
   },
   "Change answers": {
@@ -700,7 +700,7 @@
     "status": "draft"
   },
   "What to do next": {
-    "text": "بیا څه وکړو",
+    "text": "بیا څۀ وکړو",
     "status": "draft"
   },
   "Passages to try next": {
@@ -712,15 +712,15 @@
     "status": "draft"
   },
   "The band describes how hard this passage was for the pupil today, not the pupil.": {
-    "text": "کچه ښيي چې نن دا متن زده کوونکي ته څومره سخت و، نه دا چې زده کوونکی څنګه دی.",
+    "text": "کچه ښیی چې نن دا متن زده کوونکی ته څومره سخت و، نۀ دا چې زده کوونکے څنګه دے.",
     "status": "draft"
   },
   "Always compare a pupil with their own earlier checks, not with other pupils.": {
-    "text": "زده کوونکی تل د هغه له خپلو پخوانیو ازموینو سره پرتله کړئ، نه له نورو زده کوونکو سره.",
+    "text": "زده کوونکے تل د هغه لۀ خپلو پخوانیو ازموینو سره پرتله کړئ، نۀ لۀ نورو زده کوونکو سره.",
     "status": "draft"
   },
   "The pupil reads this passage accurately on their own.": {
-    "text": "زده کوونکی دا متن پخپله په سمه توګه لولي.",
+    "text": "زده کوونکے دا متن پخپله پۀ سمه توګه لولی.",
     "status": "draft"
   },
   "Move up one passage level next time.": {
@@ -728,47 +728,47 @@
     "status": "draft"
   },
   "Ask about the story: who, what, why. Accurate reading should come with understanding.": {
-    "text": "د کیسې په اړه وپوښتئ: څوک، څه، ولې. سم لوستل باید له پوهېدو سره یوځای وي.",
+    "text": "د کیسې پۀ اړه وپوښتئ: څوک، څۀ، ولې. سم لوستل باید لۀ پوهېدو سره یوځاے وی.",
     "status": "draft"
   },
   "Work on expression: reading with the right pauses and tone, not just speed.": {
-    "text": "په څرګندونه کار وکړئ: په سمو تمځایونو او غږ لوستل، نه یوازې چټکتیا.",
+    "text": "پۀ څرګندونه کار وکړئ: پۀ سمو تمځایونو او غږ لوستل، نۀ یوازې چټکتیا.",
     "status": "draft"
   },
   "Let the pupil read with a classmate who finds reading harder, as the stronger reader.": {
-    "text": "پرېږدئ چې زده کوونکی د غښتلي لوستونکي په توګه له داسې ټولګیوال سره ولولي چې لوستل ورته سخت دي.",
+    "text": "پرېږدئ چې زده کوونکے د غښتلی لوستونکی پۀ توګه لۀ داسې ټولګیوال سره ولولی چې لوستل ورته سخت دی.",
     "status": "draft"
   },
   "Check again in 4 to 6 weeks.": {
-    "text": "له ۴ تر ۶ اونیو وروسته بیا یې وازمویئ.",
+    "text": "لۀ ۴ تر ۶ اونیو وروسته بیا یې وازمویئ.",
     "status": "draft"
   },
   "This passage is at the right level for teaching: hard enough to learn from, easy enough to follow.": {
-    "text": "دا متن د تدریس لپاره په سمه کچه دی: دومره سخت چې ترې زده کړه وشي، او دومره اسانه چې تعقیب یې کړای شي.",
+    "text": "دا متن د تدریس لپاره پۀ سمه کچه دے: دومره سخت چې ترې زده کړه وشی، او دومره اسانه چې تعقیب یې کړاے شی.",
     "status": "draft"
   },
   "Stay at this passage level for daily guided reading.": {
-    "text": "د ورځني لارښوونې لوستلو لپاره په همدې کچه پاتې شئ.",
+    "text": "د ورځنی لارښوونې لوستلو لپاره پۀ همدې کچه پاتې شئ.",
     "status": "draft"
   },
   "Read the passage aloud first, then have the pupil read it after you (echo reading).": {
-    "text": "لومړی متن په لوړ غږ ولولئ، بیا زده کوونکی ستاسو وروسته ولولي (انعکاسي لوستل).",
+    "text": "لومړے متن پۀ لوړ غږ ولولئ، بیا زده کوونکے ستاسو وروسته ولولی (انعکاسی لوستل).",
     "status": "draft"
   },
   "Have the pupil reread the same passage 3 or 4 times over the week.": {
-    "text": "زده کوونکی دې په اونۍ کې همدا متن ۳ یا ۴ ځله بیا ولولي.",
+    "text": "زده کوونکے دې پۀ اونۍ کې همدا متن ۳ یا ۴ ځله بیا ولولی.",
     "status": "draft"
   },
   "Practise the words the pupil missed, in and out of the passage.": {
-    "text": "هغه کلمې چې زده کوونکي ترې تېرې کړې، د متن دننه او بهر تمرین کړئ.",
+    "text": "هغه کلمې چې زده کوونکی ترې تېرې کړې، د متن دننه او بهر تمرین کړئ.",
     "status": "draft"
   },
   "Check again in 3 to 4 weeks.": {
-    "text": "له ۳ تر ۴ اونیو وروسته بیا یې وازمویئ.",
+    "text": "لۀ ۳ تر ۴ اونیو وروسته بیا یې وازمویئ.",
     "status": "draft"
   },
   "This passage is too hard for the pupil just now. Reading it alone will not build skill and can knock confidence.": {
-    "text": "دا متن اوس مهال زده کوونکي ته ډېر سخت دی. یوازې یې لوستل مهارت نه جوړوي او ډاډ یې کمولای شي.",
+    "text": "دا متن اوس مهال زده کوونکی ته ډېر سخت دے. یوازې یې لوستل مهارت نۀ جوړوی او ډاډ یې کمولاے شی.",
     "status": "draft"
   },
   "Move down one passage level for practice.": {
@@ -784,7 +784,7 @@
     "status": "draft"
   },
   "Pair the pupil with a stronger reader for shared reading.": {
-    "text": "د ګډ لوستلو لپاره زده کوونکی له یو غښتلي لوستونکي سره جوړه کړئ.",
+    "text": "د ګډ لوستلو لپاره زده کوونکے لۀ یو غښتلی لوستونکی سره جوړه کړئ.",
     "status": "draft"
   },
   "Praise effort and each word read correctly.": {
@@ -792,35 +792,35 @@
     "status": "draft"
   },
   "Check again in about 2 weeks, on an easier passage.": {
-    "text": "نږدې ۲ اونۍ وروسته په یو اسانه متن بیا یې وازمویئ.",
+    "text": "نږدې ۲ اونۍ وروسته پۀ یو اسانه متن بیا یې وازمویئ.",
     "status": "draft"
   },
   "The pupil did not read any words of this passage.": {
-    "text": "زده کوونکي د دې متن هیڅ کلمه ونه لوستله.",
+    "text": "زده کوونکی د دې متن هیڅ کلمه ونه لوستله.",
     "status": "draft"
   },
   "Sit with the pupil and find out what they can do: name letters, sound them, read single words.": {
-    "text": "له زده کوونکي سره کېنئ او معلومه کړئ چې څه کولای شي: د تورو نومونه، د هغو غږونه، یوازې کلمې لوستل.",
+    "text": "لۀ زده کوونکی سره کېنئ او معلومه کړئ چې څۀ کولاے شی: د تورو نومونه، د هغو غږونه، یوازې کلمې لوستل.",
     "status": "draft"
   },
   "Start from letters and short words in the library practice.": {
-    "text": "د کتابتون په تمرین کې له تورو او لنډو کلمو پیل وکړئ.",
+    "text": "د کتابتون پۀ تمرین کې لۀ تورو او لنډو کلمو پیل وکړئ.",
     "status": "draft"
   },
   "Read short passages together, with the pupil joining in on words they know.": {
-    "text": "لنډ متنونه یوځای ولولئ، او زده کوونکی دې په هغو کلمو کې ګډون وکړي چې پېژني یې.",
+    "text": "لنډ متنونه یوځاے ولولئ، او زده کوونکے دې پۀ هغو کلمو کې ګډون وکړی چې پېژنی یې.",
     "status": "draft"
   },
   "Repeat the check soon, on the easiest passage, with support.": {
-    "text": "ازموینه ژر په تر ټولو اسانه متن، له مرستې سره، تکرار کړئ.",
+    "text": "ازموینه ژر پۀ تر ټولو اسانه متن، لۀ مرستې سره، تکرار کړئ.",
     "status": "draft"
   },
   "Understood well": {
-    "text": "ښه پوه شو",
+    "text": "ښۀ پوه شو",
     "status": "draft"
   },
   "Understood some": {
-    "text": "یو څه پوه شو",
+    "text": "یو څۀ پوه شو",
     "status": "draft"
   },
   "Understood little": {

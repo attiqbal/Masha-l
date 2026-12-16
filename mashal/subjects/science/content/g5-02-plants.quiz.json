@@ -1,7 +1,7 @@
 {
  "kind": "quiz",
  "grade": 5,
- "title": "پوښتنې: بوټي، ګلونه او تخمونه",
+ "title": "پوښتنې: بوټی، ګلونه او تخمونه",
  "body": "",
  "data": {
   "key": "g5-plants-quiz",
@@ -11,12 +11,12 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "ریښې څه کوي؟",
+    "prompt": "ریښې څۀ کوی؟",
     "prompt_en": "What do roots do?",
     "options": [
-     "له خاورې اوبه اخلي",
-     "ګرده جوړوي",
-     "رڼا ورکوي"
+     "لۀ خاورې اوبۀ اخلی",
+     "ګرده جوړوی",
+     "رڼا ورکوی"
     ],
     "options_en": [
      "take water from the soil",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "بوټي خپل خواړه چیرته جوړوي؟",
+    "prompt": "بوټی خپل خواړۀ چیرته جوړوی؟",
     "prompt_en": "Where does a plant make its food?",
     "options": [
-     "په ریښو کې",
-     "په پاڼو کې",
-     "په تخم کې"
+     "پۀ ریښو کې",
+     "پۀ پاڼو کې",
+     "پۀ تخم کې"
     ],
     "options_en": [
      "in the roots",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "تخم د زرغونیدو لپاره اوبو ته اړتیا لري.",
+    "prompt": "تخم د زرغونیدو لپاره اوبو ته اړتیا لری.",
     "prompt_en": "A seed needs water to germinate.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,7 +57,7 @@
    },
    {
     "type": "choice",
-    "prompt": "څوک ګرده له یوه ګل بل ته وړي؟",
+    "prompt": "څوک ګرده لۀ یوه ګل بل ته وړی؟",
     "prompt_en": "Who carries pollen from flower to flower?",
     "options": [
      "مچۍ",
@@ -73,7 +73,7 @@
    },
    {
     "type": "short",
-    "prompt": "د بوټي کومه برخه اوبه پاڼو ته وړي؟",
+    "prompt": "د بوټی کومه برخه اوبۀ پاڼو ته وړی؟",
     "prompt_en": "Which part of a plant carries water to the leaves?",
     "answers": [
      "ډډ",

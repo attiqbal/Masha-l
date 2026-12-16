@@ -11,12 +11,12 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "ټول ژوندي شیان له څه جوړ دي؟",
+    "prompt": "ټول ژوندی شیان لۀ څۀ جوړ دی؟",
     "prompt_en": "What are all living things made of?",
     "options": [
      "حجرې",
      "ډبرې",
-     "اوبه یوازې"
+     "اوبۀ یوازې"
     ],
     "options_en": [
      "cells",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "د حجرې کار څوک سموي؟",
+    "prompt": "د حجرې کار څوک سموی؟",
     "prompt_en": "What controls the cell?",
     "options": [
      "هسته",
      "دیوال",
-     "اوبه"
+     "اوبۀ"
     ],
     "options_en": [
      "the nucleus",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "یوازې نباتي حجره کلوروپلاست لري.",
+    "prompt": "یوازې نباتی حجره کلوروپلاست لری.",
     "prompt_en": "Only plant cells have chloroplasts.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,7 +57,7 @@
    },
    {
     "type": "choice",
-    "prompt": "ډیرې حجرې یوځای څه جوړوي؟",
+    "prompt": "ډیرې حجرې یوځاے څۀ جوړوی؟",
     "prompt_en": "Many cells together make a ...",
     "options": [
      "نسج",
@@ -73,11 +73,11 @@
    },
    {
     "type": "choice",
-    "prompt": "حجره په سترګو اسانه لیدل کیږي.",
+    "prompt": "حجره پۀ سترګو اسانه لیدل کیږی.",
     "prompt_en": "A cell is easy to see with our eyes alone.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",

@@ -69,7 +69,7 @@ def test_drafts_are_not_shown_to_pupils(client, db, demo):
 def test_home_lists_this_grades_lessons_with_quizzes(client, db, published):
     _pupil(client, db, "Grade 5")
     r = client.get("/subjects/science/home")
-    assert "ژوندي او بې‌ژوندي شیان" in r.text  # Grade 5
+    assert "ژوندی او بې‌ژوندی شیان" in r.text  # Grade 5
     assert "حجرې" not in r.text  # Grade 6 cells
     assert f"/subjects/science/quiz/{published['g5-living-things-quiz']}" in r.text
     assert r.text.count("/subjects/science/topic/") >= 6

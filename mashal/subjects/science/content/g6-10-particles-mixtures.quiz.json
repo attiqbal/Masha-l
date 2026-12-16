@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "په کوم حالت کې ذرې تر ټولو لرې وي؟",
+    "prompt": "پۀ کوم حالت کې ذرې تر ټولو لرې وی؟",
     "prompt_en": "In which state are particles furthest apart?",
     "options": [
      "ګاز",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "شګه له اوبو څنګه جلا کوو؟",
+    "prompt": "شګه لۀ اوبو څنګه جلا کوو؟",
     "prompt_en": "How do we separate sand from water?",
     "options": [
-     "په ټوکر یې چاڼ کوو",
+     "پۀ ټوکر یې چاڼ کوو",
      "مقناطیس",
-     "نه شي جلا کیدای"
+     "نۀ شی جلا کیداے"
     ],
     "options_en": [
      "filter through cloth",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "مالګه په اوبو کې حل کیږي.",
+    "prompt": "مالګه پۀ اوبو کې حل کیږی.",
     "prompt_en": "Salt dissolves in water.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -60,8 +60,8 @@
     "prompt": "کوم یو ګډونه ده؟",
     "prompt_en": "Which one is a mixture?",
     "options": [
-     "شګه او اوبه",
-     "یوازې اوبه",
+     "شګه او اوبۀ",
+     "یوازې اوبۀ",
      "یوازې اوسپنه"
     ],
     "options_en": [
@@ -73,11 +73,11 @@
    },
    {
     "type": "choice",
-    "prompt": "کله چې اوبه وچیږي، مالګه هم ورسره ځي.",
+    "prompt": "کله چې اوبۀ وچیږی، مالګه هم ورسره ځی.",
     "prompt_en": "When the water dries up, the salt goes with it.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",

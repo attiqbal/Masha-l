@@ -26,7 +26,7 @@ from dataclasses import dataclass
 
 STRANDS: dict[str, tuple[str, str]] = {
     # key: (English, Pashto)
-    "number": ("Number and place value", "شمېر او مکاني ارزښت"),
+    "number": ("Number and place value", "شمېر او مکانی ارزښت"),
     "operations": ("The four operations", "څلور عملیې"),
     "fractions": ("Fractions", "کسرونه"),
     "decimals": ("Decimals and percentages", "اعشاریه او سلنه"),
@@ -57,16 +57,16 @@ _G6 = "NC 2006 G6"
 SKILLS: tuple[Skill, ...] = (
     # --- Grade 5 ---------------------------------------------------------------------
     Skill("g5-place-value", 5, "number", "Value of a digit", "د رقم ارزښت", f"{_G5} U1"),
-    Skill("g5-compare", 5, "number", "Bigger or smaller", "لوی که کوچنی", f"{_G5} U1"),
+    Skill("g5-compare", 5, "number", "Bigger or smaller", "لوے کۀ کوچنے", f"{_G5} U1"),
     Skill("g5-round", 5, "number", "Rounding", "نږدې کول", f"{_G5} U1"),
     Skill("g5-pattern", 5, "number", "Number patterns", "د شمېرو لړۍ", f"{_G5} U1"),
     Skill("g5-add", 5, "operations", "Adding big numbers", "د لویو شمېرو جمع", f"{_G5} U1"),
     Skill("g5-sub", 5, "operations", "Taking away big numbers", "د لویو شمېرو تفریق", f"{_G5} U1"),
     Skill("g5-mul", 5, "operations", "Multiplying", "ضرب", f"{_G5} U1"),
     Skill("g5-div", 5, "operations", "Dividing", "تقسیم", f"{_G5} U1"),
-    Skill("g5-hcf", 5, "operations", "Highest common factor", "تر ټولو لوی ګډ عامل", f"{_G5} U2"),
+    Skill("g5-hcf", 5, "operations", "Highest common factor", "تر ټولو لوے ګډ عامل", f"{_G5} U2"),
     Skill(
-        "g5-lcm", 5, "operations", "Lowest common multiple", "تر ټولو کوچنی ګډ مضرب", f"{_G5} U2"
+        "g5-lcm", 5, "operations", "Lowest common multiple", "تر ټولو کوچنے ګډ مضرب", f"{_G5} U2"
     ),
     Skill("g5-frac-add", 5, "fractions", "Adding fractions", "د کسرونو جمع", f"{_G5} U3"),
     Skill("g5-frac-sub", 5, "fractions", "Taking away fractions", "د کسرونو تفریق", f"{_G5} U3"),
@@ -82,10 +82,10 @@ SKILLS: tuple[Skill, ...] = (
         f"{_G5} U4",
     ),
     Skill("g5-dec-round", 5, "decimals", "Rounding decimals", "د اعشاریو نږدې کول", f"{_G5} U4"),
-    Skill("g5-frac-to-dec", 5, "decimals", "Fraction to decimal", "کسر په اعشاریه", f"{_G5} U4"),
+    Skill("g5-frac-to-dec", 5, "decimals", "Fraction to decimal", "کسر پۀ اعشاریه", f"{_G5} U4"),
     Skill("g5-percent-of", 5, "decimals", "Percent of an amount", "د یوې اندازې سلنه", f"{_G5} U4"),
     Skill(
-        "g5-length", 5, "measurement", "Changing length units", "د اوږدوالي واحدونه", f"{_G5} U5"
+        "g5-length", 5, "measurement", "Changing length units", "د اوږدوالی واحدونه", f"{_G5} U5"
     ),
     Skill("g5-time-units", 5, "measurement", "Changing time units", "د وخت واحدونه", f"{_G5} U5"),
     Skill("g5-time-add", 5, "measurement", "Adding times", "د وخت جمع", f"{_G5} U5"),
@@ -128,7 +128,7 @@ SKILLS: tuple[Skill, ...] = (
     Skill(
         "g6-int-sub", 6, "number", "Taking away integers", "د صحیح عددونو تفریق", f"{_G6} Integers"
     ),
-    Skill("g6-prime", 6, "number", "Prime or not", "اولي که نه", f"{_G6} Factors and multiples"),
+    Skill("g6-prime", 6, "number", "Prime or not", "اولی کۀ نۀ", f"{_G6} Factors and multiples"),
     Skill(
         "g6-bodmas",
         6,
@@ -155,7 +155,7 @@ SKILLS: tuple[Skill, ...] = (
         6,
         "decimals",
         "Fraction to percent",
-        "کسر په سلنه",
+        "کسر پۀ سلنه",
         f"{_G6} Financial arithmetic",
     ),
     Skill(

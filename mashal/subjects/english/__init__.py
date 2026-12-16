@@ -12,7 +12,7 @@ from mashal.subjects.registry import SubjectSpec
 
 SUBJECT = SubjectSpec(
     key="english",
-    name_ps="انګرېزي",
+    name_ps="انګرېزی",
     name_en="English",
     icon="🔤",
     order=30,

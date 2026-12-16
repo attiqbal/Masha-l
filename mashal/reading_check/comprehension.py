@@ -1,4 +1,4 @@
-"""Comprehension questions after a reading, and their fixed marking rules ("comp-1").
+"""Comprehension questions after a reading, and their fixed marking rules ("comp-2").
 
 Questions belong to the passage's content version, in ``version.data["questions"]``, so
 they are approved by teachers with the passage (the same shape the library uses)::
@@ -8,12 +8,13 @@ they are approved by teachers with the passage (the same shape the library uses)
      "choices": ["...", "..."], "answer": 0,     # type "choice": index of the right choice
      "answers": ["...", "..."]}                  # type "short": accepted answers
 
-Marking, version "comp-1":
+Marking, version "comp-2" (comp-1, until Dec 2026, mapped ے to ې and did not fold spellings):
 
 - ``open``: the teacher marks the spoken answer right or wrong. Nothing else decides it.
 - ``choice``: right if the choice picked is the ``answer`` index.
 - ``short``: right if the typed answer equals an accepted answer after normalising both:
-  NFC, look-alike Arabic/Urdu letters mapped to the Pashto ones, short vowel marks, tatweel
+  NFC, Peshawar and Afghan spellings folded to one (``mashal.orthography.fold``: ے and ي to ی,
+  ۀ to ه), look-alike Arabic/Urdu letters mapped to the Pashto ones, short vowel marks, tatweel
   and zero-width characters removed, Eastern digits made Western, punctuation removed,
   spaces collapsed, Latin letters lower-cased. No fuzzy matching.
 - A question the teacher did not ask is left out of the score.
@@ -27,7 +28,9 @@ from __future__ import annotations
 import unicodedata
 from dataclasses import dataclass
 
-COMP_RULES_VERSION = "comp-1"
+from mashal import orthography
+
+COMP_RULES_VERSION = "comp-2"
 QUESTION_TYPES = ("open", "choice", "short")
 WELL_MIN_PCT = 80
 SOME_MIN_PCT = 50
@@ -39,8 +42,9 @@ LEVEL_LABELS = {
     "not_asked": "No questions asked",
 }
 
-# Same list the library checks content against (mashal/library/content.py).
-LOOKALIKES = {"ك": "ک", "گ": "ګ", "ہ": "ه", "ھ": "ه", "ى": "ی", "ے": "ې"}
+# Same list the library checks content against (mashal/library/content.py). ے is not a
+# look-alike: it is the Peshawar spelling of final -ay, folded by orthography.fold.
+LOOKALIKES = {"ك": "ک", "گ": "ګ", "ہ": "ه", "ھ": "ه", "ى": "ی"}
 _DIGITS = {ord(c): str(i) for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")}
 _DIGITS.update({ord(c): str(i) for i, c in enumerate("۰۱۲۳۴۵۶۷۸۹")})
 _DROP = {"ـ", "‌", "‍", "‎", "‏", "﻿"}
@@ -98,7 +102,7 @@ def parse_questions(data: dict | None) -> list[Question]:
 
 
 def normalise(text: str) -> str:
-    text = unicodedata.normalize("NFC", text).translate(_DIGITS)
+    text = orthography.fold(text).translate(_DIGITS)
     kept = []
     for ch in text:
         ch = LOOKALIKES.get(ch, ch)
@@ -121,7 +125,7 @@ def mark(q: Question, response: str) -> bool | None:
 
 
 def score(right: int, asked: int) -> tuple[int | None, str]:
-    """(percent, level) by the comp-1 rules."""
+    """(percent, level) by the comp-2 rules."""
     if asked == 0:
         return None, "not_asked"
     pct = (200 * right + asked) // (2 * asked)

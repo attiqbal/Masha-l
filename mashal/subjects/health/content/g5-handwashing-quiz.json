@@ -2,7 +2,7 @@
   "kind": "quiz",
   "grade": 5,
   "title": "پوښتنې: لاسونه مینځل",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g5-handwashing-quiz",
     "title_en": "Quiz: Washing our hands",
@@ -12,12 +12,12 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "لاسونه په څه ومینځو؟",
+        "prompt": "لاسونه پۀ څۀ ومینځو؟",
         "prompt_en": "What do we wash our hands with?",
         "options": [
-          "یوازې په اوبو",
-          "په صابون او اوبو",
-          "په خاورو"
+          "یوازې پۀ اوبو",
+          "پۀ صابون او اوبو",
+          "پۀ خاورو"
         ],
         "options_en": [
           "Only water",
@@ -36,11 +36,11 @@
       },
       {
         "type": "choice",
-        "prompt": "کوم وخت لاسونه مینځل ډېر ضروري دي؟",
+        "prompt": "کوم وخت لاسونه مینځل ډېر ضروری دی؟",
         "prompt_en": "When is it most important to wash our hands?",
         "options": [
-          "کله چې باران اوري",
-          "د تشناب نه وروسته",
+          "کله چې باران اوری",
+          "د تشناب نۀ وروسته",
           "کله چې ویده کېږو"
         ],
         "options_en": [
@@ -53,12 +53,12 @@
       },
       {
         "type": "choice",
-        "prompt": "که صابون وي، کومې اوبه ښې دي؟",
+        "prompt": "کۀ صابون وی، کومې اوبۀ ښې دی؟",
         "prompt_en": "If there is soap, which water is good?",
         "options": [
-          "یوازې ګرمې اوبه",
-          "یوازې سړې اوبه",
-          "سړې او ګرمې دواړه"
+          "یوازې ګرمې اوبۀ",
+          "یوازې سړې اوبۀ",
+          "سړې او ګرمې دواړۀ"
         ],
         "options_en": [
           "Only warm water",
@@ -70,12 +70,12 @@
       },
       {
         "type": "choice",
-        "prompt": "لاسونه په څه وچ کړو؟",
+        "prompt": "لاسونه پۀ څۀ وچ کړو؟",
         "prompt_en": "What do we dry our hands with?",
         "options": [
-          "په خپلو چټلو جامو",
-          "په خاورو",
-          "په پاک ټوکر"
+          "پۀ خپلو چټلو جامو",
+          "پۀ خاورو",
+          "پۀ پاک ټوکر"
         ],
         "options_en": [
           "Our dirty clothes",

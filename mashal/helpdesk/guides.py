@@ -21,7 +21,6 @@ from __future__ import annotations
 import json
 import math
 import re
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +28,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from mashal import orthography
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 
@@ -48,14 +48,17 @@ _EN_STOP = set(
     where which who why will with you your about after before into get got please tell""".split()
 )
 _PS_STOP = set(
-    """او په د له ته کې چې دا دې هغه زه ته موږ تاسو یې ده دی وي شي څه څنګه ولې کله چېرته
-    کوم کومه سره نه هم یو یوه لپاره څخه ځینې""".split()
+    orthography.fold(
+        """او پۀ د لۀ ته کې چې دا دې هغه زۀ ته موږ تاسو یې ده دے وی شی څۀ څنګه ولې کله چېرته
+    کوم کومه سره نۀ هم یو یوه لپاره څخه ځینې"""
+    ).split()
 )
 _WORD = re.compile(r"[^\W\d_]+|\d+", re.UNICODE)
 
 
 def tokens(text: str, lang: str) -> list[str]:
-    text = unicodedata.normalize("NFC", text).lower().translate(str.maketrans("يك", "یک"))
+    # Fold Peshawar and Afghan spellings so a question finds a guide written in the other one.
+    text = orthography.fold(text).lower().translate(str.maketrans("ك", "ک"))
     out = []
     for w in _WORD.findall(text):
         if lang == "en":

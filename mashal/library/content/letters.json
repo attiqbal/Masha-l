@@ -60,7 +60,7 @@
   },
   {
    "letter": "خ",
-   "example": "خټکی",
+   "example": "خټکے",
    "example_en": "melon",
    "joins_left": true
   },
@@ -108,7 +108,7 @@
   },
   {
    "letter": "ز",
-   "example": "زمری",
+   "example": "زمرے",
    "example_en": "lion",
    "joins_left": false
   },
@@ -138,7 +138,7 @@
   },
   {
    "letter": "ښ",
-   "example": "ښوونځی",
+   "example": "ښوونځے",
    "example_en": "school",
    "joins_left": true
   },
@@ -156,7 +156,7 @@
   },
   {
    "letter": "ط",
-   "example": "طوطی",
+   "example": "طوطے",
    "example_en": "parrot",
    "joins_left": true
   },
@@ -245,10 +245,10 @@
    "joins_left": true
   },
   {
-   "letter": "ي",
-   "example": "کلي",
-   "example_en": "in the village",
-   "joins_left": true
+   "letter": "ے",
+   "example": "سړے",
+   "example_en": "man",
+   "joins_left": false
   },
   {
    "letter": "ې",

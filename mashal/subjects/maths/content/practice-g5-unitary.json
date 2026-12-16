@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: یو واحد طریقه",
-  "body": "د «یو واحد طریقه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nUnitary method practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U6.",
+  "body": "د «یو واحد طریقه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nUnitary method practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U6.",
   "data": {
     "maths": {
       "skill": "g5-unitary",
       "count": 10
     },
-    "prompt_ps": "{some} قلمونه {cost} روپۍ کېږي. {many} قلمونه به څو روپۍ شي؟",
+    "prompt_ps": "{some} قلمونه {cost} روپۍ کېږی. {many} قلمونه بۀ څو روپۍ شی؟",
     "prompt_en": "{some} pens cost Rs {cost}. How much do {many} pens cost?",
     "review": {
       "native_speaker_checked": false,

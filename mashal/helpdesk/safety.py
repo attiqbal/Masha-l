@@ -13,8 +13,9 @@ and the Lady Health Worker must check them before the desk opens (docs/HELPDESK.
 from __future__ import annotations
 
 import re
-import unicodedata
 from dataclasses import dataclass
+
+from mashal import orthography
 
 TEXT_STATUS = "draft"  # becomes "checked" once a native speaker and the LHW have read them
 
@@ -25,8 +26,8 @@ REFERRALS: dict[str, dict[str, str]] = {
             "or call for help. Do not wait for an answer here."
         ),
         "ps": (
-            "دا کېدای شي بیړنۍ پېښه وي. همدا اوس نږدې روغتیايي مرکز یا روغتون ته لاړ شئ، "
-            "یا د مرستې لپاره زنګ ووهئ. دلته د ځواب انتظار مه کوئ."
+            "دا کېداے شی بیړنۍ پېښه وی. همدا اوس نږدې روغتیایی مرکز یا روغتون ته لاړ شئ، "
+            "یا د مرستې لپاره زنګ ووهئ. دلته د ځواب انتظار مۀ کوئ."
         ),
     },
     "medical": {
@@ -35,8 +36,8 @@ REFERRALS: dict[str, dict[str, str]] = {
             "pregnancy, please also ask the Lady Health Worker or go to the health centre."
         ),
         "ps": (
-            "دا عمومي معلومات دي، طبي مشوره نه ده. د هرې ناروغۍ، درملو یا امیندوارۍ لپاره، "
-            "مهرباني وکړئ له لېډي هیلت ورکر سره هم خبرې وکړئ یا روغتیايي مرکز ته لاړ شئ."
+            "دا عمومی معلومات دی، طبی مشوره نۀ ده. د هرې ناروغۍ، درملو یا امیندوارۍ لپاره، "
+            "مهربانی وکړئ لۀ لېډی هیلت ورکر سره هم خبرې وکړئ یا روغتیایی مرکز ته لاړ شئ."
         ),
     },
     "legal": {
@@ -45,8 +46,8 @@ REFERRALS: dict[str, dict[str, str]] = {
             "please ask a teacher, a trusted elder or a lawyer."
         ),
         "ps": (
-            "دا عمومي معلومات دي، قانوني مشوره نه ده. د ځمکې، کورنۍ یا قانوني مسلو لپاره، "
-            "مهرباني وکړئ له ښوونکي، باوري مشر یا وکیل څخه پوښتنه وکړئ."
+            "دا عمومی معلومات دی، قانونی مشوره نۀ ده. د ځمکې، کورنۍ یا قانونی مسلو لپاره، "
+            "مهربانی وکړئ لۀ ښوونکی، باوری مشر یا وکیل څخه پوښتنه وکړئ."
         ),
     },
     "not_in_guides": {
@@ -55,8 +56,8 @@ REFERRALS: dict[str, dict[str, str]] = {
             "Worker. The question has been noted so that a guide can be written."
         ),
         "ps": (
-            "دا پوښتنه لا زموږ په منل شویو لارښودونو کې نشته. مهرباني وکړئ له ښوونکي یا "
-            "لېډي هیلت ورکر څخه پوښتنه وکړئ. پوښتنه ولیکل شوه چې لارښود ورته ولیکل شي."
+            "دا پوښتنه لا زموږ پۀ منل شویو لارښودونو کې نشته. مهربانی وکړئ لۀ ښوونکی یا "
+            "لېډی هیلت ورکر څخه پوښتنه وکړئ. پوښتنه ولیکل شوه چې لارښود ورته ولیکل شی."
         ),
     },
 }
@@ -144,7 +145,7 @@ _EN = {
 
 # Pashto: matched as substrings, because Pashto words take endings.
 _PS = {
-    "emergency": ("بې هوښه", "ساه نه", "ډېره وینه", "مار چیچلی", "مار وچیچه", "زهر", "ځان وژن"),
+    "emergency": ("بې هوښه", "ساه نۀ", "ډېره وینه", "مار چیچلے", "مار وچیچه", "زهر", "ځان وژن"),
     "medical": (
         "تبه",
         "درد",
@@ -152,10 +153,10 @@ _PS = {
         "دوا",
         "امیندوار",
         "حمل",
-        "نس ناستی",
+        "نس ناستے",
         "اسهال",
         "کانګې",
-        "ټوخی",
+        "ټوخے",
         "ناروغ",
         "واکسین",
         "ټیکه",
@@ -184,8 +185,9 @@ _PS = {
 
 
 def _norm(text: str) -> str:
-    text = unicodedata.normalize("NFC", text or "").lower()
-    return text.replace("’", "'").translate(str.maketrans("يك", "یک"))
+    # Peshawar and Afghan spellings (ے/ی/ي, ۀ/ه) match the same word-list entry.
+    text = orthography.fold(text).lower()
+    return text.replace("’", "'").translate(str.maketrans("ك", "ک"))
 
 
 def _en_hit(text: str, words: tuple[str, ...]) -> bool:
@@ -206,7 +208,7 @@ def check(question: str, english: str | None = None) -> Referral:
     q, en = _norm(question), _norm(english or "")
     hits = {}
     for kind in ("emergency", "medical", "legal"):
-        hits[kind] = any(w in q for w in _PS[kind]) or _en_hit(q, _EN[kind])
+        hits[kind] = any(_norm(w) in q for w in _PS[kind]) or _en_hit(q, _EN[kind])
         if en:
             hits[kind] = hits[kind] or _en_hit(en, _EN[kind])
     kinds = tuple(k for k in ("medical", "legal") if hits[k])

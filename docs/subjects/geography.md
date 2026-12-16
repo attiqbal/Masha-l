@@ -2,7 +2,7 @@
 
 Pupils open the 🗺️ tile and see lessons with a map. They tap a place on the map to read its
 name and a short fact, practise "tap the place" questions (marked by fixed rules, not saved),
-and take quizzes on the shared quiz page (marked by `quiz-1`, saved). Everything works offline:
+and take quizzes on the shared quiz page (marked by `quiz-2`, saved). Everything works offline:
 the maps are SVG files on the hub.
 
 ## What is in the pack

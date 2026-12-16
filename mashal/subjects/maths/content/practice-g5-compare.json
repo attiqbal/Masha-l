@@ -1,14 +1,14 @@
 {
   "kind": "exercise",
   "grade": 5,
-  "title": "تمرین: لوی که کوچنی",
-  "body": "د «لوی که کوچنی» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nBigger or smaller practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
+  "title": "تمرین: لوے کۀ کوچنے",
+  "body": "د «لوے کۀ کوچنے» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nBigger or smaller practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
   "data": {
     "maths": {
       "skill": "g5-compare",
       "count": 10
     },
-    "prompt_ps": "کوم عدد لوی دی: {a} که {b}؟",
+    "prompt_ps": "کوم عدد لوے دے: {a} کۀ {b}؟",
     "prompt_en": "Which number is bigger: {a} or {b}?",
     "review": {
       "native_speaker_checked": false,

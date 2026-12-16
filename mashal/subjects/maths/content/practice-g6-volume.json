@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د مکعب مستطیل حجم",
-  "body": "د «د مکعب مستطیل حجم» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nVolume of a cuboid practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Solids.",
+  "body": "د «د مکعب مستطیل حجم» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nVolume of a cuboid practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Solids.",
   "data": {
     "maths": {
       "skill": "g6-volume",
       "count": 10
     },
-    "prompt_ps": "د یوې صندوقچې اوږدوالی {l}، پلنوالی {w} او لوړوالی {h} سانتي متره دی. حجم یې څو مکعب سانتي متره دی؟",
+    "prompt_ps": "د یوې صندوقچې اوږدوالے {l}، پلنوالے {w} او لوړوالے {h} سانتی متره دے. حجم یې څو مکعب سانتی متره دے؟",
     "prompt_en": "A box is {l} cm long, {w} cm wide and {h} cm high. What is its volume in cubic cm?",
     "review": {
       "native_speaker_checked": false,

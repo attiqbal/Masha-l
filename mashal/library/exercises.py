@@ -40,7 +40,7 @@ from mashal.library.content import (
 
 PRACTICE_KINDS = ("words", "letters")
 # Letters that never join the letter after them.
-NON_JOINING = "ادډذرړزژږو"
+NON_JOINING = "ادډذرړزژږوے"
 MAX_LINES = 200
 WORD_ID = re.compile(r"[^a-z0-9]+")
 
@@ -208,7 +208,7 @@ def bundled_sets() -> list[BundledSet]:
         BundledSet(
             "letters",
             "letters",
-            "د پښتو توري",
+            "د پښتو توری",
             "Pashto letters",
             "\n".join(letter_line(x) for x in letters()),
         )

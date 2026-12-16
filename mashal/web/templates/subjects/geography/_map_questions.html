@@ -10,7 +10,7 @@
         <option value="">—</option>
         {% for key, h in map.hotspots.items() %}<option value="{{ key }}" {% if taps and taps[i] == key %}selected{% endif %}>{{ h.name }}</option>{% endfor %}
       </select>
-      <button type="button" class="geo-pick" data-q="{{ i }}">👆 په نقشه یې وټاکه</button>
+      <button type="button" class="geo-pick" data-q="{{ i }}">👆 پۀ نقشه یې وټاکه</button>
       {% if marked and not marked.right[i] %}<p class="small">✔ {{ map.hotspots[q.answer].name }}</p>{% endif %}
     </div>
   {% endfor %}

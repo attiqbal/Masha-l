@@ -3,7 +3,7 @@
   "grade": 6,
   "language": "en",
   "title": "Sight words 3: time and linking words",
-  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nbecause | ځکه چې\nbefore | مخکې\nafter | وروسته\nalways | تل\nnever | هېڅکله\nsometimes | کله کله\nevery | هر\nmany | ډېر\nfew | لږ\nagain | بیا\ntogether | یوځای\ntoday | نن\ntomorrow | سبا\nyesterday | پرون\nnow | اوس\nfirst | لومړی\nnext | ورپسې\nlast | وروستی\nunder | لاندې\nbetween | ترمنځ",
+  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nbecause | ځکه چې\nbefore | مخکې\nafter | وروسته\nalways | تل\nnever | هېڅکله\nsometimes | کله کله\nevery | هر\nmany | ډېر\nfew | لږ\nagain | بیا\ntogether | یوځاے\ntoday | نن\ntomorrow | سبا\nyesterday | پرون\nnow | اوس\nfirst | لومړے\nnext | ورپسې\nlast | وروستے\nunder | لاندې\nbetween | ترمنځ",
   "data": {
     "strand": "sight_words",
     "words": [
@@ -49,7 +49,7 @@
       },
       {
         "en": "together",
-        "ps": "یوځای"
+        "ps": "یوځاے"
       },
       {
         "en": "today",
@@ -69,7 +69,7 @@
       },
       {
         "en": "first",
-        "ps": "لومړی"
+        "ps": "لومړے"
       },
       {
         "en": "next",
@@ -77,7 +77,7 @@
       },
       {
         "en": "last",
-        "ps": "وروستی"
+        "ps": "وروستے"
       },
       {
         "en": "under",

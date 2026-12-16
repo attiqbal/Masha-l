@@ -19,7 +19,7 @@ def test_drafts_are_never_shown(client, db, demo, signin):
     db.commit()
     signin("ملالۍ")
     r = client.get("/library/")
-    assert "زموږ کلی" not in r.text
+    assert "زموږ کلے" not in r.text
     assert "have not published any stories yet" in r.text
     draft = db.scalars(select(ContentVersion)).first()
     assert client.get(f"/library/read/{draft.id}").status_code == 404
@@ -47,7 +47,7 @@ def test_pages_render_right_to_left_with_bundled_font(client, pupil, published):
 
 def test_shelf_lists_stories_and_money_stories(client, pupil, published):
     r = client.get("/library/")
-    assert "زموږ کلی" in r.text and "د زرمینې د سپما بکس" in r.text
+    assert "زموږ کلے" in r.text and "د زرمینې د سپما بکس" in r.text
     assert "sample · not yet checked" in r.text
 
 

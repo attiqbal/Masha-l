@@ -41,8 +41,9 @@ DEFAULT_SET = "pashto-v1"
 
 # Letters that only Pashto uses (Urdu and Persian write other code points or none).
 PASHTO_ONLY = set("ټډړږښګڼځڅېۍ")
-# Letters Urdu uses that Pashto does not: a sign the model slid into Urdu.
-URDU_ONLY = set("ٹڈڑںےھ")
+# Letters Urdu uses that Pashto does not (ہ is Urdu heh goal): a sign the model slid into Urdu.
+# ے is not one: it is the Peshawar spelling of final -ay (mashal/orthography.py).
+URDU_ONLY = set("ٹڈڑںھہ")
 
 # A model reaches the shortlist (worth teachers' rating time) only if it meets all of these.
 SHORTLIST = {

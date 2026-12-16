@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 5,
-  "title": "پوښتنې: په سړک خوندي",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "title": "پوښتنې: پۀ سړک خوندی",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g5-road-safety-quiz",
     "title_en": "Quiz: Safe on the road",
@@ -12,7 +12,7 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "سړک ته د تېرېدو نه مخکې څه وکړو؟",
+        "prompt": "سړک ته د تېرېدو نۀ مخکې څۀ وکړو؟",
         "prompt_en": "What do we do before crossing the road?",
         "options": [
           "ودرېږو، وګورو او غوږ ونیسو",
@@ -29,12 +29,12 @@
       },
       {
         "type": "choice",
-        "prompt": "په سړک کې لوبې کول څنګه دي؟",
+        "prompt": "پۀ سړک کې لوبې کول څنګه دی؟",
         "prompt_en": "Is playing on the road safe?",
         "options": [
-          "ښه دي",
-          "یوازې ماسپښین ښه دي",
-          "ډېر خطرناک دي"
+          "ښۀ دی",
+          "یوازې ماسپښین ښۀ دی",
+          "ډېر خطرناک دی"
         ],
         "options_en": [
           "Fine",
@@ -46,12 +46,12 @@
       },
       {
         "type": "choice",
-        "prompt": "په بایسکل څه په سر کړو؟",
+        "prompt": "پۀ بایسکل څۀ پۀ سر کړو؟",
         "prompt_en": "What do we wear on our head on a bicycle?",
         "options": [
           "دستمال",
           "هېلمټ",
-          "هېڅ نه"
+          "هېڅ نۀ"
         ],
         "options_en": [
           "A scarf",
@@ -63,10 +63,10 @@
       },
       {
         "type": "choice",
-        "prompt": "وړوکي ورور سره په سړک څنګه ولاړ شو؟",
+        "prompt": "وړوکی ورور سره پۀ سړک څنګه ولاړ شو؟",
         "prompt_en": "How do we walk by the road with a small brother?",
         "options": [
-          "له لاس یې ونیسو",
+          "لۀ لاس یې ونیسو",
           "یوازې یې پرېږدو",
           "مخکې ترې منډه کړو"
         ],
@@ -80,11 +80,11 @@
       },
       {
         "type": "choice",
-        "prompt": "په تیاره کې کومې جامې ښې دي؟",
+        "prompt": "پۀ تیاره کې کومې جامې ښې دی؟",
         "prompt_en": "Which clothes are good in the dark?",
         "options": [
           "تورې جامې",
-          "هېڅ فرق نه کوي",
+          "هېڅ فرق نۀ کوی",
           "روښانه جامې"
         ],
         "options_en": [

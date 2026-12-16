@@ -3,7 +3,7 @@
   "grade": 5,
   "language": "en",
   "title": "Words: food and the market",
-  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🍞 bread | ډوډۍ | We eat bread every day.\n🍚 rice | وریجې | Rice and meat are on the plate.\n🥛 milk | شیدې | The cow gives milk.\n💧 water | اوبه | Drink clean water.\n🍎 apple | مڼه | This apple is red.\n🥚 egg | هګۍ | The hen lays an egg.\n🍖 meat | غوښه | Meat is expensive.\n🍵 tea | چای | Grandfather drinks green tea.\n🏪 shop | دوکان | The shop opens at eight.\n💰 money | پیسې | Keep your money safe.",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🍞 bread | ډوډۍ | We eat bread every day.\n🍚 rice | وریجې | Rice and meat are on the plate.\n🥛 milk | شیدې | The cow gives milk.\n💧 water | اوبۀ | Drink clean water.\n🍎 apple | مڼه | This apple is red.\n🥚 egg | هګۍ | The hen lays an egg.\n🍖 meat | غوښه | Meat is expensive.\n🍵 tea | چاے | Grandfather drinks green tea.\n🏪 shop | دوکان | The shop opens at eight.\n💰 money | پیسې | Keep your money safe.",
   "data": {
     "strand": "vocabulary",
     "icon": "🛒",
@@ -28,7 +28,7 @@
       },
       {
         "en": "water",
-        "ps": "اوبه",
+        "ps": "اوبۀ",
         "picture": "💧",
         "example": "Drink clean water."
       },
@@ -52,7 +52,7 @@
       },
       {
         "en": "tea",
-        "ps": "چای",
+        "ps": "چاے",
         "picture": "🍵",
         "example": "Grandfather drinks green tea."
       },
@@ -86,7 +86,7 @@
       },
       {
         "type": "choice",
-        "prompt": "What is «اوبه» in English?",
+        "prompt": "What is «اوبۀ» in English?",
         "options": [
           "water",
           "tea",

@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 6,
   "title": "تمرین: د معادلې حل",
-  "body": "د «د معادلې حل» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nSolving an equation practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Linear equations.",
+  "body": "د «د معادلې حل» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nSolving an equation practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Linear equations.",
   "data": {
     "maths": {
       "skill": "g6-equation",
       "count": 10
     },
-    "prompt_ps": "{eq}. x څو دی؟",
+    "prompt_ps": "{eq}. x څو دے؟",
     "prompt_en": "{eq}. What is x?",
     "review": {
       "native_speaker_checked": false,

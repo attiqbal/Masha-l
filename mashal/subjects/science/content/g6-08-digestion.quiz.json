@@ -11,12 +11,12 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "هاضمه چیرته پیلیږي؟",
+    "prompt": "هاضمه چیرته پیلیږی؟",
     "prompt_en": "Where does digestion begin?",
     "options": [
-     "په خوله کې",
-     "په پښو کې",
-     "په زړه کې"
+     "پۀ خوله کې",
+     "پۀ پښو کې",
+     "پۀ زړۀ کې"
     ],
     "options_en": [
      "in the mouth",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "کومه برخه ګټور شیان وینې ته ورکوي؟",
+    "prompt": "کومه برخه ګټور شیان وینې ته ورکوی؟",
     "prompt_en": "Which part passes useful food into the blood?",
     "options": [
      "کوچنۍ کولمه",
      "غاښونه",
-     "مری"
+     "مرے"
     ],
     "options_en": [
      "the small intestine",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "له خوړو مخکې لاس مینځل موږ له ناروغۍ ساتي.",
+    "prompt": "لۀ خوړو مخکې لاس مینځل موږ لۀ ناروغۍ ساتی.",
     "prompt_en": "Washing hands before eating protects us from illness.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,12 +57,12 @@
    },
    {
     "type": "choice",
-    "prompt": "غاښونه څه کوي؟",
+    "prompt": "غاښونه څۀ کوی؟",
     "prompt_en": "What do teeth do?",
     "options": [
-     "خواړه ژوي",
-     "وینه جوړوي",
-     "ساه اخلي"
+     "خواړۀ ژوی",
+     "وینه جوړوی",
+     "ساه اخلی"
     ],
     "options_en": [
      "chew food",
@@ -73,7 +73,7 @@
    },
    {
     "type": "short",
-    "prompt": "خواړه له مري وروسته کوم غړي ته ځي؟",
+    "prompt": "خواړۀ لۀ مری وروسته کوم غړی ته ځی؟",
     "prompt_en": "After the food pipe, which organ does food go to?",
     "answers": [
      "معده",

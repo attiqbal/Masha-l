@@ -2,13 +2,13 @@
   "kind": "exercise",
   "grade": 5,
   "title": "تمرین: د اعشاریو نږدې کول",
-  "body": "د «د اعشاریو نږدې کول» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nRounding decimals practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U4.",
+  "body": "د «د اعشاریو نږدې کول» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځی.\n\nRounding decimals practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U4.",
   "data": {
     "maths": {
       "skill": "g5-dec-round",
       "count": 10
     },
-    "prompt_ps": "{a} تر {places} اعشاري ځایونو پورې نږدې کړئ.",
+    "prompt_ps": "{a} تر {places} اعشاری ځایونو پورې نږدې کړئ.",
     "prompt_en": "Round {a} to {places} decimal place(s).",
     "review": {
       "native_speaker_checked": false,

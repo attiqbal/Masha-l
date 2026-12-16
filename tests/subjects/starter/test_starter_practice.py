@@ -21,12 +21,12 @@ def test_items_are_the_same_every_time():
 
 def test_match_items_offer_cues():
     it = practice.item(deck("shapes"), "match:star")
-    assert it.prompt == "ستوری" and it.answer == "star" and it.choices_as == "cue"
+    assert it.prompt == "ستورے" and it.answer == "star" and it.choices_as == "cue"
 
 
 def test_numbers_picture_shows_pashto_digits_and_asks_for_the_word():
     it = practice.item(deck("numbers"), "picture:7")
-    assert it.prompt == "۷" and it.answer == "اووه"
+    assert it.prompt == "۷" and it.answer == "اووۀ"
 
 
 def test_english_phonics_picture_asks_for_the_letter():
@@ -55,7 +55,7 @@ def test_listen_items_only_for_recorded_cards():
     d = deck("numbers")
     assert practice.item(d, "listen:5") is None
     it = practice.item(d, "listen:5", frozenset({"5"}))
-    assert it.answer == "پنځه" and it.prompt_as == "audio"
+    assert it.answer == "پنځۀ" and it.prompt_as == "audio"
     assert "listen:5" in practice.all_items(d, frozenset({"5"}))
 
 

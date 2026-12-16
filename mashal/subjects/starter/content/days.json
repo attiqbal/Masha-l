@@ -2,7 +2,7 @@
  "kind": "exercise",
  "grade": null,
  "title": "د اونۍ ورځې",
- "body": "ګل | Monday | پیر، دوشنبه\nنهی | Tuesday | منګل، سه شنبه\nشورو | Wednesday | بده، چهارشنبه\nزیارت | Thursday | پنجشنبه\nجمعه | Friday | جمعه\nخالي | Saturday | هفته، شنبه\nاتوار | Sunday | یکشنبه\n",
+ "body": "ګل | Monday | پیر، دوشنبه\nنهی | Tuesday | منګل، سه شنبه\nشورو | Wednesday | بده، چهارشنبه\nزیارت | Thursday | پنجشنبه\nجمعه | Friday | جمعه\nخالی | Saturday | هفته، شنبه\nاتوار | Sunday | یکشنبه\n",
  "data": {
   "starter": "days",
   "title_en": "Days of the week",

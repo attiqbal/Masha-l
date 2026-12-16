@@ -34,7 +34,7 @@ number's Pashto digits must match it; colours are `#rrggbb`; shapes come from a 
 - `/subjects/starter/deck/<id>/practice`: rounds of ten items, built by the library practice
   engine (`picture` and `match`) plus `next` (what comes after this?), `first` (which letter does
   this word start with?) and `listen` (hear a card and pick it, only for recorded cards). Marked
-  on the hub by fixed rules `starter-rules-v1` (exact match). Answers are not stored: practice is
+  on the hub by fixed rules `starter-rules-v2` (exact match once Peshawar and Afghan spellings are folded). Answers are not stored: practice is
   a study aid and never a score for a child. Works without JavaScript.
 
 ## Audio slots

@@ -11,7 +11,7 @@
   "questions": [
    {
     "type": "choice",
-    "prompt": "دروازه پرانیستل څه ډول قوه ده؟",
+    "prompt": "دروازه پرانیستل څۀ ډول قوه ده؟",
     "prompt_en": "Opening a door is what kind of force?",
     "options": [
      "ټیله",
@@ -27,12 +27,12 @@
    },
    {
     "type": "choice",
-    "prompt": "مقناطیس کوم شی راکاږي؟",
+    "prompt": "مقناطیس کوم شے راکاږی؟",
     "prompt_en": "Which object does a magnet pull?",
     "options": [
      "میخ",
      "کاغذ",
-     "لرګی"
+     "لرګے"
     ],
     "options_en": [
      "a nail",
@@ -43,11 +43,11 @@
    },
    {
     "type": "choice",
-    "prompt": "اصطکاک حرکت ورو کوي.",
+    "prompt": "اصطکاک حرکت ورو کوی.",
     "prompt_en": "Friction slows movement down.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -57,11 +57,11 @@
    },
    {
     "type": "choice",
-    "prompt": "د دیوال ساکټ ته لاس وړل خوندي دي.",
+    "prompt": "د دیوال ساکټ ته لاس وړل خوندی دی.",
     "prompt_en": "Touching a wall socket is safe.",
     "options": [
      "سمه ده",
-     "سمه نه ده"
+     "سمه نۀ ده"
     ],
     "options_en": [
      "true",
@@ -71,11 +71,11 @@
    },
    {
     "type": "choice",
-    "prompt": "بلب کله بلیږي؟",
+    "prompt": "بلب کله بلیږی؟",
     "prompt_en": "When does a bulb light?",
     "options": [
-     "کله چې دایره تړلې وي",
-     "کله چې سیم پرې وي",
+     "کله چې دایره تړلې وی",
+     "کله چې سیم پرې وی",
      "بې بیټرۍ"
     ],
     "options_en": [

@@ -1,21 +1,21 @@
 {
   "kind": "quiz",
   "grade": 5,
-  "title": "د ریاضي ازموینه: پنځم ټولګی (د پیل معلومول)",
-  "body": "دا ازموینه نمره نه ده. ښوونکي ته ښيي چې له کوم ځای نه پیل وکړو. هره پوښتنه په ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
+  "title": "د ریاضی ازموینه: پنځم ټولګے (د پیل معلومول)",
+  "body": "دا ازموینه نمره نۀ ده. ښوونکی ته ښیی چې لۀ کوم ځاے نه پیل وکړو. هره پوښتنه پۀ ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
   "data": {
     "maths_diagnostic": true,
     "questions": [
       {
         "type": "number",
-        "prompt": "په 352,718 کې د 5 رقم ارزښت څو دی؟",
+        "prompt": "پۀ 352,718 کې د 5 رقم ارزښت څو دے؟",
         "prompt_en": "In 352,718, what is the value of the digit 5?",
         "answer": 50000,
         "skill": "g5-place-value"
       },
       {
         "type": "choice",
-        "prompt": "کوم عدد لوی دی؟",
+        "prompt": "کوم عدد لوے دے؟",
         "prompt_en": "Which number is bigger?",
         "options": [
           "409,870",
@@ -61,14 +61,14 @@
       },
       {
         "type": "number",
-        "prompt": "د 18 او 24 تر ټولو لوی ګډ عامل (HCF) څو دی؟",
+        "prompt": "د 18 او 24 تر ټولو لوے ګډ عامل (HCF) څو دے؟",
         "prompt_en": "What is the HCF of 18 and 24?",
         "answer": 6,
         "skill": "g5-hcf"
       },
       {
         "type": "short",
-        "prompt": "2/3 + 1/4 = ؟ ځواب په ساده کسر ولیکئ.",
+        "prompt": "2/3 + 1/4 = ؟ ځواب پۀ ساده کسر ولیکئ.",
         "prompt_en": "2/3 + 1/4 = ? Simplest form.",
         "answers": [
           "11/12"
@@ -79,7 +79,7 @@
       },
       {
         "type": "short",
-        "prompt": "3/5 × 5/6 = ؟ ځواب په ساده کسر ولیکئ.",
+        "prompt": "3/5 × 5/6 = ؟ ځواب پۀ ساده کسر ولیکئ.",
         "prompt_en": "3/5 × 5/6 = ? Simplest form.",
         "answers": [
           "1/2"
@@ -97,14 +97,14 @@
       },
       {
         "type": "number",
-        "prompt": "د 60 سلنه 25 څو کېږي؟",
+        "prompt": "د 60 سلنه 25 څو کېږی؟",
         "prompt_en": "What is 25% of 60?",
         "answer": 15,
         "skill": "g5-percent-of"
       },
       {
         "type": "number",
-        "prompt": "3 کیلومتره او 250 متره ټول څو متره کېږي؟",
+        "prompt": "3 کیلومتره او 250 متره ټول څو متره کېږی؟",
         "prompt_en": "How many metres are 3 km and 250 m?",
         "answer": 3250,
         "skill": "g5-length"
@@ -121,7 +121,7 @@
       },
       {
         "type": "number",
-        "prompt": "4 کتابچې 120 روپۍ کېږي. 7 کتابچې به څو روپۍ شي؟",
+        "prompt": "4 کتابچې 120 روپۍ کېږی. 7 کتابچې بۀ څو روپۍ شی؟",
         "prompt_en": "4 notebooks cost Rs 120. How much do 7 cost?",
         "answer": 210,
         "skill": "g5-unitary"
@@ -141,28 +141,28 @@
       },
       {
         "type": "number",
-        "prompt": "د یوې کوټې اوږدوالی 6 متره او پلنوالی یې 4 متره دی. مساحت یې څو مربع متره دی؟",
+        "prompt": "د یوې کوټې اوږدوالے 6 متره او پلنوالے یې 4 متره دے. مساحت یې څو مربع متره دے؟",
         "prompt_en": "A room is 6 m by 4 m. What is its area in square metres?",
         "answer": 24,
         "skill": "g5-area"
       },
       {
         "type": "number",
-        "prompt": "د 12، 15 او 18 اوسط څو دی؟",
+        "prompt": "د 12، 15 او 18 اوسط څو دے؟",
         "prompt_en": "What is the average of 12, 15 and 18?",
         "answer": 15,
         "skill": "g5-average"
       },
       {
         "type": "number",
-        "prompt": "ګلالۍ د 365 روپیو سودا واخیسته او د 500 روپیو نوټ یې ورکړ. څو روپۍ به بېرته واخلي؟",
+        "prompt": "ګلالۍ د 365 روپیو سودا واخیسته او د 500 روپیو نوټ یې ورکړ. څو روپۍ بۀ بېرته واخلی؟",
         "prompt_en": "Rs 365 of shopping paid with a Rs 500 note. How much change?",
         "answer": 135,
         "skill": "g5-money-change"
       },
       {
         "type": "number",
-        "prompt": "زرغونه هره اونۍ 25 روپۍ سپموي. د 8 اونیو وروسته به یې څو روپۍ وي؟",
+        "prompt": "زرغونه هره اونۍ 25 روپۍ سپموی. د 8 اونیو وروسته بۀ یې څو روپۍ وی؟",
         "prompt_en": "Rs 25 saved each week for 8 weeks. How much?",
         "answer": 200,
         "skill": "g5-money-saving"

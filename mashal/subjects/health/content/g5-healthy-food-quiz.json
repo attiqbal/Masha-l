@@ -1,8 +1,8 @@
 {
   "kind": "quiz",
   "grade": 5,
-  "title": "پوښتنې: روغ خواړه",
-  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "title": "پوښتنې: روغ خواړۀ",
+  "body": "لومړے لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
   "data": {
     "id": "health-g5-healthy-food-quiz",
     "title_en": "Quiz: Healthy food",
@@ -12,10 +12,10 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "کوم یو روغ خواړه دي؟",
+        "prompt": "کوم یو روغ خواړۀ دی؟",
         "prompt_en": "Which one is healthy food?",
         "options": [
-          "ډېره خوږه چای",
+          "ډېره خوږه چاے",
           "ګاجر او پالک",
           "ډېرې ټافۍ"
         ],
@@ -29,12 +29,12 @@
       },
       {
         "type": "choice",
-        "prompt": "دال او نخود څنګه خواړه دي؟",
+        "prompt": "دال او نخود څنګه خواړۀ دی؟",
         "prompt_en": "What kind of food are lentils and chickpeas?",
         "options": [
-          "ګټور خواړه",
-          "زیانمن خواړه",
-          "خواړه نه دي"
+          "ګټور خواړۀ",
+          "زیانمن خواړۀ",
+          "خواړۀ نۀ دی"
         ],
         "options_en": [
           "Healthy food",
@@ -46,12 +46,12 @@
       },
       {
         "type": "choice",
-        "prompt": "ډېره بوره او مالګه څه کوي؟",
+        "prompt": "ډېره بوره او مالګه څۀ کوی؟",
         "prompt_en": "What does too much sugar and salt do?",
         "options": [
-          "بدن قوي کوي",
-          "هېڅ نه کوي",
-          "بدن ته زیان رسوي"
+          "بدن قوی کوی",
+          "هېڅ نۀ کوی",
+          "بدن ته زیان رسوی"
         ],
         "options_en": [
           "Makes the body strong",
@@ -63,12 +63,12 @@
       },
       {
         "type": "choice",
-        "prompt": "مېوې او سبزي څو ځله وخورو؟",
+        "prompt": "مېوې او سبزی څو ځله وخورو؟",
         "prompt_en": "How often should we eat fruit and vegetables?",
         "options": [
           "هېڅکله",
           "هره ورځ",
-          "یوازې په اختر"
+          "یوازې پۀ اختر"
         ],
         "options_en": [
           "Never",
@@ -80,7 +80,7 @@
       },
       {
         "type": "choice",
-        "prompt": "کومه ډوډۍ ښه ده؟",
+        "prompt": "کومه ډوډۍ ښۀ ده؟",
         "prompt_en": "Which bread is good?",
         "options": [
           "د غنمو د پوره اوړو ډوډۍ",
