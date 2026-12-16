@@ -44,10 +44,15 @@ benchmark can be set later from real data. Teachers should not use WCPM to rank 
 
 The teaching calendar follows the evaluation rounds already set in the hub (`rc-reports`):
 baseline September to November 2027, midline December 2027 to February 2028, endline March to
-May 2028. **The school calendar is still to confirm** ([PLAN.md](../PLAN.md), "Still to
-decide"): Khyber Pakhtunkhwa has started its school year in April [S7], which would move Grade
-5 pupils into Grade 6 in the middle of the pilot. The co-design group must decide how to keep
-the same pupils in the same groups across that change.
+May 2028. **The school calendar (checked 16 December 2026).** KP government primary and middle
+schools now run two semesters in two climate zones. In the summer zone the year starts on
+1 September (semesters 1 September to 31 December and 16 January to 31 May); in the winter
+zone it starts on 1 March [S10]. Private schools still run April to March [S10]. For a
+summer-zone school the baseline, midline and endline all fall in one school year, so Grade 5
+pupils stay in Grade 5 for the whole pilot. **Confirm each pilot school's zone with the SDEO**:
+upland Tirah may be winter zone, where the year would change in March, between midline and
+endline. (An earlier draft said KP starts in April [S7]; that was the 2014 pattern.) Context
+in [the region profile](../context/REGION_PROFILE.md#the-school-year).
 
 The year is ten three-week **cycles**. Every cycle ends with a reading check for any pupil the
 teacher thinks is ready, and the groups are changed.
@@ -185,5 +190,8 @@ Grade 5 and Grade 6 Pashto textbooks they bring to the workshop.
   <https://web.bisemdn.edu.pk/detail.php?item=423>
 - [S9] *Grade-5 exams: Educationists demand Pashto language paper for 5th graders*, The Express
   Tribune, January 2016. <https://tribune.com.pk/story/1028740/entertainment>
+- [S10] *Technical glitch surfaces over disparity in academic calendar of govt, private schools
+  in KP*, Dawn, 27 April 2026, <https://www.dawn.com/news/1995431>; and KP E&SED, *Semester
+  System Policy 2025*, <https://kpese.gov.pk/semester-system-policy-2025/>. Read 16 December 2026.
 - RTI International, *Early Grade Reading Assessment (EGRA) Toolkit, Second Edition*, 2016,
   for reading-check design. <https://shared.rti.org/node/257>

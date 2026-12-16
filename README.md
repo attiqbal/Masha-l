@@ -90,6 +90,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 | [docs/COST.md](docs/COST.md) | Cost per pupil: school hub versus cloud AI |
 | [docs/security/](docs/security/THREAT_MODEL.md) | Threat model, security audit, privacy notice for families, data protection impact assessment |
 | [docs/teachers/](docs/teachers/) | Teacher materials: reading catch-up scope and sequence, co-design workshop kit, quick start, content style guide |
+| [docs/context/](docs/context/) | Khyber regional context: region profile, Pashto dialect and spelling guide, cultural design guide, stakeholders, recommendations, sources |
 | [docs/DEMO.md](docs/DEMO.md) | Ten-minute demo walkthrough |
 | [tablet/](tablet/README.md) | Android kiosk app for pupils' tablets, and screen testing notes ([docs/TABLET.md](docs/TABLET.md)) |
 | [mockup/index.html](mockup/index.html) | The original clickable design mockup |

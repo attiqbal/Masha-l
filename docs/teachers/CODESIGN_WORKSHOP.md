@@ -43,7 +43,7 @@ for trial recordings; the [scope and sequence](SCOPE_AND_SEQUENCE.md),
 | --- | --- | --- |
 | 09:00 | **Review the drafts.** Each native-speaker teacher reviews three or four of the ten draft passages with the review checklist ([style guide](CONTENT_STYLE_GUIDE.md#review-checklist)). Mark corrections on paper; the developer enters them as new versions, and teachers record their check in **Pashto checks**. | Ten passages corrected or flagged |
 | 10:30 | Break | |
-| 10:45 | **Spelling and dialect decisions.** Agree the ye letters, words where spoken Khyber Pashto and textbook Pashto differ, and names to use. | Decisions written into the style guide, section 4 |
+| 10:45 | **Spelling and dialect decisions.** Open the KP Grade 5 Pashto textbook and note how it spells the word endings (ے or ی, ۀ or ه). Agree the house spelling, words where spoken Khyber Pashto and textbook Pashto differ (fill in the [dialect word list](../context/DIALECT_WORDLIST.csv), one column per tehsil), and names to use. | Decisions written into the style guide, section 4, and the word list |
 | 11:30 | **Write a money story.** In threes: "needs and wants" for Level 3 to 4, using the story planning sheet. Check the sums. | At least three new money stories |
 | 13:00 | Lunch and prayer | |
 | 14:00 | **Record and time a story.** One teacher records a story on a phone; try the read-along timing page. Agree who records which stories during Q1. | Recording plan |

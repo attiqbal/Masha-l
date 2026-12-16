@@ -39,7 +39,9 @@ Every text:
 - is about life the pupils know: the village, school, home, fields, animals, weather, the
   market, the family, the seasons;
 - has girls and boys, women and men, in active roles, about equally often across the set;
-- uses local names (Gul, Zarmina, Ahmad, Malalai...), never a real pupil's name;
+- uses local names (Gul, Zarmina, Ahmad, Gulalai...; more in the
+  [cultural design guide](../context/CULTURAL_DESIGN_GUIDE.md#5-names-for-stories)), never a real
+  pupil's name;
 - has no brand names, no politics, no sectarian content, no violence and nothing that would
   shame a child or a family;
 - treats religion with respect but is not religious teaching (the mosque can be part of the
@@ -61,6 +63,10 @@ figures and in words: `"answers": ["300", "درې سوه"]`.
 - **Every sum must be right.** Work it out on paper and have the reviewer check it. Put the
   answer in the story or make it a question.
 - Use realistic prices and say the year the prices are from in the review note; prices age.
+  October 2026 Peshawar prices and Khyber-specific money ideas (committees, border closures,
+  phone remittances) are in the
+  [cultural design guide](../context/CULTURAL_DESIGN_GUIDE.md#6-money-examples-that-fit-khyber-prices-from-october-2026-peshawar-c45).
+  Rs10 and Rs20 notes are being replaced by coins; draw them as coins.
 - Show good choices without preaching, and show adults handling money with care.
 - No gambling, lotteries or prize schemes. No interest or loans in year one (ask the village
   advisory council before adding them).
@@ -82,6 +88,15 @@ The hub refuses text that would break search and practice (`mashal/library/conte
 - Spelling follows the standard written Pashto taught in Khyber Pakhtunkhwa textbooks.
   When the spoken Khyber form differs, the co-design group decides which to use and writes
   the decision here.
+- **Open decision: Peshawar or Afghan spelling of word endings.** Pakistan's Peshawar
+  standard writes the masculine ending *-ay* with ے (سړے) and the ending *-ə* with ۀ; the
+  Afghan standard writes ی and ه. The hub currently follows the Afghan forms and refuses ے.
+  At the workshop, check which forms the KP Grade 5-6 Pashto textbook prints and record the
+  house spelling here. Until then, write ی and ه. Details in the
+  [dialect and language guide](../context/LANGUAGE_GUIDE.md#2-writing-system-peshawar-or-kabul-spelling).
+- **Dialect.** Spelling is the same in every dialect; only the sound differs (a Khyber child
+  reads ښ as *kh* and ږ as *g*). When a *word* differs, record both in
+  [the dialect word list](../context/DIALECT_WORDLIST.csv) and use the one the group chose.
 
 ## 5. Licences and credit (CC BY 4.0)
 
