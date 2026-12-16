@@ -1,0 +1,110 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "پوښتنې: په سړک خوندي",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g5-road-safety-quiz",
+    "title_en": "Quiz: Safe on the road",
+    "lesson": "health-g5-road-safety",
+    "topic": "road_safety",
+    "order": 4,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "سړک ته د تېرېدو نه مخکې څه وکړو؟",
+        "prompt_en": "What do we do before crossing the road?",
+        "options": [
+          "ودرېږو، وګورو او غوږ ونیسو",
+          "منډه کړو",
+          "سترګې پټې کړو"
+        ],
+        "options_en": [
+          "Stop, look and listen",
+          "Run",
+          "Close our eyes"
+        ],
+        "answer": 0,
+        "source": "unicef-road-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "په سړک کې لوبې کول څنګه دي؟",
+        "prompt_en": "Is playing on the road safe?",
+        "options": [
+          "ښه دي",
+          "یوازې ماسپښین ښه دي",
+          "ډېر خطرناک دي"
+        ],
+        "options_en": [
+          "Fine",
+          "Fine only in the afternoon",
+          "Very dangerous"
+        ],
+        "answer": 2,
+        "source": "unicef-road-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "په بایسکل څه په سر کړو؟",
+        "prompt_en": "What do we wear on our head on a bicycle?",
+        "options": [
+          "دستمال",
+          "هېلمټ",
+          "هېڅ نه"
+        ],
+        "options_en": [
+          "A scarf",
+          "A helmet",
+          "Nothing"
+        ],
+        "answer": 1,
+        "source": "unicef-road-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "وړوکي ورور سره په سړک څنګه ولاړ شو؟",
+        "prompt_en": "How do we walk by the road with a small brother?",
+        "options": [
+          "له لاس یې ونیسو",
+          "یوازې یې پرېږدو",
+          "مخکې ترې منډه کړو"
+        ],
+        "options_en": [
+          "Hold his hand",
+          "Leave him alone",
+          "Run ahead of him"
+        ],
+        "answer": 0,
+        "source": "unicef-road-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "په تیاره کې کومې جامې ښې دي؟",
+        "prompt_en": "Which clothes are good in the dark?",
+        "options": [
+          "تورې جامې",
+          "هېڅ فرق نه کوي",
+          "روښانه جامې"
+        ],
+        "options_en": [
+          "Black clothes",
+          "It makes no difference",
+          "Bright clothes"
+        ],
+        "answer": 2,
+        "source": "unicef-road-safety"
+      }
+    ],
+    "sources": [
+      "unicef-road-safety"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

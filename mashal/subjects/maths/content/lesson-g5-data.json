@@ -1,0 +1,21 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "اوسط او د میلو ګرافونه",
+  "body": "اوسط: ټولې شمېرې جمع کړئ او بیا یې د شمېرو په تعداد ووېشئ. د 4، 6 او 8 اوسط: (4 + 6 + 8) ÷ 3 = 6.\n\nد میلې ګراف کې د هرې میلې اوږدوالی یو شمېر ښيي. د دوو میلو د توپیر لپاره لویه شمېره له کوچنۍ څخه کمه کړئ.",
+  "data": {
+    "strand": "data",
+    "skills": [
+      "g5-average",
+      "g5-bar-read"
+    ],
+    "en": {
+      "title": "Averages and bar graphs",
+      "body": "Average: add the numbers and divide by how many there are. (4 + 6 + 8) ÷ 3 = 6. In a bar graph each bar's length shows a number; the difference between two bars is the bigger minus the smaller."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

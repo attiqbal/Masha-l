@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 5,
+  "language": "en",
+  "title": "Words: home and village",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🏠 house | کور | Our house has two rooms.\n🚪 door | دروازه | Close the door, please.\n🪟 window | کړکۍ | The window is open.\n🛏️ room | کوټه | This room is warm.\n🏚️ roof | چت | We sit on the roof in summer.\n🪣 well | کوهی | We get water from the well.\n🏞️ river | سیند | The river is cold.\n⛰️ mountain | غر | The mountain is very high.\n🕌 mosque | جومات | The mosque is near our house.\n🌾 field | پټی | Wheat grows in the field.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🏡",
+    "words": [
+      {
+        "en": "house",
+        "ps": "کور",
+        "picture": "🏠",
+        "example": "Our house has two rooms."
+      },
+      {
+        "en": "door",
+        "ps": "دروازه",
+        "picture": "🚪",
+        "example": "Close the door, please."
+      },
+      {
+        "en": "window",
+        "ps": "کړکۍ",
+        "picture": "🪟",
+        "example": "The window is open."
+      },
+      {
+        "en": "room",
+        "ps": "کوټه",
+        "picture": "🛏️",
+        "example": "This room is warm."
+      },
+      {
+        "en": "roof",
+        "ps": "چت",
+        "picture": "🏚️",
+        "example": "We sit on the roof in summer."
+      },
+      {
+        "en": "well",
+        "ps": "کوهی",
+        "picture": "🪣",
+        "example": "We get water from the well."
+      },
+      {
+        "en": "river",
+        "ps": "سیند",
+        "picture": "🏞️",
+        "example": "The river is cold."
+      },
+      {
+        "en": "mountain",
+        "ps": "غر",
+        "picture": "⛰️",
+        "example": "The mountain is very high."
+      },
+      {
+        "en": "mosque",
+        "ps": "جومات",
+        "picture": "🕌",
+        "example": "The mosque is near our house."
+      },
+      {
+        "en": "field",
+        "ps": "پټی",
+        "picture": "🌾",
+        "example": "Wheat grows in the field."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S1: vocabulary; synonyms, dictionary and glossary use (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «کور» in English?",
+        "options": [
+          "house",
+          "roof",
+          "mountain"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «کوټه» in English?",
+        "options": [
+          "room",
+          "mountain",
+          "house"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «سیند» in English?",
+        "options": [
+          "river",
+          "house",
+          "room"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: Close the ___, please.",
+        "options": [
+          "roof",
+          "door",
+          "mountain"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

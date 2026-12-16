@@ -1,0 +1,93 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "ازموینه: اقلیم او ځنګلونه",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g6-q2-climate-forests",
+    "lessons": [
+      "g6-03-climate-regions-monsoon",
+      "g6-04-forests"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+      "FAO FRA 2020"
+    ],
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "استوا ته نږدې اقلیم څنګه دی؟",
+        "options": [
+          "سوړ او وچ",
+          "ګرم او لوند",
+          "معتدل",
+          "کنګل"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د مون سون لوند باد له کوم سمندر نه راځي؟",
+        "options": [
+          "اتلانتیک",
+          "ارام",
+          "هند",
+          "شمالي منجمد"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "زموږ ملي ونه کومه ده؟",
+        "options": [
+          "چیړ",
+          "دیودار",
+          "ښوره",
+          "توت"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "چانګا مانګا څه ډول ځنګل دی؟",
+        "options": [
+          "کرل شوی ځنګل",
+          "مینګروو",
+          "باراني ځنګل",
+          "د بوټو ځنګل"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "د ځنګل وهنې یوه پایله:",
+        "options": [
+          "ډېره پاکه هوا",
+          "د خاورې وړل او سیلاب",
+          "ډېر ځناور",
+          "ډېر باران"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د امازون باراني ځنګل په کومه وچه کې دی؟",
+        "options": [
+          "افریقا",
+          "آسیا",
+          "جنوبي امریکا",
+          "اروپا"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "number",
+        "prompt": "په پاکستان کې د ۱۰۰ برخو ځمکې څو برخې ځنګل دی؟ (نږدې)",
+        "answer": 5
+      }
+    ]
+  }
+}

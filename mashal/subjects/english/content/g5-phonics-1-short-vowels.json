@@ -1,0 +1,105 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Phonics 1: short vowels",
+  "body": "a, e, i, o, u in short words.\n\nSay each sound, then read the words with your finger under each letter.\n\na — cat, bag, hat, man (لنډ (a))\ne — hen, bed, pen, ten (لنډ (e))\ni — pin, big, sit, milk (لنډ (i)، لکه زېر)\no — pot, dog, hot, box (لنډ (o))\nu — cup, sun, bus, run (لنډ (u)، لکه زبر)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "a",
+        "words": [
+          "cat",
+          "bag",
+          "hat",
+          "man"
+        ],
+        "ps_hint": "لنډ (a)"
+      },
+      {
+        "sound": "e",
+        "words": [
+          "hen",
+          "bed",
+          "pen",
+          "ten"
+        ],
+        "ps_hint": "لنډ (e)"
+      },
+      {
+        "sound": "i",
+        "words": [
+          "pin",
+          "big",
+          "sit",
+          "milk"
+        ],
+        "ps_hint": "لنډ (i)، لکه زېر"
+      },
+      {
+        "sound": "o",
+        "words": [
+          "pot",
+          "dog",
+          "hot",
+          "box"
+        ],
+        "ps_hint": "لنډ (o)"
+      },
+      {
+        "sound": "u",
+        "words": [
+          "cup",
+          "sun",
+          "bus",
+          "run"
+        ],
+        "ps_hint": "لنډ (u)، لکه زبر"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1: phonics review, short vowels in consonant-vowel-consonant words (Grades I-II outcomes, catch-up)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which word has the short a sound?",
+        "options": [
+          "cat",
+          "cake",
+          "car"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word has the short u sound?",
+        "options": [
+          "cube",
+          "cup",
+          "cow"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word rhymes with hen?",
+        "options": [
+          "ten",
+          "tin",
+          "ton"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "Change one letter: p_t is a cooking pot. Write the word.",
+        "answers": [
+          "pot"
+        ]
+      }
+    ]
+  }
+}

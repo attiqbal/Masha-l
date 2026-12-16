@@ -1,0 +1,107 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: پاکستان، صوبې، غرونه او سیندونه",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q3-pakistan",
+    "lessons": [
+      "g5-05-provinces-of-pakistan",
+      "g5-06-physical-regions",
+      "g5-07-rivers"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020)"
+    ],
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "questions": [
+      {
+        "type": "number",
+        "prompt": "پاکستان څو صوبې لري؟",
+        "answer": 4
+      },
+      {
+        "type": "choice",
+        "prompt": "د پاکستان پلازمېنه کومه ده؟",
+        "options": [
+          "لاهور",
+          "کراچۍ",
+          "اسلام اباد",
+          "پېښور"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "د ساحې له مخې تر ټولو لویه صوبه کومه ده؟",
+        "options": [
+          "پنجاب",
+          "بلوچستان",
+          "سند",
+          "خیبر پښتونخوا"
+        ],
+        "answer": 1,
+        "picture": "/static/subjects/geography/maps/pakistan.svg"
+      },
+      {
+        "type": "choice",
+        "prompt": "د سند پلازمېنه کومه ده؟",
+        "options": [
+          "کوټه",
+          "کراچۍ",
+          "لاهور",
+          "حیدراباد"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د پاکستان تر ټولو لوړه څوکه کومه ده؟",
+        "options": [
+          "نانګا پربت",
+          "ترچ میر",
+          "K2",
+          "تخت سلیمان"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "د پاکستان تر ټولو لوی سیند کوم دی؟",
+        "options": [
+          "راوي",
+          "اباسین (سیند)",
+          "د کابل سیند",
+          "جهلم"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "تهر دښته په کومه صوبه کې ده؟",
+        "options": [
+          "سند",
+          "خیبر پښتونخوا",
+          "ګلګت بلتستان",
+          "بلوچستان"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "د پاکستان لوېدیځ ته کوم هېواد دی؟",
+        "options": [
+          "چین",
+          "هند",
+          "ایران",
+          "تاجکستان"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Phonics 2: sh, ch, th, wh, ph",
+  "body": "two letters, one sound.\n\nSay each sound, then read the words with your finger under each letter.\n\nsh — ship, shop, fish, wash (لکه «ش»)\nch — chair, chin, lunch, teacher (لکه «چ»)\nth — this, that, three, bath (نه «ت» دی نه «د»؛ ژبه د غاښونو ترمنځ)\nwh — what, when, where, white (لکه «و»)\nph — phone, photo, elephant (لکه «ف»)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "sh",
+        "words": [
+          "ship",
+          "shop",
+          "fish",
+          "wash"
+        ],
+        "ps_hint": "لکه «ش»"
+      },
+      {
+        "sound": "ch",
+        "words": [
+          "chair",
+          "chin",
+          "lunch",
+          "teacher"
+        ],
+        "ps_hint": "لکه «چ»"
+      },
+      {
+        "sound": "th",
+        "words": [
+          "this",
+          "that",
+          "three",
+          "bath"
+        ],
+        "ps_hint": "نه «ت» دی نه «د»؛ ژبه د غاښونو ترمنځ"
+      },
+      {
+        "sound": "wh",
+        "words": [
+          "what",
+          "when",
+          "where",
+          "white"
+        ],
+        "ps_hint": "لکه «و»"
+      },
+      {
+        "sound": "ph",
+        "words": [
+          "phone",
+          "photo",
+          "elephant"
+        ],
+        "ps_hint": "لکه «ف»"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1: digraphs and tri-graphs (Grade V outcome)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which word starts with the sh sound?",
+        "options": [
+          "chip",
+          "ship",
+          "sip"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Which letters make the f sound in phone?",
+        "options": [
+          "ph",
+          "pn",
+          "on"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word starts like chair?",
+        "options": [
+          "cheese",
+          "shoe",
+          "car"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "Write the question word that starts with wh and asks about a place.",
+        "answers": [
+          "where"
+        ]
+      }
+    ]
+  }
+}

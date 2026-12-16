@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: ځمکه او هوا",
+ "body": "",
+ "data": {
+  "key": "g5-earth-weather-quiz",
+  "lesson": "g5-earth-weather",
+  "title_en": "Quiz: The Earth and weather",
+  "picture": "/static/subjects/science/water-cycle.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "موږ د ځمکې په کوم پوړ اوسیږو؟",
+    "prompt_en": "Which layer of the Earth do we live on?",
+    "options": [
+     "پوستکی",
+     "زړه",
+     "ګوشته"
+    ],
+    "options_en": [
+     "the crust",
+     "the core",
+     "the mantle"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "وریځې له څه جوړیږي؟",
+    "prompt_en": "What are clouds made from?",
+    "options": [
+     "د اوبو بړاس",
+     "لوګی",
+     "خاوره"
+    ],
+    "options_en": [
+     "water vapour",
+     "smoke",
+     "soil"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "لمر اوبه تودوي او بړاس یې کوي.",
+    "prompt_en": "The sun warms water and turns it to vapour.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "ونې سیلاب زیاتوي.",
+    "prompt_en": "Trees make floods worse.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "کوم یو د هوا ډول نه دی؟",
+    "prompt_en": "Which one is NOT a kind of weather?",
+    "options": [
+     "باران",
+     "واوره",
+     "ډبره"
+    ],
+    "options_en": [
+     "rain",
+     "snow",
+     "a stone"
+    ],
+    "answer": 2
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

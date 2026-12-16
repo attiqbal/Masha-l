@@ -1,0 +1,113 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "لوري او قطب نما",
+  "body": "څلور اصلي لوري دي: شمال، جنوب، ختیځ او لوېدیځ.\nلمر سهار له ختیځ نه راخېژي او ماښام په لوېدیځ کې لوېږي.\nکه سهار د لمر خوا ته ودرېږې، ختیځ ستا مخې ته دی، لوېدیځ شا ته، شمال کیڼ لاس ته او جنوب ښي لاس ته.\nد دوو لوریو تر منځ لوري هم شته: شمال ختیځ، شمال لوېدیځ، جنوب ختیځ او جنوب لوېدیځ.\nقطب نما یوه کوچنۍ اله ده چې ستنه یې تل شمال ته ګوري.\nپه نقشه کې، له ښوونځي نه پیل کړه: جومات شمال ته دی، بازار ختیځ ته، یونین کونسل جنوب ته او حجره لوېدیځ ته.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-02-directions",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 4,
+        "outcome": "Use cardinal points and compass directions"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)"
+    ],
+    "text_en": "There are four main directions: north, south, east and west. The sun rises in the east and sets in\nthe west. Between them are north-east, north-west, south-east and south-west. A compass needle always\npoints north. From the school: the mosque is north, the bazaar east, the union council south and the\nhujra west.",
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "map": {
+      "id": "village",
+      "hotspots": {
+        "school": {
+          "name": "ښوونځی",
+          "fact": "زموږ ښوونځی د کلي په منځ کې دی. د ګرډ نښه یې ۰۳۰۳ ده."
+        },
+        "mosque": {
+          "name": "جومات",
+          "fact": "جومات د ښوونځي شمال ته دی."
+        },
+        "bazaar": {
+          "name": "بازار",
+          "fact": "بازار د ښوونځي ختیځ ته دی. خلک دلته شیان اخلي او پلوري."
+        },
+        "health-centre": {
+          "name": "روغتیايي مرکز",
+          "fact": "روغتیايي مرکز د ښوونځي شمال ختیځ ته دی. ناروغان دلته درملنه کوي."
+        },
+        "hujra": {
+          "name": "حجره",
+          "fact": "حجره د ښوونځي لوېدیځ ته ده. مشران دلته سره کېني او جرګه کوي."
+        },
+        "union-council": {
+          "name": "یونین کونسل",
+          "fact": "د یونین کونسل دفتر د ښوونځي جنوب ته دی. دا زموږ سیمه ییزه حکومت دی."
+        },
+        "well": {
+          "name": "کوهی",
+          "fact": "کوهی د ښوونځي جنوب لوېدیځ ته دی. پاکې اوبه ژوند دی."
+        },
+        "fields": {
+          "name": "پټي",
+          "fact": "پټي د ښوونځي جنوب ختیځ ته دي. بزګران دلته غنم او جوار کري."
+        },
+        "stream": {
+          "name": "خوړ",
+          "fact": "خوړ د کلي ختیځ لوري ته بهېږي."
+        },
+        "bridge": {
+          "name": "پُل",
+          "fact": "پُل لار له خوړ نه تېروي."
+        },
+        "north": {
+          "name": "شمال",
+          "fact": "شمال د قطب نما سور غشی ښيي. په نقشه کې شمال پورته وي."
+        },
+        "south": {
+          "name": "جنوب",
+          "fact": "جنوب د شمال مخالف لوری دی. په نقشه کې جنوب لاندې وي."
+        },
+        "east": {
+          "name": "ختیځ",
+          "fact": "لمر له ختیځ نه راخېژي. په نقشه کې ختیځ ښي لاس ته وي."
+        },
+        "west": {
+          "name": "لوېدیځ",
+          "fact": "لمر په لوېدیځ کې لوېږي. په نقشه کې لوېدیځ کیڼ لاس ته وي."
+        }
+      },
+      "notes": []
+    },
+    "map_questions": [
+      {
+        "prompt": "د ښوونځي شمال ته کوم ځای دی؟",
+        "answer": "mosque"
+      },
+      {
+        "prompt": "د ښوونځي ختیځ ته کوم ځای دی؟",
+        "answer": "bazaar"
+      },
+      {
+        "prompt": "د ښوونځي جنوب ته کوم ځای دی؟",
+        "answer": "union-council"
+      },
+      {
+        "prompt": "د ښوونځي لوېدیځ ته کوم ځای دی؟",
+        "answer": "hujra"
+      },
+      {
+        "prompt": "د ښوونځي شمال ختیځ ته کوم ځای دی؟",
+        "answer": "health-centre"
+      },
+      {
+        "prompt": "د ښوونځي جنوب لوېدیځ ته کوم ځای دی؟",
+        "answer": "well"
+      }
+    ]
+  }
+}

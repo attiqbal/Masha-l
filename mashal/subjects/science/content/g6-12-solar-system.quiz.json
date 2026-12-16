@@ -1,0 +1,86 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: لمریز نظام",
+ "body": "",
+ "data": {
+  "key": "g6-solar-system-quiz",
+  "lesson": "g6-solar-system",
+  "title_en": "Quiz: The solar system",
+  "picture": "/static/subjects/science/solar-system.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "لمر څه دی؟",
+    "prompt_en": "What is the sun?",
+    "options": [
+     "ستوری",
+     "سیاره",
+     "سپوږمۍ"
+    ],
+    "options_en": [
+     "a star",
+     "a planet",
+     "a moon"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "ورځ او شپه ولې راځي؟",
+    "prompt_en": "Why do we have day and night?",
+    "options": [
+     "ځمکه په خپل محور څرخي",
+     "لمر مړ کیږي",
+     "وریځې"
+    ],
+    "options_en": [
+     "the Earth spins on its axis",
+     "the sun goes out",
+     "clouds"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "سپوږمۍ خپله رڼا لري.",
+    "prompt_en": "The moon makes its own light.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "ځمکه د لمر شاوخوا په څومره وخت کې یو ځل ګرځي؟",
+    "prompt_en": "How long does the Earth take to go round the sun once?",
+    "options": [
+     "یو کال",
+     "یوه ورځ",
+     "یوه اونۍ"
+    ],
+    "options_en": [
+     "a year",
+     "a day",
+     "a week"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "number",
+    "prompt": "لمریز نظام څو سیارې لري؟ (شمیره)",
+    "prompt_en": "How many planets are in the solar system? (number)",
+    "answer": 8
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

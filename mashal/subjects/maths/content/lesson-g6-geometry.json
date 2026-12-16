@@ -1,0 +1,22 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "مثلثونه او حجم",
+  "body": "د هر مثلث درې زاویې یو ځای 180° کېږي. که دوه زاویې 50° او 60° وي، درېیمه 180 − 50 − 60 = 70° ده.\n\nد مثلث مساحت = ½ × قاعده × لوړوالی. مثلث د یوه مستطیل نیمایي دی.\n\nد مکعب مستطیل (لکه صندوقچه) حجم = اوږدوالی × پلنوالی × لوړوالی، په مکعب سانتي متر کې.",
+  "data": {
+    "strand": "geometry",
+    "skills": [
+      "g6-tri-area",
+      "g6-tri-angle",
+      "g6-volume"
+    ],
+    "en": {
+      "title": "Triangles and volume",
+      "body": "The three angles of a triangle add up to 180°. Area of a triangle = ½ × base × height, half of a rectangle. Volume of a cuboid = length × width × height, in cubic units."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

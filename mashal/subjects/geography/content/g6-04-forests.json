@@ -1,0 +1,70 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "ځنګلونه",
+  "body": "ځنګل ډېرې ونې دي چې پخپله راشنه شوې وي. کرنه هغه بوټي دي چې انسان یې کري.\nپه پاکستان کې ځنګلونه کم دي: د ځمکې نږدې ۵ برخې په ۱۰۰ کې.\nد ځنګلونو ډولونه: د غرونو ستنې پاڼې لرونکي ځنګلونه (دیودار، چیړ)، د بوټو ځنګلونه، د سیند غاړې ځنګلونه، د سمندر غاړې مینګروو ځنګلونه، او کرل شوي ځنګلونه لکه چانګا مانګا.\nځنګلونه موږ ته لرګي، دارو، پاکه هوا او د ځناورو کور راکوي. د ځمکې خاوره ساتي او سیلابونه کموي.\nکله چې ونې پرې کېږي او بیا نه کرل کېږي، دې ته ځنګل وهنه وايي. خاوره وړل کېږي او سیلابونه زیاتېږي.\nموږ مرسته کولی شو: ونې وکروئ، اوبه ورکړئ او بې ځایه ونې مه پرې کوئ.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g6-04-forests",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+        "grade": 6,
+        "outcome": "Unit 4: Forests of the world; forests in Pakistan; deforestation and its control; economic and environmental value"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+      "FAO, Global Forest Resources Assessment 2020: Pakistan country report",
+      "KP Forestry Department, Billion Tree Afforestation Project (2014-2017)"
+    ],
+    "text_en": "A forest is land where trees grow naturally; crops are plants people sow. Pakistan has little forest:\nabout 5 parts in 100 of its land. Types: mountain conifer forests (deodar, pine), scrub, riverine,\ncoastal mangroves and planted forests such as Changa Manga. Forests give wood, medicine, clean air and\nhomes for animals, hold the soil and reduce floods. Deforestation causes soil erosion and floods. We can\nplant and water trees and not cut them needlessly.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "kp",
+      "hotspots": {
+        "swat-valley": {
+          "name": "د سوات دره",
+          "fact": "د دیودار او چیړ ونو ځنګلونه. دیودار زموږ ملي ونه ده."
+        },
+        "kaghan-valley": {
+          "name": "د کاغان دره",
+          "fact": "لوړ ځنګلونه، مرغان او ځناور په کې ژوند کوي."
+        },
+        "chitral": {
+          "name": "چترال",
+          "fact": "د غرونو ځنګلونه او د مارخور کور، چې ملي ځناور مو دی."
+        },
+        "abbottabad": {
+          "name": "ایبټ اباد (ګلیات)",
+          "fact": "ګڼ ځنګلونه؛ ګرځندویان دلته راځي."
+        },
+        "kp": {
+          "name": "خیبر پښتونخوا",
+          "fact": "د پاکستان ډېری طبیعي ځنګلونه زموږ په صوبه کې دي. د ۲۰۱۴ نه تر ۲۰۱۷ پورې د 'بلین ونو' پروژې ډېرې ونې وکرلې."
+        },
+        "di-khan": {
+          "name": "ډېره اسماعیل خان",
+          "fact": "په جنوب کې د بوټو ځنګلونه (لنډې ونې) او د سیند غاړې ځنګلونه."
+        }
+      },
+      "notes": [
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "د دیودار ځنګلونه چېرته دي؟",
+        "answer": "swat-valley"
+      },
+      {
+        "prompt": "د مارخور کور چېرته دی؟",
+        "answer": "chitral"
+      }
+    ]
+  }
+}

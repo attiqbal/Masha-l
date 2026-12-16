@@ -1,0 +1,86 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: د مادې بدلونونه",
+ "body": "",
+ "data": {
+  "key": "g5-matter-changes-quiz",
+  "lesson": "g5-matter-changes",
+  "title_en": "Quiz: Changes of matter",
+  "picture": "/static/subjects/science/states-of-matter.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "یخ کوم حالت دی؟",
+    "prompt_en": "What state is ice?",
+    "options": [
+     "جامد",
+     "مایع",
+     "ګاز"
+    ],
+    "options_en": [
+     "solid",
+     "liquid",
+     "gas"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کله چې اوبه جوش شي، څه جوړیږي؟",
+    "prompt_en": "What forms when water boils?",
+    "options": [
+     "یخ",
+     "بړاس",
+     "خاوره"
+    ],
+    "options_en": [
+     "ice",
+     "steam",
+     "soil"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "یخ په لمر کې تر سیوري ژر ویلې کیږي.",
+    "prompt_en": "Ice melts faster in the sun than in the shade.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کوم یو مایع ده؟",
+    "prompt_en": "Which one is a liquid?",
+    "options": [
+     "ډبره",
+     "شیدې",
+     "لرګی"
+    ],
+    "options_en": [
+     "a stone",
+     "milk",
+     "wood"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "number",
+    "prompt": "ماده څو حالتونه لري؟ (شمیره ولیکئ)",
+    "prompt_en": "How many states does matter have? (write the number)",
+    "answer": 3
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

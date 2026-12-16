@@ -1,0 +1,41 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "روغ خواړه",
+  "body": "زموږ بدن هره ورځ ښو خوړو ته اړتیا لري، څو موږ لوی شو، زده کړه وکړو او لوبې وکړو.\n\nهره ورځ مېوې او سبزي وخورئ، لکه مڼې، مالټې، ګاجر، پالک او ټماټر. څومره چې ډېرې رنګینې وي، هومره ښه دي.\n\nدال، نخود او لوبیا ډېر ګټور دي. د غنمو د پوره اوړو ډوډۍ هم ښه ده.\n\nډېره بوره او ډېره مالګه بدن ته زیان رسوي. خوږه چای، ټافۍ او خواږه لږ وخورئ.",
+  "data": {
+    "id": "health-g5-healthy-food",
+    "title_en": "Healthy food",
+    "summary_en": "Eat plenty of fruit, vegetables, pulses and whole grains; keep sugar and salt low.",
+    "topic": "nutrition",
+    "order": 3,
+    "facts": [
+      {
+        "ps": "له لسو کلونو لوی خلک دې هره ورځ لږ تر لږه ۴۰۰ ګرامه مېوې او سبزي وخوري.",
+        "en": "Everyone older than 10 should aim for at least 400 g of fruit and vegetables a day (350 g for ages 6-9).",
+        "source": "who-healthy-diet"
+      },
+      {
+        "ps": "دال، نخود او لوبیا ښه خواړه دي.",
+        "en": "Carbohydrates should come mainly from whole grains, vegetables, fruit and pulses such as lentils, chickpeas and beans.",
+        "source": "who-healthy-diet"
+      },
+      {
+        "ps": "بوره او مالګه لږ وخورئ.",
+        "en": "Limit free sugars to less than 10% of daily energy, and salt to less than 5 g a day for adults.",
+        "source": "who-healthy-diet"
+      }
+    ],
+    "sources": [
+      "who-healthy-diet"
+    ],
+    "teacher_notes_en": "Use foods pupils know from home and the local bazaar. Some families cannot afford much fruit; praise cheap local foods (seasonal vegetables, lentils, chickpeas) and never comment on what a pupil brings to school.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

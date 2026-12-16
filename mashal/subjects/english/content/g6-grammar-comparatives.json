@@ -1,0 +1,59 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Grammar: bigger, biggest",
+  "body": "Compare two things with -er (than): A horse is bigger than a goat.\nCompare three or more with -est: The elephant is the biggest animal.\nLong words use more / most: more beautiful, the most beautiful.\nGood → better → best. Bad → worse → worst.\n\nExamples:\nThe river is colder than the well.\nTirich Mir is the highest mountain in Pakistan.\nMy handwriting is better now.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "پرتله: -er د دوو لپاره، -est د ټولو لپاره.",
+    "examples": [
+      "The river is colder than the well.",
+      "Tirich Mir is the highest mountain in Pakistan.",
+      "My handwriting is better now."
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S2: degrees of adjectives, regular and irregular (Grade V and 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "A lion is ___ than a cat.",
+        "options": [
+          "strong",
+          "stronger",
+          "strongest"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "This is the ___ day of the year.",
+        "options": [
+          "hot",
+          "hotter",
+          "hottest"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "good → better → ___",
+        "options": [
+          "goodest",
+          "best",
+          "more good"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "tall → ___ (compare two)",
+        "answers": [
+          "taller"
+        ]
+      }
+    ]
+  }
+}

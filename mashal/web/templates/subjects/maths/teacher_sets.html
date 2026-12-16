@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a> <a href="/subjects/maths/teacher">Maths progress</a>{% endblock %}
+{% block content %}
+<h1>🔢 Maths content to check</h1>
+<p>Every maths lesson, practice set and check-up, with sample questions made from each set's
+wording. Pupils see an item only once a teacher who did not write it approves and publishes it,
+in <a href="/teacher/content?subject=maths">Content</a>. Check the Pashto, the numbers and the
+right answers before approving. The numbers are made by code and marked by fixed rules
+(maths-mark-1); the wording is yours to change.</p>
+<table class="maths-sets">
+  <thead><tr><th>Grade</th><th>Item</th><th>Status</th><th>Pashto checked</th><th>Problems</th><th>Samples (Pashto / English / answer)</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.v.item.grade or "" }}</td>
+    <td dir="auto"><a href="/teacher/content/{{ r.v.id }}">{{ r.v.title }}</a>
+      <br><small>{{ r.v.item.kind }}{% if r.skill %} · {{ r.skill.key }} · {{ r.skill.ref }}{% endif %}{% if r.skills %} · {{ r.skills | length }} skills{% endif %}</small></td>
+    <td>{{ r.v.status.replace("_", " ") }}</td>
+    <td>{{ "yes" if r.checked else "not yet" }}</td>
+    <td>{% for p in r.problems %}<div class="problem">{{ p }}</div>{% else %}none{% endfor %}</td>
+    <td>{% for ps, en, answer in r.samples %}
+      <div class="sample"><span dir="rtl">{{ ps }}</span> / <span>{{ en }}</span> → <strong dir="ltr">{{ answer }}</strong></div>
+    {% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

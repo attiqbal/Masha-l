@@ -1,0 +1,22 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "صحیح عددونه او اولي عددونه",
+  "body": "صحیح عددونه مثبت، منفي او صفر دي: ... −3، −2، −1، 0، 1، 2، 3 ...\n\nپه شمېر کرښه کې ښي خوا ته ځو چې جمع کوو، کیڼ خوا ته چې تفریق کوو. د ژمي سړه هوا ښه بېلګه ده: که تودوخه 3° وي او 5 درجې ښکته شي، −2° کېږي.\n\nد منفي عدد تفریق د مثبت عدد جمع ده: 4 − (−3) = 4 + 3 = 7.\n\nاولي عدد یوازې پر 1 او پر ځان پوره ویشل کېږي: 2، 3، 5، 7، 11، 13 ... 1 اولي عدد نه دی.",
+  "data": {
+    "strand": "number",
+    "skills": [
+      "g6-int-add",
+      "g6-int-sub",
+      "g6-prime"
+    ],
+    "en": {
+      "title": "Integers and primes",
+      "body": "Integers are positive and negative whole numbers and zero. On the number line, adding moves right and subtracting moves left: 3° falling 5 degrees is −2°. Subtracting a negative is adding: 4 − (−3) = 7. A prime divides only by 1 and itself; 1 is not prime."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

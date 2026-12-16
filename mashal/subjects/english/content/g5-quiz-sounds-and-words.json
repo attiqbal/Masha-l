@@ -1,0 +1,90 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "language": "en",
+  "title": "Review quiz: sounds and words",
+  "body": "Answer every question. Your teacher sees your score, never a ranking.",
+  "data": {
+    "strand": "quiz",
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1 and C3 S1-S2: phonics, sight words, vocabulary and grammar review (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which word has the sh sound?",
+        "options": [
+          "fish",
+          "fist",
+          "fig"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word has a long a (a_e)?",
+        "options": [
+          "cat",
+          "cake",
+          "cap"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word starts with a blend?",
+        "options": [
+          "star",
+          "sat",
+          "sit"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «مور» in English?",
+        "options": [
+          "father",
+          "mother",
+          "sister"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «کتاب» in English?",
+        "options": [
+          "pen",
+          "desk",
+          "book"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word means «چېرته»?",
+        "options": [
+          "what",
+          "where",
+          "who"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "Write the English word for «اوبه».",
+        "answers": [
+          "water"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "Write the English word for «سترګه».",
+        "answers": [
+          "eye"
+        ]
+      }
+    ]
+  }
+}

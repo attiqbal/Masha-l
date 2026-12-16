@@ -1,0 +1,125 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "د پاکستان صوبې او سیمې",
+  "body": "پاکستان څلور صوبې لري: خیبر پښتونخوا، پنجاب، سند او بلوچستان.\nاسلام اباد د پاکستان پلازمېنه ده.\nګلګت بلتستان او آزاد جموں و کشمیر هم د پاکستان په نقشه کې دي.\nد پاکستان ګاونډیان: شمال لوېدیځ ته افغانستان، لوېدیځ ته ایران، شمال ختیځ ته چین او ختیځ ته هند. جنوب ته عربي بحیره ده.\nجموں او کشمیر شخړه لرونکې سیمه ده. د پاکستان رسمي نقشه یې په بېل رنګ ښيي.\nد ۲۰۲۳ سرشمېرنې له مخې د پاکستان نفوس نږدې ۲۴ کروړه دی.\nپه هره صوبه ټک ووهه او پلازمېنه یې زده کړه.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-05-provinces-of-pakistan",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Compare how governments are formed at federal, provincial and local levels (provinces and capitals)"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Identify the main physical regions of Pakistan (locating provinces)"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020); reported by Dawn, 5 Aug 2020, https://www.dawn.com/news/1572590",
+      "Natural Earth (public domain), https://www.naturalearthdata.com",
+      "Pakistan Bureau of Statistics, 7th Population and Housing Census 2023"
+    ],
+    "text_en": "Pakistan has four provinces: Khyber Pakhtunkhwa, Punjab, Sindh and Balochistan. Islamabad is the\ncapital. Gilgit-Baltistan and Azad Jammu and Kashmir are also on Pakistan's map. Neighbours: Afghanistan\n(north-west), Iran (west), China (north-east), India (east); the Arabian Sea is to the south. Jammu and\nKashmir is disputed territory, shown in one distinct colour on the official map. The 2023 census counted\nabout 241 million people.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "pakistan",
+      "hotspots": {
+        "kp": {
+          "name": "خیبر پښتونخوا",
+          "fact": "زموږ صوبه. پلازمېنه یې پېښور ده. پخوانۍ قبایلي سیمې په ۲۰۱۸ کې ورسره یو شوې."
+        },
+        "punjab": {
+          "name": "پنجاب",
+          "fact": "د خلکو په شمېر تر ټولو لویه صوبه. پلازمېنه یې لاهور ده."
+        },
+        "sindh": {
+          "name": "سند",
+          "fact": "د اباسین سیند په سمندر کې لوېږي. پلازمېنه یې کراچۍ ده، د پاکستان تر ټولو لوی ښار."
+        },
+        "balochistan": {
+          "name": "بلوچستان",
+          "fact": "د ساحې په لحاظ تر ټولو لویه صوبه. پلازمېنه یې کوټه ده."
+        },
+        "ict": {
+          "name": "اسلام اباد",
+          "fact": "د پاکستان پلازمېنه. فدرالي حکومت دلته دی."
+        },
+        "gb": {
+          "name": "ګلګت بلتستان",
+          "fact": "د جموں او کشمیر برخه. لوړ غرونه لکه K2 دلته دي. پلازمېنه یې ګلګت ده."
+        },
+        "ajk": {
+          "name": "آزاد جموں و کشمیر",
+          "fact": "د جموں او کشمیر برخه. پلازمېنه یې مظفراباد ده."
+        },
+        "jk-disputed": {
+          "name": "جموں او کشمیر (شخړه لرونکې سیمه)",
+          "fact": "دا سیمه شخړه لرونکې ده. د پاکستان د رسمي نقشې له مخې وروستی حیثیت به یې د امنیت شورا د پرېکړو سره سم ټاکل کېږي."
+        },
+        "junagadh": {
+          "name": "جوناګړه او مناوادر",
+          "fact": "د پاکستان په رسمي نقشه کې دا سیمه هم ښودل شوې ده."
+        },
+        "afghanistan": {
+          "name": "افغانستان",
+          "fact": "د پاکستان شمال لوېدیځ ته ګاونډی هېواد."
+        },
+        "iran": {
+          "name": "ایران",
+          "fact": "د پاکستان لوېدیځ ته ګاونډی هېواد."
+        },
+        "china": {
+          "name": "چین",
+          "fact": "د پاکستان شمال ختیځ ته ګاونډی هېواد. قراقرم لویه لار ورسره نښلوي."
+        },
+        "india": {
+          "name": "هند",
+          "fact": "د پاکستان ختیځ ته ګاونډی هېواد."
+        },
+        "arabian-sea": {
+          "name": "عربي بحیره",
+          "fact": "د پاکستان جنوب ته سمندر، د هند سمندر برخه."
+        }
+      },
+      "notes": [
+        "دا نقشه د پاکستان د رسمي سیاسي نقشې (۴ اګست ۲۰۲۰) په څېر ده. جموں او کشمیر شخړه لرونکې سیمه ده: وروستی حیثیت به یې د ملګرو ملتونو د امنیت شورا د اړوندو پرېکړو سره سم ټاکل کېږي. سره ټکي لرونکې کرښه نږدې د کنټرول کرښه ښيي.",
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "په خیبر پښتونخوا ټک ووهه.",
+        "answer": "kp"
+      },
+      {
+        "prompt": "په بلوچستان ټک ووهه.",
+        "answer": "balochistan"
+      },
+      {
+        "prompt": "په سند ټک ووهه.",
+        "answer": "sindh"
+      },
+      {
+        "prompt": "په پنجاب ټک ووهه.",
+        "answer": "punjab"
+      },
+      {
+        "prompt": "د پاکستان پلازمېنه چېرته ده؟",
+        "answer": "ict"
+      },
+      {
+        "prompt": "د پاکستان لوېدیځ ته کوم هېواد دی؟",
+        "answer": "iran"
+      }
+    ]
+  }
+}

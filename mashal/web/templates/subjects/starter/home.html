@@ -1,0 +1,17 @@
+{% extends "subjects/starter/_layout.html" %}
+{% from "library/_say.html" import say with context %}
+{% block title %}{{ t("starter") }} · مشعل{% endblock %}
+{% block content %}
+  <h1>{{ t("starter") }} {{ say("starter") }} <span class="en">{{ t_en("starter") }}</span></h1>
+  {% if not decks %}<p class="muted">{{ t("no_decks") }} <span class="en">{{ t_en("no_decks") }}</span></p>{% endif %}
+  <div class="decks">
+    {% for v, d in decks %}
+      <a class="deck-tile" href="/subjects/starter/deck/{{ v.id }}">
+        <span class="deck-icon" aria-hidden="true">{{ d.type.icon }}</span>
+        <span class="deck-title">{{ v.title }}</span>
+        <span class="en">{{ v.data.title_en }}</span>
+        {% if not v.data.native_speaker_checked %}<span class="tag ltr warn">sample · not yet checked</span>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% endblock %}

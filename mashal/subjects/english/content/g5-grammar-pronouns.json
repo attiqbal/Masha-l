@@ -1,0 +1,62 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: I, you, he, she, it, we, they",
+  "body": "A pronoun takes the place of a noun.\nGul is my sister. She is nine.\nAli and Zia are friends. They play together.\nUse it for an animal or a thing: The goat is hungry. It wants grass.\n\nExamples:\nMy father is a farmer. He works hard.\nThe book is new. It is red.\nSara and I are pupils. We go to school.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "ضمیر د نوم پر ځای راځي: «Gul» ← «she».",
+    "examples": [
+      "My father is a farmer. He works hard.",
+      "The book is new. It is red.",
+      "Sara and I are pupils. We go to school."
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: personal pronouns, subjective and objective forms (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Amina is kind. ___ helps everyone.",
+        "options": [
+          "He",
+          "She",
+          "It"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "The dog is big. ___ guards the house.",
+        "options": [
+          "It",
+          "They",
+          "She"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Ali and I are brothers. ___ live in Landi Kotal.",
+        "options": [
+          "They",
+          "We",
+          "You"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "The children are happy. ___ are playing.",
+        "options": [
+          "They",
+          "He",
+          "It"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

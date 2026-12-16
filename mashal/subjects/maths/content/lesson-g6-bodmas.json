@@ -1,0 +1,20 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "د عملیو ترتیب (BODMAS)",
+  "body": "کله چې یوه افاده څو عملیې ولري، دا ترتیب ساتو:\n\n1. قوسونه ()\n2. تقسیم او ضرب، له کیڼ نه ښي ته\n3. جمع او تفریق، له کیڼ نه ښي ته\n\nبېلګه: 5 + 3 × 4 = 5 + 12 = 17 (نه 32).\n\n(5 + 3) × 4 = 8 × 4 = 32.",
+  "data": {
+    "strand": "operations",
+    "skills": [
+      "g6-bodmas"
+    ],
+    "en": {
+      "title": "Order of operations (BODMAS)",
+      "body": "Brackets first, then division and multiplication left to right, then addition and subtraction left to right. 5 + 3 × 4 = 17, but (5 + 3) × 4 = 32."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

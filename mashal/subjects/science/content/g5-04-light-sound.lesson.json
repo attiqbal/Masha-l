@@ -1,0 +1,88 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "رڼا او غږ",
+ "body": "لمر، څراغ او اور رڼا ورکوي. رڼا په سیده کرښه ځي.\n\nکله چې یو شی د رڼا مخه ونیسي، سیوری جوړیږي. سهار او ماښام سیوری اوږد وي، غرمه لنډ.\n\nغږ د رپیدو له امله جوړیږي. کله چې د رباب تار ووهو، تار رپیږي او غږ کوي.\n\nغږ په هوا، اوبو او کلکو شیانو کې ځي.",
+ "data": {
+  "key": "g5-light-sound",
+  "order": 4,
+  "title_en": "Light and sound",
+  "picture": "/static/subjects/science/light-shadow.svg",
+  "sections": [
+   {
+    "ps": "لمر، څراغ او اور رڼا ورکوي. رڼا په سیده کرښه ځي.",
+    "en": "The sun, a lamp and fire give light. Light travels in straight lines."
+   },
+   {
+    "ps": "کله چې یو شی د رڼا مخه ونیسي، سیوری جوړیږي. سهار او ماښام سیوری اوږد وي، غرمه لنډ.",
+    "en": "When an object blocks light, a shadow forms. In the morning and evening shadows are long; at noon they are short."
+   },
+   {
+    "ps": "غږ د رپیدو له امله جوړیږي. کله چې د رباب تار ووهو، تار رپیږي او غږ کوي.",
+    "en": "Sound is made by vibration. When we pluck a rabab string, the string vibrates and makes a sound."
+   },
+   {
+    "ps": "غږ په هوا، اوبو او کلکو شیانو کې ځي.",
+    "en": "Sound travels through air, water and solid things."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "د پیالو ټیلیفون",
+    "en": "A cup telephone"
+   },
+   "materials": [
+    {
+     "ps": "دوه کاغذي یا پلاستیکي پیالې",
+     "en": "two paper or plastic cups"
+    },
+    {
+     "ps": "اوږد تار",
+     "en": "a long string"
+    },
+    {
+     "ps": "ستن (ښوونکی یې کاروي)",
+     "en": "a needle (the teacher uses it)"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "ښوونکی د هرې پیالې په تل کې یو کوچنی سوری کوي.",
+     "en": "The teacher makes a small hole in the bottom of each cup."
+    },
+    {
+     "ps": "تار په دواړو سوریو کې تیر او غوټه یې کړئ.",
+     "en": "Push the string through both holes and tie a knot."
+    },
+    {
+     "ps": "تار کش وساتئ. یو یې په پیاله کې خبرې وکړي، بل یې غوږ ونیسي.",
+     "en": "Keep the string tight. One child speaks into a cup, the other listens."
+    }
+   ],
+   "result": {
+    "ps": "غږ د تار په رپیدو بلې پیالې ته رسیږي.",
+    "en": "The sound reaches the other cup through the vibrating string."
+   },
+   "safety": {
+    "ps": "ستن یوازې ښوونکی کاروي. لمر ته مستقیم مه ګورئ.",
+    "en": "Only the teacher uses the needle. Never look straight at the sun."
+   }
+  },
+  "vocab": [
+   "light",
+   "shadow",
+   "sound",
+   "vibration",
+   "straight_line"
+  ],
+  "quiz": "g5-light-sound-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 6: Light and sound"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

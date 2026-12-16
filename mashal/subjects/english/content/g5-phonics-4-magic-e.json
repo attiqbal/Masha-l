@@ -1,0 +1,94 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Phonics 4: the silent e at the end",
+  "body": "a_e, i_e, o_e, u_e.\n\nSay each sound, then read the words with your finger under each letter.\n\na_e — cake, make, name, gate (e نه ویل کېږي، a اوږد کېږي)\ni_e — kite, bike, time, five (i اوږد کېږي، لکه «آی»)\no_e — home, rope, stone, nose (o اوږد کېږي)\nu_e — cube, tube, June (u اوږد کېږي)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "a_e",
+        "words": [
+          "cake",
+          "make",
+          "name",
+          "gate"
+        ],
+        "ps_hint": "e نه ویل کېږي، a اوږد کېږي"
+      },
+      {
+        "sound": "i_e",
+        "words": [
+          "kite",
+          "bike",
+          "time",
+          "five"
+        ],
+        "ps_hint": "i اوږد کېږي، لکه «آی»"
+      },
+      {
+        "sound": "o_e",
+        "words": [
+          "home",
+          "rope",
+          "stone",
+          "nose"
+        ],
+        "ps_hint": "o اوږد کېږي"
+      },
+      {
+        "sound": "u_e",
+        "words": [
+          "cube",
+          "tube",
+          "June"
+        ],
+        "ps_hint": "u اوږد کېږي"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C1 S1 and C2 S1: long and short vowels (Grade V outcome)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Add e to the end of kit. What is the new word?",
+        "options": [
+          "kite",
+          "kitten",
+          "kits"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word has a long o?",
+        "options": [
+          "hot",
+          "home",
+          "hop"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "In cake, which letter is silent?",
+        "options": [
+          "c",
+          "a",
+          "e"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "Add e to the end of hop. Write the new word.",
+        "answers": [
+          "hope"
+        ]
+      }
+    ]
+  }
+}

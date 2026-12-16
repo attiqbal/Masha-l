@@ -1,0 +1,15 @@
+{# A tap-to-learn map. Needs `map` from routes._map_view. Every word comes from the lesson. #}
+<section class="geo-map-section" aria-label="نقشه">
+  <div class="geo-map-wrap" id="geo-map" data-map="{{ map.spec.id }}">{{ map.svg | safe }}</div>
+  <script type="application/json" id="geo-hotspots">{{ map.hotspots | tojson }}</script>
+  <p><button type="button" class="geo-toggle" id="geo-names">نومونه پټ / ښکاره کړه <span class="en">Hide or show names</span></button></p>
+  <div class="geo-fact" id="geo-fact" aria-live="polite">
+    <h3 id="geo-fact-name">👆 په نقشه ټک ووهه</h3>
+    <p id="geo-fact-text"><span class="en">Tap a place on the map to learn about it.</span></p>
+  </div>
+  <details class="geo-list"><summary>ټول ځایونه <span class="en">All places (no tapping needed)</span></summary>
+    <dl>{% for key, h in map.hotspots.items() %}<dt>{{ h.name }}</dt><dd>{{ h.fact }}</dd>{% endfor %}</dl>
+  </details>
+  {% for note in map.notes %}<p class="geo-note">{{ note }}</p>{% endfor %}
+  <p class="muted small"><span class="en">Map: {{ map.spec.source }}</span></p>
+</section>

@@ -21,19 +21,32 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    Engine,
     ForeignKey,
     Integer,
     String,
     Text,
     UniqueConstraint,
     event,
+    inspect,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from mashal.core.models import Teacher, _ts
 from mashal.db import Base
 
-CONTENT_KINDS = ("passage", "story", "money_story", "exercise", "knowledge_page")
+CONTENT_KINDS = (
+    "passage",
+    "story",
+    "money_story",
+    "exercise",
+    "knowledge_page",
+    "lesson",
+    "quiz",
+)
+# Content that existed before subjects were added is Pashto reading.
+DEFAULT_SUBJECT = "pashto"
 STATUSES = ("draft", "in_review", "approved", "published", "retired")
 ACTOR_KINDS = ("teacher", "system", "ai")
 
@@ -52,6 +65,10 @@ class ContentItem(Base):
     kind: Mapped[str] = mapped_column(String(20))
     grade: Mapped[int | None] = mapped_column(Integer)
     language: Mapped[str] = mapped_column(String(10), default="ps")
+    # Subject key from mashal.subjects.registry ("pashto", "maths", ...).
+    subject: Mapped[str] = mapped_column(
+        String(30), default=DEFAULT_SUBJECT, server_default=DEFAULT_SUBJECT, index=True
+    )
     created_at: Mapped[datetime] = _ts()
 
     versions: Mapped[list["ContentVersion"]] = relationship(
@@ -175,3 +192,25 @@ event.listen(ContentVersion.__table__, "after_create", _AI_FLAG_FROZEN.execute_i
 event.listen(
     ContentEvent.__table__, "after_create", _EVENTS_APPEND_ONLY.execute_if(dialect="sqlite")
 )
+
+
+def upgrade_content_tables(engine: Engine) -> None:
+    """Bring a hub database made before subjects existed up to date (adds the subject column).
+
+    Hubs made before this change keep their old check on content kinds, so "lesson" and "quiz"
+    need a database made after it; no school hub was running then.
+    """
+    columns = {c["name"] for c in inspect(engine).get_columns("content_items")}
+    if "subject" not in columns:
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "ALTER TABLE content_items ADD COLUMN subject VARCHAR(30) "
+                    f"NOT NULL DEFAULT '{DEFAULT_SUBJECT}'"
+                )
+            )
+            conn.execute(
+                text(
+                    "CREATE INDEX IF NOT EXISTS ix_content_items_subject ON content_items (subject)"
+                )
+            )

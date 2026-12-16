@@ -1,0 +1,48 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Listening: mother's shopping list",
+  "body": "Listen to your teacher's recording two times. Then answer the questions.\n\nTeacher: record the script below in a calm, clear voice (about 1 minute). Until a recording is added, read it aloud to the class.",
+  "data": {
+    "strand": "listening",
+    "transcript": "Hamid, please go to the bazaar. We need two kilos of rice, one kilo of onions, a packet of tea and six eggs. Here are five hundred rupees. Bring back the change and the receipt.",
+    "audio": null,
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C1 S1: respond to spoken texts and deduce meaning from context (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "number",
+        "prompt": "How many eggs does Hamid need to buy?",
+        "answer": 6
+      },
+      {
+        "type": "choice",
+        "prompt": "How much rice?",
+        "options": [
+          "one kilo",
+          "two kilos",
+          "six kilos"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "number",
+        "prompt": "How many rupees does mother give him?",
+        "answer": 500
+      },
+      {
+        "type": "choice",
+        "prompt": "What must he bring back?",
+        "options": [
+          "the change and the receipt",
+          "sweets",
+          "his brother"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

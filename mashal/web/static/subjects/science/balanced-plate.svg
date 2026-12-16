@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A plate split into bread and rice, lentils and egg, vegetables and fruit, with a glass of water">
+<title>A balanced plate</title>
+<rect width="320" height="200" fill="#f6f2ea"/>
+<circle cx="140" cy="100" r="85" fill="#fff" stroke="#ccc" stroke-width="4"/>
+<path d="M140 100V15A85 85 0 0 1 214 142z" fill="#f4e1b5"/><path d="M140 100L214 142A85 85 0 0 1 66 142z" fill="#ffe3c2"/><path d="M140 100L66 142A85 85 0 0 1 140 15z" fill="#e2f2d8"/>
+<circle cx="175" cy="65" r="22" fill="#d9a55b"/><g fill="#fff"><ellipse cx="200" cy="95" rx="10" ry="5"/><ellipse cx="185" cy="105" rx="10" ry="5"/></g>
+<ellipse cx="120" cy="150" rx="22" ry="12" fill="#e0a82e"/><ellipse cx="160" cy="150" rx="13" ry="10" fill="#fff"/><circle cx="160" cy="150" r="5" fill="#f2b705"/>
+<circle cx="95" cy="70" r="12" fill="#e53935"/><path d="M85 100l25-8" stroke="#ff8f00" stroke-width="8" stroke-linecap="round"/><circle cx="115" cy="55" r="8" fill="#43a047"/>
+<path d="M260 80h36l-5 90h-26z" fill="#e8f4ff" stroke="#8ab" stroke-width="2"/><path d="M262 100h32l-4 68h-24z" fill="#9fd0f5"/>
+</svg>

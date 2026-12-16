@@ -55,6 +55,12 @@ h1{font-size:1.8rem}ol.questions{margin-top:2rem}"""
 MAX_PAGE_BYTES = 5 * 1024 * 1024
 
 
+def _adults_only(version: ContentVersion) -> bool:
+    """Help-desk guides for adults (docs/HELPDESK.md) are not pupil content: never exported."""
+    meta = version.data.get("helpdesk") if isinstance(version.data, dict) else None
+    return isinstance(meta, dict) and meta.get("audience") == "adults"
+
+
 def _page(version: ContentVersion) -> str:
     lang = html.escape(version.item.language or "ps")
     paras = "\n".join(
@@ -107,7 +113,11 @@ def export_channel(
     out_dir.mkdir(parents=True, exist_ok=True)
     chan = out_dir / CHANNEL_DIR
     chan.mkdir(exist_ok=True)
-    versions = [v for v in wf.published(db, school_id=school_id) if v.item.kind in EXPORT_KINDS]
+    versions = [
+        v
+        for v in wf.published(db, school_id=school_id)
+        if v.item.kind in EXPORT_KINDS and not _adults_only(v)
+    ]
 
     with (out_dir / "Channel.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)

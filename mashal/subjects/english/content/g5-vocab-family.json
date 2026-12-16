@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 5,
+  "language": "en",
+  "title": "Words: my family",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n👩 mother | مور | My mother makes bread.\n👨 father | پلار | My father works in the field.\n👦 brother | ورور | My brother is ten years old.\n👧 sister | خور | My sister reads a book.\n👴 grandfather | نیکه | My grandfather tells stories.\n👵 grandmother | انا | My grandmother has a garden.\n👦 son | زوی | Ali is the son of Karim.\n👧 daughter | لور | Gul is the daughter of Bibi.\n👨 uncle | تره | My uncle has a shop.\n🤝 friend | ملګری | Zia is my friend.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "👪",
+    "words": [
+      {
+        "en": "mother",
+        "ps": "مور",
+        "picture": "👩",
+        "example": "My mother makes bread."
+      },
+      {
+        "en": "father",
+        "ps": "پلار",
+        "picture": "👨",
+        "example": "My father works in the field."
+      },
+      {
+        "en": "brother",
+        "ps": "ورور",
+        "picture": "👦",
+        "example": "My brother is ten years old."
+      },
+      {
+        "en": "sister",
+        "ps": "خور",
+        "picture": "👧",
+        "example": "My sister reads a book."
+      },
+      {
+        "en": "grandfather",
+        "ps": "نیکه",
+        "picture": "👴",
+        "example": "My grandfather tells stories."
+      },
+      {
+        "en": "grandmother",
+        "ps": "انا",
+        "picture": "👵",
+        "example": "My grandmother has a garden."
+      },
+      {
+        "en": "son",
+        "ps": "زوی",
+        "picture": "👦",
+        "example": "Ali is the son of Karim."
+      },
+      {
+        "en": "daughter",
+        "ps": "لور",
+        "picture": "👧",
+        "example": "Gul is the daughter of Bibi."
+      },
+      {
+        "en": "uncle",
+        "ps": "تره",
+        "picture": "👨",
+        "example": "My uncle has a shop."
+      },
+      {
+        "en": "friend",
+        "ps": "ملګری",
+        "picture": "🤝",
+        "example": "Zia is my friend."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S1: vocabulary; synonyms, dictionary and glossary use (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «مور» in English?",
+        "options": [
+          "mother",
+          "grandfather",
+          "daughter"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «خور» in English?",
+        "options": [
+          "sister",
+          "daughter",
+          "mother"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «زوی» in English?",
+        "options": [
+          "son",
+          "mother",
+          "sister"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: My ___ works in the field.",
+        "options": [
+          "grandfather",
+          "father",
+          "daughter"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

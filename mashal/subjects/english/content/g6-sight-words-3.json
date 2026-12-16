@@ -1,0 +1,128 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "language": "en",
+  "title": "Sight words 3: time and linking words",
+  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\nbecause | ځکه چې\nbefore | مخکې\nafter | وروسته\nalways | تل\nnever | هېڅکله\nsometimes | کله کله\nevery | هر\nmany | ډېر\nfew | لږ\nagain | بیا\ntogether | یوځای\ntoday | نن\ntomorrow | سبا\nyesterday | پرون\nnow | اوس\nfirst | لومړی\nnext | ورپسې\nlast | وروستی\nunder | لاندې\nbetween | ترمنځ",
+  "data": {
+    "strand": "sight_words",
+    "words": [
+      {
+        "en": "because",
+        "ps": "ځکه چې"
+      },
+      {
+        "en": "before",
+        "ps": "مخکې"
+      },
+      {
+        "en": "after",
+        "ps": "وروسته"
+      },
+      {
+        "en": "always",
+        "ps": "تل"
+      },
+      {
+        "en": "never",
+        "ps": "هېڅکله"
+      },
+      {
+        "en": "sometimes",
+        "ps": "کله کله"
+      },
+      {
+        "en": "every",
+        "ps": "هر"
+      },
+      {
+        "en": "many",
+        "ps": "ډېر"
+      },
+      {
+        "en": "few",
+        "ps": "لږ"
+      },
+      {
+        "en": "again",
+        "ps": "بیا"
+      },
+      {
+        "en": "together",
+        "ps": "یوځای"
+      },
+      {
+        "en": "today",
+        "ps": "نن"
+      },
+      {
+        "en": "tomorrow",
+        "ps": "سبا"
+      },
+      {
+        "en": "yesterday",
+        "ps": "پرون"
+      },
+      {
+        "en": "now",
+        "ps": "اوس"
+      },
+      {
+        "en": "first",
+        "ps": "لومړی"
+      },
+      {
+        "en": "next",
+        "ps": "ورپسې"
+      },
+      {
+        "en": "last",
+        "ps": "وروستی"
+      },
+      {
+        "en": "under",
+        "ps": "لاندې"
+      },
+      {
+        "en": "between",
+        "ps": "ترمنځ"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S1: read aloud with accuracy; C3 S1 vocabulary (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which English word means «ځکه چې»?",
+        "options": [
+          "because",
+          "always",
+          "many"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «کله کله»?",
+        "options": [
+          "sometimes",
+          "few",
+          "tomorrow"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «سبا»?",
+        "options": [
+          "tomorrow",
+          "first",
+          "between"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

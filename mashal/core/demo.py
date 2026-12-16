@@ -124,6 +124,12 @@ def build_demo_hub(db: Session) -> dict[str, int]:
         _approve_and_publish(db, p, a if grade == 5 else b, head)
         passages[grade] = p
 
+    # Every subject's content pack, approved and published, so each subject tile has something.
+    from mashal.subjects.packs import load as load_subject_packs
+
+    for v in load_subject_packs(db).drafts:
+        _approve_and_publish(db, v, a, head)
+
     # One teacher-written draft waiting for a colleague's review.
     waiting = wf.create_item(
         db,

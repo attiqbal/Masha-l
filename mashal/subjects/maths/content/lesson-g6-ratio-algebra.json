@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "نسبت، تناسب او ساده معادلې",
+  "body": "نسبت دوه اندازې پرتله کوي: که په ټولګي کې 18 هلکان او 12 نجونې وي، نسبت 18:12 دی. دواړه پر 6 ووېشئ: 3:2.\n\nمستقیم تناسب: که 3 بکسونه 12 مڼې ولري، یو بکس 4 مڼې لري، او 18 بکسونه 72 مڼې.\n\nپه الجبر کې توری (لکه x) د یوې نامعلومې شمېرې ځای نیسي. که x = 2 وي، 4x + 3 = 11.\n\nمعادله حلول: 4x + 28 = 68. له دواړو خواوو 28 کم کړئ: 4x = 40. دواړه خواوې پر 4 ووېشئ: x = 10. ځواب بېرته په معادله کې کېږدئ او وګورئ.",
+  "data": {
+    "strand": "algebra",
+    "skills": [
+      "g6-ratio",
+      "g6-proportion",
+      "g6-evaluate",
+      "g6-equation"
+    ],
+    "en": {
+      "title": "Ratio, proportion and simple equations",
+      "body": "A ratio compares two amounts; simplify by dividing both by their HCF: 18:12 = 3:2. Direct proportion: find one, then many. A letter stands for an unknown number. Solve 4x + 28 = 68 by taking 28 from both sides and dividing by 4: x = 10, then check."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

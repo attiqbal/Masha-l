@@ -4,10 +4,12 @@
 {% block content %}
 <h1>Write new content</h1>
 <form method="post" action="/teacher/content/new" class="stack wide">
-  <label>Kind <select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ k.replace("_", " ") }}</option>{% endfor %}</select></label>
+  <label>Subject <select name="subject">{% for key, s in subjects.items() %}<option value="{{ key }}">{{ s.name_en }}</option>{% endfor %}</select></label>
+  <label>Kind <select name="kind">{% for k in kinds if k != "quiz" %}<option value="{{ k }}">{{ k.replace("_", " ") }}</option>{% endfor %}</select></label>
   <label>Grade <input name="grade" type="number" min="1" max="12" value="5"></label>
   <label>Title <input name="title" dir="auto" required></label>
   <label>Text <textarea name="body" dir="rtl" lang="ps" rows="12"></textarea></label>
+  <p class="muted">Quizzes with marked questions come from subject content packs for now (docs/SUBJECTS.md).</p>
   <button type="submit">Save draft</button>
 </form>
 {% endblock %}

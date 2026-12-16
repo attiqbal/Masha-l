@@ -142,6 +142,7 @@ def sets(db: Session, school_id: int, status: str | None = "published") -> list[
         .join(ContentItem)
         .where(
             ContentItem.kind == "exercise",
+            ContentItem.subject == "pashto",  # other subjects' exercises are on their own pages
             or_(ContentItem.school_id.is_(None), ContentItem.school_id == school_id),
         )
         .order_by(ContentItem.id, ContentVersion.version)

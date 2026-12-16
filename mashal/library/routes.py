@@ -92,14 +92,21 @@ def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTM
 
 
 def _visible(v: ContentVersion | None, school_id: int) -> bool:
-    return v is not None and v.item.kind in content.KINDS and v.item.school_id in (None, school_id)
+    return (
+        v is not None
+        and v.item.kind in content.KINDS
+        and v.item.subject == "pashto"  # other subjects' stories open on their own pages
+        and v.item.school_id in (None, school_id)
+    )
 
 
 def _stories_for(db: Session, pupil: Pupil) -> list[content.Story]:
     """Published stories for the pupil's school: their own grade first, then the others."""
     cls = pupil.school_class
     versions = [
-        v for kind in content.KINDS for v in wf.published(db, school_id=cls.school_id, kind=kind)
+        v
+        for kind in content.KINDS
+        for v in wf.published(db, school_id=cls.school_id, kind=kind, subject="pashto")
     ]
     states = language.version_states(db, versions)
     stories = [

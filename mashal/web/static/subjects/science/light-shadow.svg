@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="The sun shining on a stick that casts a shadow">
+<title>Light and shadow</title>
+<rect width="320" height="200" fill="#eaf6ff"/><rect y="150" width="320" height="50" fill="#d8c49a"/>
+<circle cx="50" cy="45" r="25" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="4"><path d="M50 8v-6M50 88v6M13 45h-6M87 45h6M24 19l-5-5M76 71l5 5M76 19l5-5M24 71l-5 5"/></g>
+<path d="M70 60L150 150M80 50L150 95" stroke="#ffe08a" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="146" y="90" width="8" height="60" fill="#7a5230"/>
+<path d="M154 150L290 172L290 178L150 156z" fill="#555" opacity=".5"/>
+</svg>

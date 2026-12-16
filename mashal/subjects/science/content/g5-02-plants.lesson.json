@@ -1,0 +1,91 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "بوټي، ګلونه او تخمونه",
+ "body": "بوټی ریښې، ډډ، پاڼې، ګلونه او تخمونه لري. ریښې له خاورې اوبه اخلي. ډډ اوبه پاڼو ته وړي.\n\nپاڼې د لمر په رڼا کې خواړه جوړوي. دې ته ضیایي ترکیب وايي.\n\nګل تخم جوړوي. مچۍ ګرده له یوه ګل بل ته وړي.\n\nکه تخم اوبه، هوا او تودوخه ولري، زرغونیږي او نوی بوټی ترې جوړیږي.",
+ "data": {
+  "key": "g5-plants",
+  "order": 2,
+  "title_en": "Plants, flowers and seeds",
+  "picture": "/static/subjects/science/plant-parts.svg",
+  "sections": [
+   {
+    "ps": "بوټی ریښې، ډډ، پاڼې، ګلونه او تخمونه لري. ریښې له خاورې اوبه اخلي. ډډ اوبه پاڼو ته وړي.",
+    "en": "A plant has roots, a stem, leaves, flowers and seeds. Roots take water from the soil. The stem carries water to the leaves."
+   },
+   {
+    "ps": "پاڼې د لمر په رڼا کې خواړه جوړوي. دې ته ضیایي ترکیب وايي.",
+    "en": "Leaves make food in sunlight. This is called photosynthesis."
+   },
+   {
+    "ps": "ګل تخم جوړوي. مچۍ ګرده له یوه ګل بل ته وړي.",
+    "en": "A flower makes seeds. Bees carry pollen from one flower to another."
+   },
+   {
+    "ps": "که تخم اوبه، هوا او تودوخه ولري، زرغونیږي او نوی بوټی ترې جوړیږي.",
+    "en": "When a seed has water, air and warmth, it germinates and grows into a new plant."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "لوبیا زرغونول",
+    "en": "Growing a bean"
+   },
+   "materials": [
+    {
+     "ps": "درې لوبیا یا نخود",
+     "en": "three beans or chickpeas"
+    },
+    {
+     "ps": "لوند ټوکر",
+     "en": "a wet cloth"
+    },
+    {
+     "ps": "ګیلاس یا کاسه",
+     "en": "a glass or bowl"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "لوبیا په لوند ټوکر کې ونغاړئ او په ګیلاس کې یې کېږدئ.",
+     "en": "Wrap the beans in a wet cloth and put them in a glass."
+    },
+    {
+     "ps": "هره ورځ ټوکر لوند وساتئ.",
+     "en": "Keep the cloth wet every day."
+    },
+    {
+     "ps": "هره ورځ وګورئ او یو انځور یې وباسئ.",
+     "en": "Look every day and draw a picture."
+    }
+   ],
+   "result": {
+    "ps": "په درې یا څلورو ورځو کې لومړی ریښه، بیا ډډ راوځي.",
+    "en": "In three or four days a root comes out first, then a shoot."
+   },
+   "safety": {
+    "ps": "لوبیا مه خورئ؛ وروسته یې لاسونه ومینځئ.",
+    "en": "Do not eat the beans; wash your hands afterwards."
+   }
+  },
+  "vocab": [
+   "root",
+   "stem",
+   "leaf",
+   "flower",
+   "seed",
+   "pollen",
+   "germinate",
+   "photosynthesis"
+  ],
+  "quiz": "g5-plants-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 3: Flowers and seeds"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{# Questions as a plain form (works with no JavaScript), and the marked result if there is one. #}
+{% macro questions_form(questions, action, result=None, hidden={}) %}
+  {% if result %}
+    <section class="en-result" aria-live="polite">
+      <p class="score">{{ result.score }} / {{ result.total }}</p>
+      <ol>
+      {% for m in result.marked %}
+        <li class="{{ 'right' if m.right else 'wrong' }}">
+          <span class="q" dir="auto">{{ m.question.prompt }}</span>
+          {% if m.right %}<span class="mark">✓ {{ m.given }}</span>
+          {% else %}<span class="mark">✗ {{ m.given or "(no answer)" }}</span> → <strong dir="auto">{{ m.answer }}</strong>{% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+      <p class="muted">Marked by fixed rules ({{ result.rules }}). Practice only: not saved.</p>
+      <p><a class="button" href="{{ action }}">Try again</a></p>
+    </section>
+  {% elif questions %}
+    <form method="post" action="{{ action }}" class="en-questions">
+      {% for k, val in hidden.items() %}<input type="hidden" name="{{ k }}" value="{{ val }}">{% endfor %}
+      <ol>
+      {% for q in questions %}
+        {% set i = loop.index0 %}
+        <li>
+          <p class="q" dir="auto">{% if q.picture %}<span aria-hidden="true">{{ q.picture }}</span> {% endif %}{{ q.prompt }}</p>
+          {% if q.type == "choice" %}
+            <div class="opts">{% for o in q.options %}
+              <label class="opt"><input type="radio" name="q{{ i }}" value="{{ loop.index0 }}"> <span dir="auto">{{ o }}</span></label>
+            {% endfor %}</div>
+          {% elif q.type == "number" %}
+            <input name="q{{ i }}" inputmode="numeric" autocomplete="off" aria-label="answer {{ i + 1 }}">
+          {% else %}
+            <input name="q{{ i }}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="answer {{ i + 1 }}">
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+      <button type="submit">✓ Check my answers</button>
+    </form>
+  {% endif %}
+{% endmacro %}

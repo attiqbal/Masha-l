@@ -1,0 +1,14 @@
+.en { font-size: .8em; color: #555; margin-inline-start: .4em; }
+.cards { list-style: none; padding: 0; display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.card { display: block; padding: 1rem; background: #fff; border-radius: .75rem;
+  border: 1px solid #e5e7eb; text-decoration: none; font-size: 1.25rem; color: inherit; }
+.lesson p { font-size: 1.35rem; line-height: 1.9; }
+.lesson-picture { max-width: 100%; }
+.quiz fieldset { margin: 0 0 1rem; padding: 1rem; border-radius: .75rem; border: 1px solid #d1d5db; }
+.quiz fieldset.right { border-color: #15803d; background: #f0fdf4; }
+.quiz fieldset.wrong { border-color: #b91c1c; background: #fef2f2; }
+.quiz label { display: block; font-size: 1.25rem; padding: .35rem 0; }
+.quiz input:not([type]) , .quiz input[inputmode] { font-size: 1.25rem; padding: .4rem; }
+.score { font-size: 2rem; }
+.tile-name { display: block; font-size: 1rem; text-align: center; }

@@ -1,0 +1,37 @@
+{% extends "subjects/starter/_layout.html" %}
+{% from "library/_say.html" import say with context %}
+{% from "subjects/starter/_cue.html" import cue with context %}
+{% block title %}{{ t("practice") }} · {{ version.title }} · مشعل{% endblock %}
+{% block content %}
+  <p><a href="/subjects/starter/deck/{{ version.id }}">→ {{ version.title }}</a>
+     <span class="progress">{{ digits(i + 1) }} / {{ digits(total) }}</span></p>
+  <section class="item starter-item">
+    <h1>{{ t(prompt_key) }} {{ say(prompt_key) }} <span class="en">{{ t_en(prompt_key) }}</span></h1>
+    <div class="prompt">
+      {% if item.prompt_as == "audio" %}<button type="button" class="say big-say" data-say="{{ clip }}" aria-label="Listen">🔊</button>
+      {% elif item.prompt_as == "cue" %}{{ cue(deck.type.key, item.prompt) }}
+      {% else %}<span class="prompt-text"{% if item.prompt.isascii() %} dir="ltr" lang="en"{% endif %}>{{ item.prompt }}</span>{% endif %}
+    </div>
+    {% if result %}
+      <p class="feedback {{ 'right' if result.correct else 'wrong' }}">
+        {% if result.correct %}{{ t("well_done") }} {{ say("well_done") }}
+        {% else %}{{ t("answer_was") }} {{ say("answer_was") }}
+          {% if item.choices_as == "cue" %}{{ cue(deck.type.key, item.answer) }}{% else %}<strong{% if item.answer.isascii() %} dir="ltr"{% endif %}>{{ item.answer }}</strong>{% endif %}
+        {% endif %}
+      </p>
+      <p><a class="button" href="{{ next_url }}" autofocus>{{ t("next") }}</a> {{ say("next") }}</p>
+    {% else %}
+      <form method="post" class="choices{{ ' pictures' if item.choices_as == 'cue' else '' }}">
+        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <input type="hidden" name="seed" value="{{ seed }}">
+        <input type="hidden" name="i" value="{{ i }}">
+        <input type="hidden" name="right" value="{{ right }}">
+        {% for ch in item.choices %}
+          <button type="submit" class="choice" name="answer" value="{{ ch }}"{% if ch.isascii() and item.choices_as != "cue" %} dir="ltr" lang="en"{% endif %}>
+            {% if item.choices_as == "cue" %}{{ cue(deck.type.key, ch) }}{% else %}{{ ch }}{% endif %}
+          </button>
+        {% endfor %}
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: a, an and the",
+  "body": "Use a before a consonant sound: a goat, a pen.\nUse an before a vowel sound: an apple, an egg, an hour.\nUse the for one special thing we both know: the sun, the teacher of our class.\n\nExamples:\nI have a pen.\nShe eats an egg.\nThe sun is hot.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "«a» او «an» یو شی ښيي، «the» هغه شی چې دواړه یې پېژنو.",
+    "examples": [
+      "I have a pen.",
+      "She eats an egg.",
+      "The sun is hot."
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: definite and indefinite articles (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "I see ___ elephant.",
+        "options": [
+          "a",
+          "an",
+          "the"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "He has ___ bag.",
+        "options": [
+          "a",
+          "an"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "___ moon is bright tonight.",
+        "options": [
+          "A",
+          "An",
+          "The"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "Write a or an: ___ orange",
+        "answers": [
+          "an"
+        ]
+      }
+    ]
+  }
+}

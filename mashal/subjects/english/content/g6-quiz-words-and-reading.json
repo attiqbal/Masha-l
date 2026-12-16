@@ -1,0 +1,90 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "language": "en",
+  "title": "Review quiz: words and reading",
+  "body": "Answer every question. Your teacher sees your score, never a ranking.",
+  "data": {
+    "strand": "quiz",
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S1 and C3 S1-S2: decoding, vocabulary and grammar review (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "In knee, which letter is silent?",
+        "options": [
+          "k",
+          "n",
+          "e"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "How many syllables are in elephant?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "unkind means:",
+        "options": [
+          "very kind",
+          "not kind",
+          "kind again"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «واوره» in English?",
+        "options": [
+          "rain",
+          "snow",
+          "wind"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «بزګر» in English?",
+        "options": [
+          "farmer",
+          "tailor",
+          "driver"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word means «پرون»?",
+        "options": [
+          "today",
+          "tomorrow",
+          "yesterday"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "Write the English word for «روغتون».",
+        "answers": [
+          "hospital"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "Write the English word for «تږی».",
+        "answers": [
+          "thirsty"
+        ]
+      }
+    ]
+  }
+}

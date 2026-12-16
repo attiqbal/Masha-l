@@ -1,0 +1,90 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: زموږ بدن: هاضمه",
+ "body": "",
+ "data": {
+  "key": "g6-digestion-quiz",
+  "lesson": "g6-digestion",
+  "title_en": "Quiz: Our body: digestion",
+  "picture": "/static/subjects/science/digestion.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "هاضمه چیرته پیلیږي؟",
+    "prompt_en": "Where does digestion begin?",
+    "options": [
+     "په خوله کې",
+     "په پښو کې",
+     "په زړه کې"
+    ],
+    "options_en": [
+     "in the mouth",
+     "in the feet",
+     "in the heart"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کومه برخه ګټور شیان وینې ته ورکوي؟",
+    "prompt_en": "Which part passes useful food into the blood?",
+    "options": [
+     "کوچنۍ کولمه",
+     "غاښونه",
+     "مری"
+    ],
+    "options_en": [
+     "the small intestine",
+     "the teeth",
+     "the food pipe"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "له خوړو مخکې لاس مینځل موږ له ناروغۍ ساتي.",
+    "prompt_en": "Washing hands before eating protects us from illness.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "غاښونه څه کوي؟",
+    "prompt_en": "What do teeth do?",
+    "options": [
+     "خواړه ژوي",
+     "وینه جوړوي",
+     "ساه اخلي"
+    ],
+    "options_en": [
+     "chew food",
+     "make blood",
+     "breathe"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "short",
+    "prompt": "خواړه له مري وروسته کوم غړي ته ځي؟",
+    "prompt_en": "After the food pipe, which organ does food go to?",
+    "answers": [
+     "معده",
+     "معدې",
+     "stomach"
+    ]
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

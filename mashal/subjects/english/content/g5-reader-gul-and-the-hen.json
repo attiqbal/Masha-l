@@ -1,0 +1,78 @@
+{
+  "kind": "story",
+  "grade": 5,
+  "language": "en",
+  "title": "Gul and the Hen",
+  "body": "Gul has a red hen. Every morning the hen sits in a small box and lays an egg.\nOne morning there is no egg. Gul looks in the box. She looks under the bed. She looks behind the door. No egg!\nThen she hears a sound in the field. The hen is sitting in the grass. Under the hen there are five eggs.\n\"Now I know your secret,\" says Gul, and she laughs.",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "hen",
+        "ps": "چرګه"
+      },
+      {
+        "en": "lays",
+        "ps": "اچوي"
+      },
+      {
+        "en": "box",
+        "ps": "صندوق"
+      },
+      {
+        "en": "behind",
+        "ps": "شاته"
+      },
+      {
+        "en": "secret",
+        "ps": "راز"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1-S2: read short texts; predict, infer, guess word meaning from context (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What colour is the hen?",
+        "options": [
+          "white",
+          "red",
+          "black"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Where does Gul find the hen?",
+        "options": [
+          "in the box",
+          "under the bed",
+          "in the field"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "How many eggs are under the hen?",
+        "options": [
+          "one",
+          "three",
+          "five"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "Who has a red hen?",
+        "answers": [
+          "Gul"
+        ]
+      }
+    ]
+  }
+}

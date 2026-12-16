@@ -1,0 +1,18 @@
+{% extends "subjects/_layout.html" %}
+{% set labels = {"lesson": ("📖", "لوستونه", "Lessons"), "knowledge_page": ("💡", "پوهه", "Facts"), "story": ("📚", "کیسې", "Stories"), "quiz": ("✅", "ازموینې", "Quizzes"), "exercise": ("✏️", "تمرینونه", "Practice")} %}
+{% block content %}
+<h1>{{ subject.icon }} {{ subject.name_ps }} <span class="en">{{ subject.name_en }}</span></h1>
+{% if empty %}
+<p class="muted">لا څه نشته. <span class="en">Nothing here yet: your teacher has not published anything for this subject.</span></p>
+{% endif %}
+{% for kind, versions in groups.items() if versions %}
+<section class="subject-group">
+  <h2>{{ labels[kind][0] }} {{ labels[kind][1] }} <span class="en">{{ labels[kind][2] }}</span></h2>
+  <ul class="cards">
+  {% for v in versions %}
+    <li><a class="card" dir="auto" href="/subjects/{{ subject.key }}/{{ 'quiz' if kind in ('quiz', 'exercise') else 'lesson' }}/{{ v.id }}">{{ v.title }}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

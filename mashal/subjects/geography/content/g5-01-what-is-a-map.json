@@ -1,0 +1,110 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "نقشه څه ده؟",
+  "body": "نقشه د یوې سیمې انځور دی چې له پورته نه ښکاري، لکه یو مرغه چې له اسمان نه ګوري.\nنقشه موږ ته ښيي چې کوم ځای چېرته دی او څومره لرې دی.\nد ښې نقشې پنځه برخې دي (BOLTS):\n۱. پوله (Border): د نقشې شاوخوا کرښه.\n۲. لوری (Orientation): قطب نما چې شمال ښيي.\n۳. نښې (Legend): کوچني انځورونه او رنګونه او د هغوی مانا.\n۴. سرلیک (Title): د نقشې نوم.\n۵. پیمانه (Scale): په نقشه کې یوه کوچنۍ کرښه په ځمکه څومره لویه فاصله ده.\nد کلي نقشه وګوره او په هر ځای ټک ووهه چې زده یې کړې.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-01-what-is-a-map",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 4,
+        "outcome": "Define maps and globes; key elements of a map; explain BOLTS"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Explain a map and the term BOLTS for reading one; define scale"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)"
+    ],
+    "text_en": "A map is a picture of a place seen from above. A good map has five parts (BOLTS): Border,\nOrientation (a compass showing north), Legend, Title and Scale. Tap each place on the village map\nto learn about it.",
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "map": {
+      "id": "village",
+      "hotspots": {
+        "school": {
+          "name": "ښوونځی",
+          "fact": "زموږ ښوونځی د کلي په منځ کې دی. د ګرډ نښه یې ۰۳۰۳ ده."
+        },
+        "mosque": {
+          "name": "جومات",
+          "fact": "جومات د ښوونځي شمال ته دی."
+        },
+        "bazaar": {
+          "name": "بازار",
+          "fact": "بازار د ښوونځي ختیځ ته دی. خلک دلته شیان اخلي او پلوري."
+        },
+        "health-centre": {
+          "name": "روغتیايي مرکز",
+          "fact": "روغتیايي مرکز د ښوونځي شمال ختیځ ته دی. ناروغان دلته درملنه کوي."
+        },
+        "hujra": {
+          "name": "حجره",
+          "fact": "حجره د ښوونځي لوېدیځ ته ده. مشران دلته سره کېني او جرګه کوي."
+        },
+        "union-council": {
+          "name": "یونین کونسل",
+          "fact": "د یونین کونسل دفتر د ښوونځي جنوب ته دی. دا زموږ سیمه ییزه حکومت دی."
+        },
+        "well": {
+          "name": "کوهی",
+          "fact": "کوهی د ښوونځي جنوب لوېدیځ ته دی. پاکې اوبه ژوند دی."
+        },
+        "fields": {
+          "name": "پټي",
+          "fact": "پټي د ښوونځي جنوب ختیځ ته دي. بزګران دلته غنم او جوار کري."
+        },
+        "stream": {
+          "name": "خوړ",
+          "fact": "خوړ د کلي ختیځ لوري ته بهېږي."
+        },
+        "bridge": {
+          "name": "پُل",
+          "fact": "پُل لار له خوړ نه تېروي."
+        },
+        "north": {
+          "name": "شمال",
+          "fact": "شمال د قطب نما سور غشی ښيي. په نقشه کې شمال پورته وي."
+        },
+        "south": {
+          "name": "جنوب",
+          "fact": "جنوب د شمال مخالف لوری دی. په نقشه کې جنوب لاندې وي."
+        },
+        "east": {
+          "name": "ختیځ",
+          "fact": "لمر له ختیځ نه راخېژي. په نقشه کې ختیځ ښي لاس ته وي."
+        },
+        "west": {
+          "name": "لوېدیځ",
+          "fact": "لمر په لوېدیځ کې لوېږي. په نقشه کې لوېدیځ کیڼ لاس ته وي."
+        },
+        "scale": {
+          "name": "پیمانه",
+          "fact": "په دې نقشه کې دا کرښه په ځمکه ۲۰۰ متره ده."
+        }
+      },
+      "notes": []
+    },
+    "map_questions": [
+      {
+        "prompt": "په ښوونځي ټک ووهه.",
+        "answer": "school"
+      },
+      {
+        "prompt": "په پیمانه ټک ووهه.",
+        "answer": "scale"
+      },
+      {
+        "prompt": "شمال چېرته دی؟ ټک یې کړه.",
+        "answer": "north"
+      }
+    ]
+  }
+}

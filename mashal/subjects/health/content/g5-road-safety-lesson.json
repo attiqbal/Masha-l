@@ -1,0 +1,47 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "په سړک خوندي",
+  "body": "د ښوونځي لار ځینې وخت په سړک تېرېږي. په سړک موټر، رکشې او موټرسایکلونه ګړندي ځي.\n\nسړک ته د تېرېدو نه مخکې ودرېږئ، دواړو خواوو ته وګورئ او غوږ ونیسئ. کله چې لار خالي وي، بیا تېر شئ.\n\nپه سړک کې لوبې مه کوئ. د موټرو مخې ته مه منډې وهئ. خپل وړوکي ورور یا خور له لاس ونیسئ او له سړک نه یې لرې وساتئ.\n\nکه بایسکل چلوئ، خولۍ (هېلمټ) په سر کړئ. په تیاره یا باران کې روښانه جامې اغوستل ښه دي، چې موټر چلوونکي مو ووینې.",
+  "data": {
+    "id": "health-g5-road-safety",
+    "title_en": "Safe on the road",
+    "summary_en": "Stop, look and listen before crossing; never play on the road; wear a helmet on a bicycle.",
+    "topic": "road_safety",
+    "order": 4,
+    "facts": [
+      {
+        "ps": "د سړک پېښې د ۵ نه تر ۲۹ کلنو ماشومانو او ځوانانو د مرګ تر ټولو لوی لامل دی.",
+        "en": "Road traffic injuries are the leading cause of death for children and young adults aged 5-29.",
+        "source": "who-road-traffic"
+      },
+      {
+        "ps": "د تېرېدو نه مخکې ودرېږئ، وګورئ او غوږ ونیسئ.",
+        "en": "Stop, look and listen before crossing the road.",
+        "source": "unicef-road-safety"
+      },
+      {
+        "ps": "په سړک کې لوبې او د موټرو مخې ته منډې ډېرې خطرناکې دي.",
+        "en": "Games in busy streets or running in front of cars are extremely dangerous.",
+        "source": "unicef-road-safety"
+      },
+      {
+        "ps": "هېلمټ د مرګ خطر له شپږو ځلو ډېر کموي.",
+        "en": "Correct helmet use can reduce the risk of death in a crash by more than 6 times.",
+        "source": "who-road-traffic"
+      }
+    ],
+    "sources": [
+      "unicef-road-safety",
+      "who-road-traffic"
+    ],
+    "teacher_notes_en": "Walk the school route with the class if you can and point out the dangerous places. Small children (under 7) should never go near the road alone.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

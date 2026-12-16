@@ -1,0 +1,81 @@
+{
+  "kind": "story",
+  "grade": 5,
+  "language": "en",
+  "title": "The Rain Comes",
+  "body": "It is hot and dry. The fields are brown. The farmers look at the sky every day.\nOne afternoon big grey clouds come over the mountain. The wind blows. Then the rain comes!\nThe children run outside. They open their hands and laugh. The goats run under the trees.\nThe next week the fields are green again. Grandfather smiles. \"Rain is a gift,\" he says.",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "dry",
+        "ps": "وچ"
+      },
+      {
+        "en": "sky",
+        "ps": "آسمان"
+      },
+      {
+        "en": "cloud",
+        "ps": "ورېځ"
+      },
+      {
+        "en": "blows",
+        "ps": "لګېږي"
+      },
+      {
+        "en": "gift",
+        "ps": "ډالۍ"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1-S2: read short texts; predict, infer, guess word meaning from context (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "At the start, the fields are:",
+        "options": [
+          "green",
+          "brown",
+          "white"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Where do the clouds come from?",
+        "options": [
+          "over the mountain",
+          "from the river",
+          "from the town"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What do the goats do?",
+        "options": [
+          "They play.",
+          "They run under the trees.",
+          "They drink."
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "How does Grandfather feel at the end?",
+        "options": [
+          "happy",
+          "angry",
+          "afraid"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

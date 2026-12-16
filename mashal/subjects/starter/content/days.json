@@ -1,0 +1,14 @@
+{
+ "kind": "exercise",
+ "grade": null,
+ "title": "د اونۍ ورځې",
+ "body": "ګل | Monday | پیر، دوشنبه\nنهی | Tuesday | منګل، سه شنبه\nشورو | Wednesday | بده، چهارشنبه\nزیارت | Thursday | پنجشنبه\nجمعه | Friday | جمعه\nخالي | Saturday | هفته، شنبه\nاتوار | Sunday | یکشنبه\n",
+ "data": {
+  "starter": "days",
+  "title_en": "Days of the week",
+  "licence": "CC BY 4.0",
+  "author": "Masha'l project (draft)",
+  "native_speaker_checked": false,
+  "review_note": "Written by the developer as a starting point. A native Pashto speaker and a teacher must check every Pashto word, name and sound before pupils see it. Day names differ between areas: the second column lists other names in use; teachers should put the name their pupils hear at home first."
+ }
+}

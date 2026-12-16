@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: تر ټولو لوی ګډ عامل",
+  "body": "د «تر ټولو لوی ګډ عامل» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nHighest common factor practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U2.",
+  "data": {
+    "maths": {
+      "skill": "g5-hcf",
+      "count": 10
+    },
+    "prompt_ps": "د {a} او {b} تر ټولو لوی ګډ عامل (HCF) څو دی؟",
+    "prompt_en": "What is the HCF of {a} and {b}?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

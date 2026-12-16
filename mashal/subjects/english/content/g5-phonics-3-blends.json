@@ -1,0 +1,94 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Phonics 3: blends",
+  "body": "two consonants, both heard.\n\nSay each sound, then read the words with your finger under each letter.\n\nbl — black, blue, blow (دواړه غږونه اورېدل کېږي)\nst — stop, star, stone, nest (س + ت)\ntr — tree, train, truck (ت + ر)\ngr — green, grass, grapes (ګ + ر)\nsn — snow, snake, snack (س + ن)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "bl",
+        "words": [
+          "black",
+          "blue",
+          "blow"
+        ],
+        "ps_hint": "دواړه غږونه اورېدل کېږي"
+      },
+      {
+        "sound": "st",
+        "words": [
+          "stop",
+          "star",
+          "stone",
+          "nest"
+        ],
+        "ps_hint": "س + ت"
+      },
+      {
+        "sound": "tr",
+        "words": [
+          "tree",
+          "train",
+          "truck"
+        ],
+        "ps_hint": "ت + ر"
+      },
+      {
+        "sound": "gr",
+        "words": [
+          "green",
+          "grass",
+          "grapes"
+        ],
+        "ps_hint": "ګ + ر"
+      },
+      {
+        "sound": "sn",
+        "words": [
+          "snow",
+          "snake",
+          "snack"
+        ],
+        "ps_hint": "س + ن"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1: consonant blends (Grades II-III outcomes, catch-up)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which word starts with a blend?",
+        "options": [
+          "tree",
+          "tea",
+          "toe"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the word: __ow is cold and white in winter.",
+        "options": [
+          "sn",
+          "bl",
+          "gr"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word ends with st?",
+        "options": [
+          "nest",
+          "net",
+          "neck"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{% extends "subjects/_layout.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ v.title }}</h1>
+<p class="muted">{{ skill.name_ps }} <span class="en">{{ skill.name_en }} · round {{ round_no }}</span></p>
+<form method="post" class="quiz maths">
+  <input type="hidden" name="round" value="{{ round_no }}">
+  {% for i, prompt, options in questions %}
+  <fieldset>
+    <legend>{{ i }}.</legend>
+    <p class="maths-prompt">{{ prompt }}</p>
+    {% if options %}
+      {% for key, label in options %}
+      <label><input type="radio" name="q{{ i }}" value="{{ key }}"> <span dir="auto">{{ label }}</span></label>
+      {% endfor %}
+    {% else %}
+      <input name="q{{ i }}" dir="ltr" inputmode="text" autocomplete="off" aria-label="ځواب {{ i }}">
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+  <button type="submit" class="button">وګورئ <span class="en">Check my answers</span></button>
+</form>
+{% endblock %}

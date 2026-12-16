@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 6,
+  "language": "en",
+  "title": "Words: keeping healthy",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🧑‍⚕️ doctor | ډاکټر | The doctor helps sick people.\n💊 medicine | دوا | Take medicine only from a doctor.\n🤒 fever | تبه | She has a fever.\n🧼 soap | صابون | Wash your hands with soap.\n✨ clean | پاک | Keep your room clean.\n🚿 wash | مینځل | We wash our hands before we eat.\n😴 sleep | خوب | Children need ten hours of sleep.\n💪 healthy | روغ | Fruit keeps us healthy.\n🤧 sick | ناروغ | My brother is sick today.\n🏥 hospital | روغتون | The hospital is in the town.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🩺",
+    "words": [
+      {
+        "en": "doctor",
+        "ps": "ډاکټر",
+        "picture": "🧑‍⚕️",
+        "example": "The doctor helps sick people."
+      },
+      {
+        "en": "medicine",
+        "ps": "دوا",
+        "picture": "💊",
+        "example": "Take medicine only from a doctor."
+      },
+      {
+        "en": "fever",
+        "ps": "تبه",
+        "picture": "🤒",
+        "example": "She has a fever."
+      },
+      {
+        "en": "soap",
+        "ps": "صابون",
+        "picture": "🧼",
+        "example": "Wash your hands with soap."
+      },
+      {
+        "en": "clean",
+        "ps": "پاک",
+        "picture": "✨",
+        "example": "Keep your room clean."
+      },
+      {
+        "en": "wash",
+        "ps": "مینځل",
+        "picture": "🚿",
+        "example": "We wash our hands before we eat."
+      },
+      {
+        "en": "sleep",
+        "ps": "خوب",
+        "picture": "😴",
+        "example": "Children need ten hours of sleep."
+      },
+      {
+        "en": "healthy",
+        "ps": "روغ",
+        "picture": "💪",
+        "example": "Fruit keeps us healthy."
+      },
+      {
+        "en": "sick",
+        "ps": "ناروغ",
+        "picture": "🤧",
+        "example": "My brother is sick today."
+      },
+      {
+        "en": "hospital",
+        "ps": "روغتون",
+        "picture": "🏥",
+        "example": "The hospital is in the town."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S1: vocabulary, word families and dictionary skills (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «ډاکټر» in English?",
+        "options": [
+          "doctor",
+          "clean",
+          "healthy"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «صابون» in English?",
+        "options": [
+          "soap",
+          "healthy",
+          "doctor"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «خوب» in English?",
+        "options": [
+          "sleep",
+          "doctor",
+          "soap"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: Take ___ only from a doctor.",
+        "options": [
+          "clean",
+          "medicine",
+          "healthy"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "د پاکستان حکومت",
+  "body": "پاکستان فدرالي هېواد دی: یو فدرالي حکومت او څلور صوبايي حکومتونه لري.\nفدرالي حکومت په اسلام اباد کې دی. ټول هېواد ته کارونه کوي، لکه دفاع، بهرنۍ اړیکې او پیسې.\nهره صوبه خپله اسمبلۍ او حکومت لري. د خیبر پښتونخوا اسمبلۍ په پېښور کې ده.\nسیمه ییز حکومت زموږ تر ټولو نږدې دی: کلي/ګاونډ کونسل او تحصیل. دوی اوبه، سړکونه او صفايي ګوري.\nد ۱۹۷۳ اساسي قانون د پاکستان تر ټولو لوی قانون دی. د وګړو حقونه او د حکومت دندې پکې لیکلې دي.\nخلک په ټاکنو کې خپل استازي ټاکي. سیاسي ګوندونه خپل پلانونه خلکو ته وړاندې کوي.\nقانون پر ټولو یو شان پلی کېږي؛ دې ته د قانون حاکمیت وايي.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-12-government-of-pakistan",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Give reasons for a federal government; compare federal, provincial and local governments"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Analyze the importance of the Constitution; rule of law; functions of political parties"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Constitution of the Islamic Republic of Pakistan, 1973",
+      "Khyber Pakhtunkhwa Local Government Act, 2013 (as amended 2019)",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020); reported by Dawn, 5 Aug 2020, https://www.dawn.com/news/1572590"
+    ],
+    "text_en": "Pakistan is a federation: one federal government in Islamabad and four provincial governments, each\nwith an assembly (KP's is in Peshawar). Local government, village/neighbourhood councils and tehsils, is\nclosest to us and looks after water, roads and sanitation. The 1973 Constitution is the highest law; it\nsets out citizens' rights and the government's duties. People elect representatives; political parties\noffer plans. The law applies equally to everyone: the rule of law.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "pakistan",
+      "hotspots": {
+        "islamabad": {
+          "name": "اسلام اباد",
+          "fact": "فدرالي حکومت، ملي اسمبلۍ، سنا او سترې محکمې ځای."
+        },
+        "peshawar": {
+          "name": "پېښور",
+          "fact": "د خیبر پښتونخوا صوبايي اسمبلۍ او حکومت ځای."
+        },
+        "lahore": {
+          "name": "لاهور",
+          "fact": "د پنجاب صوبايي اسمبلۍ ځای."
+        },
+        "karachi": {
+          "name": "کراچۍ",
+          "fact": "د سند صوبايي اسمبلۍ ځای."
+        },
+        "quetta": {
+          "name": "کوټه",
+          "fact": "د بلوچستان صوبايي اسمبلۍ ځای."
+        },
+        "gilgit": {
+          "name": "ګلګت",
+          "fact": "د ګلګت بلتستان اسمبلۍ ځای."
+        },
+        "muzaffarabad": {
+          "name": "مظفراباد",
+          "fact": "د آزاد جموں و کشمیر اسمبلۍ ځای."
+        },
+        "jk-disputed": {
+          "name": "جموں او کشمیر (شخړه لرونکې سیمه)",
+          "fact": "دا سیمه شخړه لرونکې ده. د پاکستان د رسمي نقشې له مخې وروستی حیثیت به یې د امنیت شورا د پرېکړو سره سم ټاکل کېږي."
+        }
+      },
+      "notes": [
+        "دا نقشه د پاکستان د رسمي سیاسي نقشې (۴ اګست ۲۰۲۰) په څېر ده. جموں او کشمیر شخړه لرونکې سیمه ده: وروستی حیثیت به یې د ملګرو ملتونو د امنیت شورا د اړوندو پرېکړو سره سم ټاکل کېږي. سره ټکي لرونکې کرښه نږدې د کنټرول کرښه ښيي.",
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "فدرالي حکومت چېرته دی؟",
+        "answer": "islamabad"
+      },
+      {
+        "prompt": "زموږ صوبايي اسمبلۍ چېرته ده؟",
+        "answer": "peshawar"
+      }
+    ]
+  }
+}

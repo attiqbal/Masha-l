@@ -1,0 +1,55 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Listening: the weather today",
+  "body": "Listen to your teacher's recording two times. Then answer the questions.\n\nTeacher: record the script below in a calm, clear voice (about 1 minute). Until a recording is added, read it aloud to the class.",
+  "data": {
+    "strand": "listening",
+    "transcript": "Here is the weather for Khyber today. In the morning it will be cold and cloudy. In the afternoon there will be rain in the hills. Tonight the wind will be strong, so keep the animals inside. Tomorrow will be sunny and warm.",
+    "audio": null,
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C1 S1: respond to spoken texts and deduce meaning from context (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What will the morning be like?",
+        "options": [
+          "hot and sunny",
+          "cold and cloudy",
+          "windy and dry"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Where will it rain?",
+        "options": [
+          "in the town",
+          "in the hills",
+          "everywhere"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Why keep the animals inside tonight?",
+        "options": [
+          "strong wind",
+          "snow",
+          "heat"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "What will tomorrow be? sunny and ___",
+        "answers": [
+          "warm"
+        ]
+      }
+    ]
+  }
+}

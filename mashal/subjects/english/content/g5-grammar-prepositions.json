@@ -1,0 +1,52 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: in, on, under, next to",
+  "body": "Prepositions tell where something is.\nin: The pen is in the bag.\non: The book is on the desk.\nunder: The cat is under the bed.\nnext to: The shop is next to the mosque.\n\nExamples:\nThe water is in the jug.\nThe cap is on his head.\nThe dog sleeps under the tree.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "دا کلمې ښيي چې شی چېرته دی: in = کې، on = پر، under = لاندې.",
+    "examples": [
+      "The water is in the jug.",
+      "The cap is on his head.",
+      "The dog sleeps under the tree."
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: prepositions of position and place (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "The fish is ___ the water.",
+        "options": [
+          "in",
+          "on",
+          "under"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "The cup is ___ the table.",
+        "options": [
+          "in",
+          "on",
+          "under"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "The cat hides ___ the bed.",
+        "options": [
+          "on",
+          "under",
+          "in"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

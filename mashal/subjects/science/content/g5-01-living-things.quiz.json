@@ -1,0 +1,96 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: ژوندي او بې‌ژوندي شیان",
+ "body": "",
+ "data": {
+  "key": "g5-living-things-quiz",
+  "lesson": "g5-living-things",
+  "title_en": "Quiz: Living and non-living things",
+  "picture": "/static/subjects/science/living-things.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "کوم یو ژوندی دی؟",
+    "prompt_en": "Which one is living?",
+    "options": [
+     "ډبره",
+     "ونه",
+     "قلم"
+    ],
+    "options_en": [
+     "a stone",
+     "a tree",
+     "a pen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "ژوندي شیان ... کوي.",
+    "prompt_en": "Living things ...",
+    "options": [
+     "ساه اخلي",
+     "نه خوري",
+     "نه لویږي"
+    ],
+    "options_en": [
+     "breathe",
+     "do not eat",
+     "do not grow"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کوم ځناور د ملا تیر نه لري؟",
+    "prompt_en": "Which animal has no backbone?",
+    "options": [
+     "غوا",
+     "کب",
+     "چینجی"
+    ],
+    "options_en": [
+     "a cow",
+     "a fish",
+     "a worm"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "مرغه د ملا تیر لري.",
+    "prompt_en": "A bird has a backbone.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "غوا په کومه ډله کې ده؟",
+    "prompt_en": "Which group is a cow in?",
+    "options": [
+     "تي لرونکي",
+     "کبان",
+     "مرغان"
+    ],
+    "options_en": [
+     "mammals",
+     "fish",
+     "birds"
+    ],
+    "answer": 0
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

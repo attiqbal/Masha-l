@@ -1,0 +1,20 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "سلنه",
+  "body": "سلنه یعنې په سلو کې. 3/4 = 75/100 = 75٪.\n\nد کسر د سلنې لپاره کسر په 100 ضرب کړئ: 2/5 × 100 = 40٪.\n\nسلنه په ورځني ژوند کې: تخفیف، ګټه، او د ټولګي حاضري.",
+  "data": {
+    "strand": "decimals",
+    "skills": [
+      "g6-percent"
+    ],
+    "en": {
+      "title": "Percentages",
+      "body": "Percent means out of a hundred: 3/4 = 75/100 = 75%. To turn a fraction into a percentage, multiply by 100. Percentages appear in discounts, profit and attendance."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

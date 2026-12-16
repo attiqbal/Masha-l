@@ -1,0 +1,14 @@
+{
+ "kind": "exercise",
+ "grade": null,
+ "title": "شکلونه",
+ "body": "دایره | circle | circle\nمربع | square | square\nمثلث | triangle | triangle\nمستطیل | rectangle | rectangle\nستوری | star | star\nبیضوي | oval | oval\nزړه | heart | heart\n",
+ "data": {
+  "starter": "shapes",
+  "title_en": "Shapes",
+  "licence": "CC BY 4.0",
+  "author": "Masha'l project (draft)",
+  "native_speaker_checked": false,
+  "review_note": "Written by the developer as a starting point. A native Pashto speaker and a teacher must check every Pashto word, name and sound before pupils see it."
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: مستقیم تناسب",
+  "body": "د «مستقیم تناسب» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nDirect proportion practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Ratio and proportion.",
+  "data": {
+    "maths": {
+      "skill": "g6-proportion",
+      "count": 10
+    },
+    "prompt_ps": "په {x1} بکسونو کې {y1} مڼې دي. په {x2} داسې بکسونو کې به څو مڼې وي؟",
+    "prompt_en": "{x1} boxes hold {y1} apples. How many apples do {x2} such boxes hold?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

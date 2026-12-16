@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د کسرونو جمع",
+  "body": "د «د کسرونو جمع» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nAdding fractions practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U3.",
+  "data": {
+    "maths": {
+      "skill": "g5-frac-add",
+      "count": 10
+    },
+    "prompt_ps": "{a} + {b} = ؟ ځواب په ساده کسر ولیکئ.",
+    "prompt_en": "{a} + {b} = ? Give the answer in simplest form.",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

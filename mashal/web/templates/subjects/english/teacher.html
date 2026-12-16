@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}English for teachers · Masha'l{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/english/english.css?v={{ v }}">{% endblock %}
+{% block nav %}<nav><a href="/teacher">Teacher home</a> · <a href="/teacher/content">All content</a></nav>{% endblock %}
+{% block content %}
+  <h1>English, Grades 5–6</h1>
+  {% if msg %}<p class="note" role="alert">{{ msg }}</p>{% endif %}
+  <p>Every English lesson is a draft until a teacher who did not write it approves it. The bundled
+    lessons arrive as drafts (run <code>mashal subjects load</code>). Please check each Pashto
+    gloss as you review: they were written by the developer and have not yet been checked by a
+    native speaker.</p>
+  <p>Listening lessons need your voice. Record the script on a phone (about one minute, calm and
+    clear), then upload it below. A recording goes to review like any other change.</p>
+  {% if rows %}
+  <table class="en-table">
+    <thead><tr><th>Grade</th><th>Part</th><th>Lesson</th><th>Status</th><th>Curriculum</th><th>Recording</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      {% set strand = r.data.strand %}
+      <tr>
+        <td>{{ r.item.grade }}</td>
+        <td>{{ labels[strand][0] if strand in labels else strand }}</td>
+        <td><a href="/teacher/content/{{ r.id }}">{{ r.title }}</a></td>
+        <td>{{ r.status | replace("_", " ") }}</td>
+        <td class="small">{% set c = r.data.curriculum or {} %}{{ c.outcome }}{% if c.source in curriculum %} (<a href="{{ curriculum[c.source].url }}">source</a>){% endif %}</td>
+        <td>
+          {% if strand == "listening" %}
+            {% set url = audio_url(r) %}
+            {% if url %}<audio controls preload="none" src="{{ url }}"></audio>{% else %}<span class="muted">none yet</span>{% endif %}
+            {% if r.status in ("draft", "approved", "published") %}
+            <form method="post" action="/subjects/english/teacher/audio/{{ r.id }}" enctype="multipart/form-data">
+              <input type="file" name="audio" accept="{{ accept }}" required>
+              <button type="submit">Upload</button>
+            </form>
+            {% endif %}
+            <details><summary>Script</summary><p>{{ r.data.transcript }}</p></details>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No English lessons on this hub yet.</p>
+  {% endif %}
+{% endblock %}

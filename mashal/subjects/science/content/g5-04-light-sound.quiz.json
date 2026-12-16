@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: رڼا او غږ",
+ "body": "",
+ "data": {
+  "key": "g5-light-sound-quiz",
+  "lesson": "g5-light-sound",
+  "title_en": "Quiz: Light and sound",
+  "picture": "/static/subjects/science/light-shadow.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "کوم یو رڼا ورکوي؟",
+    "prompt_en": "Which one gives light?",
+    "options": [
+     "لمر",
+     "ډبره",
+     "سپوږمۍ (پخپله)"
+    ],
+    "options_en": [
+     "the sun",
+     "a stone",
+     "the moon (by itself)"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "سیوری کله جوړیږي؟",
+    "prompt_en": "When does a shadow form?",
+    "options": [
+     "کله چې یو شی د رڼا مخه ونیسي",
+     "کله چې باران وریږي",
+     "کله چې غږ وي"
+    ],
+    "options_en": [
+     "when an object blocks light",
+     "when it rains",
+     "when there is sound"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "غرمه سیوری تر ټولو لنډ وي.",
+    "prompt_en": "At noon shadows are shortest.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "غږ څنګه جوړیږي؟",
+    "prompt_en": "How is sound made?",
+    "options": [
+     "د رپیدو له امله",
+     "د رنګ له امله",
+     "د تودوخې له امله"
+    ],
+    "options_en": [
+     "by vibration",
+     "by colour",
+     "by heat"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "غږ په اوبو کې نه ځي.",
+    "prompt_en": "Sound cannot travel through water.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

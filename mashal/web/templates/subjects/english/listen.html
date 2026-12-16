@@ -1,0 +1,18 @@
+{% extends "subjects/english/_layout.html" %}
+{% from "subjects/english/_questions.html" import questions_form %}
+{% block title %}{{ item.title }} · English{% endblock %}
+{% block content %}
+  <h1><span aria-hidden="true">🎧</span> {{ item.title }}</h1>
+  {% if audio %}
+    <p>Listen two times. <span lang="ps" dir="rtl" class="ps">دوه ځله یې واورئ.</span></p>
+    <audio controls preload="none" src="{{ audio }}"></audio>
+    {% if item.data.audio.recorded_by %}<p class="muted">Read by {{ item.data.audio.recorded_by }}.</p>{% endif %}
+  {% else %}
+    <p class="note">Your teacher will read this to the class. <span lang="ps" dir="rtl">ښوونکی به یې ټولګي ته ولولي.</span></p>
+  {% endif %}
+  <h2>Questions <span lang="ps" dir="rtl" class="ps">پوښتنې</span></h2>
+  {{ questions_form(item.data.questions or [], "/subjects/english/listen/" ~ item.id, result) }}
+  {% if result %}
+    <details class="transcript"><summary>Read the words</summary><p>{{ item.data.transcript }}</p></details>
+  {% endif %}
+{% endblock %}

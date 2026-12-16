@@ -1,0 +1,19 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: تخفیف",
+  "body": "د «تخفیف» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nDiscount practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Financial arithmetic.",
+  "data": {
+    "maths": {
+      "skill": "g6-discount",
+      "count": 10
+    },
+    "prompt_ps": "د یوې جوړې بوټانو بیه {price} روپۍ ده او {pct}٪ تخفیف پرې دی. اوس څو روپۍ ورکول کېږي؟",
+    "prompt_en": "Shoes cost Rs {price} with {pct}% off. How much do you pay now?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "prices-change"
+  }
+}

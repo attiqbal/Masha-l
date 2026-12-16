@@ -1,0 +1,110 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "پوښتنې: اسهال او او-آر-اېس",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g6-diarrhoea-ors-quiz",
+    "title_en": "Quiz: Diarrhoea and ORS",
+    "lesson": "health-g6-diarrhoea-ors",
+    "topic": "hygiene",
+    "order": 1,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "د اسهال په وخت بدن څه له لاسه ورکوي؟",
+        "prompt_en": "What does the body lose during diarrhoea?",
+        "options": [
+          "وېښتان",
+          "غاښونه",
+          "اوبه او مالګې"
+        ],
+        "options_en": [
+          "Hair",
+          "Teeth",
+          "Water and salts"
+        ],
+        "answer": 2,
+        "source": "who-diarrhoea"
+      },
+      {
+        "type": "choice",
+        "prompt": "او-آر-اېس له څه جوړ دی؟",
+        "prompt_en": "What is ORS made of?",
+        "options": [
+          "تېل او اوړه",
+          "پاکې اوبه، مالګه او بوره",
+          "شیدې او چای"
+        ],
+        "options_en": [
+          "Oil and flour",
+          "Clean water, salt and sugar",
+          "Milk and tea"
+        ],
+        "answer": 1,
+        "source": "who-diarrhoea"
+      },
+      {
+        "type": "choice",
+        "prompt": "اسهال څنګه مخنیوی کېږي؟",
+        "prompt_en": "How is diarrhoea prevented?",
+        "options": [
+          "پاکې اوبه او په صابون لاس مینځل",
+          "ډېرې ټافۍ خوړل",
+          "ډېر خوب"
+        ],
+        "options_en": [
+          "Clean water and washing hands with soap",
+          "Eating lots of sweets",
+          "Sleeping a lot"
+        ],
+        "answer": 0,
+        "source": "who-diarrhoea"
+      },
+      {
+        "type": "choice",
+        "prompt": "که وړوکی ورور دې اسهال لري، لومړی څه وکړې؟",
+        "prompt_en": "If your small brother has diarrhoea, what do you do first?",
+        "options": [
+          "هېچا ته ونه وایم",
+          "ورته ټافۍ ورکړم",
+          "مور یا پلار ته ووایم"
+        ],
+        "options_en": [
+          "Tell nobody",
+          "Give him sweets",
+          "Tell my mother or father"
+        ],
+        "answer": 2,
+        "source": "who-diarrhoea"
+      },
+      {
+        "type": "choice",
+        "prompt": "زنک څه کوي؟",
+        "prompt_en": "What does zinc do?",
+        "options": [
+          "غاښونه سپین کوي",
+          "د اسهال موده کموي",
+          "اسهال زیاتوي"
+        ],
+        "options_en": [
+          "Whitens teeth",
+          "Makes diarrhoea end sooner",
+          "Makes diarrhoea worse"
+        ],
+        "answer": 1,
+        "source": "who-diarrhoea"
+      }
+    ],
+    "sources": [
+      "who-diarrhoea"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

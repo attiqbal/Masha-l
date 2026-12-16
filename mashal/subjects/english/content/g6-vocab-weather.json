@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 6,
+  "language": "en",
+  "title": "Words: weather and seasons",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n☀️ sun | لمر | The sun is hot in summer.\n🌧️ rain | باران | Rain is good for the fields.\n❄️ snow | واوره | Snow covers the mountains.\n🌬️ wind | باد | The wind is strong today.\n☁️ cloud | ورېځ | A dark cloud brings rain.\n🥶 cold | یخ | Winter mornings are cold.\n🥵 hot | ګرم | The tea is hot.\n🌸 spring | پسرلی | Flowers grow in spring.\n🌞 summer | دوبی | Summer days are long.\n⛄ winter | ژمی | We need warm clothes in winter.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🌦️",
+    "words": [
+      {
+        "en": "sun",
+        "ps": "لمر",
+        "picture": "☀️",
+        "example": "The sun is hot in summer."
+      },
+      {
+        "en": "rain",
+        "ps": "باران",
+        "picture": "🌧️",
+        "example": "Rain is good for the fields."
+      },
+      {
+        "en": "snow",
+        "ps": "واوره",
+        "picture": "❄️",
+        "example": "Snow covers the mountains."
+      },
+      {
+        "en": "wind",
+        "ps": "باد",
+        "picture": "🌬️",
+        "example": "The wind is strong today."
+      },
+      {
+        "en": "cloud",
+        "ps": "ورېځ",
+        "picture": "☁️",
+        "example": "A dark cloud brings rain."
+      },
+      {
+        "en": "cold",
+        "ps": "یخ",
+        "picture": "🥶",
+        "example": "Winter mornings are cold."
+      },
+      {
+        "en": "hot",
+        "ps": "ګرم",
+        "picture": "🥵",
+        "example": "The tea is hot."
+      },
+      {
+        "en": "spring",
+        "ps": "پسرلی",
+        "picture": "🌸",
+        "example": "Flowers grow in spring."
+      },
+      {
+        "en": "summer",
+        "ps": "دوبی",
+        "picture": "🌞",
+        "example": "Summer days are long."
+      },
+      {
+        "en": "winter",
+        "ps": "ژمی",
+        "picture": "⛄",
+        "example": "We need warm clothes in winter."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S1: vocabulary, word families and dictionary skills (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «لمر» in English?",
+        "options": [
+          "sun",
+          "cloud",
+          "spring"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «باد» in English?",
+        "options": [
+          "wind",
+          "spring",
+          "sun"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «ګرم» in English?",
+        "options": [
+          "hot",
+          "sun",
+          "wind"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: The ___ is strong today.",
+        "options": [
+          "hot",
+          "wind",
+          "winter"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

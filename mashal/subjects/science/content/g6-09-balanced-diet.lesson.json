@@ -1,0 +1,80 @@
+{
+ "kind": "lesson",
+ "grade": 6,
+ "title": "متوازن خواړه",
+ "body": "متوازن خواړه هره ډله لري: انرژي ورکوونکي (ډوډۍ، وریجې)، ودې ورکوونکي (دال، هګۍ، شیدې، غوښه) او ساتونکي (سبزي او میوه).\n\nاوبه هم مهمې دي. پاکې او جوش شوې اوبه وڅښئ.\n\nډیره بوره او غوړي غاښونه او زړه ته زیان رسوي.",
+ "data": {
+  "key": "g6-balanced-diet",
+  "order": 9,
+  "title_en": "A balanced diet",
+  "picture": "/static/subjects/science/balanced-plate.svg",
+  "sections": [
+   {
+    "ps": "متوازن خواړه هره ډله لري: انرژي ورکوونکي (ډوډۍ، وریجې)، ودې ورکوونکي (دال، هګۍ، شیدې، غوښه) او ساتونکي (سبزي او میوه).",
+    "en": "A balanced diet has every group: energy foods (bread, rice), body-building foods (lentils, eggs, milk, meat) and protective foods (vegetables and fruit)."
+   },
+   {
+    "ps": "اوبه هم مهمې دي. پاکې او جوش شوې اوبه وڅښئ.",
+    "en": "Water matters too. Drink clean or boiled water."
+   },
+   {
+    "ps": "ډیره بوره او غوړي غاښونه او زړه ته زیان رسوي.",
+    "en": "Too much sugar and oil harms teeth and the heart."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "زما د خوړو پلیټ",
+    "en": "My food plate"
+   },
+   "materials": [
+    {
+     "ps": "کاغذ",
+     "en": "paper"
+    },
+    {
+     "ps": "رنګي پنسلونه",
+     "en": "coloured pencils"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "یوه ګرده پلیټ رسم کړئ او په درې برخو یې وویشئ.",
+     "en": "Draw a round plate and divide it into three parts."
+    },
+    {
+     "ps": "پرون مو چې څه خوړلي، په سمه برخه کې یې ولیکئ.",
+     "en": "Write what you ate yesterday in the right part."
+    },
+    {
+     "ps": "وګورئ کومه ډله کمه وه.",
+     "en": "See which group was missing."
+    }
+   ],
+   "result": {
+    "ps": "ډیری وخت سبزي یا میوه کمه وي. سبا یې زیاته کړئ.",
+    "en": "Often vegetables or fruit are missing. Add some tomorrow."
+   },
+   "safety": {
+    "ps": "دا ازموینه نه ده؛ هیڅوک د خپلو خوړو له امله نه شرمیږي.",
+    "en": "This is not a test; nobody is judged for what they eat."
+   }
+  },
+  "vocab": [
+   "balanced_diet",
+   "energy_food",
+   "protein",
+   "vitamin",
+   "clean_water"
+  ],
+  "quiz": "g6-balanced-diet-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 6, Unit 3: Balanced diet"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

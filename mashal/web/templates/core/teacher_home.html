@@ -25,4 +25,12 @@
 <p><a href="/admin">{{ "Classes, pupils, teachers and consent" if teacher.role == "head" else "Class lists and parent consent" }}</a></p>
 <h2>Library</h2>
 <p><a href="/library/teacher/">Pashto checks, pupil practice and reading</a></p>
+<h2>Subjects</h2>
+<ul>
+  {% for s in subjects if s.key != "pashto" %}
+  <li>{{ s.icon }} {{ s.name_en }}:
+    <a href="/teacher/content?status=in_review&amp;subject={{ s.key }}">content to review</a>
+    {% if s.teacher_url %}· <a href="{{ s.teacher_url }}">teacher page</a>{% endif %}</li>
+  {% else %}<li class="muted">No other subjects installed.</li>{% endfor %}
+</ul>
 {% endblock %}

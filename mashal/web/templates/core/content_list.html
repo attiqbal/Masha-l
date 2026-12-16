@@ -4,24 +4,33 @@
 {% block content %}
 <h1>Content</h1>
 <p><a class="button" href="/teacher/content/new">Write new content</a></p>
+<form method="get" class="inline" aria-label="Filter by subject">
+  <input type="hidden" name="status" value="{{ status }}">
+  <label>Subject <select name="subject">
+    <option value="">All subjects</option>
+    {% for key, s in subjects.items() %}<option value="{{ key }}" {% if key == subject %}selected{% endif %}>{{ s.name_en }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Show</button>
+</form>
 <nav class="tabs">
   {% for s in statuses %}
-  <a href="?status={{ s }}" {% if s == status %}aria-current="page"{% endif %}>{{ s.replace("_", " ") }}</a>
+  <a href="?status={{ s }}{% if subject %}&amp;subject={{ subject }}{% endif %}" {% if s == status %}aria-current="page"{% endif %}>{{ s.replace("_", " ") }}</a>
   {% endfor %}
 </nav>
 <table>
-  <thead><tr><th>Title</th><th>Kind</th><th>Grade</th><th>Version</th><th>Source</th></tr></thead>
+  <thead><tr><th>Title</th><th>Subject</th><th>Kind</th><th>Grade</th><th>Version</th><th>Source</th></tr></thead>
   <tbody>
   {% for v in versions %}
   <tr>
     <td dir="auto"><a href="/teacher/content/{{ v.id }}">{{ v.title }}</a></td>
+    <td>{{ subjects[v.item.subject].name_en if v.item.subject in subjects else v.item.subject }}</td>
     <td>{{ v.item.kind.replace("_", " ") }}</td>
     <td>{{ v.item.grade or "" }}</td>
     <td>{{ v.version }}</td>
     <td>{% if v.ai_drafted %}<span class="badge ai">AI draft</span>{% else %}{{ v.author.name if v.author else "imported" }}{% endif %}</td>
   </tr>
   {% else %}
-  <tr><td colspan="5" class="muted">Nothing here.</td></tr>
+  <tr><td colspan="6" class="muted">Nothing here.</td></tr>
   {% endfor %}
   </tbody>
 </table>

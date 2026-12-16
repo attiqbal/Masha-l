@@ -1,0 +1,87 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "د مادې بدلونونه",
+ "body": "هر شی له مادې جوړ دی. ماده درې حالتونه لري: جامد، مایع او ګاز.\n\nیخ جامد دی، اوبه مایع دي او بړاس ګاز دی. دا درې واړه اوبه دي.\n\nکله چې یخ تود شي، ویلې کیږي. کله چې اوبه ډیرې تودې شي، جوشیږي او بړاس کیږي.\n\nکله چې بړاس سوړ شي، بیا اوبه کیږي. د چای د کتلۍ په سرپوښ کې دا څاڅکي ګورو.",
+ "data": {
+  "key": "g5-matter-changes",
+  "order": 3,
+  "title_en": "Changes of matter",
+  "picture": "/static/subjects/science/states-of-matter.svg",
+  "sections": [
+   {
+    "ps": "هر شی له مادې جوړ دی. ماده درې حالتونه لري: جامد، مایع او ګاز.",
+    "en": "Everything is made of matter. Matter has three states: solid, liquid and gas."
+   },
+   {
+    "ps": "یخ جامد دی، اوبه مایع دي او بړاس ګاز دی. دا درې واړه اوبه دي.",
+    "en": "Ice is a solid, water is a liquid and steam is a gas. All three are water."
+   },
+   {
+    "ps": "کله چې یخ تود شي، ویلې کیږي. کله چې اوبه ډیرې تودې شي، جوشیږي او بړاس کیږي.",
+    "en": "When ice gets warm it melts. When water gets very hot it boils and turns to steam."
+   },
+   {
+    "ps": "کله چې بړاس سوړ شي، بیا اوبه کیږي. د چای د کتلۍ په سرپوښ کې دا څاڅکي ګورو.",
+    "en": "When steam cools it turns back into water. We see these drops on the lid of a tea kettle."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "یخ ویلې کول",
+    "en": "Melting ice"
+   },
+   "materials": [
+    {
+     "ps": "دوه ټوټې یخ",
+     "en": "two pieces of ice"
+    },
+    {
+     "ps": "دوه پیالې",
+     "en": "two cups"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "یوه پیاله په لمر کې او بله په سیوري کې کېږدئ.",
+     "en": "Put one cup in the sun and one in the shade."
+    },
+    {
+     "ps": "په هره پیاله کې یوه ټوټه یخ واچوئ.",
+     "en": "Put a piece of ice in each cup."
+    },
+    {
+     "ps": "هرو پنځو دقیقو وروسته وګورئ.",
+     "en": "Look every five minutes."
+    }
+   ],
+   "result": {
+    "ps": "په لمر کې یخ ژر ویلې کیږي، ځکه چې ډیره تودوخه ترې رسیږي.",
+    "en": "The ice in the sun melts faster, because it gets more heat."
+   },
+   "safety": {
+    "ps": "جوشیدلې اوبه یوازې ښوونکی لمسوي.",
+    "en": "Only the teacher handles boiling water."
+   }
+  },
+  "vocab": [
+   "matter",
+   "solid",
+   "liquid",
+   "gas",
+   "melt",
+   "boil",
+   "evaporate",
+   "condense"
+  ],
+  "quiz": "g5-matter-changes-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 5: Changes of matter"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

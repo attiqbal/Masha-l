@@ -1,0 +1,56 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Grammar: irregular past verbs",
+  "body": "Some verbs do not add -ed. Learn them by heart:\ngo → went, come → came, eat → ate, see → saw, get → got, give → gave, take → took, make → made, write → wrote, run → ran.\n\nExamples:\nWe went to the market.\nI saw a big bird.\nGrandmother gave me an apple.",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "ځینې فعلونه «ed» نه اخلي او بدلېږي، لکه go ← went.",
+    "examples": [
+      "We went to the market.",
+      "I saw a big bird.",
+      "Grandmother gave me an apple."
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S2: regular and irregular verb forms (Grade V and 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Last Friday we ___ to the river.",
+        "options": [
+          "goed",
+          "went",
+          "go"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "He ___ three eggs for breakfast.",
+        "options": [
+          "eated",
+          "ate",
+          "eats"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "see → ___ (past)",
+        "answers": [
+          "saw"
+        ]
+      },
+      {
+        "type": "short",
+        "prompt": "write → ___ (past)",
+        "answers": [
+          "wrote"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}ساینس · مشعل{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/science/science.css">{% endblock %}
+{% block nav %}
+  <nav class="sci-nav">
+    <a href="/subjects/science/home"><span aria-hidden="true">🔬</span> ساینس</a>
+    <a href="/subjects/science/words"><span aria-hidden="true">📖</span> لغتونه</a>
+    {% if pupil %}<form method="post" action="/signout" class="inline"><button type="submit">✕ {{ pupil.display_name }}</button></form>{% endif %}
+  </nav>
+{% endblock %}

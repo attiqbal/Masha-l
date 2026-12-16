@@ -79,8 +79,16 @@ def pupil_signout():
 
 
 @router.get("/pupil", response_class=HTMLResponse)
-def pupil_home(request: Request, pupil: Pupil = Depends(auth.current_pupil)):
-    return templates.TemplateResponse(request, "core/pupil_home.html", {"pupil": pupil})
+def pupil_home(
+    request: Request,
+    db: Session = Depends(get_db),
+    pupil: Pupil = Depends(auth.current_pupil),
+):
+    from mashal.subjects.routes import tiles
+
+    return templates.TemplateResponse(
+        request, "core/pupil_home.html", {"pupil": pupil, "subjects": tiles(db)}
+    )
 
 
 # --- teachers ---------------------------------------------------------------------------
@@ -138,8 +146,12 @@ def teacher_home(
     teacher: Teacher = Depends(auth.current_teacher),
     cls: SchoolClass | None = Depends(auth.device_class),
 ):
+    from mashal.subjects.registry import subjects
+
     return templates.TemplateResponse(
-        request, "core/teacher_home.html", {"teacher": teacher, "device_class": cls}
+        request,
+        "core/teacher_home.html",
+        {"teacher": teacher, "device_class": cls, "subjects": subjects().values()},
     )
 
 

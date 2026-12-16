@@ -1,0 +1,104 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: ټولنه او حکومت",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q6-civics",
+    "lessons": [
+      "g5-11-community-and-civic-life",
+      "g5-12-government-of-pakistan"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)",
+      "Constitution of Pakistan, 1973"
+    ],
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "فدرالي حکومت چېرته دی؟",
+        "options": [
+          "پېښور",
+          "اسلام اباد",
+          "لاهور",
+          "کراچۍ"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "زموږ تر ټولو نږدې حکومت کوم دی؟",
+        "options": [
+          "فدرالي",
+          "صوبايي",
+          "سیمه ییز (کلي کونسل)",
+          "نړیوال"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "number",
+        "prompt": "د پاکستان اوسنی اساسي قانون په کوم کال جوړ شو؟",
+        "answer": 1973
+      },
+      {
+        "type": "choice",
+        "prompt": "د خیبر پښتونخوا اسمبلۍ چېرته ده؟",
+        "options": [
+          "پېښور",
+          "اسلام اباد",
+          "مردان",
+          "کوهاټ"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم یو حق دی؟",
+        "options": [
+          "زده کړه",
+          "کثافات اچول",
+          "د نورو ځورول",
+          "قانون ماتول"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم یو دنده (مسؤلیت) ده؟",
+        "options": [
+          "د ګډو شیانو ساتنه",
+          "اوبه ضایع کول",
+          "ونې ماتول",
+          "په صف کې مخکې کېدل"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "که دوه ګاونډیان شخړه ولري، ښه لار کومه ده؟",
+        "options": [
+          "جګړه",
+          "په ارامۍ خبرې او جرګه",
+          "چُپ پاتې کېدل",
+          "ګواښ"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "قانون پر ټولو یو شان پلي کېدو ته څه وايي؟",
+        "options": [
+          "د قانون حاکمیت",
+          "ټاکنې",
+          "ټیکس",
+          "سرشمېرنه"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "story",
+  "grade": 6,
+  "language": "en",
+  "title": "The Lost Goat",
+  "body": "One evening Hamid counted the goats: nine. There should be ten. Little Spinai, the white goat, was missing.\nThe sun was going down and the wind was cold. Hamid took a torch and walked up the hill path, calling her name.\nNear the big rock he heard a weak cry. Spinai's leg was caught between two stones. Hamid moved the stones carefully and carried her home in his arms.\nHis mother put cloth on the leg. \"You were brave,\" she said, \"but next time take your brother with you. The hills are dangerous at night.\"",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "counted",
+        "ps": "وشمېرل"
+      },
+      {
+        "en": "missing",
+        "ps": "ورک"
+      },
+      {
+        "en": "torch",
+        "ps": "څراغ"
+      },
+      {
+        "en": "caught",
+        "ps": "بند شوی"
+      },
+      {
+        "en": "dangerous",
+        "ps": "خطرناک"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S2-S3: read stories; identify plot, theme and point of view; summarise (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "How many goats should there be?",
+        "options": [
+          "nine",
+          "ten",
+          "eleven"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Where did Hamid find Spinai?",
+        "options": [
+          "near the river",
+          "near the big rock",
+          "in the house"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "What advice did his mother give?",
+        "options": [
+          "Go alone.",
+          "Take your brother next time.",
+          "Sell the goat."
+        ],
+        "answer": 1
+      },
+      {
+        "type": "short",
+        "prompt": "What colour was Spinai?",
+        "answers": [
+          "white"
+        ]
+      }
+    ]
+  }
+}

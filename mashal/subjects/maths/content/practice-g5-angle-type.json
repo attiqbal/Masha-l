@@ -1,0 +1,40 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د زاویو ډولونه",
+  "body": "د «د زاویو ډولونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nKinds of angle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U7.",
+  "data": {
+    "maths": {
+      "skill": "g5-angle-type",
+      "count": 10
+    },
+    "prompt_ps": "{degrees}° زاویه کوم ډول ده؟",
+    "prompt_en": "What kind of angle is {degrees}°?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "labels": {
+      "acute": {
+        "ps": "حاده (له 90° کمه)",
+        "en": "acute"
+      },
+      "right": {
+        "ps": "قایمه (90°)",
+        "en": "right"
+      },
+      "obtuse": {
+        "ps": "منفرجه (له 90° تر 180° پورې)",
+        "en": "obtuse"
+      },
+      "straight": {
+        "ps": "مستقیمه (180°)",
+        "en": "straight"
+      },
+      "reflex": {
+        "ps": "منعکسه (له 180° زیاته)",
+        "en": "reflex"
+      }
+    }
+  }
+}

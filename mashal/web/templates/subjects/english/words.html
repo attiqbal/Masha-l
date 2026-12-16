@@ -1,0 +1,13 @@
+{% extends "subjects/english/_layout.html" %}
+{% from "subjects/english/_questions.html" import questions_form %}
+{% block title %}Word practice · English{% endblock %}
+{% block content %}
+  <h1><span aria-hidden="true">🃏</span> Word practice <span lang="ps" dir="rtl" class="ps">د لغتونو تمرین</span></h1>
+  <p class="grades">Grade {{ grade }} · round {{ n }}</p>
+  {% if questions %}
+    {{ questions_form(questions, "/subjects/english/words", result, {"grade": grade, "round": n}) }}
+    {% if result %}<p><a class="button" href="/subjects/english/words?grade={{ grade }}&amp;round={{ n + 1 }}">Next round →</a></p>{% endif %}
+  {% else %}
+    <p class="muted">No word sets yet for Grade {{ grade }}. Your teacher adds them.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: کسر په اعشاریه",
+  "body": "د «کسر په اعشاریه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nFraction to decimal practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U4.",
+  "data": {
+    "maths": {
+      "skill": "g5-frac-to-dec",
+      "count": 10
+    },
+    "prompt_ps": "{a} په اعشاریه ولیکئ.",
+    "prompt_en": "Write {a} as a decimal.",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

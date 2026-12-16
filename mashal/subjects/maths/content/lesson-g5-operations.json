@@ -1,0 +1,25 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "لویې شمېرې: جمع، تفریق، ضرب او تقسیم",
+  "body": "جمع او تفریق: شمېرې د ځای سره سم یو د بل لاندې ولیکئ (یووونه د یووونو لاندې). له ښي اړخه پیل کړئ.\n\nضرب: 237 × 83 = (237 × 80) + (237 × 3) = 18,960 + 711 = 19,671.\n\nتقسیم ضرب ته سرچپه دی: 8458 × 4 = 33,832 نو 33,832 ÷ 4 = 8458. خپل ځواب تل په ضرب وازمویئ.\n\nتر ټولو لوی ګډ عامل (HCF): هغه تر ټولو لویه شمېره چې دواړه شمېرې پرې پوره ویشل کېږي. د 12 او 16 HCF شمېره 4 ده.\n\nتر ټولو کوچنی ګډ مضرب (LCM): هغه تر ټولو کوچنۍ شمېره چې د دواړو مضرب وي. د 4 او 6 LCM شمېره 12 ده.",
+  "data": {
+    "strand": "operations",
+    "skills": [
+      "g5-add",
+      "g5-sub",
+      "g5-mul",
+      "g5-div",
+      "g5-hcf",
+      "g5-lcm"
+    ],
+    "en": {
+      "title": "Big numbers: the four operations",
+      "body": "Line numbers up by place and start from the right. Multiply in parts: 237 × 83 = 237 × 80 + 237 × 3. Division undoes multiplication, so check a division by multiplying back. The HCF is the biggest number that divides both; the LCM is the smallest number both divide into."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

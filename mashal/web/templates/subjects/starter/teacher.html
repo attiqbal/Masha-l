@@ -1,0 +1,34 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}First steps (starter pack) · Masha'l{% endblock %}
+{% block extra_nav %}<a href="/subjects/starter/teacher">First steps</a>{% endblock %}
+{% block content %}
+<h1>First steps: the starter pack</h1>
+<p class="muted">Cards for beginners and pupils catching up: the Pashto and English alphabets with their sounds,
+numbers 1 to 100, colours, shapes, days and months. Each deck is ordinary content: open it to edit, check and
+approve it like a story (one card per line). Pupils see a deck only once it is published. All the Pashto was
+written by the developer and must be checked by a native speaker and a teacher; please also record each card,
+because tablets have no Pashto voice.</p>
+{% if not rows %}<p>No decks yet. Run <code>mashal subjects load</code> to add the bundled starter decks as drafts.</p>{% endif %}
+<table class="checks">
+  <tr><th>Deck</th><th>State</th><th>Cards</th><th>Problems</th><th>Pashto checked</th><th>Recorded</th><th></th></tr>
+  {% for v, deck, recorded in rows %}
+  <tr>
+    <td><span class="ps" dir="rtl" lang="ps">{{ v.title }}</span><br>{{ v.data.title_en }}</td>
+    <td>{{ v.status | replace("_", " ") }} (v{{ v.version }}){% if v.status != "published" and v.item_id in published_ids %}<br><span class="muted">an earlier version is live</span>{% endif %}</td>
+    <td>{{ deck.cards | length }}</td>
+    <td>{% if deck.problems %}<details><summary class="error">{{ deck.problems | length }}</summary><ul>
+      {% for p in deck.problems %}<li>line {{ p.line }}: {{ p.why }}{% if p.text %} <code dir="auto">{{ p.text }}</code>{% endif %}</li>{% endfor %}
+      </ul></details>{% else %}none{% endif %}</td>
+    <td>{% if v.data.native_speaker_checked %}yes{% else %}<span class="error">not yet</span>{% endif %}</td>
+    <td>{{ recorded }} of {{ deck.cards | length }}</td>
+    <td><a href="/teacher/content/{{ v.id }}">Open</a> · <a href="/subjects/starter/teacher/deck/{{ v.id }}/audio">Record</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<h2>How a line is written</h2>
+<ul>
+  {% for t in types.values() %}<li><strong>{{ t.key | replace("_", " ") }}</strong>: <code dir="auto">{{ t.columns | join(" | ") }}</code></li>{% endfor %}
+</ul>
+<p class="muted">Practice is marked by fixed rules (starter-rules-v1): the tapped answer must match exactly. Answers are not
+saved and never become a score for a child.</p>
+{% endblock %}

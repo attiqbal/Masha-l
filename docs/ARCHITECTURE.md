@@ -18,6 +18,8 @@ mashal/
   security/        request checks, headers, sign-in throttle, encrypted backups
                    (see docs/security/)
   tablet/          web app manifest, hub identity and display test page for tablets
+  subjects/        subject registry, generic lesson and quiz pages, content packs
+                   (one package per subject; see docs/SUBJECTS.md)
 tests/
 tablet/android/    Android kiosk app for pupils' tablets (Java, Gradle; see tablet/README.md)
 ```

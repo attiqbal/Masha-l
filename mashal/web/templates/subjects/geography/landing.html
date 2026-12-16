@@ -1,0 +1,24 @@
+{% extends "subjects/_layout.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/geography/geo.css">{% endblock %}
+{% block content %}
+<h1>{{ subject.icon }} {{ subject.name_ps }} <span class="en">{{ subject.name_en }}</span></h1>
+{% if not lessons and not quizzes %}
+<p class="muted">لا څه نشته. <span class="en">Nothing here yet: your teacher has not published anything for this subject.</span></p>
+{% endif %}
+{% if lessons %}
+<h2>📖 لوستونه <span class="en">Lessons</span></h2>
+<div class="geo-tiles">
+{% for v in lessons %}
+  <a class="geo-tile" dir="auto" href="{{ '/subjects/geography/map/' ~ v.id if has_map[v.id] else '/subjects/geography/lesson/' ~ v.id }}">{% if has_map[v.id] %}🗺️ {% endif %}{{ v.title }}</a>
+{% endfor %}
+</div>
+{% endif %}
+{% if quizzes %}
+<h2>✅ ازموینې <span class="en">Quizzes</span></h2>
+<div class="geo-tiles">
+{% for v in quizzes %}
+  <a class="geo-tile" dir="auto" href="/subjects/geography/quiz/{{ v.id }}">{{ v.title }}</a>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

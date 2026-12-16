@@ -1,0 +1,83 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "قوه، مقناطیس او بریښنا",
+ "body": "قوه کش یا ټیله ده. کله چې دروازه پرانیزو، ټیله ورکوو. کله چې له کوهي نه بالټۍ راکاږو، کش کوو.\n\nاصطکاک هغه قوه ده چې حرکت ورو کوي. توپ په ګیلم کې تر سمنټ ژر دریږي.\n\nمقناطیس اوسپنه او فولاد ځان ته راکاږي، خو لرګی، کاغذ او پلاستیک نه.\n\nبریښنا په تړلې دایره کې بهیږي: بیټرۍ، سیم او بلب. بریښنا خطرناکه ده؛ ساکټ ته لاس مه وړئ.",
+ "data": {
+  "key": "g5-forces-magnets",
+  "order": 5,
+  "title_en": "Forces, magnets and electricity",
+  "picture": "/static/subjects/science/magnet.svg",
+  "sections": [
+   {
+    "ps": "قوه کش یا ټیله ده. کله چې دروازه پرانیزو، ټیله ورکوو. کله چې له کوهي نه بالټۍ راکاږو، کش کوو.",
+    "en": "A force is a push or a pull. Opening a door is a push. Pulling a bucket from a well is a pull."
+   },
+   {
+    "ps": "اصطکاک هغه قوه ده چې حرکت ورو کوي. توپ په ګیلم کې تر سمنټ ژر دریږي.",
+    "en": "Friction is a force that slows movement. A ball stops sooner on a carpet than on cement."
+   },
+   {
+    "ps": "مقناطیس اوسپنه او فولاد ځان ته راکاږي، خو لرګی، کاغذ او پلاستیک نه.",
+    "en": "A magnet pulls iron and steel, but not wood, paper or plastic."
+   },
+   {
+    "ps": "بریښنا په تړلې دایره کې بهیږي: بیټرۍ، سیم او بلب. بریښنا خطرناکه ده؛ ساکټ ته لاس مه وړئ.",
+    "en": "Electricity flows round a closed circuit: battery, wire and bulb. Mains electricity is dangerous; never touch a socket."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "مقناطیس څه راکاږي؟",
+    "en": "What does a magnet pull?"
+   },
+   "materials": [
+    {
+     "ps": "یو مقناطیس",
+     "en": "a magnet"
+    },
+    {
+     "ps": "ستنه، میخ، کاغذ، لرګی، تڼۍ",
+     "en": "a pin, a nail, paper, wood, a button"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "هر شی مقناطیس ته نږدې کړئ.",
+     "en": "Bring each object close to the magnet."
+    },
+    {
+     "ps": "په دوو ډلو یې وویشئ: راکاږل کیږي، نه راکاږل کیږي.",
+     "en": "Sort them: pulled, not pulled."
+    }
+   ],
+   "result": {
+    "ps": "میخ او ستنه راکاږل کیږي ځکه چې له اوسپنې جوړ دي.",
+    "en": "The nail and the pin are pulled because they are made of iron."
+   },
+   "safety": {
+    "ps": "یوازې د بیټرۍ (سیل) بریښنا کاروئ؛ هیڅکله د دیوال ساکټ مه کاروئ.",
+    "en": "Use only battery (cell) electricity; never use a wall socket."
+   }
+  },
+  "vocab": [
+   "force",
+   "push",
+   "pull",
+   "friction",
+   "magnet",
+   "electricity",
+   "circuit",
+   "battery"
+  ],
+  "quiz": "g5-forces-magnets-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 7: Electricity and magnetism (with forces)"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

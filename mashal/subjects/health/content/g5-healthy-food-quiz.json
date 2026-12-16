@@ -1,0 +1,110 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "پوښتنې: روغ خواړه",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g5-healthy-food-quiz",
+    "title_en": "Quiz: Healthy food",
+    "lesson": "health-g5-healthy-food",
+    "topic": "nutrition",
+    "order": 3,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "کوم یو روغ خواړه دي؟",
+        "prompt_en": "Which one is healthy food?",
+        "options": [
+          "ډېره خوږه چای",
+          "ګاجر او پالک",
+          "ډېرې ټافۍ"
+        ],
+        "options_en": [
+          "Lots of sweet tea",
+          "Carrots and spinach",
+          "Lots of sweets"
+        ],
+        "answer": 1,
+        "source": "who-healthy-diet"
+      },
+      {
+        "type": "choice",
+        "prompt": "دال او نخود څنګه خواړه دي؟",
+        "prompt_en": "What kind of food are lentils and chickpeas?",
+        "options": [
+          "ګټور خواړه",
+          "زیانمن خواړه",
+          "خواړه نه دي"
+        ],
+        "options_en": [
+          "Healthy food",
+          "Harmful food",
+          "Not food"
+        ],
+        "answer": 0,
+        "source": "who-healthy-diet"
+      },
+      {
+        "type": "choice",
+        "prompt": "ډېره بوره او مالګه څه کوي؟",
+        "prompt_en": "What does too much sugar and salt do?",
+        "options": [
+          "بدن قوي کوي",
+          "هېڅ نه کوي",
+          "بدن ته زیان رسوي"
+        ],
+        "options_en": [
+          "Makes the body strong",
+          "Nothing",
+          "Harms the body"
+        ],
+        "answer": 2,
+        "source": "who-healthy-diet"
+      },
+      {
+        "type": "choice",
+        "prompt": "مېوې او سبزي څو ځله وخورو؟",
+        "prompt_en": "How often should we eat fruit and vegetables?",
+        "options": [
+          "هېڅکله",
+          "هره ورځ",
+          "یوازې په اختر"
+        ],
+        "options_en": [
+          "Never",
+          "Every day",
+          "Only at Eid"
+        ],
+        "answer": 1,
+        "source": "who-healthy-diet"
+      },
+      {
+        "type": "choice",
+        "prompt": "کومه ډوډۍ ښه ده؟",
+        "prompt_en": "Which bread is good?",
+        "options": [
+          "د غنمو د پوره اوړو ډوډۍ",
+          "یوازې کېک",
+          "خوږ بسکټ"
+        ],
+        "options_en": [
+          "Whole-wheat bread",
+          "Only cake",
+          "Sweet biscuits"
+        ],
+        "answer": 0,
+        "source": "who-healthy-diet"
+      }
+    ],
+    "sources": [
+      "who-healthy-diet"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

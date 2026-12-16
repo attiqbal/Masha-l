@@ -24,6 +24,7 @@ from sqlalchemy.orm import Session
 
 from mashal.core.content_models import (
     CONTENT_KINDS,
+    DEFAULT_SUBJECT,
     ContentEvent,
     ContentItem,
     ContentReview,
@@ -114,15 +115,22 @@ def create_item(
     grade: int | None = None,
     language: str = "ps",
     school_id: int | None = None,
+    subject: str = DEFAULT_SUBJECT,
 ) -> ContentVersion:
     """A new item with version 1 as a draft. Teachers, the system and the AI may draft."""
     if kind not in CONTENT_KINDS:
         raise WorkflowError(f"unknown content kind {kind!r}")
+    from mashal.subjects.registry import subject_keys
+
+    if subject not in subject_keys():
+        raise WorkflowError(f"unknown subject {subject!r}")
     if actor.is_teacher and actor.teacher is not None:
         school_id = actor.teacher.school_id if school_id is None else school_id
         if school_id != actor.teacher.school_id:
             raise NotATeacher("teachers create content for their own school")
-    item = ContentItem(kind=kind, grade=grade, language=language, school_id=school_id)
+    item = ContentItem(
+        kind=kind, grade=grade, language=language, school_id=school_id, subject=subject
+    )
     db.add(item)
     db.flush()
     return _new_version(db, item, actor, title=title, body=body, data=data, number=1)
@@ -293,7 +301,12 @@ def send_back_to_draft(db: Session, version: ContentVersion, actor: Actor, note:
 
 
 def published(
-    db: Session, *, school_id: int | None = None, kind: str | None = None, grade: int | None = None
+    db: Session,
+    *,
+    school_id: int | None = None,
+    kind: str | None = None,
+    grade: int | None = None,
+    subject: str | None = None,
 ) -> list[ContentVersion]:
     """What pupils and adults may see: published versions, district-wide or this school's."""
     stmt = (
@@ -308,6 +321,8 @@ def published(
         stmt = stmt.where(ContentItem.kind == kind)
     if grade is not None:
         stmt = stmt.where(ContentItem.grade == grade)
+    if subject is not None:
+        stmt = stmt.where(ContentItem.subject == subject)
     return list(db.scalars(stmt))
 
 
@@ -317,7 +332,7 @@ def get_published(db: Session, version_id: int) -> ContentVersion | None:
 
 
 def versions_for_teacher(
-    db: Session, teacher: Teacher, status: str | None = None
+    db: Session, teacher: Teacher, status: str | None = None, subject: str | None = None
 ) -> list[ContentVersion]:
     stmt = (
         select(ContentVersion)
@@ -327,4 +342,6 @@ def versions_for_teacher(
     )
     if status:
         stmt = stmt.where(ContentVersion.status == status)
+    if subject:
+        stmt = stmt.where(ContentItem.subject == subject)
     return list(db.scalars(stmt))

@@ -1,0 +1,47 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "سېلاب او خوندیتوب",
+  "body": "په ۲۰۲۲ کال کې په پاکستان کې ډېر لوی سېلابونه راغلل. تقریباً درې دېرش میلیونه خلک ترې زیانمن شول، چې نږدې شپاړس میلیونه یې ماشومان وو.\n\nپه سېلاب کې ډېری خلک په اوبو کې ډوبېږي. په سېلابي اوبو کې هېڅکله مه ګرځئ، مه لامبو وهئ او مه لوبې کوئ. اوبه له هغه څه چې ښکاري ژورې او ګړندۍ وي.\n\nکله چې د سېلاب خبرداری ورکړل شي، مثلاً د جومات له لاوډسپیکره، له خپلې کورنۍ سره لوړ او خوندي ځای ته ولاړ شئ.\n\nله سېلاب وروسته ډېری وخت اوبه چټلې وي. یوازې پاکې یا جوش شوې اوبه وڅښئ او لاسونه په صابون ومینځئ.",
+  "data": {
+    "id": "health-g6-floods",
+    "title_en": "Floods and staying safe",
+    "summary_en": "The 2022 floods in Pakistan, why flood water is dangerous, heeding warnings, and clean water after a flood.",
+    "topic": "climate",
+    "order": 3,
+    "facts": [
+      {
+        "ps": "په ۲۰۲۲ کې په پاکستان کې ۳۳ میلیونه خلک، چې نږدې ۱۶ میلیونه یې ماشومان وو، له سېلابونو زیانمن شول.",
+        "en": "In 2022, 33 million people in Pakistan, including about 16 million children, were affected by the floods.",
+        "source": "unicef-pakistan-floods-2022"
+      },
+      {
+        "ps": "له سېلاب وروسته ماشومان د اوبو له ناروغیو، ډوبېدو او خوارځواکۍ له خطر سره مخ وي.",
+        "en": "After the 2022 floods, children were at increased risk of waterborne diseases, drowning and malnutrition.",
+        "source": "unicef-pakistan-floods-2022"
+      },
+      {
+        "ps": "په سېلابونو کې ډېری مړینې د ډوبېدو له امله وي.",
+        "en": "Drowning accounts for 75% of deaths in flood disasters.",
+        "source": "who-drowning"
+      },
+      {
+        "ps": "وخت پر وخت خبرداری په سېلاب کې د ډوبېدو مخه نیسي.",
+        "en": "Early warning systems can prevent drowning during flood disasters.",
+        "source": "who-drowning"
+      }
+    ],
+    "sources": [
+      "unicef-pakistan-floods-2022",
+      "who-drowning"
+    ],
+    "teacher_notes_en": "Some pupils may have lost homes or family members in floods. Prepare before the lesson, let pupils share only if they want to, and tell the head teacher if a pupil is distressed. Agree with the class where the high, safe place near the village is.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

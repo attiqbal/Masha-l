@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 6,
+  "language": "en",
+  "title": "Words: feelings",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n😀 happy | خوشاله | I am happy today.\n😢 sad | خپه | He is sad because his goat is lost.\n😠 angry | په غوسه | Please do not be angry.\n😨 afraid | وېرېدلی | The small boy is afraid of the dog.\n🥱 tired | ستړی | After work, father is tired.\n🍽️ hungry | وږی | I am hungry. Can I have bread?\n🥤 thirsty | تږی | The goats are thirsty.\n🤗 kind | مهربان | Our teacher is kind.\n🦁 brave | زړور | The brave girl helped her friend.\n🏅 proud | ویاړلی | Mother is proud of me.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🙂",
+    "words": [
+      {
+        "en": "happy",
+        "ps": "خوشاله",
+        "picture": "😀",
+        "example": "I am happy today."
+      },
+      {
+        "en": "sad",
+        "ps": "خپه",
+        "picture": "😢",
+        "example": "He is sad because his goat is lost."
+      },
+      {
+        "en": "angry",
+        "ps": "په غوسه",
+        "picture": "😠",
+        "example": "Please do not be angry."
+      },
+      {
+        "en": "afraid",
+        "ps": "وېرېدلی",
+        "picture": "😨",
+        "example": "The small boy is afraid of the dog."
+      },
+      {
+        "en": "tired",
+        "ps": "ستړی",
+        "picture": "🥱",
+        "example": "After work, father is tired."
+      },
+      {
+        "en": "hungry",
+        "ps": "وږی",
+        "picture": "🍽️",
+        "example": "I am hungry. Can I have bread?"
+      },
+      {
+        "en": "thirsty",
+        "ps": "تږی",
+        "picture": "🥤",
+        "example": "The goats are thirsty."
+      },
+      {
+        "en": "kind",
+        "ps": "مهربان",
+        "picture": "🤗",
+        "example": "Our teacher is kind."
+      },
+      {
+        "en": "brave",
+        "ps": "زړور",
+        "picture": "🦁",
+        "example": "The brave girl helped her friend."
+      },
+      {
+        "en": "proud",
+        "ps": "ویاړلی",
+        "picture": "🏅",
+        "example": "Mother is proud of me."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S1: vocabulary, word families and dictionary skills (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «خوشاله» in English?",
+        "options": [
+          "happy",
+          "tired",
+          "kind"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «وېرېدلی» in English?",
+        "options": [
+          "afraid",
+          "kind",
+          "happy"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «تږی» in English?",
+        "options": [
+          "thirsty",
+          "happy",
+          "afraid"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: He is ___ because his goat is lost.",
+        "options": [
+          "tired",
+          "sad",
+          "kind"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

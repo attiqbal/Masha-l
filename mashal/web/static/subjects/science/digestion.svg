@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Outline of a child showing mouth, food pipe, stomach and intestines">
+<title>The digestive system</title>
+<rect width="320" height="200" fill="#fffaf3"/>
+<circle cx="160" cy="30" r="22" fill="#f3d2b3" stroke="#b58863" stroke-width="2"/><path d="M150 38q10 6 20 0" stroke="#a33" stroke-width="3" fill="none"/>
+<path d="M120 60h80l10 130h-100z" fill="#f3d2b3" stroke="#b58863" stroke-width="2"/>
+<path d="M160 45v50" stroke="#e07a5f" stroke-width="6"/>
+<path d="M158 92q35-5 30 25q-5 20-35 10z" fill="#e07a5f"/>
+<path d="M145 140q20 -10 40 0q-20 10-40 0q-5 12 20 12q25 0 25 10q-20 8-45 0" fill="none" stroke="#d4a373" stroke-width="7" stroke-linecap="round"/>
+<path d="M128 135v45h64v-45" fill="none" stroke="#bc6c25" stroke-width="7"/>
+</svg>

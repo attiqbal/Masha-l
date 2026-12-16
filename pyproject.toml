@@ -14,6 +14,10 @@ dependencies = [
   "cryptography>=44",
 ]
 
+[project.optional-dependencies]
+# The help desk's recommended translator (MADLAD-400 via CTranslate2). Only on hubs that use it.
+translate = ["ctranslate2>=4.5", "sentencepiece>=0.2"]
+
 [dependency-groups]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
 e2e = [

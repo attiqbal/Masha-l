@@ -44,6 +44,7 @@ Children in Pakistan's merged districts are left out of AI twice. Cloud tools st
 | Hub care | USB backup and restore tests, signed offline updates with rollback, health page, data retention, local HTTPS, district sync by USB | [operations](docs/operations/) |
 | Local AI | Off by default; drafts practice for teachers to approve; release gates and a circuit breaker | [AI](docs/AI.md) |
 | Tablets | Installable web app on the hub, Android kiosk app that finds the hub and stays locked to it, e-paper mode (not yet tried on a real tablet) | [tablet](docs/TABLET.md) |
+| Subjects | Subject tiles on the pupil home page, lessons and fixed-rule quizzes for any subject, content packs through teacher approval | [subjects](docs/SUBJECTS.md) |
 | Open content | Kolibri-compatible export and import | [Kolibri](docs/KOLIBRI.md) |
 
 ## How it fits together
@@ -81,7 +82,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 
 | Path | What it is |
 | --- | --- |
-| [mashal/](mashal/) | The hub: `core`, `library`, `reading_check`, `ops`, `ai`, `security`, `tablet`, shared `web` templates |
+| [mashal/](mashal/) | The hub: `core`, `library`, `reading_check`, `ops`, `ai`, `security`, `tablet`, `subjects`, shared `web` templates |
 | [tests/](tests/) | Unit and page tests (`uv run pytest`) |
 | [tests_e2e/](tests_e2e/) | Browser tests of the demo walkthrough (Playwright) |
 | [docs/PLAN.md](docs/PLAN.md) | Year-one plan: goals, milestones, budget, evaluation, risks |

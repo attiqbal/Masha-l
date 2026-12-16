@@ -1,0 +1,11 @@
+{% extends "subjects/starter/_layout.html" %}
+{% from "library/_say.html" import say with context %}
+{% block title %}{{ t("done") }} · مشعل{% endblock %}
+{% block content %}
+  <section class="item starter-item">
+    <h1>{{ t("done") }} {{ say("done") }} <span class="en">{{ t_en("done") }}</span></h1>
+    <p class="score">{{ t("right_of") }}: {{ digits(right) }} / {{ digits(total) }}</p>
+    <p><a class="button" href="{{ again }}">{{ t("again") }}</a>
+       <a class="button secondary" href="/subjects/starter/deck/{{ version.id }}">{{ version.title }}</a></p>
+  </section>
+{% endblock %}

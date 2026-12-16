@@ -1,0 +1,62 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "language": "en",
+  "title": "Grammar: asking questions",
+  "body": "Question words: what (thing), where (place), when (time), who (person), why (reason), how many (number).\nQuestions with is / are / do / does move the helping verb first: You are ready. → Are you ready? He likes tea. → Does he like tea?\n\nExamples:\nWhere is the bus stop?\nWhy are you late?\nHow many goats do you have?",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "پوښتنیز توري: what = څه، where = چېرته، when = کله، who = څوک، why = ولې.",
+    "examples": [
+      "Where is the bus stop?",
+      "Why are you late?",
+      "How many goats do you have?"
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S2: wh-questions and sentence structure (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "___ is your name?",
+        "options": [
+          "What",
+          "Where",
+          "When"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "___ do you live? In Bara.",
+        "options": [
+          "Who",
+          "Where",
+          "Why"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Make a question: She is at home. →",
+        "options": [
+          "Is she at home?",
+          "She is at home?",
+          "Does she at home?"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "___ brothers do you have? Three.",
+        "options": [
+          "How many",
+          "How much",
+          "What time"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}
