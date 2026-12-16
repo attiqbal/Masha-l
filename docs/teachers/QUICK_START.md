@@ -39,7 +39,10 @@ up at the end of each three-week cycle.
    word.
 4. Tap each word read wrongly or skipped (tap again to undo). A word the pupil corrects
    themselves counts as correct. Do not correct the pupil; if they stop for 3
-   seconds, say the word and tap it as wrong.
+   seconds, say the word and tap it as wrong. **Local pronunciation is correct reading:**
+   ښ said as *kh*, ږ as *g*, څ as *s*, ځ as *z*, or a rounded *ā*, is how Khyber speaks, not
+   an error ([dialect guide](../context/LANGUAGE_GUIDE.md)). Tap only a different word or a
+   skipped one.
 5. At one minute (or the end of the passage) tap the last word read. Save.
 6. Ask the passage's questions aloud and note the answers.
 

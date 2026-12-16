@@ -1,0 +1,9 @@
+id,type,meaning_en,written_standard,said_in_bara_tirah,said_in_landi_kotal_mula_gori,said_in_jamrud,masha_l_uses,accept_in_practice,decided_by,decided_on,notes
+L1,sound,letter ښ,ښ,kh [x],kh [x],kh [x],ښ (spelling never changes),n/a,,,"Kandahar says a retroflex sh; Khyber says kh. Reading it as kh is correct [C26]"
+L2,sound,letter ږ,ږ,g [ɡ],g [ɡ],g [ɡ],ږ,n/a,,,"Kandahar says a retroflex zh; Khyber says g [C26]"
+L3,sound,letter څ,څ,ts or s,ts or s,s?,څ,n/a,,,"Afridi has ts or s [C26]; check Jamrud"
+L4,sound,letter ځ,ځ,dz or z,dz or z,z?,ځ,n/a,,,"Afridi has dz or z [C26]; check Jamrud"
+L5,sound,long vowel ā (ا),ا,rounded towards o,,,ا,n/a,,,"Afridi rounds ā [C27][C28]; never mark as a reading error"
+S1,spelling,word-final -ay (masculine),ی (Afghan) or ے (Peshawar),,,,TO DECIDE at workshop,both,,,"Check the KP Grade 5 Pashto textbook; see LANGUAGE_GUIDE.md section 2"
+S2,spelling,word-final -ə,ه (Afghan) or ۀ (Peshawar),,,,TO DECIDE at workshop,both,,,"See LANGUAGE_GUIDE.md section 2"
+W1,word,(teachers add rows: everyday words where Khyber speech differs from textbook Pashto),,,,,,,,,
