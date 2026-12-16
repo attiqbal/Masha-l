@@ -48,6 +48,10 @@ again anything the clean-up deleted after that backup was taken (from the deleti
 starts the app. Everything entered since the backup was taken is lost. If you restored the wrong
 file, restore the safety copy from `data/backups` the same way.
 
+A hub with a backup key restores only encrypted backups (`.tar.enc`): a plain `.tar` could have
+been made by anyone. To restore the school's own plain backup from before the key was made, add
+`--allow-unencrypted`, and only when you know where the file came from.
+
 ## Moving to a new hub
 
 Install the new hub from the kit, back up the old one with `--with-pupil-audio`, and restore
