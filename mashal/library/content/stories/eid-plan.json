@@ -1,0 +1,38 @@
+{
+  "id": "eid-plan",
+  "title": "د اختر پلان",
+  "title_en": "A plan for Eid",
+  "grade": 6,
+  "kind": "money_story",
+  "money_topic": "planning",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Laila's family has 3,000 rupees for Eid. Laila writes the plan: clothes 1,500, food 1,000, Eidi for the children 300. That is 2,800, so 200 is kept for an emergency.",
+  "paragraphs": [
+    "اختر نږدې دی. د لیلا کورنۍ د اختر لپاره درې زره روپۍ لري.",
+    "پلار وايي: مخکې له دې چې پیسې ولګوو، راځئ چې یو پلان جوړ کړو.",
+    "لیلا یوه پاڼه اخلي او لیکي: جامې یو زر او پنځه سوه روپۍ، خواړه یو زر روپۍ، د ماشومانو عیدي درې سوه روپۍ.",
+    "لیلا جمع کوي. ټول دوه زره او اته سوه روپۍ کېږي. دوه سوه روپۍ پاتې کېږي.",
+    "مور وايي: دا دوه سوه روپۍ به د ناڅاپي اړتیا لپاره وساتو. پلان له موږ سره مرسته کوي چې پیسې مو ختمې نه شي."
+  ],
+  "questions": [
+    {
+      "ps": "د لیلا کورنۍ د اختر لپاره څو روپۍ لري؟",
+      "en": "How many rupees does Laila's family have for Eid?"
+    },
+    {
+      "ps": "له پلان وروسته څو روپۍ پاتې کېږي؟",
+      "en": "How many rupees are left after the plan?"
+    },
+    {
+      "ps": "ولې ښه ده چې مخکې له لګښت پلان جوړ کړو؟",
+      "en": "Why is it good to make a plan before spending?"
+    }
+  ]
+}

@@ -185,6 +185,12 @@ def parse_sample(data: dict, audio_dir: Path = AUDIO_DIR) -> Sample:
         "questions": data.get("questions", []),
         "native_speaker_checked": bool(data.get("review", {}).get("native_speaker_checked")),
     }
+    if data.get("money_topic"):
+        if data["kind"] != "money_story":
+            raise ContentError(f"{sid}: only money stories have a money topic")
+        if data["money_topic"] not in {s["topic"] for s in money_track()["steps"]}:
+            raise ContentError(f"{sid}: unknown money topic {data['money_topic']!r}")
+        extra["money_topic"] = data["money_topic"]
     if data.get("audio"):
         words = sum(len(p) for p in paragraphs_of(body))
         a = check_audio(data["audio"], words, audio_dir, sid)
@@ -253,3 +259,15 @@ def word_sets() -> tuple[dict, ...]:
     if sorted(seen) != sorted(words()):
         raise ContentError("every bundled word must be in exactly one set")
     return tuple(data["sets"])
+
+
+@cache
+def money_track() -> dict:
+    """The money path: ordered steps, each an everyday money idea (content/money_track.json)."""
+    data = json.loads((CONTENT_DIR / "money_track.json").read_text(encoding="utf-8"))
+    topics = [s["topic"] for s in data["steps"]]
+    if len(set(topics)) != len(topics):
+        raise ContentError("money track topics must be unique")
+    for s in data["steps"]:
+        check_pashto(s["title"], f"money step {s['topic']}")
+    return data

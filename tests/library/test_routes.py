@@ -96,7 +96,7 @@ def test_service_worker_keeps_only_pupil_pages_and_forgets_on_sign_out(client):
     assert 'msg.type === "signed-out"' in sw
     assert "opaqueredirect" in sw  # sent back to sign-in: forget the pupil's pages
     # Only the shelf, practice, letters and stories are kept as pages.
-    assert r"^\/library\/(|practice|letters|read\/\d+)$" in sw
+    assert r"^\/library\/(|practice|letters|money|read\/\d+)$" in sw
 
 
 def test_story_with_recording_gets_player_and_timings(

@@ -21,6 +21,23 @@ button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--
 .book-title { font-size: 1.6rem; font-weight: 700; line-height: 1.6; }
 .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-block-start: auto; }
 
+/* Money path */
+.path-banner { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; margin-block-end: 1rem;
+               background: #fef3c7; border: 1px solid #f59e0b; border-radius: .5rem; color: inherit; text-decoration: none; }
+.path { list-style: none; padding: 0; margin: 0; }
+.path-step { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; margin-block-end: .75rem;
+             background: var(--card); border: 1px solid var(--line); border-radius: .5rem; }
+.path-step h2 { margin: 0; font-size: 1.5rem; }
+.path-step.next { border: 3px solid var(--accent); }
+.path-step.done { opacity: .85; }
+.path-mark { flex: none; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%;
+             background: var(--line); font: 700 1.4rem system-ui, sans-serif; }
+.path-step.done .path-mark { background: var(--good); color: #fff; }
+.path-step.next .path-mark { background: var(--accent); color: #fff; }
+.path-stories { display: flex; gap: .5rem; flex-wrap: wrap; margin-block-start: .5rem; }
+.path-crumb { margin: 0; }
+.well-done { color: var(--good); font-size: 1.3rem; }
+
 /* Reader */
 .reader .controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-block: 1rem; }
 .reader .size { margin-inline-start: auto; display: inline-flex; gap: .4rem; }

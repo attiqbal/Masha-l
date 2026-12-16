@@ -1,0 +1,38 @@
+{
+  "id": "embroidery",
+  "title": "د سپوږمۍ دستمالونه",
+  "title_en": "Spogmay's handkerchiefs",
+  "grade": 5,
+  "kind": "money_story",
+  "money_topic": "earning",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Spogmay embroiders handkerchiefs with her mother and sells four for 50 rupees each. She keeps half of the 200 for new thread and saves the other half.",
+  "paragraphs": [
+    "سپوږمۍ له خپلې مور سره دستمالونه ګنډي. هغه پرې ښکلي ګلان جوړوي.",
+    "د کلي ښځې یې خوښوي. سپوږمۍ څلور دستمالونه خرڅ کړل، هر یو په پنځوس روپیو.",
+    "ټولې پیسې دوه سوه روپۍ شوې.",
+    "مور یې وویل: نیمې پیسې به د نوي تار لپاره کېږدو، چې نور دستمالونه جوړ کړو. نیمې به ستا د سپما لپاره وي.",
+    "سپوږمۍ سل روپۍ د تار لپاره او سل روپۍ په خپل سپما بکس کې کېښودې."
+  ],
+  "questions": [
+    {
+      "ps": "سپوږمۍ څو دستمالونه خرڅ کړل؟",
+      "en": "How many handkerchiefs did Spogmay sell?"
+    },
+    {
+      "ps": "ټولې پیسې څو شوې؟",
+      "en": "How much money was there in all?"
+    },
+    {
+      "ps": "سپوږمۍ ولې نیمې پیسې د تار لپاره کېښودې؟",
+      "en": "Why did Spogmay put half the money aside for thread?"
+    }
+  ]
+}

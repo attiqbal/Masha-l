@@ -4,6 +4,8 @@
 {% block content %}
   <article class="reader" data-story="{{ story.id }}"
            {% if story.audio %}data-timings='{{ story.audio.timings | list | tojson }}'{% endif %}>
+    {% if money_step %}<p class="path-crumb"><a href="/library/money">🪙 {{ t("money_path") }} · {{ t("step") }} {{ money_step.number }}: {{ money_step.title }}</a>
+      <span class="en">{{ t_en("money_path") }}, step {{ money_step.number }}: {{ money_step.title_en }}</span></p>{% endif %}
     <h1 class="story-title">{{ story.title }}</h1>
     <p class="en">{{ story.title_en }}</p>
     <div class="controls">
@@ -30,7 +32,7 @@
         <ol>{% for q in story.questions %}<li>{{ q.ps }} <span class="en">{{ q.en }}</span></li>{% endfor %}</ol>
       </details>
     {% endif %}
-    <p class="controls"><a class="button" href="/library/" data-finish>✓ {{ t("done") }}</a></p>
+    <p class="controls"><a class="button" href="{{ '/library/money' if money_step else '/library/' }}" data-finish>✓ {{ t("done") }}</a></p>
     <footer class="credit ltr">
       {% if story.licence %}“{{ story.title_en or story.title }}”{% if story.author %} by {{ story.author }}{% endif %}, {{ story.licence | replace("CC-BY-4.0", "CC BY 4.0") }}.{% endif %}
       {% if story.audio and story.audio.recorded_by %}Read by {{ story.audio.recorded_by }}.{% endif %}

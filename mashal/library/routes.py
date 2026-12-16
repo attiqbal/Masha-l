@@ -27,7 +27,7 @@ from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, elders, exercises, language, practice, strings
+from mashal.library import content, elders, exercises, language, money, practice, strings
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -104,6 +104,7 @@ def shelf(request: Request, db: Db, pupil: CurrentPupil):
         pupil,
         stories=[s for s in stories if s.kind == "story"],
         money=[s for s in stories if s.kind == "money_story"],
+        money_steps=money.path(db, pupil.school_class.school_id, pupil),
         elder_stories=_shared_elders(db, pupil),
     )
 
@@ -147,7 +148,14 @@ def read(request: Request, version_id: int, db: Db, pupil: CurrentPupil):
     if state == "needs_fix":
         raise HTTPException(404, "No such story")
     story = replace(content.story_from_version(v), native_speaker_checked=state == "ok")
-    return _page(request, "read.html", pupil, story=story)
+    step = money.step_of(db, pupil.school_class.school_id, v)
+    return _page(request, "read.html", pupil, story=story, money_step=step)
+
+
+@router.get("/money", response_class=HTMLResponse)
+def money_path(request: Request, db: Db, pupil: CurrentPupil):
+    steps = money.path(db, pupil.school_class.school_id, pupil)
+    return _page(request, "money.html", pupil, steps=steps)
 
 
 @router.get("/letters", response_class=HTMLResponse)

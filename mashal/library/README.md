@@ -11,8 +11,10 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/` | pupil | Shelf: published stories and money stories, the pupil's grade first |
 | `/library/read/<version>` | pupil | Reader: tap a word to hear it from there; text size buttons; questions |
 | `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
+| `/library/money` | pupil | Money path: eight steps of everyday money, each with its money stories, next step marked |
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+| `/library/teacher/money` | teacher | Money path: put published money stories on steps; class pages count girls and boys per step |
 | `/library/teacher/practice` | teacher | Practice word and letter sets: what pupils get, skipped lines, start a new set |
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 | `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
@@ -34,6 +36,17 @@ Pupils sign in by picking their name on a device a teacher opened for the class
   can be compared for girls and boys. Teachers see counts per pupil, listed by name and never
   ranked; "learned" means an item reached box 4.
 - Nothing leaves the hub. Children's voices are never recorded here.
+
+## Money path (financial inclusion)
+
+`content/money_track.json` (`money-track-v1`) sets eight steps: needs and wants, prices and
+change, saving, earning, planning, keeping records, borrowing (an interest-free loan between
+neighbours, written down) and keeping money safe (never share a secret number). Each step is
+taught by the published money stories on it: a sample story's `data.money_topic`, or a
+teacher's choice at `/library/teacher/money` (stored per school in `library_money_topic`, so
+it needs no new story version). Pupils see the steps that have a story, with the next one
+marked; a step is done once they finish one of its stories. Nothing is locked or scored. The
+stories feature girls earning, keeping the shop book and protecting the family's money.
 
 ## Offline
 
@@ -64,8 +77,8 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
 
 ## Content
 
-- `content/stories/*.json`: five **sample stories** (three stories, two money stories), CC BY
-  4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
+- `content/stories/*.json`: eleven **sample stories** (three stories, eight money stories, one
+  for each step of the money path), CC BY 4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
   district-wide drafts; teachers then review and publish them through the core workflow like
   anything else.
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
@@ -131,7 +144,9 @@ text (a hash), so editing the text makes it unchecked again. Nobody checks their
 
 Everything in Pashto here was written by the developer and is **unchecked**:
 
-- the five sample stories and their questions (spelling, grammar, grade level);
+- the eleven sample stories and their questions (spelling, grammar, grade level), including
+  the use of ي versus ی in verb endings and names;
+- the eight money path step titles in `content/money_track.json`;
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
 - the 66 practice words, the picture chosen for each, and the six set titles;
