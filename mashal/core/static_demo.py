@@ -144,7 +144,8 @@ def _process(text: str, page_url: str, base: str, css: bool = False) -> tuple[st
         return f'url("{_target(path, base)}")'
 
     text = _CSS_URL.sub(css_url, text) if css else _ATTR.sub(attr, text)
-    # Absolute paths inside scripts ("/library/api/deck", '/static/...').
+    # Absolute URLs from url_for inside scripts, then absolute paths ("/library/api/deck").
+    text = re.sub(r"([\"'`])http://testserver/", r"\1/", text)
     pref = "|".join(re.escape(p) for p in PREFIXES)
     text = re.sub(rf"([\"'`])/({pref})\b", lambda m: f"{m.group(1)}{base}{m.group(2)}", text)
     return text, found
