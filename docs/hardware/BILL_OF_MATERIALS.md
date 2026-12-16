@@ -16,8 +16,9 @@ One pilot school: about 60 pupils in Grades 5 and 6, eight reading devices share
 | External SSD, 1 TB, USB-C, for the nightly local backup | 1 | $80 | $80 | *estimate* |
 | USB sticks, 64 GB (two for the weekly backup swap, one for updates and district sync) | 3 | $8 | $24 | *estimate* |
 
-Why this hub: 24 GB of memory runs a quantised open-weight model of a few billion parameters
-next to the school website, with room to spare. It draws little power, is quiet in a classroom
+Why this hub: 24 GB of memory runs Masha'l's main AI model, Gemma 4 12B, quantised to 4 bits
+(roughly 8 GB with its working memory, *estimate*), next to the school website, with room for the
+optional MADLAD-400 translator (about 3 GB) and to spare (docs/AI.md). It draws little power, is quiet in a classroom
 and runs for years. `ops/install.sh` sets it never to sleep and to start
 again by itself after a power cut. Nothing in Masha'l needs a Mac: the same install works on a
 Linux mini-PC, and a school can swap the hub if prices or supply change.

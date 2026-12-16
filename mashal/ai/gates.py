@@ -6,8 +6,9 @@ Built: practice drafting, community questions (the adults' help desk, mashal/hel
 translation model the help desk uses. The other features in the design are listed so the status
 page can say plainly that they are not built.
 
-The translation gate is recorded for the translator (AIConfig.translator_label); every other
-gate for the main model (AIConfig.model_label).
+The translation gate is recorded for the translator (AIConfig.translator_label); the
+community-questions gate for the main model and the help desk's mode (AIConfig.desk_label, for
+example "ollama:gemma4:12b|direct"); every other gate for the main model (AIConfig.model_label).
 """
 
 from __future__ import annotations
@@ -40,7 +41,11 @@ NOT_BUILT = ("reading_assist", "teacher_questions")
 
 def label_for(feature: str, cfg: AIConfig) -> str:
     """The model a feature's gate is recorded for."""
-    return cfg.translator_label if feature == TRANSLATION else cfg.model_label
+    if feature == TRANSLATION:
+        return cfg.translator_label
+    if feature == COMMUNITY_QUESTIONS:
+        return cfg.desk_label
+    return cfg.model_label
 
 
 def _has_model(feature: str, cfg: AIConfig) -> bool:
@@ -134,6 +139,7 @@ def status(cfg: AIConfig, data_dir: Path, breaker: CircuitBreaker = SHARED_BREAK
         "provider": cfg.provider,
         "model": cfg.model_label if cfg.provider != "none" else None,
         "translator": cfg.translator_label if cfg.translator != "none" else None,
+        "desk_mode": cfg.desk_mode,
         "breaker_open": breaker.is_open(),
         "features": [f for f, (on, _) in features.items() if on],
         "reasons": {f: reason for f, (_, reason) in features.items()},

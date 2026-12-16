@@ -5,9 +5,11 @@ MASHAL_HELPDESK_KEEP_TEXT   0 stops the desk keeping question text in its log (c
                             and outcomes are still kept). Default 1: text is kept, with numbers
                             masked, so the school can see what people need.
 
-AI answers also need the AI layer: MASHAL_AI_ENABLED, a model (MASHAL_AI_PROVIDER), a
-translator (MASHAL_AI_TRANSLATOR) and both release tests passed (gates "community_questions"
-and "translation"), or MASHAL_AI_TRIAL=1 while they are being run.
+AI answers also need the AI layer: MASHAL_AI_ENABLED, a model (MASHAL_AI_PROVIDER; the main
+model is Gemma 4 12B) and its release test "community_questions" passed for the help desk's mode
+(MASHAL_HELPDESK_MODE, read by mashal.ai.config: "direct", the default, where the model reads
+and answers in Pashto, or "translate", the backup, which also needs a translator
+(MASHAL_AI_TRANSLATOR) and its "translation" test), or MASHAL_AI_TRIAL=1 while they are run.
 """
 
 from __future__ import annotations

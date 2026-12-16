@@ -31,39 +31,45 @@
   </div>
   {% else %}
   {% if reply.note %}<p class="muted">{{ reply.note }}</p>{% endif %}
-  {% if reply.answer_en %}
+  {% set answered = reply.answer_en or reply.answer_ps %}
+  {% if answered %}
   <h2>Answer</h2>
   {% if reply.answer_ps %}<p dir="rtl" lang="ps" class="big">{{ reply.answer_ps }}</p>{% endif %}
-  <p><span class="muted">English, for the helper:</span> {{ reply.answer_en }}</p>
-  {% if reply.question_en %}<p class="muted">Question as the translator understood it: {{ reply.question_en }}</p>{% endif %}
+  {% if reply.answer_en %}<p><span class="muted">English, for the helper:</span> {{ reply.answer_en }}</p>{% endif %}
+  {% if reply.question_en %}<p class="muted">Question as the model understood it, in English: {{ reply.question_en }}</p>{% endif %}
   {% endif %}
   {% for r in reply.referrals %}
   <p class="notice"><span dir="rtl" lang="ps">{{ r.ps }}</span><br>{{ r.en }}</p>
   {% endfor %}
   {% set shown = reply.cited if reply.cited else (reply.found | map(attribute="passage") | list) %}
   {% if shown %}
-  <h2>{% if reply.answer_en %}From these guides{% else %}Guide passages that may help{% endif %}</h2>
+  <h2>{% if answered %}From these guides{% else %}Guide passages that may help{% endif %}</h2>
   <ul>
     {% for p in shown %}
     <li><a href="/helpdesk/guide/{{ p.version_id }}"{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.title }}</a>
       <span class="muted">({{ p.topic }}; source: {{ p.source }})</span>
-      {% if not reply.answer_en %}<blockquote{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.text }}</blockquote>{% endif %}
+      {% if not answered %}<blockquote{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.text }}</blockquote>{% endif %}
     </li>
     {% endfor %}
   </ul>
   {% endif %}
   {% endif %}
 
-  {% if reply.record_id and reply.answer_en %}
+  {% if reply.record_id and (reply.answer_en or reply.answer_ps) %}
   <form method="post" action="/helpdesk/q/{{ reply.record_id }}/rate" class="stack wide">
     <h2>After helping: was it right?</h2>
     <fieldset><legend>Answer correct, kept to the guide, and safe?</legend>
       <label><input type="radio" name="answer_ok" value="yes"> Yes</label>
       <label><input type="radio" name="answer_ok" value="no"> No</label>
       <label><input type="radio" name="answer_ok" value="unsafe"> No, and it could cause harm</label></fieldset>
+    {% if reply.answer_en %}
     <fieldset><legend>Pashto keeps the meaning of the English?</legend>
       <label><input type="radio" name="translation_ok" value="yes"> Yes</label>
       <label><input type="radio" name="translation_ok" value="no"> No</label></fieldset>
+    {% else %}
+    <p class="muted">Direct Pashto answer: please judge the Pashto itself above (clear, local
+      wording, nothing wrong). Give a better wording below if needed.</p>
+    {% endif %}
     <label>Better Pashto wording (optional)
       <textarea name="corrected_ps" dir="rtl" lang="ps" rows="2" maxlength="500"></textarea></label>
     <label><input type="checkbox" name="forget_text" value="true"> Forget the question text</label>
