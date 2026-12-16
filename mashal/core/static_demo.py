@@ -53,7 +53,7 @@ PREFIXES = (
     "pupil",
     "signout",
 )
-MAX_PAGES = 400
+MAX_PAGES = 3000
 
 BANNER = """<div id="static-demo-note" style="position:sticky;top:0;z-index:99;background:#1f2933;
 color:#fff;padding:.5rem 1rem;font:15px/1.4 system-ui,sans-serif;direction:ltr;text-align:left">
