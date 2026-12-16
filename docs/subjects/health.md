@@ -31,7 +31,8 @@ they arrive as **drafts**: nothing reaches a pupil until teachers have checked a
 - `/subjects/health/teacher/sources`: a teacher page that sets each fact beside its source and
   links to the lesson in the approval workflow.
 
-Load the pack with `mashal subjects load`, then review it under Content.
+Load the pack with `mashal subjects load` (or `packs.load(db, "health")`), then review it under
+Content. Quizzes are marked by the framework's fixed rules "quiz-1"; Pashto digits count.
 
 ## Before a teacher approves a lesson
 
