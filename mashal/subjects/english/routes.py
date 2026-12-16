@@ -9,6 +9,7 @@ here is marked by fixed rules and not saved.
 """
 
 import hashlib
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -219,8 +220,9 @@ def audio(
         raise HTTPException(403)
     if not AUDIO_NAME.match(name):
         raise HTTPException(404)
-    path = media_dir(request) / name
-    if not path.is_file():
+    folder = os.path.normpath(media_dir(request))
+    path = os.path.normpath(os.path.join(folder, name))
+    if not path.startswith(folder + os.sep) or not os.path.isfile(path):
         raise HTTPException(404)
     return FileResponse(path)
 

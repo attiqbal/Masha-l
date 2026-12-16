@@ -229,6 +229,13 @@ def teacher_audio(
     )
 
 
+def _local_redirect(url: str) -> RedirectResponse:
+    # Only ever a path on this hub, never another site.
+    if not url.startswith("/") or url.startswith("//") or "\\" in url:
+        raise HTTPException(400, "Bad redirect")
+    return RedirectResponse(url, status_code=303)
+
+
 @router.post("/teacher/deck/{version_id}/audio/{key}")
 async def teacher_audio_save(
     request: Request,
@@ -244,9 +251,9 @@ async def teacher_audio_save(
     try:
         audio.save(db, _data_dir(request), teacher, deck, key, file.filename or "", data)
     except audio.AudioError as exc:
-        return RedirectResponse(f"{back}?error={quote(str(exc))}#c-{quote(key)}", 303)
+        return _local_redirect(f"{back}?error={quote(str(exc))}#c-{quote(key)}")
     db.commit()
-    return RedirectResponse(f"{back}#c-{quote(key)}", 303)
+    return _local_redirect(f"{back}#c-{quote(key)}")
 
 
 @router.post("/teacher/deck/{version_id}/audio/{key}/delete")
@@ -256,4 +263,4 @@ def teacher_audio_delete(
     v, deck = _teacher_deck(db, teacher, version_id)
     audio.delete(db, _data_dir(request), deck.type.key, key)
     db.commit()
-    return RedirectResponse(f"/subjects/starter/teacher/deck/{v.id}/audio#c-{quote(key)}", 303)
+    return _local_redirect(f"/subjects/starter/teacher/deck/{v.id}/audio#c-{quote(key)}")
