@@ -1,0 +1,49 @@
+{
+  "id": "g6-l5-my-uncles-bees",
+  "title": "زما تره او مچۍ",
+  "title_en": "My uncle's bees",
+  "grade": 6,
+  "level": 5,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "money",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "An uncle keeps bees, sells 30 kilos of honey at 2,000 rupees a kilo, pays school fees and saves the rest.",
+  "word_count": 117,
+  "paragraphs": [
+    "زما تره د شاتو مچۍ ساتي، او د هغه په باغ کې لس لرګین صندوقونه دي چې په هر یوه کې یې زرګونه مچۍ اوسېږي. په پسرلي کې مچۍ له ګلونو شیره راټولوي او په صندوقونو کې خواږه شات جوړوي.",
+    "تره مې وايي چې مچۍ له یو بل سره په ګډه کار کوي: ځینې له لرې ځایونو شیره راوړي، ځینې صندوق پاکوي، او ځینې د ملکې او د هګیو ساتنه کوي.",
+    "د منۍ په پیل کې تره شات راباسي او هر کیلو په دوه زره روپۍ پلوري. سږ کال یې دېرش کیلو شات وپلورل، او په دې پیسو یې زما د تره زوی د ښوونځي فیس ورکړ او پاتې پیسې یې د نویو صندوقونو اخیستلو لپاره وساتلې."
+  ],
+  "questions": [
+    {
+      "ps": "په باغ کې څو صندوقونه دي؟",
+      "en": "How many hives are in the garden?",
+      "type": "short",
+      "answers": [
+        "10",
+        "لس"
+      ]
+    },
+    {
+      "ps": "تره سږ کال څو روپۍ وګټلې؟",
+      "en": "How much did the uncle earn this year?",
+      "type": "short",
+      "answers": [
+        "60000",
+        "شپېته زره"
+      ]
+    },
+    {
+      "ps": "تره پاتې پیسې د څه لپاره وساتلې؟",
+      "en": "What did the uncle save the rest of the money for?",
+      "type": "open"
+    }
+  ]
+}

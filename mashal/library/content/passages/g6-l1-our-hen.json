@@ -1,0 +1,35 @@
+{
+  "id": "g6-l1-our-hen",
+  "title": "زموږ چرګه",
+  "title_en": "Our hen",
+  "grade": 6,
+  "level": 1,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "everyday life",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "A family's white hen lays an egg every day; a sister feeds her and her brother collects the eggs.",
+  "word_count": 26,
+  "paragraphs": [
+    "زموږ یوه چرګه ده. هغه سپینه ده. چرګه هره ورځ یوه هګۍ اچوي.",
+    "زما خور چرګې ته دانه ورکوي. زه هګۍ اخلم. موږ ټول چرګه ساتو."
+  ],
+  "questions": [
+    {
+      "ps": "چرګه څه رنګ ده؟",
+      "en": "What colour is the hen?",
+      "type": "open"
+    },
+    {
+      "ps": "سهار چرګې ته څوک دانه ورکوي؟",
+      "en": "Who feeds the hen in the morning?",
+      "type": "open"
+    }
+  ]
+}

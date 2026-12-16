@@ -1,0 +1,35 @@
+{
+  "id": "g5-l2-rain",
+  "title": "باران",
+  "title_en": "Rain",
+  "grade": 5,
+  "level": 2,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "everyday life",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "Rain keeps two children indoors; when it stops in the evening they play in the water.",
+  "word_count": 46,
+  "paragraphs": [
+    "نن ټوله ورځ باران اوري او اسمان تور دی. زه او زما ورور په کور کې یو او مور مو ډوډۍ پخوي.",
+    "موږ له کړکۍ نه ګورو چې په کوڅه کې اوبه بهېږي. ماښام باران ودرېږي. موږ بهر ته ځو او په اوبو کې لوبې کوو."
+  ],
+  "questions": [
+    {
+      "ps": "ماشومان ولې په کور کې دي؟",
+      "en": "Why are the children at home?",
+      "type": "open"
+    },
+    {
+      "ps": "ماښام څه کېږي؟",
+      "en": "What happens in the evening?",
+      "type": "open"
+    }
+  ]
+}

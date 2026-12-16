@@ -57,12 +57,13 @@ def version_text(v: ContentVersion) -> str:
 
 
 def story_targets(db: Session, school_id: int) -> list[Target]:
-    """Every version of a story or money story not yet retired, for this school or district-wide."""
+    """Every story, money story or reading-check passage version not yet retired, for this
+    school or district-wide."""
     rows = db.scalars(
         select(ContentVersion)
         .join(ContentItem)
         .where(
-            ContentItem.kind.in_(content.KINDS),
+            ContentItem.kind.in_(content.SAMPLE_KINDS),
             ContentVersion.status != "retired",
             (ContentItem.school_id.is_(None)) | (ContentItem.school_id == school_id),
         )
@@ -71,7 +72,7 @@ def story_targets(db: Session, school_id: int) -> list[Target]:
     return [
         Target(
             f"version:{v.id}",
-            "story",
+            "passage" if v.item.kind == content.PASSAGE_KIND else "story",
             f"{(v.data or {}).get('title_en') or v.title} (v{v.version}, {v.status})",
             version_text(v),
             v.author_teacher_id,

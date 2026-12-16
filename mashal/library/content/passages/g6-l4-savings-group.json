@@ -1,0 +1,45 @@
+{
+  "id": "g6-l4-savings-group",
+  "title": "د سپما ډله",
+  "title_en": "The savings group",
+  "grade": 6,
+  "level": 4,
+  "kind": "passage",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "draft",
+  "theme": "money",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "DRAFT written by the developer, not a native speaker. Before any pupil reads it, a native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a second teacher must approve it in the hub (docs/teachers/CONTENT_STYLE_GUIDE.md)."
+  },
+  "audio": null,
+  "summary_en": "Five women save 1,000 rupees each a month and take turns receiving 5,000; Mother buys a sewing machine.",
+  "word_count": 86,
+  "paragraphs": [
+    "زموږ په کوڅه کې پنځه میرمنې د سپما یوه ډله لري، او هره میاشت هره میرمن زر روپۍ ډلې ته ورکوي. داسې هره میاشت پنځه زره روپۍ راټولېږي او یوه میرمن ټولې پیسې اخلي.",
+    "زما مور په درېیمه میاشت پیسې واخیستې او پرې یې د ګنډلو یو ماشین واخیست. اوس هغه په کور کې د ګاونډیانو جامې ګنډي او هره اونۍ لږې پیسې ګټي.",
+    "مور مې وايي: کله چې خلک په یو بل باور ولري او خپله ژمنه پوره کړي، کوچنۍ پیسې هم لوی کار کوي."
+  ],
+  "questions": [
+    {
+      "ps": "هره میاشت ټولې څو روپۍ راټولېږي؟",
+      "en": "How much money is collected each month?",
+      "type": "short",
+      "answers": [
+        "5000",
+        "پنځه زره"
+      ]
+    },
+    {
+      "ps": "مور په پیسو څه واخیستل؟",
+      "en": "What did Mother buy with the money?",
+      "type": "open"
+    },
+    {
+      "ps": "مور ولې وايي چې باور مهم دی؟",
+      "en": "Why does Mother say trust matters?",
+      "type": "open"
+    }
+  ]
+}

@@ -243,3 +243,20 @@ def test_sync_refuses_malformed_batches(client, pupil):
         json={"events": [{"key": "short", "pupil": pupil.id, "story": 1, "kind": "open"}]},
     )
     assert r.status_code == 422
+
+
+def test_levelled_passages_go_to_reading_checks_not_the_shelf(client, db, pupil, published):
+    from mashal.reading_check import roster
+
+    teacher = db.scalars(select(Teacher).filter_by(name="Teacher A")).one()
+    titles = {v.title for v in roster.list_passages(db, teacher, 5)}
+    assert "زما پیشو" in titles and "د مېوې دوکان" in titles
+    assert "زموږ چرګه" not in titles  # a grade 6 passage
+    assert "زما پیشو" not in client.get("/library/").text
+
+
+def test_passages_wait_for_a_native_speaker_check(client, db, published):
+    head = db.scalars(select(Teacher).filter_by(name="Head Teacher")).one()
+    client.post("/teacher/signin", data={"teacher_id": head.id, "pin": "1234"})
+    r = client.get("/library/teacher/language")
+    assert "Reading-check passages" in r.text and "My cat" in r.text
