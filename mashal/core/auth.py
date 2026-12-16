@@ -2,7 +2,8 @@
 
 Three signed cookies, each with one job:
 
-- ``mashal_teacher``: a teacher signed in with their PIN (8 hours).
+- ``mashal_teacher``: a teacher signed in with their PIN. It ends after 8 hours, after
+  ``TEACHER_IDLE_MINUTES`` without a page load, and as soon as the teacher's PIN is changed.
 - ``mashal_device``: a teacher opened this shared device for one class (until the day ends).
 - ``mashal_pupil``: a pupil picked their name from that class list. No password.
 
@@ -10,6 +11,10 @@ A pupil can only pick a name from the class the device was opened for, so a chil
 sign in as someone in another class.
 """
 
+import hashlib
+import hmac
+import os
+import time
 from datetime import UTC, datetime, timedelta
 
 from fastapi import Depends, Request, Response
@@ -26,6 +31,10 @@ PUPIL_COOKIE = "mashal_pupil"
 TEACHER_MAX_AGE = 8 * 3600
 DEVICE_MAX_AGE = 10 * 3600
 PUPIL_MAX_AGE = 3 * 3600
+# A teacher who walks away from a shared tablet is signed out after this long without a page.
+TEACHER_IDLE_MINUTES = int(os.environ.get("MASHAL_TEACHER_IDLE_MINUTES", "30"))
+# Repeated lock-outs double in length, up to a day.
+MAX_LOCKOUT_MINUTES = 24 * 60
 
 
 class AuthRequired(Exception):
@@ -43,8 +52,14 @@ def _secret(request: Request) -> bytes:
     return request.app.state.secret_key
 
 
-def _set(response: Response, name: str, value: str, max_age: int) -> None:
-    response.set_cookie(name, value, max_age=max_age, httponly=True, samesite="strict")
+def _set(response: Response, name: str, value: str, max_age: int, secure: bool = False) -> None:
+    response.set_cookie(
+        name, value, max_age=max_age, httponly=True, samesite="strict", secure=secure
+    )
+
+
+def _https(request: Request) -> bool:
+    return request.url.scheme == "https"
 
 
 # --- teachers ---------------------------------------------------------------------------
@@ -63,21 +78,50 @@ def check_teacher_pin(db: Session, teacher: Teacher, pin: str) -> bool:
         teacher.locked_until = None
         db.commit()
         return True
+    # The count is kept across lock-outs (only a right PIN or a PIN reset clears it), so each
+    # further lock-out is twice as long: 15 min, 30 min, 1 h ... up to a day. A 4-digit PIN
+    # then takes years, not days, to guess.
     teacher.failed_pin_attempts += 1
-    if teacher.failed_pin_attempts >= MAX_FAILED_PINS:
-        teacher.failed_pin_attempts = 0
-        teacher.locked_until = now + timedelta(minutes=LOCKOUT_MINUTES)
+    if teacher.failed_pin_attempts % MAX_FAILED_PINS == 0:
+        teacher.locked_until = now + lockout_length(teacher.failed_pin_attempts)
     db.commit()
     return False
 
 
+def lockout_length(failed_attempts: int) -> timedelta:
+    rounds = max(1, failed_attempts // MAX_FAILED_PINS)
+    minutes = min(LOCKOUT_MINUTES * 2 ** min(rounds - 1, 16), MAX_LOCKOUT_MINUTES)
+    return timedelta(minutes=minutes)
+
+
+def pin_version(secret: bytes, teacher: Teacher) -> str:
+    """Changes whenever the teacher's PIN changes, so a new PIN ends every old session."""
+    return hmac.new(secret, teacher.pin_hash.encode(), hashlib.sha256).hexdigest()[:16]
+
+
+def teacher_token(secret: bytes, payload: dict) -> tuple[str, int]:
+    """Sign a teacher session payload; the absolute end (``st`` + 8 h) never moves."""
+    left = int(payload["st"]) + TEACHER_MAX_AGE - int(time.time())
+    return sign(secret, payload, max(left, 0)), max(left, 0)
+
+
+def teacher_session_live(data: dict | None, now: float | None = None) -> bool:
+    if not data or "st" not in data or "seen" not in data:
+        return False
+    now = time.time() if now is None else now
+    return now - data["seen"] <= TEACHER_IDLE_MINUTES * 60 and now - data["st"] <= TEACHER_MAX_AGE
+
+
 def sign_in_teacher(request: Request, response: Response, teacher: Teacher) -> None:
-    _set(
-        response,
-        TEACHER_COOKIE,
-        sign(_secret(request), {"tid": teacher.id}, TEACHER_MAX_AGE),
-        TEACHER_MAX_AGE,
-    )
+    now = int(time.time())
+    payload = {
+        "tid": teacher.id,
+        "pv": pin_version(_secret(request), teacher),
+        "st": now,
+        "seen": now,
+    }
+    token, max_age = teacher_token(_secret(request), payload)
+    _set(response, TEACHER_COOKIE, token, max_age, secure=_https(request))
 
 
 def sign_out_teacher(response: Response) -> None:
@@ -86,10 +130,14 @@ def sign_out_teacher(response: Response) -> None:
 
 def optional_teacher(request: Request, db: Session = Depends(get_db)) -> Teacher | None:
     data = unsign(_secret(request), request.cookies.get(TEACHER_COOKIE))
-    if not data:
+    if not teacher_session_live(data):
         return None
     teacher = db.get(Teacher, data.get("tid"))
-    return teacher if teacher and teacher.is_active else None
+    if teacher is None or not teacher.is_active:
+        return None
+    if not hmac.compare_digest(str(data.get("pv", "")), pin_version(_secret(request), teacher)):
+        return None
+    return teacher
 
 
 def current_teacher(teacher: Teacher | None = Depends(optional_teacher)) -> Teacher:
@@ -105,7 +153,7 @@ def open_device_for_class(
     request: Request, response: Response, school_class: SchoolClass, teacher: Teacher
 ) -> None:
     token = sign(_secret(request), {"cid": school_class.id, "by": teacher.id}, DEVICE_MAX_AGE)
-    _set(response, DEVICE_COOKIE, token, DEVICE_MAX_AGE)
+    _set(response, DEVICE_COOKIE, token, DEVICE_MAX_AGE, secure=_https(request))
     response.delete_cookie(PUPIL_COOKIE)
 
 
@@ -137,7 +185,7 @@ def class_list(db: Session, school_class: SchoolClass) -> list[Pupil]:
 
 def sign_in_pupil(request: Request, response: Response, pupil: Pupil) -> None:
     token = sign(_secret(request), {"pid": pupil.id, "cid": pupil.class_id}, PUPIL_MAX_AGE)
-    _set(response, PUPIL_COOKIE, token, PUPIL_MAX_AGE)
+    _set(response, PUPIL_COOKIE, token, PUPIL_MAX_AGE, secure=_https(request))
 
 
 def sign_out_pupil(response: Response) -> None:

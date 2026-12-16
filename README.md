@@ -86,6 +86,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 | [docs/PLAN.md](docs/PLAN.md) | Year-one plan: goals, milestones, budget, evaluation, risks |
 | [docs/DESIGN.md](docs/DESIGN.md) | Product design: users, screens, rules, AI release tests |
 | [docs/COST.md](docs/COST.md) | Cost per pupil: school hub versus cloud AI |
+| [docs/security/](docs/security/THREAT_MODEL.md) | Threat model, security audit, privacy notice for families, data protection impact assessment |
 | [docs/DEMO.md](docs/DEMO.md) | Ten-minute demo walkthrough |
 | [mockup/index.html](mockup/index.html) | The original clickable design mockup |
 

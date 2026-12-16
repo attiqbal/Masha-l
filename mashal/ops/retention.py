@@ -203,8 +203,16 @@ def replay(p: Paths) -> int:
     try:
         for e in entries:
             if "file" in e:
-                f = p.data / e["file"]
-                if ".." not in Path(e["file"]).parts and f.is_file():
+                # The ledger comes back with a restored backup, so treat it as untrusted: an
+                # absolute path or a link must never let it delete outside the data folder.
+                rel = Path(str(e["file"]))
+                f = p.data / rel
+                inside = (
+                    not rel.is_absolute()
+                    and ".." not in rel.parts
+                    and p.data.resolve() in f.resolve().parents
+                )
+                if inside and f.is_file() and not f.is_symlink():
                     f.unlink()
                     n += 1
             elif (

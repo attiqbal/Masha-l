@@ -31,6 +31,7 @@ from mashal.core.consent import has_consent
 from mashal.core.models import Pupil, Teacher
 from mashal.library.models import ElderStory, ElderStoryEvent
 from mashal.ops.config import Paths
+from mashal.security.uploads import audio_matches
 
 MEDIA_DIR = "elder_stories"
 MAX_BYTES = 60 * 1024 * 1024  # about an hour of compressed speech
@@ -117,6 +118,8 @@ def add(
         raise ElderError("the recording is empty")
     if len(audio) > MAX_BYTES:
         raise ElderError("the recording is too large (60 MB at most)")
+    if not audio_matches(ext, audio):
+        raise ElderError(f"this file is not a {ext} sound recording")
     if recorded_by_pupil_id is not None:
         pupil = db.get(Pupil, recorded_by_pupil_id)
         if pupil is None or pupil.school_class.school_id != teacher.school_id:

@@ -11,6 +11,8 @@ mashal-ops update find|verify|install|rollback|build|keygen
 mashal-ops tls init|renew|show          HTTPS with the hub's own certificate authority
 mashal-ops serve                       run the school website (HTTP, and HTTPS if set up)
 mashal-ops sync key|export|import|report   anonymised class totals to the district by USB
+mashal-ops backup-key init|recover|show   the school's key for encrypted backups
+mashal-ops disk-encryption on|off|show    record the school's choice on full-disk encryption
 """
 
 from __future__ import annotations
@@ -21,6 +23,8 @@ import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+
+from mashal.security import backup_crypto, disk
 
 from . import backup as bk
 from . import health, retention, service, tls, update, usb
@@ -51,13 +55,13 @@ def cmd_backup(p: Paths, a: argparse.Namespace) -> int:
     dest = usb.pick(a.to)
     r = bk.backup(p, dest, keep=a.keep, with_pupil_audio=a.with_pupil_audio)
     print(f"Backup written: {r.file} ({r.bytes / (1 << 20):.1f} MB, {r.rows} rows).")
-    bk.verify(r.file)
+    bk.verify(r.file, p.home)
     print("Checked: the backup reads back correctly. You can unplug the stick.")
     return 0
 
 
 def cmd_verify(p: Paths, a: argparse.Namespace) -> int:
-    m = bk.verify(Path(a.file))
+    m = bk.verify(Path(a.file), p.home)
     print(
         f"OK: backup of hub {m['hub']} from {m['created']}, "
         f"{len(m['tables'])} tables, {sum(m['tables'].values())} rows."
@@ -67,7 +71,7 @@ def cmd_verify(p: Paths, a: argparse.Namespace) -> int:
 
 def cmd_restore(p: Paths, a: argparse.Namespace) -> int:
     file = Path(a.file)
-    m = bk.verify(file)
+    m = bk.verify(file, p.home)
     _confirm(
         f"This REPLACES everything on this hub with the backup of hub {m['hub']} "
         f"from {m['created']}. Work since then is lost.",
@@ -241,6 +245,51 @@ def cmd_sync(p: Paths, a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_backup_key(p: Paths, a: argparse.Namespace) -> int:
+    try:
+        if a.action == "init":
+            code, key = backup_crypto.init_key(p.home, force=a.force)
+            print(
+                "The school's backup key is made. Its recovery code is shown ONCE:\n\n"
+                f"    {code}\n\n"
+                "Write it on the backup-key card, seal it in the envelope and give it to the "
+                "district hub. Without it, the USB backups cannot be opened on a new hub.\n"
+                f"Key id: {key.key_id.hex()}"
+            )
+        elif a.action == "recover":
+            if a.from_:
+                _, _, salt, _ = backup_crypto.read_header(Path(a.from_))
+            else:
+                salt = bytes.fromhex(input("Salt (from `backup-key show` on the old hub): "))
+            import getpass
+
+            code = getpass.getpass("Recovery code (input hidden): ")
+            key = backup_crypto.derive(code, salt)
+            if a.from_:
+                _, kid, _, _ = backup_crypto.read_header(Path(a.from_))
+                if key.key_id != kid:
+                    raise backup_crypto.BackupKeyError("That code does not open this backup.")
+            backup_crypto.save_key(p.home, key)
+            print(f"Backup key restored (key id {key.key_id.hex()}). Backups can now be restored.")
+        else:
+            key = backup_crypto.load_key(p.home)
+            if key is None:
+                print("No backup key: backups are NOT encrypted. Run: mashal-ops backup-key init")
+                return 1
+            print(f"Key id {key.key_id.hex()}, salt {key.salt.hex()}")
+    except backup_crypto.BackupKeyError as exc:
+        raise OpsError(str(exc)) from exc
+    return 0
+
+
+def cmd_disk_encryption(p: Paths, a: argparse.Namespace) -> int:
+    if a.action in disk.CHOICES:
+        disk.record_choice(p.home, a.action, a.note or "")
+    print(f"School's choice: {disk.read_choice(p.home) or 'not recorded'}")
+    print(f"Disk encryption now: {disk.status(p.data)}")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="mashal-ops", description="Masha'l hub care.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -322,10 +371,19 @@ def parser() -> argparse.ArgumentParser:
     )
     sr = ss.add_parser("report", help="(district hub) one CSV of all imported classes")
     sr.add_argument("--out", required=True)
+    bkey = sub.add_parser("backup-key", help="the school's key for encrypted backups")
+    bkey.add_argument("action", choices=["init", "recover", "show"])
+    bkey.add_argument("--from", dest="from_", help="(recover) a backup file the code must open")
+    bkey.add_argument("--force", action="store_true", help="(init) replace an existing key")
+    de = sub.add_parser("disk-encryption", help="the school's choice on full-disk encryption")
+    de.add_argument("action", choices=["on", "off", "show"])
+    de.add_argument("--note", help="who decided, for the record")
     return ap
 
 
 COMMANDS = {
+    "backup-key": cmd_backup_key,
+    "disk-encryption": cmd_disk_encryption,
     "backup": cmd_backup,
     "verify": cmd_verify,
     "restore": cmd_restore,
