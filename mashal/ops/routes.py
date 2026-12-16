@@ -1,13 +1,21 @@
-"""The operator's health page inside the app: /ops/health (page) and /ops/health.json.
+"""Operator pages inside the app.
 
-It shows hub state only (disk, database, backups, updates, AI), never pupil data.
+/ops/health and /ops/health.json show hub state only (disk, database, backups, updates, AI),
+never pupil data. /ops/enrol helps set up tablets for HTTPS. /ops/district is the district
+hub's dashboard of the signed class totals that schools bring in on USB sticks.
 """
 
-from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, Response
+import tempfile
+from pathlib import Path
+from urllib.parse import quote
 
-from mashal.ops import health, tls
-from mashal.ops.config import paths_from_settings
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+
+from mashal.core.admin_routes import current_head
+from mashal.core.models import Teacher
+from mashal.ops import district, health, sync, tls, usb
+from mashal.ops.config import OpsError, paths_from_settings
 from mashal.web import templates
 
 router = APIRouter(prefix="/ops", tags=["ops"])
@@ -79,4 +87,55 @@ def apple_profile(request: Request) -> Response:
         tls.mobileconfig(p),
         media_type="application/x-apple-aspen-config",
         headers={"Content-Disposition": 'attachment; filename="mashal-hub.mobileconfig"'},
+    )
+
+
+# --- the district dashboard (docs/operations/DISTRICT_SYNC.md) --------------------------------
+# Only on the district hub, and only for a head teacher account there. Everything it shows is
+# class-level totals that the schools already protected; it never shows a pupil.
+
+
+@router.get("/district", response_class=HTMLResponse)
+def district_page(
+    request: Request, msg: str = "", head: Teacher = Depends(current_head)
+) -> HTMLResponse:
+    p = _paths(request)
+    return templates.TemplateResponse(
+        request,
+        "ops_district.html",
+        {
+            "s": district.summary(p),
+            "stick": district.scan_sticks(p, usb.mounted_sticks()),
+            "msg": msg,
+            "min_cell": sync.MIN_CELL,
+            "stale_days": district.STALE_DAYS,
+            "access_ratio": district.EQUAL_ACCESS_RATIO,
+            "lang": "en",
+            "dir": "ltr",
+        },
+    )
+
+
+@router.post("/district/import")
+def district_import(request: Request, head: Teacher = Depends(current_head)) -> Response:
+    p = _paths(request)
+    try:
+        done = district.import_from_sticks(p, usb.mounted_sticks())
+        msg = f"Imported {len(done)} school file(s)." if done else "Nothing new to import."
+    except OpsError as exc:
+        msg = str(exc)
+    return RedirectResponse(f"/ops/district?msg={quote(msg)}", status_code=303)
+
+
+@router.get("/district.csv")
+def district_csv(request: Request, head: Teacher = Depends(current_head)) -> Response:
+    p = _paths(request)
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "district.csv"
+        sync.report(p, out)
+        body = out.read_bytes()
+    return Response(
+        body,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="mashal-district.csv"'},
     )
