@@ -67,8 +67,12 @@ def check_database(p: Paths) -> dict:
             row = c.execute("PRAGMA quick_check").fetchone()
         finally:
             c.close()
-    except sqlite3.Error as exc:
-        return _check("Database", "fail", f"The database cannot be opened ({exc}).")
+    except sqlite3.Error:
+        return _check(
+            "Database",
+            "fail",
+            "The database cannot be opened. Run `mashal-ops verify` for details.",
+        )
     size = p.db.stat().st_size
     if not row or row[0] != "ok":
         return _check(
