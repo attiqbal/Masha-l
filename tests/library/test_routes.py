@@ -71,6 +71,34 @@ def test_service_worker_is_scoped_to_library(client):
     assert "mashal-library-" in r.text
 
 
+def test_pupil_pages_are_marked_for_the_offline_cache(client, db, pupil, published):
+    # Each pupil page says whose it is, so the service worker keeps it for that pupil only,
+    # and no shared cache keeps it at all.
+    for path in [
+        "/library/",
+        "/library/practice",
+        "/library/letters",
+        f"/library/read/{published['our-village']}",
+    ]:
+        r = client.get(path)
+        assert r.headers["x-mashal-pupil"] == str(pupil.id), path
+        assert r.headers["cache-control"] == "private, no-cache", path
+    # Every story on the shelf is offered for keeping.
+    shelf = client.get("/library/").text
+    assert shelf.count("data-keep") == len(published)
+    # The deck and the sync API are never kept as pages.
+    assert "x-mashal-pupil" not in client.get("/library/api/deck").headers
+
+
+def test_service_worker_keeps_only_pupil_pages_and_forgets_on_sign_out(client):
+    sw = client.get("/library/sw.js").text
+    assert "X-Mashal-Pupil" in sw
+    assert 'msg.type === "signed-out"' in sw
+    assert "opaqueredirect" in sw  # sent back to sign-in: forget the pupil's pages
+    # Only the shelf, practice, letters and stories are kept as pages.
+    assert r"^\/library\/(|practice|letters|read\/\d+)$" in sw
+
+
 def test_story_with_recording_gets_player_and_timings(
     client, db, pupil, published, monkeypatch, tmp_path
 ):
@@ -94,6 +122,8 @@ def test_story_with_recording_gets_player_and_timings(
     assert 'src="/library/audio/v.ogg"' in r.text
     assert "Read by Teacher A" in r.text
     assert client.get("/library/audio/v.ogg").content == b"OggS"
+    # The shelf asks the offline cache to keep the recording with the story.
+    assert 'data-audio="/library/audio/v.ogg"' in client.get("/library/").text
 
     # Timings that no longer fit the text (it was edited) are left out, not misapplied.
     v.data = {**v.data, "audio": {**v.data["audio"], "timings": [0, 1]}}

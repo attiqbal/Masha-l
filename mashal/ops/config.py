@@ -64,6 +64,11 @@ class Paths:
         return self.home / "keys"
 
     @property
+    def tls(self) -> Path:
+        """The hub's own certificate authority and HTTPS certificate (ops/tls.py)."""
+        return self.home / "tls"
+
+    @property
     def retention_config(self) -> Path:
         return self.home / "retention.json"
 

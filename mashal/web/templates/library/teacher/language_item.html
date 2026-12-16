@@ -1,0 +1,34 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Check Pashto · Masha'l{% endblock %}
+{% block content %}
+<p><a href="/library/teacher/language">← All checks</a></p>
+<h1>{{ GROUPS[s.target.group] }}: {{ s.target.label }}</h1>
+<p><span class="state state-{{ s.state }}">{{ STATE_LABELS[s.state] }}</span>
+  {% if s.last %}<span class="muted">Last checked by {{ checker.name if checker else "a teacher" }}, {{ s.last.checked_at.strftime("%d %b %Y") }}.</span>{% endif %}</p>
+{% if s.last and s.last.verdict == "needs_fix" %}
+  <div class="fix"><strong>Suggested fix:</strong>
+    {% if s.last.suggestion %}<div class="ps" dir="rtl" lang="ps">{{ s.last.suggestion }}</div>{% endif %}
+    {% if s.last.note %}<p>{{ s.last.note }}</p>{% endif %}</div>
+{% endif %}
+{% if error == "own" or own %}<p class="error">Another teacher must check text you wrote.</p>{% endif %}
+{% if error == "changed" %}<p class="error">The text changed while you were reading it. Please read it again.</p>{% endif %}
+{% if error == "why" %}<p class="error">Please say what needs fixing.</p>{% endif %}
+<div class="ps text" dir="rtl" lang="ps">{% for line in s.target.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</div>
+{% if s.target.group == "story" %}<p class="muted">To correct a story, make a new version under
+  <a href="/teacher/content">Review and approve content</a>; then check the new version here.</p>{% endif %}
+{% if not own %}
+<form method="post" action="/library/teacher/language/item" class="stack">
+  <input type="hidden" name="key" value="{{ s.target.key }}">
+  <input type="hidden" name="seen" value="{{ hash }}">
+  <label>Suggested correction (Pashto, if it needs a fix)
+    <textarea name="suggestion" dir="rtl" lang="ps" rows="3">{{ s.target.text if s.target.group != "story" else "" }}</textarea></label>
+  <label>Note (optional)
+    <input type="text" name="note" maxlength="500"></label>
+  <div class="row">
+    <button type="submit" name="verdict" value="ok">✓ Reads correctly</button>
+    <button type="submit" name="verdict" value="needs_fix" class="secondary">Needs a fix</button>
+    {% if next_key %}<a href="/library/teacher/language/item?key={{ next_key | urlencode }}">Skip</a>{% endif %}
+  </div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block nav %}<a href="/admin/classes/{{ pupil.class_id }}">Class list</a>{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ pupil.display_name }}</h1>
+<p class="muted">What a parent or guardian agreed to. Nothing is recorded unless they said yes.
+Every change is kept: to withdraw consent, record "No".</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<table>
+  <tbody>
+  {% for k in kinds %}
+  <tr><td>{{ consent_labels[k] }}</td>
+      <td>{% if current.get(k) %}<span class="badge ok">Yes</span>{% elif k in current %}<span class="badge warn">No (withdrawn)</span>{% else %}<span class="badge">Not asked</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Record an answer</h2>
+<form method="post" action="/admin/pupils/{{ pupil.id }}/consent" class="stack">
+  <label>About <select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ consent_labels[k] }}</option>{% endfor %}</select></label>
+  <fieldset><legend>Did they agree?</legend>
+    <label><input type="radio" name="granted" value="yes" required> Yes</label>
+    <label><input type="radio" name="granted" value="no"> No</label>
+  </fieldset>
+  <label>How <select name="method">{% for m in methods %}<option value="{{ m }}">{{ method_labels[m] }}</option>{% endfor %}</select></label>
+  <label>Parent or guardian's name <input name="guardian_name" dir="auto"></label>
+  <label>Form version <input name="form_version" placeholder="e.g. 2027-1"></label>
+  <label>Note <input name="note" dir="auto"></label>
+  <button type="submit">Save</button>
+</form>
+
+<h2>History</h2>
+<ul class="history">
+{% for h in history %}
+<li>{{ h.recorded_at.strftime("%Y-%m-%d") }}: {{ consent_labels[h.kind] }}: <strong>{{ "yes" if h.granted else "no" }}</strong>
+  ({{ method_labels[h.method] }}{% if h.guardian_name %}, {{ h.guardian_name }}{% endif %}), recorded by {{ recorders.get(h.recorded_by_teacher_id, "?") }}{% if h.note %}: {{ h.note }}{% endif %}</li>
+{% else %}<li class="muted">Nothing recorded yet.</li>{% endfor %}
+</ul>
+{% endblock %}

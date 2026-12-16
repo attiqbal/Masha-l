@@ -35,10 +35,18 @@ Code: Apache License 2.0 ([LICENSE](LICENSE)). Documents and content: CC BY 4.0.
 
 Muhammad Atif Iqbal. [Add a contact link.]
 
-## Running the hub (development)
+## Try it
 
 ```
 uv sync
+uv run mashal demo     # builds a demo school hub and opens it at http://localhost:8000
+```
+
+Teachers' PIN is 1234. The ten-minute walkthrough is in [docs/DEMO.md](docs/DEMO.md).
+
+## Running the hub (development)
+
+```
 uv run mashal serve    # then open http://localhost:8000
 uv run pytest
 ```

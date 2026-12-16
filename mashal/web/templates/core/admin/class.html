@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block nav %}<a href="/admin">School</a>{% endblock %}
+{% block content %}
+<h1>{{ cls.name }} <span class="muted">Grade {{ cls.grade }}</span></h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<h2>Class list</h2>
+<table>
+  <thead><tr><th>Name</th><th>Girl / boy</th><th>Consent</th><th></th></tr></thead>
+  <tbody>
+  {% for p in pupils %}
+  {% set c = consents[p.id] %}
+  <tr class="{{ '' if p.is_active else 'muted' }}">
+    {% if teacher.role == "head" %}
+    <td colspan="2">
+      <form method="post" action="/admin/pupils/{{ p.id }}" class="inline">
+        <input name="name" value="{{ p.display_name }}" dir="auto" required size="16">
+        <select name="sex">
+          {% for s in ["girl", "boy", "unrecorded"] %}<option value="{{ s }}" {% if p.sex == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <label><input type="checkbox" name="active" value="true" {% if p.is_active %}checked{% endif %}> on list</label>
+        <button type="submit">Save</button>
+      </form>
+    </td>
+    {% else %}
+    <td dir="auto">{{ p.display_name }}</td><td>{{ p.sex }}</td>
+    {% endif %}
+    <td>
+      {% if c.get("participation") %}<span class="badge ok">takes part</span>
+      {% else %}<span class="badge warn">no consent yet</span>{% endif %}
+      {% if c.get("reading_recording") %}<span class="badge">recording ok</span>{% endif %}
+    </td>
+    <td><a href="/admin/pupils/{{ p.id }}/consent">Consent</a></td>
+  </tr>
+  {% else %}<tr><td colspan="4" class="muted">No pupils yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+{% if teacher.role == "head" %}
+<h2>Add pupils</h2>
+<form method="post" action="/admin/classes/{{ cls.id }}/pupils" class="stack">
+  <label>Names, one per line <textarea name="names" rows="6" dir="rtl" lang="ps" required></textarea></label>
+  <label>These pupils are
+    <select name="sex"><option value="unrecorded">not recorded</option><option value="girl">girls</option><option value="boy">boys</option></select>
+  </label>
+  <button type="submit">Add to class list</button>
+</form>
+
+<h2>Class settings</h2>
+<form method="post" action="/admin/classes/{{ cls.id }}/settings" class="stack">
+  <label>Name <input name="name" value="{{ cls.name }}" required></label>
+  <label>Grade <input name="grade" type="number" min="1" max="12" value="{{ cls.grade }}" required></label>
+  <fieldset><legend>Teachers</legend>
+    {% for t in school_teachers %}
+    <label><input type="checkbox" name="teacher_ids" value="{{ t.id }}" {% if t in cls.teachers %}checked{% endif %}> {{ t.name }}</label>
+    {% endfor %}
+  </fieldset>
+  <label><input type="checkbox" name="active" value="true" {% if cls.is_active %}checked{% endif %}> Class is open</label>
+  <button type="submit">Save</button>
+</form>
+{% endif %}
+{% endblock %}

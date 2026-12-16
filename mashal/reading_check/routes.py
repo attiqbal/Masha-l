@@ -15,44 +15,20 @@ from mashal.core.auth import current_teacher
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Teacher
 from mashal.db import get_db
-from mashal.web import templates
 
-from . import results, roster
+from . import i18n, reports, results, roster
 from .models import ReadingCheckResult
 from .progress import chart_points
 from .scoring import (
-    BAND_LABELS,
-    BANDS,
     CHECK_SECONDS,
     NEXT_STEPS,
-    RULES_VERSION,
     ScoringError,
     score_check,
     split_words,
 )
+from .web import _or_404, _page
 
 router = APIRouter(prefix="/reading-check", tags=["reading-check"])
-
-# Pages are English for now, with passages right-to-left. Pashto labels come with the
-# teacher co-design workshops.
-PAGE = {
-    "lang": "en",
-    "dir": "ltr",
-    "BAND_LABELS": BAND_LABELS,
-    "BANDS": BANDS,
-    "RULES_VERSION": RULES_VERSION,
-    "CHECK_SECONDS": CHECK_SECONDS,
-}
-
-
-def _page(request: Request, name: str, **ctx) -> HTMLResponse:
-    return templates.TemplateResponse(request, f"reading_check/{name}", {**PAGE, **ctx})
-
-
-def _or_404(row, what: str):
-    if row is None:
-        raise HTTPException(404, f"{what} not found")
-    return row
 
 
 def _parse_positions(raw: str) -> list[int]:
@@ -129,7 +105,10 @@ def run_check(
     words = split_words(passage.body)
     if not words:
         raise HTTPException(422, "This passage has no words")
-    return _page(request, "run.html", pupil=pupil, passage=passage, words=words)
+    open_now = reports.open_rounds(db, teacher.school_id, reports.today())
+    return _page(
+        request, "run.html", pupil=pupil, passage=passage, words=words, open_rounds=open_now
+    )
 
 
 @router.post("/results", name="rc_save")
@@ -142,9 +121,14 @@ def save_result(
     seconds: int = Form(...),
     errors: str = Form(""),
     note: str = Form("", max_length=300),
+    round_id: int | None = Form(None),
 ):
     pupil = _or_404(roster.get_pupil(db, teacher, pupil_id), "Pupil")
     passage = _or_404(roster.get_passage(db, teacher, passage_id), "Passage")
+    if round_id is not None:
+        open_ids = {r.id for r in reports.open_rounds(db, teacher.school_id, reports.today())}
+        if round_id not in open_ids:
+            raise HTTPException(422, "that evaluation round is not open today")
     try:
         score = score_check(
             len(split_words(passage.body)), last_word, _parse_positions(errors), seconds
@@ -152,7 +136,13 @@ def save_result(
     except ScoringError as e:
         raise HTTPException(422, str(e)) from e
     row = results.save(
-        db, pupil=pupil, passage=passage, teacher=teacher, score=score, note=note.strip()
+        db,
+        pupil=pupil,
+        passage=passage,
+        teacher=teacher,
+        score=score,
+        note=note.strip(),
+        round_id=round_id,
     )
     return RedirectResponse(router.url_path_for("rc_result", result_id=row.id), status_code=303)
 
@@ -177,6 +167,24 @@ def result_page(
         words=split_words(passage.body) if passage else [],
         next_step=NEXT_STEPS.get(r.band, ""),
     )
+
+
+@router.get("/lang", name="rc_lang")
+def set_lang(to: str, next: str = "/reading-check/"):
+    """Switch the teacher pages between English and Pashto. Remembered in a cookie."""
+    if to not in i18n.LANGS:
+        raise HTTPException(422, "unknown language")
+    target = next if next.startswith("/reading-check") and "//" not in next else "/reading-check/"
+    resp = RedirectResponse(target, status_code=303)
+    resp.set_cookie(i18n.COOKIE, to, max_age=365 * 24 * 3600, samesite="strict")
+    return resp
+
+
+@router.get("/translations", response_class=HTMLResponse, name="rc_translations")
+def translations_page(request: Request, teacher: Teacher = Depends(current_teacher)):
+    rows = i18n.review_rows("ps")
+    drafts = sum(1 for r in rows if r["status"] != "reviewed")
+    return _page(request, "translations.html", rows=rows, drafts=drafts)
 
 
 # --- JSON ----------------------------------------------------------------------
@@ -218,3 +226,8 @@ def api_class_summary(
 ) -> dict:
     cls = _or_404(roster.get_class(db, teacher, class_id), "Class")
     return results.class_summary(db, cls).as_dict()
+
+
+from .report_routes import router as _reports_router  # noqa: E402
+
+router.include_router(_reports_router)

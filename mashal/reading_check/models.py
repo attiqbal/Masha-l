@@ -8,9 +8,20 @@ an old result refers to.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from mashal.core.models import utcnow
@@ -29,6 +40,8 @@ class ReadingCheckResult(Base):
     teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     note: Mapped[str] = mapped_column(Text, default="")
+    # Set when the check is part of a baseline, mid-point or endline round; None = routine.
+    round_id: Mapped[int | None] = mapped_column(ForeignKey("reading_eval_rounds.id"), index=True)
 
     # Inputs and outputs of the fixed scoring rules (mashal/reading_check/scoring.py).
     rules_version: Mapped[str] = mapped_column(String(20))
@@ -42,3 +55,40 @@ class ReadingCheckResult(Base):
     wcpm: Mapped[int] = mapped_column(Integer)
     accuracy_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     band: Mapped[str] = mapped_column(String(20))
+
+
+class ReadingTerm(Base):
+    """A school term, for term reports. Dates are inclusive."""
+
+    __tablename__ = "reading_terms"
+    __table_args__ = (CheckConstraint("ends_on >= starts_on", name="ck_reading_terms_dates"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), index=True)
+    name: Mapped[str] = mapped_column(String(100))
+    starts_on: Mapped[date] = mapped_column(Date)
+    ends_on: Mapped[date] = mapped_column(Date)
+
+
+EVAL_KINDS = ("baseline", "midline", "endline")
+
+
+class EvaluationRound(Base):
+    """A baseline, mid-point or endline testing window (docs/PLAN.md milestones).
+
+    During an open round the teacher screen offers it as the check's purpose. Only checks
+    saved with a round count in the evaluation view; routine checks never do.
+    """
+
+    __tablename__ = "reading_eval_rounds"
+    __table_args__ = (
+        CheckConstraint("kind in ('baseline','midline','endline')", name="ck_eval_kind"),
+        CheckConstraint("ends_on >= starts_on", name="ck_eval_dates"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(10))
+    name: Mapped[str] = mapped_column(String(100))
+    starts_on: Mapped[date] = mapped_column(Date)
+    ends_on: Mapped[date] = mapped_column(Date)

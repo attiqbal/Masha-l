@@ -13,6 +13,11 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+| `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
+| `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
+| `/library/teacher/pupils/<id>` | teacher | One pupil: reading, listening, practice by kind, items still being learned |
+| `/library/teacher/elders` | teacher | Elders' stories: add (upload, or record over HTTPS), share, record publication agreement, withdraw |
+| `/library/elders/<id>` | pupil | Listen to an elder's story a teacher shared with the school |
 
 Pupils sign in by picking their name on a device a teacher opened for the class
 (`mashal.core.auth`). Only versions teachers have **published** are shown
@@ -20,12 +25,13 @@ Pupils sign in by picking their name on a device a teacher opened for the class
 
 ## Rules it keeps
 
-- Practice is marked by a fixed rule (exact match, `practice-rules-v1`), never by AI, and it
+- Practice is marked by a fixed rule (exact match, `practice-rules-v2`), never by AI, and it
   is a study aid: it is not a reading score and never ranks a child.
 - Review times follow a fixed five-box schedule (`leitner-v1`). Both versions are stored with
   every answer and state, so any result can be explained later.
-- Reading time is logged per pupil (open, listen, finish), so device time can be compared for
-  girls and boys.
+- Reading time (open, listen, finish) and practice time are logged per pupil, so device time
+  can be compared for girls and boys. Teachers see counts per pupil, listed by name and never
+  ranked; "learned" means an item reached box 4.
 - Nothing leaves the hub. Children's voices are never recorded here.
 
 ## Offline
@@ -39,10 +45,21 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
   accepted if they are in that class.
 - The practice deck is kept on the tablet for 7 days, so practice carries on with no Wi-Fi.
 - Static files, the font and recordings are cached with long lifetimes and versioned URLs.
-- A **service worker** caches them too, but browsers only allow service workers on HTTPS (or
-  localhost). Hubs that serve plain HTTP on the school network get everything above except the
-  service worker. Serving the hub over HTTPS with a local certificate is an ops decision.
-  Pages are never cached offline, since each one belongs to the signed-in pupil.
+- A **service worker** (`/library/sw.js`, scope `/library/`) adds full offline reading, but
+  browsers only allow it on HTTPS (or localhost). Open the hub at `https://<hub>.local:8443/`
+  (the hub's optional local HTTPS) to get it; over plain HTTP everything above still works,
+  without the service worker. With it:
+  - Static files, the font and story recordings are kept (cache-first; recordings answer
+    range requests from the cache, so seeking works offline).
+  - The signed-in pupil's shelf, practice, letters and story pages are kept per pupil
+    (network-first, cache when the Wi-Fi drops). The hub marks these pages with
+    `X-Mashal-Pupil` and `Cache-Control: private, no-cache`. Opening the shelf while online
+    fetches every story and its recording, so a pupil can read anything on the shelf offline.
+  - When another pupil signs in, the previous pupil's pages are deleted. Signing out deletes
+    them before the form is sent, and a pupil page that the hub sends back to sign-in deletes
+    them too (for sign-outs made outside the library).
+  - Never kept: the practice deck and sync API (the deck has its own 7-day copy), teacher
+    pages, and elders' recordings, which belong to the village and are served `no-store`.
 
 ## Content
 
@@ -53,12 +70,51 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
   start time per word (make them with `/library/timing/<version>`). If the text is edited and
   the timings no longer fit, the recording is left out rather than highlighting wrong words.
-- `content/letters.json`, `content/words.json`: the letter chart and the 30 practice words.
+- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words.
 - Font: Noto Naskh Arabic (SIL OFL), cut down to Arabic-script and Pashto letters, in
   `mashal/web/static/fonts/` (47 KB per weight) and linked from `base.html` for every page.
 
 Content checks refuse look-alike letters pasted from Arabic or Urdu keyboards (Arabic kaf,
 Persian gaf, Urdu heh) and text that is not NFC-normalised.
+
+## Practice
+
+Six kinds of item: picture to word, word to picture, first letter, missing letter (shown as a
+joining stroke so the word stays joined), build the word, and letter shape (a joined shape to
+the letter on its own). Wrong choices are mostly look-alike letters. The ye letters (ی ي ې ۍ
+ئ) look the same except at the end of a word, so they are never offered against each other
+where they would look alike, and their shape items use the end shape.
+
+## Elders' stories
+
+Spoken stories that pupils or teachers record from elders. They belong to the village.
+
+- Nothing is saved without the speaker's consent: a paper form, or spoken consent in front of
+  a named witness. If a pupil made the recording, their guardian's `elder_story_recording`
+  consent must be on record.
+- Recordings live in `MASHAL_DATA_DIR/media/elder_stories/` (so hub backups include them).
+  Teachers at the school can hear them; pupils only once a teacher shares a story with the
+  school. Audio is sent with `no-store` and there is no download or export route. They are
+  never used to train a model.
+- "Publication agreed" needs the speaker's agreement and the date the village advisory
+  council agreed. It only records the agreement.
+- Withdrawal deletes the recording and the speaker's details at once and writes the deletion
+  to the ops deletion ledger, so restoring an older backup deletes them again. The history
+  stays as proof the request was carried out.
+- Teachers can record in the browser only when the hub is opened over HTTPS (browsers block
+  the microphone otherwise); over HTTP they upload a file recorded on a phone.
+
+## Pashto checks
+
+Every story version, practice word, letter example and screen label starts "not yet checked".
+At `/library/teacher/language` a teacher who is a native speaker reads each one and marks it
+"reads correctly" or "needs a fix" with a suggested correction. A check is tied to the exact
+text (a hash), so editing the text makes it unchecked again. Nobody checks their own text.
+
+- A story that needs a fix is hidden from pupils until a corrected version is published (core
+  content workflow) and checked.
+- A practice word or letter that needs a fix leaves practice.
+- Suggested fixes to bundled words, letters and labels download as JSON for the developers.
 
 ## Needs a native Pashto speaker
 
@@ -67,7 +123,7 @@ Everything in Pashto here was written by the developer and is **unchecked**:
 - the five sample stories and their questions (spelling, grammar, grade level);
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
-- the 30 practice words and the picture chosen for each;
+- the 66 practice words and the picture chosen for each;
 - every screen label in `strings.py`.
 
 Each sample is marked `native_speaker_checked: false` and shows "sample · not yet checked"
@@ -77,5 +133,3 @@ until a reviewer sets it.
 
 - Practice words and the letter chart are bundled files, not content items, so they skip
   teacher approval. They should move into the content workflow as `exercise` items.
-- No teacher view of practice or reading time yet (the data is stored).
-- Reading-time totals by class and sex for the equal-access check.

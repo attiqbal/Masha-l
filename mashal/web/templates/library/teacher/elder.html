@@ -1,0 +1,51 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}{{ story.title }} · Elders' stories · Masha'l{% endblock %}
+{% block content %}
+{% set st = {"kept": "Teachers only", "school": "Shared with the school", "publish_agreed": "Publication agreed", "withdrawn": "Withdrawn"} %}
+<p><a href="/library/teacher/elders">← Elders' stories</a></p>
+<h1><span class="ps" dir="rtl" lang="ps">{{ story.title }}</span> {% if story.title_en %}<span class="muted">{{ story.title_en }}</span>{% endif %}</h1>
+<p><span class="state state-{{ story.status }}">{{ st[story.status] }}</span></p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if story.status != "withdrawn" %}
+<audio controls preload="none" controlslist="nodownload" src="/library/teacher/elders/{{ story.id }}/audio"></audio>
+<table class="progress">
+  <tr><th>Village</th><td>{{ story.village or "—" }}</td></tr>
+  <tr><th>Speaker</th><td>{{ story.speaker_name or "Not given" }}{% if story.speaker_name %} ({{ "name shown" if story.show_speaker_name else "name not shown" }}){% endif %}</td></tr>
+  <tr><th>Consent</th><td>{{ "Paper form" if story.consent_method == "paper_form" else "Spoken, witnessed by " ~ story.consent_witness }}</td></tr>
+  <tr><th>Recorded</th><td>{{ story.recorded_on or "—" }}{% if pupil %} by {{ pupil.display_name }}{% endif %}</td></tr>
+  {% if story.council_agreed_on %}<tr><th>Advisory council agreed</th><td>{{ story.council_agreed_on }} {{ story.council_note }}</td></tr>{% endif %}
+</table>
+
+<h2>Who can hear it</h2>
+<form method="post" action="/library/teacher/elders/{{ story.id }}/share" class="row">
+  {% if story.status == "kept" %}<button name="share" value="1">Share with pupils at this school</button>
+  {% else %}<button name="share" value="0" class="secondary">Teachers only</button>{% endif %}
+</form>
+
+{% if story.status != "publish_agreed" %}
+<h2>Agreement to publish</h2>
+<p class="muted">Only record this when both the speaker and the village advisory council have agreed. Recording
+it publishes nothing.</p>
+<form method="post" action="/library/teacher/elders/{{ story.id }}/publish" class="stack">
+  <label><input type="checkbox" name="speaker_agreed" value="true"> The speaker agreed to publication</label>
+  <label>Date the advisory council agreed <input type="date" name="council_agreed_on"></label>
+  <label>Note (meeting, conditions) <input type="text" name="note" maxlength="500"></label>
+  <button type="submit" class="secondary">Record the agreement</button>
+</form>
+{% endif %}
+
+<h2>Remove the story</h2>
+<p class="muted">If the speaker or their family asks, remove it. The recording and the speaker's details are
+deleted at once and cannot be brought back.</p>
+<form method="post" action="/library/teacher/elders/{{ story.id }}/withdraw" class="stack">
+  <label><input type="checkbox" name="confirm" value="true"> Delete this recording for good</label>
+  <label>Who asked (optional) <input type="text" name="note" maxlength="300"></label>
+  <button type="submit" class="secondary">Remove</button>
+</form>
+{% else %}
+<p>This story was removed at the speaker's request. The recording and the speaker's details were deleted.</p>
+{% endif %}
+
+<h2>History</h2>
+<ul>{% for e in events %}<li>{{ e.at.strftime("%d %b %Y %H:%M") }}: {{ e.action | replace("_", " ") }} by {{ names.get(e.teacher_id, "a teacher") }}{% if e.note %} ({{ e.note }}){% endif %}</li>{% endfor %}</ul>
+{% endblock %}

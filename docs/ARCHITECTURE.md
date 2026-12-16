@@ -30,6 +30,9 @@ A feature package needs no edit to `main.py`:
 ## Rules the code keeps
 
 - AI never approves content and never scores, ranks or labels a child.
+- Content a teacher wrote needs approval from a different teacher; AI drafts need two
+  teachers. In a school with one class teacher, the head teacher approves that teacher's
+  work (a teacher can never approve their own writing).
 - Every AI feature is off unless `MASHAL_AI_ENABLED` is set and its release test passed.
 - With AI off or failing, every page still works from human-written text.
 - No pupil data leaves the hub.
@@ -53,3 +56,9 @@ uv run pytest
   approval. `Actor.ai()` and `Actor.system()` can never review, approve, publish or retire;
   the database also refuses it.
 - `mashal.core.consent.has_consent(db, pupil_id, kind)`: check before recording a pupil.
+
+## Moving content in and out
+
+`mashal kolibri export|import` (`mashal/core/kolibri.py`) writes published content as a
+Kolibri-compatible CSV channel of HTML5 apps, and imports such channels as drafts for teachers
+to review. See [KOLIBRI.md](KOLIBRI.md).

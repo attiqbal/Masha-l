@@ -1,0 +1,45 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Add an elder's story · Masha'l{% endblock %}
+{% block head %}{{ super() }}<script src="/static/library/elder_record.js" defer></script>{% endblock %}
+{% block content %}
+<p><a href="/library/teacher/elders">← Elders' stories</a></p>
+<h1>Add an elder's story</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/library/teacher/elders/new" enctype="multipart/form-data" class="stack" data-elder-form>
+  <fieldset>
+    <legend>Recording</legend>
+    <div data-recorder hidden>
+      <p class="row"><button type="button" data-rec-start>● Record</button>
+        <button type="button" data-rec-stop class="secondary" disabled>■ Stop</button>
+        <span data-rec-status class="muted"></span></p>
+      <audio controls data-rec-preview hidden></audio>
+    </div>
+    <p class="muted" data-recorder-off>Recording here needs the hub to be opened over HTTPS. You can record
+      on a phone and choose the file below.</p>
+    <label>Sound file ({{ types | join(", ") }}, 60 MB at most)
+      <input type="file" name="audio" accept="audio/*" required data-file></label>
+  </fieldset>
+  <fieldset>
+    <legend>The story</legend>
+    <label>Title in Pashto <input type="text" name="title" dir="rtl" lang="ps" required maxlength="300"></label>
+    <label>Title in English (optional) <input type="text" name="title_en" maxlength="300"></label>
+    <label>Village <input type="text" name="village" maxlength="200"></label>
+    <label>Recorded on <input type="date" name="recorded_on"></label>
+    <label>Recorded by a pupil (only pupils whose guardian agreed to elder-story recording are listed)
+      <select name="recorded_by_pupil_id"><option value="">A teacher</option>
+        {% for p in pupils %}<option value="{{ p.id }}">{{ p.display_name }} ({{ p.school_class.name }})</option>{% endfor %}
+      </select></label>
+  </fieldset>
+  <fieldset>
+    <legend>The speaker's consent</legend>
+    <p class="muted">Ask the speaker before saving. Explain that the recording stays on the school's hub, belongs
+      to the village, and that they can ask for it to be removed at any time.</p>
+    <label><input type="radio" name="consent_method" value="paper_form" required> Signed or thumb-printed paper form</label>
+    <label><input type="radio" name="consent_method" value="verbal_witnessed"> Spoken, in front of a witness</label>
+    <label>Witness name (for spoken consent) <input type="text" name="consent_witness" maxlength="200"></label>
+    <label>Speaker's name (kept on the hub) <input type="text" name="speaker_name" maxlength="200"></label>
+    <label><input type="checkbox" name="show_speaker_name" value="true"> The speaker wants their name shown with the story</label>
+  </fieldset>
+  <button type="submit">Save on the hub</button>
+</form>
+{% endblock %}

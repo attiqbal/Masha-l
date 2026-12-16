@@ -1,0 +1,3 @@
+<a href="{{ url_for('rc_home') }}">{{ t("Reading checks") }}</a>
+<span class="rc-links no-print"><a href="{{ url_for('rc_reports') }}">{{ t("Term reports") }}</a> <a href="{{ url_for('rc_evaluation') }}">{{ t("Evaluation") }}</a> <a href="{{ url_for('rc_setup') }}">{{ t("Terms and rounds") }}</a></span>
+<span class="rc-lang no-print">{% for code, name in LANGS.items() if code != lang %}<a href="{{ url_for('rc_lang') }}?to={{ code }}&amp;next={{ request.url.path | urlencode }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</span>

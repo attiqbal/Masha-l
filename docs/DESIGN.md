@@ -6,7 +6,7 @@ Each school hub is a small computer (a Mac mini, M6, 24 GB in the pilot) that se
 
 ## Screens
 
-1. **Teacher: content approval.** Every passage, story, money story and exercise moves draft -> in review -> approved -> published -> retired. Anything AI drafted needs two teachers' approval. Edits to published items create a new version.
+1. **Teacher: content approval.** Every passage, story, money story and exercise moves draft -> in review -> approved -> published -> retired. Anything AI drafted needs two teachers' approval; anything a teacher wrote needs another teacher's approval (in a one-teacher school, the head teacher's). Edits to published items create a new version.
 2. **Teacher: reading check.** A pupil reads a grade-level passage aloud; the teacher marks each word read wrongly or skipped. Fixed, versioned code works out words correct per minute and suggests the next practice set.
 3. **Pupil: library and practice.** Right-to-left Pashto readers with recorded audio and read-along highlighting, money stories, and practice marked by fixed rules. No pupil logins: the teacher picks the pupil from the class list.
 4. **Community: elders' stories.** Pupils record elders with consent. Recordings stay on the hub and belong to the village; publishing needs the speaker's and the advisory council's agreement.

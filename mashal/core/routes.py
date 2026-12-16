@@ -164,3 +164,7 @@ def close_device(teacher: Teacher = Depends(auth.current_teacher)):
 from mashal.core.content_routes import router as _content_router  # noqa: E402
 
 router.include_router(_content_router)
+
+from mashal.core.admin_routes import router as _admin_router  # noqa: E402
+
+router.include_router(_admin_router)

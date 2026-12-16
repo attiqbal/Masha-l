@@ -1,0 +1,11 @@
+{% macro mins(seconds) %}{% set m = (seconds / 60) | round(0, "floor") | int %}{% if m >= 60 %}{{ m // 60 }} h {{ m % 60 }} min{% else %}{{ m }} min{% endif %}{% endmacro %}
+{% macro access_table(rows, title) %}
+<table class="progress access">
+  <caption>{{ title }}</caption>
+  <tr><th></th><th>Pupils</th><th>Device time</th><th>Per pupil</th></tr>
+  {% for r in rows %}
+  <tr><th>{{ {"girl": "Girls", "boy": "Boys", "unrecorded": "Not recorded"}[r.sex] }}</th>
+      <td>{{ r.pupils }}</td><td>{{ mins(r.seconds) }}</td><td>{{ r.minutes_per_pupil | round(0) | int }} min</td></tr>
+  {% endfor %}
+</table>
+{% endmacro %}

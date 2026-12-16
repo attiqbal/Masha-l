@@ -1,11 +1,14 @@
 """Letter and word practice: fixed marking rules and a fixed review schedule. No AI.
 
-Three kinds of item, each built from one practice word:
+Six kinds of item. Five are built from one practice word, one from one letter:
 
 - ``picture``: see a picture, pick the word (three choices).
+- ``match``: read a word, pick its picture (three choices).
 - ``first``: which letter does this word start with? (four choices, mostly look-alike letters,
   because those are the ones children mix up).
+- ``missing``: one letter of the word is replaced by a joining stroke; pick the letter.
 - ``build``: tap the letters in order to build the word.
+- ``shape``: a letter in its joined (middle or end) shape; pick the letter on its own.
 
 An item's choices come from a seed made of its id, so the same item always looks the same on
 every device and the server can re-mark any answer. Marking is an exact match, nothing else.
@@ -21,13 +24,16 @@ import random
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from mashal.library.content import Word, letters, words
+from mashal.library.content import Letter, Word, letters, words
 
-RULES_VERSION = "practice-rules-v1"
+RULES_VERSION = "practice-rules-v2"
 SCHEDULE_VERSION = "leitner-v1"
 BOX_DAYS = {1: 0, 2: 1, 3: 3, 4: 7, 5: 21}
 TOP_BOX = 5
-KINDS = ("picture", "first", "build")
+WORD_KINDS = ("picture", "match", "first", "missing", "build")
+KINDS = (*WORD_KINDS, "shape")
+ZWJ = "\u200d"
+TATWEEL = "\u0640"  # joining stroke: stands in for the missing letter and keeps the word joined
 MAX_BUILD_LETTERS = 6
 
 # Letters that share a shape and differ only by dots or a ring.
@@ -87,13 +93,7 @@ def _lookalikes(letter: str) -> str:
 def _first(word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
     first = word.letters[0]
-    near = [c for c in _lookalikes(first) if c != first]
-    rng.shuffle(near)
-    pool = [x.letter for x in letters() if x.letter != first and x.letter not in near]
-    rng.shuffle(pool)
-    distractors = list(dict.fromkeys(near[:2] + pool))[:3]
-    choices = [first, *distractors]
-    rng.shuffle(choices)
+    choices = _letter_choices(rng, first, final=len(word.letters) == 1)
     return Item(item_id, "first", word.id, word.word, tuple(choices), first)
 
 
@@ -104,6 +104,56 @@ def _picture(word: Word, item_id: str) -> Item:
     choices = [word.word, *others[:2]]
     rng.shuffle(choices)
     return Item(item_id, "picture", word.id, word.picture, tuple(choices), word.word)
+
+
+# The ye letters differ only at the end of a word; at the start or in the middle ی and ي
+# (and often ې) look the same, so they cannot be told apart there.
+YE = "یيېۍئ"
+
+
+def _letter_choices(rng: random.Random, right: str, final: bool = False) -> list[str]:
+    """The right letter and three others, mostly look-alikes. Away from the end of a word,
+    no other ye letter is offered next to a ye letter, since they would look the same."""
+    clash = set(YE) if (right in YE and not final) else set()
+    near = [c for c in _lookalikes(right) if c != right and c not in clash]
+    rng.shuffle(near)
+    pool = [
+        x.letter
+        for x in letters()
+        if x.letter != right and x.letter not in near and x.letter not in clash
+    ]
+    rng.shuffle(pool)
+    choices = [right, *list(dict.fromkeys(near[:2] + pool))[:3]]
+    rng.shuffle(choices)
+    return choices
+
+
+def _match(word: Word, item_id: str) -> Item:
+    rng = _rng(item_id)
+    others = [w.picture for w in words().values() if w.id != word.id and w.picture]
+    rng.shuffle(others)
+    choices = [word.picture, *others[:2]]
+    rng.shuffle(choices)
+    return Item(item_id, "match", word.id, word.word, tuple(choices), word.picture)
+
+
+def _missing(word: Word, item_id: str) -> Item:
+    rng = _rng(item_id)
+    pos = _rng(item_id + "#pos").randrange(len(word.letters))
+    right = word.letters[pos]
+    final = pos == len(word.letters) - 1
+    shown = "".join(TATWEEL if i == pos else c for i, c in enumerate(word.letters))
+    choices = _letter_choices(rng, right, final=final)
+    return Item(item_id, "missing", word.id, shown, tuple(choices), right)
+
+
+def _shape(letter: Letter, item_id: str) -> Item:
+    rng = _rng(item_id)
+    l_ = letter.letter
+    # Ye letters are shown in their end shape, the only one that tells them apart.
+    middle = letter.joins_left and l_ not in YE
+    joined = ZWJ + l_ + ZWJ if middle else ZWJ + l_
+    return Item(item_id, "shape", "", joined, tuple(_letter_choices(rng, l_, final=not middle)), l_)
 
 
 def _build(word: Word, item_id: str) -> Item:
@@ -117,25 +167,55 @@ def _build(word: Word, item_id: str) -> Item:
 
 
 def eligible(kind: str, word: Word) -> bool:
-    if kind == "picture":
+    if kind in ("picture", "match"):
         return bool(word.picture)
+    if kind == "missing":
+        return len(word.letters) >= 3
     if kind == "build":
         return 2 <= len(word.letters) <= MAX_BUILD_LETTERS and len(set(word.letters)) > 1
     return True
 
 
-def item(item_id: str) -> Item | None:
-    """The item with this id, or None if no such item exists (any more)."""
-    kind, _, word_id = item_id.partition(":")
-    word = words().get(word_id)
-    if word is None or kind not in KINDS or not eligible(kind, word):
+def _letter(ch: str) -> Letter | None:
+    return next((x for x in letters() if x.letter == ch), None)
+
+
+def item(item_id: str, hidden: frozenset[str] = frozenset()) -> Item | None:
+    """The item with this id, or None if no such item exists (any more).
+
+    ``hidden`` holds word ids and letters a Pashto reviewer has said need a fix; items built
+    from them are withdrawn until the fix is made."""
+    kind, _, key = item_id.partition(":")
+    if key in hidden:
         return None
-    return {"first": _first, "picture": _picture, "build": _build}[kind](word, item_id)
+    if kind == "shape":
+        letter = _letter(key)
+        return _shape(letter, item_id) if letter is not None else None
+    word = words().get(key)
+    if word is None or kind not in WORD_KINDS or not eligible(kind, word):
+        return None
+    makers = {
+        "first": _first,
+        "picture": _picture,
+        "match": _match,
+        "missing": _missing,
+        "build": _build,
+    }
+    return makers[kind](word, item_id)
 
 
-def curriculum() -> list[str]:
-    """Every item id in the order new items are introduced: word by word, easiest kind first."""
-    return [f"{kind}:{w.id}" for w in words().values() for kind in KINDS if eligible(kind, w)]
+def curriculum(hidden: frozenset[str] = frozenset()) -> list[str]:
+    """Every item id in the order new items are introduced: word by word, easiest kind first,
+    with one letter-shape item after each word, in alphabet order."""
+    words_ = [w for w in words().values() if w.id not in hidden]
+    shapes = [f"shape:{x.letter}" for x in letters() if x.letter not in hidden]
+    out: list[str] = []
+    for i, w in enumerate(words_):
+        out += [f"{kind}:{w.id}" for kind in WORD_KINDS if eligible(kind, w)]
+        if i < len(shapes):
+            out.append(shapes[i])
+    out += shapes[len(words_) :]
+    return list(dict.fromkeys(out))
 
 
 def mark(it: Item, answer: str) -> bool:

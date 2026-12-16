@@ -7,11 +7,13 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string><string>-c</string>
-    <string>set -a; . @HOME@/mashal.env; set +a; exec @HOME@/current/venv/bin/mashal serve --port @PORT@</string>
+    <string>set -a; . @HOME@/mashal.env; set +a; exec @HOME@/current/venv/bin/mashal-ops serve --port @PORT@</string>
   </array>
   <key>WorkingDirectory</key><string>@HOME@</string>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
+  <!-- If it keeps failing, wait 10 seconds between tries rather than spinning. -->
+  <key>ThrottleInterval</key><integer>10</integer>
   <key>StandardOutPath</key><string>@HOME@/data/logs/hub.log</string>
   <key>StandardErrorPath</key><string>@HOME@/data/logs/hub.log</string>
 </dict>

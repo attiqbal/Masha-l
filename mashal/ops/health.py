@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from .config import Paths, now, read_state
+from .config import OpsError, Paths, now, read_state
 from .update import current_version
 
 ORDER = {"ok": 0, "unknown": 1, "warn": 2, "fail": 3}
@@ -159,6 +159,25 @@ def check_ai(p: Paths) -> dict:
     )
 
 
+def check_https(p: Paths, t: datetime) -> dict:
+    from . import tls
+
+    if not tls.enabled(p):
+        return _check("HTTPS", "ok", "Not set up (optional). Pages still work over Wi-Fi.")
+    try:
+        ends = datetime.fromisoformat(tls.info(p)["server_expires"])
+    except (OSError, ValueError, KeyError, OpsError):
+        return _check("HTTPS", "fail", "The hub certificate cannot be read. Run: tls renew")
+    days = (ends - t).total_seconds() / 86400
+    if days < 0:
+        return _check("HTTPS", "fail", "The hub certificate has expired. Run: tls renew")
+    if days < 30:
+        return _check(
+            "HTTPS", "warn", f"The hub certificate ends in {days:.0f} days. Run: tls renew"
+        )
+    return _check("HTTPS", "ok", f"On. Certificate valid until {ends:%Y-%m-%d}.")
+
+
 def check_app(url: str | None) -> dict:
     if not url:
         return _check("App", "unknown", "Not checked (MASHAL_APP_URL is not set).")
@@ -187,6 +206,7 @@ def report(
         check_retention(p, t),
         check_clock(p, t),
         check_version(p),
+        check_https(p, t),
         check_ai(p),
     ]
     known = [c["status"] for c in checks if c["status"] != "unknown"]

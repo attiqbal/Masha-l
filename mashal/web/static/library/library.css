@@ -48,6 +48,8 @@ button.letter.on { border-color: var(--accent); background: #fff7ed; }
 .item .q { font-size: 1.3rem; }
 .picture { font-size: 6rem; line-height: 1.2; }
 .word-prompt, .built { font-size: 3rem; font-weight: 700; min-height: 4.5rem; }
+.letter-prompt { font-size: 4.5rem; line-height: 1.4; }
+.choices.pictures button.choice { font-size: 3.2rem; }
 .built { border-block-end: 3px dashed var(--line); margin: 0 auto 1rem; max-width: 20rem; }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block: 1rem; }
 button.choice { font-size: 2rem; min-width: 5rem; min-height: 4.5rem; background: var(--card); color: var(--ink);

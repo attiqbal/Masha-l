@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Set up a tablet · Masha'l{% endblock %}
+{% block content %}
+<h1>Set up this tablet for the hub</h1>
+{% if not on %}
+<p>HTTPS is not switched on for this hub, so there is nothing to set up. The school website works
+  as it is. (Operators: <code>sudo mashal-ops tls init</code>, then restart the hub.)</p>
+{% else %}
+<p>Do this once per tablet. Afterwards the tablet opens the hub at
+  <a href="{{ https_url }}">{{ https_url }}</a>, and pages keep working when the Wi-Fi drops.</p>
+
+<h2>1. Check you are talking to your hub</h2>
+<p>On the hub, the operator types <code>mashal-ops tls show</code>. The code it prints must match
+  this one exactly. If it does not, stop and call the district hub.</p>
+<p><code class="fp">{{ fingerprint }}</code></p>
+
+<h2>2a. Android tablet</h2>
+<ol>
+  <li><a href="/ops/ca.crt">Download the hub certificate</a>.</li>
+  <li>Open <b>Settings</b>, search for <b>CA certificate</b> (often under Security, then
+    Encryption and credentials, then Install a certificate).</li>
+  <li>Choose <b>CA certificate</b>, tap <b>Install anyway</b>, and pick
+    <b>mashal-hub-ca.crt</b> from Downloads.</li>
+</ol>
+
+<h2>2b. iPad</h2>
+<ol>
+  <li>In Safari, <a href="/ops/hub.mobileconfig">download the hub profile</a> and tap <b>Allow</b>.</li>
+  <li>Open <b>Settings</b>, tap <b>Profile Downloaded</b>, then <b>Install</b>.</li>
+  <li>Open <b>Settings, General, About, Certificate Trust Settings</b> and switch on the hub's
+    certificate.</li>
+</ol>
+
+<h2>3. Open the hub</h2>
+<p>Open <a href="{{ https_url }}">{{ https_url }}</a> and add it to the home screen.</p>
+<p class="muted">This certificate can only vouch for this hub on the school network. It cannot be
+  used to pretend to be any website on the internet.</p>
+{% endif %}
+<style>.fp { word-break: break-all; font-size: 1.05rem; }</style>
+{% endblock %}
