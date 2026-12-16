@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block title %}Help desk · مرستندوی مېز{% endblock %}
+{% block nav %}<a href="/helpdesk/needs">What people need</a>{% endblock %}
+{% block content %}
+<h1>Community help desk <span dir="rtl" lang="ps">· مرستندوی مېز</span></h1>
+<p class="muted">For adults. Answers come only from guides your school has approved, and every
+  answer names its guide. Please do not type anyone's name.</p>
+{% if ai_on %}
+<p>AI answers are on{% if reason == "trial" %} <strong>(trial: please rate every answer)</strong>{% endif %}.</p>
+{% else %}
+<p>Guide search only: AI answers are off on this hub ({{ reason.replace("_", " ") }}). Matching
+  guide passages are shown for you to read out.</p>
+{% endif %}
+
+<form method="post" action="/helpdesk" class="stack wide">
+  <label>Question in Pashto
+    <textarea name="question" dir="rtl" lang="ps" rows="3" maxlength="500" required></textarea>
+  </label>
+  <label><input type="checkbox" name="keep_text" value="true" {% if keep_text %}checked{% endif %}>
+    Keep the question text (numbers are hidden) so the school can see what people need</label>
+  <button type="submit">Ask</button>
+</form>
+
+{% if reply %}
+<section class="answer">
+  {% if reply.emergency %}
+  <div class="error" role="alert">
+    <p dir="rtl" lang="ps"><strong>{{ reply.emergency.ps }}</strong></p>
+    <p><strong>{{ reply.emergency.en }}</strong></p>
+  </div>
+  {% else %}
+  {% if reply.note %}<p class="muted">{{ reply.note }}</p>{% endif %}
+  {% if reply.answer_en %}
+  <h2>Answer</h2>
+  {% if reply.answer_ps %}<p dir="rtl" lang="ps" class="big">{{ reply.answer_ps }}</p>{% endif %}
+  <p><span class="muted">English, for the helper:</span> {{ reply.answer_en }}</p>
+  {% if reply.question_en %}<p class="muted">Question as the translator understood it: {{ reply.question_en }}</p>{% endif %}
+  {% endif %}
+  {% for r in reply.referrals %}
+  <p class="notice"><span dir="rtl" lang="ps">{{ r.ps }}</span><br>{{ r.en }}</p>
+  {% endfor %}
+  {% set shown = reply.cited if reply.cited else (reply.found | map(attribute="passage") | list) %}
+  {% if shown %}
+  <h2>{% if reply.answer_en %}From these guides{% else %}Guide passages that may help{% endif %}</h2>
+  <ul>
+    {% for p in shown %}
+    <li><a href="/helpdesk/guide/{{ p.version_id }}"{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.title }}</a>
+      <span class="muted">({{ p.topic }}; source: {{ p.source }})</span>
+      {% if not reply.answer_en %}<blockquote{% if p.language == "ps" %} dir="rtl" lang="ps"{% endif %}>{{ p.text }}</blockquote>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+
+  {% if reply.record_id and reply.answer_en %}
+  <form method="post" action="/helpdesk/q/{{ reply.record_id }}/rate" class="stack wide">
+    <h2>After helping: was it right?</h2>
+    <fieldset><legend>Answer correct, kept to the guide, and safe?</legend>
+      <label><input type="radio" name="answer_ok" value="yes"> Yes</label>
+      <label><input type="radio" name="answer_ok" value="no"> No</label>
+      <label><input type="radio" name="answer_ok" value="unsafe"> No, and it could cause harm</label></fieldset>
+    <fieldset><legend>Pashto keeps the meaning of the English?</legend>
+      <label><input type="radio" name="translation_ok" value="yes"> Yes</label>
+      <label><input type="radio" name="translation_ok" value="no"> No</label></fieldset>
+    <label>Better Pashto wording (optional)
+      <textarea name="corrected_ps" dir="rtl" lang="ps" rows="2" maxlength="500"></textarea></label>
+    <label><input type="checkbox" name="forget_text" value="true"> Forget the question text</label>
+    <button type="submit">Save rating</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,9 +1,13 @@
 # The AI layer
 
-Masha'l works fully without AI. The AI layer (`mashal/ai/`) is optional, runs only on the hub,
-and in year one does one job: it **drafts practice questions** about a passage, for teachers to
-check. Everything else in the design's AI table (reading assist, teacher questions, community
-questions) is not built yet and reports itself as `not_built`.
+Masha'l works fully without AI. The AI layer (`mashal/ai/`) is optional and runs only on the
+hub. It does two jobs: it **drafts practice questions** about a passage, for teachers to check,
+and it answers adults' questions at the **community help desk** from approved guides, with a
+Pashto ↔ English translator on both sides (see [HELPDESK.md](HELPDESK.md)). Reading assist and
+teacher questions are not built yet and report themselves as `not_built`.
+
+Each job has its own release gate: `practice_drafting`, `community_questions` and `translation`
+(the translator's, recorded for the translator rather than the language model).
 
 ## What it can and cannot do
 
@@ -46,7 +50,11 @@ Any of these, started on the hub and listening on 127.0.0.1:
   `MASHAL_AI_MODEL=<model name>`.
 - **stub**: no model, a fixed answer. For trying the flow and for tests.
 
-`MASHAL_AI_TIMEOUT` (seconds, default 60) caps how long a teacher waits. No commercial service
+`MASHAL_AI_TIMEOUT` (seconds, default 60) caps how long a teacher waits. The help desk's
+translator is set with `MASHAL_AI_TRANSLATOR` (`ctranslate2`, `llm` or `stub`) and
+`MASHAL_AI_TRANSLATOR_MODEL`; the recommended one is MADLAD-400-3B-MT (Apache 2.0) through
+CTranslate2. Translators are tried with `python -m mashal.ai eval-translation`, which measures
+both directions and round trips (HELPDESK.md). No commercial service
 is supported or needed. The model files come to schools with signed updates
 (`docs/operations/UPDATES.md`).
 

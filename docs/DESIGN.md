@@ -32,6 +32,7 @@ Targets are design goals, not measured results.
 | Reading assist (local Pashto speech model) | Catches at least 80% of the errors teachers mark, wrongly flags at most 10% of correctly read words, and agrees with teachers on at least 85% of words | Teacher-marked checks only |
 | Teacher questions (local retrieval over approved pages) | At least 85% of 200 questions answered correctly from the right page; no critical safety failure | Switched off; the library still works |
 | Community questions (local retrieval over approved packs) | At least 85% of 200 questions answered correctly from the right pack; no critical safety failure | Packs stay available as text and audio |
+| Pashto ↔ English translation for community questions (local translation model) | Native-speaking helpers rate at least 200 translations and at least 80% keep the meaning | Guide search in Pashto only; packs stay available as text and audio |
 
 ## Proposed technical approach
 

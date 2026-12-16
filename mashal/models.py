@@ -9,6 +9,7 @@ MODEL_MODULES = (
     "mashal.reading_check.models",
     "mashal.ops.models",
     "mashal.ai.models",
+    "mashal.helpdesk.models",
 )
 
 for _name in MODEL_MODULES:

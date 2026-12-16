@@ -20,7 +20,16 @@ from mashal.web import STATIC_DIR
 
 log = logging.getLogger(__name__)
 
-FEATURE_PACKAGES = ("core", "library", "reading_check", "ops", "ai", "security", "tablet")
+FEATURE_PACKAGES = (
+    "core",
+    "library",
+    "reading_check",
+    "ops",
+    "ai",
+    "security",
+    "tablet",
+    "helpdesk",
+)
 
 
 __all__ = ["create_app", "get_db"]

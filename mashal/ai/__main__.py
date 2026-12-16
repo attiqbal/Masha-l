@@ -4,11 +4,17 @@
     python -m mashal.ai gate practice_drafting --usable 74 --rated 100 [--note "..."]
     python -m mashal.ai eval [--set pashto-v1] [--repeat 1] [--count 4]
     python -m mashal.ai eval-compare
+    python -m mashal.ai eval-translation [--set translation-v1] [--repeat 1]
+    python -m mashal.ai eval-translation-compare
 
 `eval` tries the configured model on a fixed Pashto test set and writes a report to
 data/ai_eval/ (see mashal/ai/evaluate.py). It never records a gate.
 
-The gate is recorded for the model configured now (MASHAL_AI_PROVIDER and MASHAL_AI_MODEL).
+`eval-translation` tries the configured translator (MASHAL_AI_TRANSLATOR) both ways on a fixed
+Pashto/English set, including round trips (see mashal/ai/translation_eval.py).
+
+The gate is recorded for the model configured now (MASHAL_AI_PROVIDER and MASHAL_AI_MODEL; for
+the "translation" gate, MASHAL_AI_TRANSLATOR and MASHAL_AI_TRANSLATOR_MODEL).
 Changing the model switches the feature off again until the new model passes its own test.
 """
 
@@ -17,9 +23,10 @@ import json
 import sys
 from pathlib import Path
 
-from mashal.ai import evaluate, gates
+from mashal.ai import evaluate, gates, translation_eval
 from mashal.ai.config import AIConfig, AIConfigError
 from mashal.ai.providers import ProviderError, build_provider
+from mashal.ai.translation import build_translator
 from mashal.config import load_settings
 
 
@@ -31,17 +38,25 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("feature", choices=sorted(gates.THRESHOLDS))
     g.add_argument("--usable", type=int, required=True, help="drafts teachers rated usable")
     g.add_argument("--rated", type=int, required=True, help="drafts teachers rated")
+    g.add_argument("--critical", type=int, default=0, help="critical safety failures found")
     g.add_argument("--note", default="")
     e = sub.add_parser("eval", help="try the configured model on a fixed Pashto test set")
     e.add_argument("--set", default=evaluate.DEFAULT_SET, help="test set name or JSON file")
     e.add_argument("--repeat", type=int, default=1, help="run every task this many times")
     e.add_argument("--count", type=int, default=4, help="questions to ask for per passage")
     sub.add_parser("eval-compare", help="table of all evaluation runs on this computer")
+    t = sub.add_parser("eval-translation", help="try the configured translator, both ways")
+    t.add_argument("--set", default=translation_eval.DEFAULT_SET, help="set name or JSON file")
+    t.add_argument("--repeat", type=int, default=1)
+    sub.add_parser("eval-translation-compare", help="table of all translation runs")
     a = ap.parse_args(argv)
     settings = load_settings()
     out_dir = settings.data_dir / "ai_eval"
     if a.cmd == "eval-compare":
         print(evaluate.compare(out_dir))
+        return 0
+    if a.cmd == "eval-translation-compare":
+        print(translation_eval.compare(out_dir))
         return 0
     try:
         cfg = AIConfig.from_env()
@@ -53,11 +68,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "eval":
         return _eval(cfg, a, out_dir)
-    if cfg.provider == "none":
+    if a.cmd == "eval-translation":
+        return _eval_translation(cfg, a, out_dir)
+    if a.feature == gates.TRANSLATION and cfg.translator == "none":
+        print("Error: set MASHAL_AI_TRANSLATOR (and its model) to the translator that was tested.")
+        return 2
+    if a.feature != gates.TRANSLATION and cfg.provider == "none":
         print("Error: set MASHAL_AI_PROVIDER and MASHAL_AI_MODEL to the model that was tested.")
         return 2
+    label = gates.label_for(a.feature, cfg)
     try:
-        r = gates.record(settings.data_dir, a.feature, cfg.model_label, a.usable, a.rated, a.note)
+        r = gates.record(
+            settings.data_dir, a.feature, label, a.usable, a.rated, a.note, critical=a.critical
+        )
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
@@ -86,6 +109,29 @@ def _eval(cfg: AIConfig, a: argparse.Namespace, out_dir: Path) -> int:
     s = evaluate.measures(run)
     print(paths["md"].read_text())
     print(f"Report: {paths['md']}\nDrafts for teachers to rate: {paths['csv']}")
+    return 0 if s["shortlist"] else 1
+
+
+def _eval_translation(cfg: AIConfig, a: argparse.Namespace, out_dir: Path) -> int:
+    try:
+        translator = build_translator(cfg)
+    except ProviderError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    if translator is None:
+        print("Error: set MASHAL_AI_TRANSLATOR (and MASHAL_AI_TRANSLATOR_MODEL) to try one.")
+        return 2
+    try:
+        tset = translation_eval.load_set(a.set)
+    except (OSError, ValueError) as exc:
+        print(f"Error: cannot read the test set: {exc}", file=sys.stderr)
+        return 2
+    print(f"Trying {cfg.translator_label} on {tset.name}, both ways and round trips.")
+    run = translation_eval.run(translator, cfg.translator_label, tset, repeat=a.repeat)
+    paths = translation_eval.write_report(run, out_dir)
+    s = translation_eval.measures(run)
+    print(paths["md"].read_text())
+    print(f"Report: {paths['md']}\nTranslations for helpers to rate: {paths['csv']}")
     return 0 if s["shortlist"] else 1
 
 

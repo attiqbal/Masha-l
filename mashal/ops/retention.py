@@ -50,6 +50,14 @@ DEFAULT_RULES: list[dict[str, Any]] = [
         "days": 180,
         "ledger": False,
     },
+    {
+        "name": "help-desk question log",
+        "kind": "rows",
+        "table": "helpdesk_questions",
+        "time_column": "at",
+        "days": 180,
+        "ledger": False,
+    },
     {"name": "hub logs", "kind": "files", "dir": "logs", "days": 90, "ledger": False},
     {
         "name": "safety backups on the hub",
