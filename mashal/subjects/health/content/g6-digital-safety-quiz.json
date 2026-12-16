@@ -1,0 +1,111 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "پوښتنې: په انټرنېټ کې خوندیتوب",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g6-digital-safety-quiz",
+    "title_en": "Quiz: Staying safe online",
+    "lesson": "health-g6-digital-safety",
+    "topic": "digital_safety",
+    "order": 5,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "کوم شی په انټرنېټ کې ناپېژندل شوو خلکو ته ورکولی شو؟",
+        "prompt_en": "What may we give to strangers online?",
+        "options": [
+          "د تلیفون نمبر",
+          "هېڅ نه: نه پته، نه نمبر، نه د ښوونځي نوم",
+          "د کور پته"
+        ],
+        "options_en": [
+          "Our phone number",
+          "Nothing: no address, number or school name",
+          "Our home address"
+        ],
+        "answer": 1,
+        "source": "unicef-cyberbullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "خپل پاسورډ چا ته ووایو؟",
+        "prompt_en": "Whom do we tell our password?",
+        "options": [
+          "هېچا ته نه، حتی ملګري ته هم نه",
+          "ټولو ملګرو ته",
+          "هر چا ته چې وغواړي"
+        ],
+        "options_en": [
+          "Nobody, not even a friend",
+          "All our friends",
+          "Anyone who asks"
+        ],
+        "answer": 0,
+        "source": "unicef-online-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "که په تلیفون کې څه ووېروي، څه وکړو؟",
+        "prompt_en": "If something on the phone scares us, what do we do?",
+        "options": [
+          "پټ یې ساتو",
+          "بیا بیا یې ګورو",
+          "ژر مور، پلار یا ښوونکي ته ووایو"
+        ],
+        "options_en": [
+          "Keep it secret",
+          "Keep looking at it",
+          "Tell a parent or teacher right away"
+        ],
+        "answer": 2,
+        "source": "unicef-online-safety"
+      },
+      {
+        "type": "choice",
+        "prompt": "که څوک په تلیفون کې بیا بیا ځوروي، څه وکړو؟",
+        "prompt_en": "If someone keeps bullying us on the phone, what do we do?",
+        "options": [
+          "تلیفون مات کړو",
+          "بلاک یې کړو، انځور یې وساتو او لوی سړي ته یې وښیو",
+          "هم هغه وځورو"
+        ],
+        "options_en": [
+          "Break the phone",
+          "Block them, keep screenshots and show an adult",
+          "Bully them back"
+        ],
+        "answer": 1,
+        "source": "unicef-cyberbullying"
+      },
+      {
+        "type": "choice",
+        "prompt": "د بل چا شرمونکی انځور په ټوکو خپرول څنګه دي؟",
+        "prompt_en": "Is sharing someone's embarrassing photo as a joke okay?",
+        "options": [
+          "نه، دا ځوروونکی دی",
+          "هو، ټوکې دي",
+          "هو، که ډېر خلک یې خوښ کړي"
+        ],
+        "options_en": [
+          "No, it hurts them",
+          "Yes, it is a joke",
+          "Yes, if many people like it"
+        ],
+        "answer": 0,
+        "source": "unicef-online-safety"
+      }
+    ],
+    "sources": [
+      "unicef-cyberbullying",
+      "unicef-online-safety"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

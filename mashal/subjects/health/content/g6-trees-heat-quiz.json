@@ -1,0 +1,101 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "پوښتنې: ونې، ګرمي او زموږ چاپېریال",
+  "body": "لومړی لوست ولولئ، بیا دې پوښتنو ته ځواب ورکړئ.",
+  "data": {
+    "id": "health-g6-trees-heat-quiz",
+    "title_en": "Quiz: Trees, heat and our environment",
+    "lesson": "health-g6-trees-heat",
+    "topic": "climate",
+    "order": 4,
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "په سخته ګرمۍ کې څه وکړو؟",
+        "prompt_en": "What do we do in a heatwave?",
+        "options": [
+          "د غرمې په لمر کې منډې وهو",
+          "اوبه ونه څښو",
+          "اوبه وڅښو او سیوري ته کېنو"
+        ],
+        "options_en": [
+          "Run in the midday sun",
+          "Not drink water",
+          "Drink water and sit in the shade"
+        ],
+        "answer": 2,
+        "source": "who-heat"
+      },
+      {
+        "type": "number",
+        "prompt": "سیوری تاسو ته له څو درجو ډېر سړښت درکولی شي؟",
+        "prompt_en": "Shade can make you feel cooler by more than how many degrees?",
+        "answer": 10,
+        "source": "who-heat"
+      },
+      {
+        "type": "choice",
+        "prompt": "د اقلیم د بدلون له امله څه ډېرېږي؟",
+        "prompt_en": "What is increasing because of climate change?",
+        "options": [
+          "سختې ګرمۍ او سېلابونه",
+          "د ښوونځي رخصتۍ",
+          "د ونو شمېر"
+        ],
+        "options_en": [
+          "Heatwaves and floods",
+          "School holidays",
+          "The number of trees"
+        ],
+        "answer": 0,
+        "source": "who-climate-health"
+      },
+      {
+        "type": "choice",
+        "prompt": "ونې موږ ته څه راکوي؟",
+        "prompt_en": "What do trees give us?",
+        "options": [
+          "سخته ګرمي",
+          "سېلاب",
+          "سیوری"
+        ],
+        "options_en": [
+          "Heatwaves",
+          "Floods",
+          "Shade"
+        ],
+        "answer": 2,
+        "source": "who-heat"
+      },
+      {
+        "type": "choice",
+        "prompt": "ولې ماشوم په ولاړ موټر کې نه پرېږدو؟",
+        "prompt_en": "Why do we never leave a child in a parked car?",
+        "options": [
+          "هلته ډېره یخني کېږي",
+          "هلته ډېره ژر ګرمي کېږي",
+          "موټر ورته خفه کېږي"
+        ],
+        "options_en": [
+          "It gets very cold",
+          "It gets very hot very fast",
+          "The car gets upset"
+        ],
+        "answer": 1,
+        "source": "who-heat"
+      }
+    ],
+    "sources": [
+      "who-climate-health",
+      "who-heat"
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}

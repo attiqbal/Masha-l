@@ -1,0 +1,42 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "پاکې اوبه",
+  "body": "اوبه ژوند دي. خو چټلې اوبه ناروغي هم راوړي. له چټلو اوبو اسهال، کولرا او ټایفایډ پیدا کېدی شي.\n\nکه اوبه پاکې نه وي، لویان یې په اور ښې جوش کړي. کله چې اوبه ښې وخوټېږي، ډېر میکروبونه مړه کېږي. بیا یې یخې کړئ او وې څښئ.\n\nد څښلو اوبه په پاک لوښي کې وساتئ او سر یې تل پټ کړئ. پټ لوښی اوبه له چټلۍ او ماشیانو ساتي.\n\nپاکې اوبه او پاک لاسونه یوځای موږ روغ ساتي.",
+  "data": {
+    "id": "health-g5-clean-water",
+    "title_en": "Clean water",
+    "summary_en": "Dirty water can carry diarrhoea, cholera and typhoid; boil drinking water and keep it covered.",
+    "topic": "clean_water",
+    "order": 2,
+    "facts": [
+      {
+        "ps": "چټلې اوبه اسهال، کولرا او ټایفایډ خپروي.",
+        "en": "Contaminated drinking water can spread diarrhoea, cholera, dysentery, typhoid and polio.",
+        "source": "who-drinking-water"
+      },
+      {
+        "ps": "اوبه چې ښې وخوټېږي، ناروغي راوړونکي باکتریا مړه کېږي.",
+        "en": "Heating water to a rolling boil is enough to inactivate disease-causing bacteria.",
+        "source": "who-hwts"
+      },
+      {
+        "ps": "د اوبو د لوښي سر پټول ماشي او چټلي لږوي.",
+        "en": "Covering water containers reduces mosquito breeding and can reduce contamination at home.",
+        "source": "who-drinking-water"
+      }
+    ],
+    "sources": [
+      "who-drinking-water",
+      "who-hwts"
+    ],
+    "teacher_notes_en": "Boiling needs fire and fuel, which is an adult's job; pupils should not boil water themselves. Ask pupils where their family's water comes from (well, spring, tap, tanker) without judging any family.",
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l contributors",
+    "review": {
+      "native_speaker_checked": false,
+      "health_facts_checked": false,
+      "note": "DRAFT written by the developer, not a native speaker. A native Pashto-speaking teacher must check spelling, grammar, dialect and level, and a health worker or teacher must check each fact against its source, before a second teacher approves it in the hub."
+    }
+  }
+}
