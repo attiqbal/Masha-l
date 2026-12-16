@@ -9,6 +9,7 @@ MODEL_MODULES = (
     "mashal.reading_check.models",
     "mashal.ops.models",
     "mashal.ai.models",
+    "mashal.subjects.models",
 )
 
 for _name in MODEL_MODULES:
@@ -17,3 +18,12 @@ for _name in MODEL_MODULES:
     except ModuleNotFoundError as exc:
         if exc.name is None or not _name.startswith(exc.name):
             raise
+
+# Each subject package (mashal/subjects/<key>/) may have its own models.py.
+try:
+    from mashal.subjects.registry import import_subject_modules
+
+    import_subject_modules("models")
+except ModuleNotFoundError as exc:  # pragma: no cover - subjects package missing
+    if exc.name != "mashal.subjects":
+        raise

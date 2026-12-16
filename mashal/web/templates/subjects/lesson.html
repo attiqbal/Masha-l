@@ -1,0 +1,13 @@
+{% extends "subjects/_layout.html" %}
+{% block content %}
+<article class="lesson" dir="auto">
+  <h1>{{ v.title }}</h1>
+  {% if v.data and v.data.get("picture") %}<img class="lesson-picture" src="{{ v.data['picture'] }}" alt="">{% endif %}
+  {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
+  {% if v.data and v.data.get("glossary") %}
+  <dl class="glossary">
+    {% for g in v.data["glossary"] %}<dt>{{ g.get("term") }}</dt><dd>{{ g.get("meaning") }}</dd>{% endfor %}
+  </dl>
+  {% endif %}
+</article>
+{% endblock %}

@@ -20,7 +20,16 @@ from mashal.web import STATIC_DIR
 
 log = logging.getLogger(__name__)
 
-FEATURE_PACKAGES = ("core", "library", "reading_check", "ops", "ai", "security", "tablet")
+FEATURE_PACKAGES = (
+    "core",
+    "library",
+    "reading_check",
+    "ops",
+    "ai",
+    "security",
+    "tablet",
+    "subjects",
+)
 
 
 __all__ = ["create_app", "get_db"]
@@ -46,6 +55,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Import models so every table is registered before create_all.
     importlib.import_module("mashal.models")
     Base.metadata.create_all(engine)
+    from mashal.core.content_models import upgrade_content_tables
+
+    upgrade_content_tables(engine)
 
     app = FastAPI(title="Masha'l hub", version=__version__)
     app.state.settings = settings

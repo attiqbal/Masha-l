@@ -2,7 +2,7 @@
 {% set dir = "ltr" %}{% set lang = "en" %}
 {% block nav %}<a href="/teacher/content?status={{ v.status }}">Content</a>{% endblock %}
 {% block content %}
-<p class="muted">{{ v.item.kind.replace("_", " ") }} · grade {{ v.item.grade or "any" }} · version {{ v.version }} ·
+<p class="muted">{{ v.item.subject }} · {{ v.item.kind.replace("_", " ") }} · grade {{ v.item.grade or "any" }} · version {{ v.version }} ·
   <strong class="status {{ v.status }}">{{ v.status.replace("_", " ") }}</strong>
   {% if v.ai_drafted %}<span class="badge ai">AI draft: needs {{ needed }} teachers</span>{% endif %}</p>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}

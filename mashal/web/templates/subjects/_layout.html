@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set dir = subject.dir %}{% set lang = subject.lang %}
+{% block title %}{{ subject.name_ps }} · مشعل{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/subjects.css">{% endblock %}
+{% block nav %}
+<a href="/pupil">🏠</a>
+{% if subject %}<a href="/subjects/{{ subject.key }}">{{ subject.icon }} {{ subject.name_ps }}</a>{% endif %}
+<form method="post" action="/signout" class="inline"><button type="submit">✕ {{ pupil.display_name }}</button></form>
+{% endblock %}

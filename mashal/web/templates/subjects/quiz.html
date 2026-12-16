@@ -1,0 +1,29 @@
+{% extends "subjects/_layout.html" %}
+{% block content %}
+<h1 dir="auto">{{ v.title }}</h1>
+{% if marked %}
+<p class="score">{{ marked.score }} / {{ marked.total }}
+  {% if marked.score == marked.total %}🌟{% endif %}
+  {% if not saved %}<span class="en">Practice: not saved.</span>{% endif %}</p>
+{% endif %}
+<form method="post" class="quiz">
+{% for q in questions %}
+  {% set i = loop.index0 %}
+  <fieldset class="question{% if marked %} {{ 'right' if marked.right[i] else 'wrong' }}{% endif %}">
+    <legend dir="auto">{{ loop.index }}. {{ q.prompt }}</legend>
+    {% if q.get("picture") %}<img src="{{ q.picture }}" alt="">{% endif %}
+    {% if q.type == "choice" %}
+      {% for opt in q.options %}
+      <label dir="auto"><input type="radio" name="q{{ i }}" value="{{ loop.index0 }}"
+        {% if answers and answers[i] == loop.index0|string %}checked{% endif %}> {{ opt }}</label>
+      {% endfor %}
+    {% else %}
+      <input name="q{{ i }}" dir="auto" autocomplete="off" {% if q.type == "number" %}inputmode="numeric"{% endif %}
+        value="{{ answers[i] if answers else '' }}" aria-label="{{ q.prompt }}">
+    {% endif %}
+    {% if marked %}<span class="mark" aria-label="{{ 'right' if marked.right[i] else 'wrong' }}">{{ "✔" if marked.right[i] else "✘" }}</span>{% endif %}
+  </fieldset>
+{% endfor %}
+  <button type="submit">{% if marked %}بیا هڅه <span class="en">Try again</span>{% else %}وګوره <span class="en">Check</span>{% endif %}</button>
+</form>
+{% endblock %}

@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from mashal.core import content as wf
 from mashal.core.auth import current_teacher
-from mashal.core.content_models import CONTENT_KINDS, STATUSES, ContentVersion
+from mashal.core.content_models import CONTENT_KINDS, DEFAULT_SUBJECT, STATUSES, ContentVersion
 from mashal.core.models import Teacher
 from mashal.db import get_db
+from mashal.subjects import registry
 from mashal.web import templates
 
 router = APIRouter(prefix="/teacher/content")
@@ -34,10 +35,12 @@ def _version(db: Session, version_id: int, teacher: Teacher) -> ContentVersion |
 def content_list(
     request: Request,
     status: str = "in_review",
+    subject: str = "",
     db: Session = Depends(get_db),
     teacher: Teacher = Depends(current_teacher),
 ):
     status = status if status in STATUSES else "in_review"
+    subject = subject if subject in registry.subjects() else ""
     return templates.TemplateResponse(
         request,
         "core/content_list.html",
@@ -45,7 +48,9 @@ def content_list(
             "teacher": teacher,
             "status": status,
             "statuses": STATUSES,
-            "versions": wf.versions_for_teacher(db, teacher, status),
+            "subject": subject,
+            "subjects": registry.subjects(),
+            "versions": wf.versions_for_teacher(db, teacher, status, subject or None),
         },
     )
 
@@ -53,7 +58,9 @@ def content_list(
 @router.get("/new", response_class=HTMLResponse)
 def new_form(request: Request, teacher: Teacher = Depends(current_teacher)):
     return templates.TemplateResponse(
-        request, "core/content_new.html", {"teacher": teacher, "kinds": CONTENT_KINDS}
+        request,
+        "core/content_new.html",
+        {"teacher": teacher, "kinds": CONTENT_KINDS, "subjects": registry.subjects()},
     )
 
 
@@ -63,11 +70,22 @@ def create(
     title: str = Form(...),
     body: str = Form(""),
     grade: int | None = Form(None),
+    subject: str = Form(DEFAULT_SUBJECT),
     db: Session = Depends(get_db),
     teacher: Teacher = Depends(current_teacher),
 ):
+    spec = registry.subjects().get(subject)
+    if spec is None:
+        return _go("/teacher/content/new")
     version = wf.create_item(
-        db, wf.Actor.of(teacher), kind=kind, title=title.strip(), body=body, grade=grade
+        db,
+        wf.Actor.of(teacher),
+        kind=kind,
+        title=title.strip(),
+        body=body,
+        grade=grade,
+        subject=subject,
+        language=spec.lang,
     )
     db.commit()
     return _go(f"/teacher/content/{version.id}")

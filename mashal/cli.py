@@ -7,6 +7,7 @@ mashal teacher pin --teacher 1                           (resets a PIN)
 mashal class add --school 1 --name "5A" --grade 5 --teacher 1
 mashal pupils import --class 1 class-5a.csv
 mashal demo                                              (sample school, PIN 1234)
+mashal subjects list | load [--subject maths]            (subject content packs, as drafts)
 """
 
 import argparse
@@ -23,6 +24,9 @@ def _session():
 
     engine = make_engine(load_settings().database_url)
     Base.metadata.create_all(engine)
+    from mashal.core.content_models import upgrade_content_tables
+
+    upgrade_content_tables(engine)
     return make_sessionmaker(engine)()
 
 
@@ -112,6 +116,12 @@ def _parser() -> argparse.ArgumentParser:
     k_imp.add_argument("--grade", type=int, default=None)
     k_imp.add_argument("--kind", default="story")
 
+    subj = sub.add_parser("subjects", help="school subjects and their content packs")
+    subj_sub = subj.add_subparsers(dest="action", required=True)
+    subj_sub.add_parser("list", help="list the subjects this hub knows")
+    s_load = subj_sub.add_parser("load", help="import content packs as drafts for teachers")
+    s_load.add_argument("--subject", help="one subject's key (default: every subject)")
+
     demo = sub.add_parser("demo", help="build a demo hub and serve it")
     demo.add_argument(
         "--data-dir", default=None, help="where the demo hub keeps its data (default ./demo-data)"
@@ -169,6 +179,18 @@ def main(argv: list[str] | None = None) -> None:
             from mashal.core.kolibri import import_channel
 
             report = import_channel(db, args.in_dir, kind=args.kind, grade=args.grade)
+            print(f"Imported {len(report.drafts)} drafts for teachers to review.")
+            for line in report.skipped:
+                print("Skipped:", line)
+        elif args.cmd == "subjects" and args.action == "list":
+            from mashal.subjects.registry import subjects
+
+            for spec in subjects().values():
+                print(f"{spec.key:12} {spec.icon} {spec.name_en} / {spec.name_ps}")
+        elif args.cmd == "subjects" and args.action == "load":
+            from mashal.subjects.packs import load
+
+            report = load(db, args.subject)
             print(f"Imported {len(report.drafts)} drafts for teachers to review.")
             for line in report.skipped:
                 print("Skipped:", line)
