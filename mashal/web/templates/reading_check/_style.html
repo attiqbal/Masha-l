@@ -1,10 +1,13 @@
 <style>
-  .rc { --line:#d9dee5; --card:#fff; --ok:#15803d; --mid:#a16207; --bad:#b91c1c; --quiet:#5b6573; }
-  .rc .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .rc { --card:#fff; --ok:#166534; --mid:#8a4b00; --bad:#a1251b; --quiet:#57534e; }
+  .rc .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow); }
+  .rc .card table { box-shadow:none; margin:0; }
   .rc h1 { font-size:24px; margin:0 0 6px; } .rc h2 { font-size:19px; margin:0 0 8px; }
   .rc .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .rc .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
-  .rc .btn { display:inline-block; background:#fff; color:var(--ink); border:1px solid var(--line); text-decoration:none; }
+  .rc .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.3rem 1rem; border-radius:.5rem; font-weight:600; background:#fff; color:var(--brand-dark); border:2px solid var(--line-strong); text-decoration:none; }
+  .rc .card.btn { display:block; text-align:start; font-weight:400; color:var(--ink); padding:16px 18px; border-width:1px; }
+  .rc .btn:not(.primary):not(.dark):hover { background:var(--brand-soft); border-color:var(--brand); }
   .rc .btn.primary { background:var(--ok); color:#fff; border-color:var(--ok); }
   .rc .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
   .rc .btn[aria-pressed="true"] { outline:3px solid var(--accent); }

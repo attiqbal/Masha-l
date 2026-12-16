@@ -1,12 +1,16 @@
 /* Pashto font, bundled so the hub needs no internet. Noto Naskh Arabic (SIL Open Font Licence,
-   see OFL.txt), cut down to Arabic-script letters, Pashto letters, digits and punctuation. */
+   see OFL.txt), cut down to Arabic-script letters, Pashto letters, digits and punctuation.
+   unicode-range: the font is used for Arabic-script text only, so Latin letters and 0-9 in a
+   mixed line use the tablet's sans font and English pages keep one consistent typeface. */
 @font-face {
   font-family: "Noto Naskh Arabic";
   src: url("NotoNaskhArabic-Regular.subset.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
 }
 @font-face {
   font-family: "Noto Naskh Arabic";
   src: url("NotoNaskhArabic-Bold.subset.woff2") format("woff2");
   font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
 }

@@ -6,31 +6,58 @@
 {% block content %}
 <h1>{{ teacher.name }}</h1>
 {% if device_class %}
-<p>This device is open for <strong>{{ device_class.name }}</strong>.</p>
-<form method="post" action="/teacher/device/close"><button type="submit">Close this device</button></form>
+<div class="notice ok status-line">
+  <span>This device is open for <strong>{{ device_class.name }}</strong>.</span>
+  <form method="post" action="/teacher/device/close"><button type="submit" class="secondary">Close this device</button></form>
+</div>
 {% endif %}
-<h2>Open this device for a class</h2>
-<p class="muted">Pupils then pick their name from that class list. You are signed out of this device.</p>
-{% set classes = teacher.school.classes if teacher.role == "head" else teacher.classes %}
-<form method="post" action="/teacher/device/open" class="stack">
-  {% for c in classes if c.is_active %}
-  <button name="class_id" value="{{ c.id }}" type="submit">{{ c.name }} (Grade {{ c.grade }})</button>
-  {% else %}<p class="muted">You have no classes yet.</p>{% endfor %}
-</form>
-<h2>Reading check</h2>
-<p><a href="/reading-check/">One-minute reading checks and progress</a></p>
-<h2>Content</h2>
-<p><a href="/teacher/content">Review and approve content</a></p>
-<h2>{{ "School" if teacher.role == "head" else "My classes" }}</h2>
-<p><a href="/admin">{{ "Classes, pupils, teachers and consent" if teacher.role == "head" else "Class lists and parent consent" }}</a></p>
-<h2>Library</h2>
-<p><a href="/library/teacher/">Pashto checks, pupil practice and reading</a></p>
+
+<section class="card" aria-labelledby="open-h">
+  <h2 id="open-h">Open this device for a class</h2>
+  <p class="muted">Pupils then pick their name from that class list. You are signed out of this device.</p>
+  {% set classes = teacher.school.classes if teacher.role == "head" else teacher.classes %}
+  <form method="post" action="/teacher/device/open" class="stack open-device">
+    {% for c in classes if c.is_active %}
+    <button name="class_id" value="{{ c.id }}" type="submit">{{ c.name }}{% if ("Grade " ~ c.grade) != c.name %} (Grade {{ c.grade }}){% endif %}</button>
+    {% else %}<p class="muted">You have no classes yet.</p>{% endfor %}
+  </form>
+</section>
+
+<h2>Your tools</h2>
+<div class="dash">
+  <a class="card" href="/reading-check/">
+    <h3><span class="ico" aria-hidden="true">⏱️</span> Reading check</h3>
+    <p>Listen to a pupil read for one minute and see progress.</p>
+    <span class="go">One-minute reading checks and progress</span>
+  </a>
+  <a class="card" href="/teacher/content">
+    <h3><span class="ico" aria-hidden="true">✅</span> Content</h3>
+    <p>Write lessons and approve what other teachers wrote.</p>
+    <span class="go">Review and approve content</span>
+  </a>
+  <a class="card" href="/admin">
+    <h3><span class="ico" aria-hidden="true">🏫</span> {{ "School" if teacher.role == "head" else "My classes" }}</h3>
+    <p>Who is in each class, and which parents said yes.</p>
+    <span class="go">{{ "Classes, pupils, teachers and consent" if teacher.role == "head" else "Class lists and parent consent" }}</span>
+  </a>
+  <a class="card" href="/library/teacher/">
+    <h3><span class="ico" aria-hidden="true">📚</span> Library</h3>
+    <p>Stories, Pashto spelling checks and pupils' practice.</p>
+    <span class="go">Pashto checks, pupil practice and reading</span>
+  </a>
+</div>
+
 <h2>Subjects</h2>
-<ul>
+<table>
+  <thead><tr><th>Subject</th><th>Waiting for review</th><th>Teacher page</th></tr></thead>
+  <tbody>
   {% for s in subjects if s.key != "pashto" %}
-  <li>{{ s.icon }} {{ s.name_en }}:
-    <a href="/teacher/content?status=in_review&amp;subject={{ s.key }}">content to review</a>
-    {% if s.teacher_url %}· <a href="{{ s.teacher_url }}">teacher page</a>{% endif %}</li>
-  {% else %}<li class="muted">No other subjects installed.</li>{% endfor %}
-</ul>
+  <tr>
+    <td><span aria-hidden="true">{{ s.icon }}</span> {{ s.name_en }}</td>
+    <td><a href="/teacher/content?status=in_review&amp;subject={{ s.key }}">content to review</a></td>
+    <td>{% if s.teacher_url %}<a href="{{ s.teacher_url }}">teacher page</a>{% else %}<span class="muted">none</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="3" class="muted">No other subjects installed.</td></tr>{% endfor %}
+  </tbody>
+</table>
 {% endblock %}

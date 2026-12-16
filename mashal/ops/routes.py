@@ -7,6 +7,7 @@ the signed class totals that schools bring in on USB sticks.
 """
 
 import tempfile
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
@@ -15,6 +16,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from mashal.core.admin_routes import current_head
 from mashal.core.auth import optional_teacher
+from mashal.core.demo import is_demo_hub
 from mashal.core.models import Teacher
 from mashal.ops import district, health, sync, tls, usb
 from mashal.ops.config import OpsError, paths_from_settings
@@ -48,8 +50,19 @@ def health_page(
     request: Request, teacher: Teacher | None = Depends(optional_teacher)
 ) -> HTMLResponse:
     rep = _report(request, teacher)
+    with request.app.state.sessionmaker() as db:
+        demo = is_demo_hub(db)
     return templates.TemplateResponse(
-        request, "ops_health.html", {"rep": rep, "words": _WORDS, "lang": "en", "dir": "ltr"}
+        request,
+        "ops_health.html",
+        {
+            "rep": rep,
+            "at": datetime.fromisoformat(rep["at"]),
+            "words": _WORDS,
+            "demo": demo,
+            "lang": "en",
+            "dir": "ltr",
+        },
     )
 
 

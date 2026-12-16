@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ school_class.name }}</h1>
-<p lang="en" dir="ltr" class="muted">Tap your name.</p>
+<p class="lead">خپل نوم غوره کړه. <span lang="en" dir="ltr" class="muted">Tap your name.</span></p>
 <form method="post" action="/signin" class="names">
   {% for p in pupils %}
   <button name="pupil_id" value="{{ p.id }}" type="submit">{{ p.display_name }}</button>
   {% else %}
-  <p class="muted" lang="en" dir="ltr">No pupils on this class list yet.</p>
+  <p class="empty" lang="en" dir="ltr">No pupils on this class list yet.</p>
   {% endfor %}
 </form>
 {% endblock %}
