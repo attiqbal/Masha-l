@@ -1,0 +1,76 @@
+{
+  "kind": "story",
+  "grade": 6,
+  "language": "en",
+  "title": "Zarghuna Saves",
+  "body": "Zarghuna wanted a new schoolbag. It cost three hundred rupees at the bazaar.\n\"That is a lot of money,\" said her father. \"Can you save for it?\"\nEvery week her uncle gave her twenty rupees. Before, she spent it on sweets. Now she put it in a small tin box.\nSome weeks were hard. Her friends bought sweets and she only watched. But the tin box became heavier and heavier.\nAfter fifteen weeks she counted the money: three hundred rupees! She bought the bag, and she felt proud, because she had planned and waited.",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "cost",
+        "ps": "بیه یې وه"
+      },
+      {
+        "en": "save",
+        "ps": "سپمول"
+      },
+      {
+        "en": "spent",
+        "ps": "ولګول"
+      },
+      {
+        "en": "heavier",
+        "ps": "درنه"
+      },
+      {
+        "en": "planned",
+        "ps": "پلان یې جوړ کړ"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C2 S2-S3: read stories; identify plot, theme and point of view; summarise (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What did Zarghuna want?",
+        "options": [
+          "new shoes",
+          "a schoolbag",
+          "sweets"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "number",
+        "prompt": "How many rupees did she get each week?",
+        "answer": 20
+      },
+      {
+        "type": "choice",
+        "prompt": "Where did she keep her money?",
+        "options": [
+          "in a tin box",
+          "in a bank",
+          "in her bag"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Why did she feel proud?",
+        "options": [
+          "She got sweets.",
+          "She planned and waited.",
+          "Her friends helped."
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

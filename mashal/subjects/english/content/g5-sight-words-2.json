@@ -1,0 +1,128 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Sight words 2: doing words",
+  "body": "Read each word quickly. These words are in almost every English sentence, so learn them by sight.\n\ngo | تلل\ncome | راتلل\nsee | لیدل\nlook | کتل\neat | خوړل\ndrink | څښل\nplay | لوبې کول\nhelp | مرسته کول\nread | لوستل\nwrite | لیکل\nsay | ویل\ngive | ورکول\ntake | اخیستل\nmake | جوړول\nrun | منډې وهل\nsit | کېناستل\nstand | ودرېدل\nopen | پرانیستل\nclose | بندول\nknow | پوهېدل",
+  "data": {
+    "strand": "sight_words",
+    "words": [
+      {
+        "en": "go",
+        "ps": "تلل"
+      },
+      {
+        "en": "come",
+        "ps": "راتلل"
+      },
+      {
+        "en": "see",
+        "ps": "لیدل"
+      },
+      {
+        "en": "look",
+        "ps": "کتل"
+      },
+      {
+        "en": "eat",
+        "ps": "خوړل"
+      },
+      {
+        "en": "drink",
+        "ps": "څښل"
+      },
+      {
+        "en": "play",
+        "ps": "لوبې کول"
+      },
+      {
+        "en": "help",
+        "ps": "مرسته کول"
+      },
+      {
+        "en": "read",
+        "ps": "لوستل"
+      },
+      {
+        "en": "write",
+        "ps": "لیکل"
+      },
+      {
+        "en": "say",
+        "ps": "ویل"
+      },
+      {
+        "en": "give",
+        "ps": "ورکول"
+      },
+      {
+        "en": "take",
+        "ps": "اخیستل"
+      },
+      {
+        "en": "make",
+        "ps": "جوړول"
+      },
+      {
+        "en": "run",
+        "ps": "منډې وهل"
+      },
+      {
+        "en": "sit",
+        "ps": "کېناستل"
+      },
+      {
+        "en": "stand",
+        "ps": "ودرېدل"
+      },
+      {
+        "en": "open",
+        "ps": "پرانیستل"
+      },
+      {
+        "en": "close",
+        "ps": "بندول"
+      },
+      {
+        "en": "know",
+        "ps": "پوهېدل"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1: recognise high-frequency sight words; C3 S1 vocabulary (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which English word means «تلل»?",
+        "options": [
+          "go",
+          "look",
+          "help"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «څښل»?",
+        "options": [
+          "drink",
+          "read",
+          "take"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which English word means «اخیستل»?",
+        "options": [
+          "take",
+          "sit",
+          "know"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

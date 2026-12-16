@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block head %}
+  {% if pupil %}<meta name="mashal-pupil" content="{{ pupil.id }}">{% endif %}
+  <link rel="stylesheet" href="/static/library/library.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/subjects/english/english.css?v={{ v }}">
+  {% block scripts %}{% endblock %}
+{% endblock %}
+{% block nav %}
+  <nav class="lib-nav">
+    <span class="nav-item"><a href="/subjects/english/home"><span aria-hidden="true">🔤</span> English <span lang="ps" dir="rtl">انګرېزي</span></a></span>
+    <span class="nav-item"><a href="/subjects/english/words"><span aria-hidden="true">🃏</span> Word practice</a></span>
+    <span class="nav-item"><a href="/library/"><span aria-hidden="true">📚</span> <span lang="ps" dir="rtl">کتابتون</span></a></span>
+    {% if pupil %}<form method="post" action="/signout" class="who"><button type="submit">✕ <span dir="auto">{{ pupil.display_name }}</span></button></form>{% endif %}
+  </nav>
+{% endblock %}

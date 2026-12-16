@@ -1,0 +1,76 @@
+{
+  "kind": "story",
+  "grade": 5,
+  "language": "en",
+  "title": "At the Shop",
+  "body": "Zia has twenty rupees. His mother says, \"Please buy bread and an egg.\"\nAt the shop Zia asks, \"How much is the bread?\" The shopkeeper says, \"Ten rupees.\"\n\"How much is an egg?\" \"Eight rupees.\"\nZia pays eighteen rupees. The shopkeeper gives him two rupees back. Zia puts the two rupees in his pocket and walks home.\n\"Here is the bread, the egg and two rupees,\" he says. His mother smiles.",
+  "data": {
+    "strand": "reader",
+    "dir": "ltr",
+    "glossary": [
+      {
+        "en": "rupees",
+        "ps": "روپۍ"
+      },
+      {
+        "en": "How much",
+        "ps": "څومره"
+      },
+      {
+        "en": "pays",
+        "ps": "ورکوي"
+      },
+      {
+        "en": "back",
+        "ps": "بېرته"
+      },
+      {
+        "en": "pocket",
+        "ps": "جېب"
+      }
+    ],
+    "licence": "CC-BY-4.0",
+    "author": "Masha'l project (sample text)",
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C2 S1-S2: read short texts; predict, infer, guess word meaning from context (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "How much money does Zia have at the start?",
+        "options": [
+          "ten rupees",
+          "twenty rupees",
+          "eight rupees"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "What is the price of the bread?",
+        "options": [
+          "eight rupees",
+          "ten rupees",
+          "two rupees"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "number",
+        "prompt": "How many rupees does Zia bring home?",
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "Who asks Zia to buy bread?",
+        "options": [
+          "his father",
+          "his mother",
+          "the shopkeeper"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

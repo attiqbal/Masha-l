@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 6,
+  "language": "en",
+  "title": "Words: animals on the farm",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🐄 cow | غوا | The cow eats grass.\n🐐 goat | وزه | The goat climbs the rocks.\n🐑 sheep | پسه | The sheep have thick wool.\n🐔 hen | چرګه | The hen sits on her eggs.\n🐕 dog | سپی | The dog guards the house.\n🐈 cat | پیشو | The cat sleeps in the sun.\n🐎 horse | آس | The horse runs fast.\n🫏 donkey | خر | The donkey carries wood.\n🐦 bird | مرغۍ | A bird sings in the tree.\n🐟 fish | کب | Fish live in the river.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🐄",
+    "words": [
+      {
+        "en": "cow",
+        "ps": "غوا",
+        "picture": "🐄",
+        "example": "The cow eats grass."
+      },
+      {
+        "en": "goat",
+        "ps": "وزه",
+        "picture": "🐐",
+        "example": "The goat climbs the rocks."
+      },
+      {
+        "en": "sheep",
+        "ps": "پسه",
+        "picture": "🐑",
+        "example": "The sheep have thick wool."
+      },
+      {
+        "en": "hen",
+        "ps": "چرګه",
+        "picture": "🐔",
+        "example": "The hen sits on her eggs."
+      },
+      {
+        "en": "dog",
+        "ps": "سپی",
+        "picture": "🐕",
+        "example": "The dog guards the house."
+      },
+      {
+        "en": "cat",
+        "ps": "پیشو",
+        "picture": "🐈",
+        "example": "The cat sleeps in the sun."
+      },
+      {
+        "en": "horse",
+        "ps": "آس",
+        "picture": "🐎",
+        "example": "The horse runs fast."
+      },
+      {
+        "en": "donkey",
+        "ps": "خر",
+        "picture": "🫏",
+        "example": "The donkey carries wood."
+      },
+      {
+        "en": "bird",
+        "ps": "مرغۍ",
+        "picture": "🐦",
+        "example": "A bird sings in the tree."
+      },
+      {
+        "en": "fish",
+        "ps": "کب",
+        "picture": "🐟",
+        "example": "Fish live in the river."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S1: vocabulary, word families and dictionary skills (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «غوا» in English?",
+        "options": [
+          "cow",
+          "dog",
+          "donkey"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «چرګه» in English?",
+        "options": [
+          "hen",
+          "donkey",
+          "cow"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «آس» in English?",
+        "options": [
+          "horse",
+          "cow",
+          "hen"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: The ___ climbs the rocks.",
+        "options": [
+          "dog",
+          "goat",
+          "donkey"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

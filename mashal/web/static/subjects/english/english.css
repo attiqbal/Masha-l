@@ -1,0 +1,33 @@
+/* English pages: left to right, logical properties so the shared library styles still fit. */
+.ps { font-family: var(--ps-font, "Noto Naskh Arabic", serif); font-size: .9em; color: var(--muted, #555); margin-inline-start: .4em; }
+.grades a { margin-inline-end: 1rem; }
+.grades a[aria-current="page"] { font-weight: bold; text-decoration: underline; }
+.en-strand h2 { margin-block: 1.5rem .5rem; }
+.en-tiles { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.en-tiles a { display: block; padding: .9rem 1rem; border: 1px solid var(--line, #ddd); border-radius: .6rem; text-decoration: none; font-size: 1.1rem; }
+.button.big { font-size: 1.2rem; padding: .8rem 1.2rem; }
+.en-reader .story-text { font-size: 1.4rem; line-height: 1.8; }
+.glossary dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .4rem 1rem; }
+.glossary dt { font-weight: bold; }
+.glossary dd { margin: 0; }
+.en-questions ol, .en-result ol { padding-inline-start: 1.5rem; }
+.en-questions li { margin-block-end: 1rem; }
+.en-questions .q { font-size: 1.15rem; margin-block-end: .3rem; }
+.opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opt { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border: 1px solid var(--line, #ccc); border-radius: .5rem; min-block-size: 2.75rem; }
+.en-questions input:not([type]) , .en-questions input[inputmode] { font-size: 1.1rem; padding: .4rem; min-inline-size: 10rem; }
+.en-result .score { font-size: 2rem; font-weight: bold; }
+.en-result li.right .mark { color: var(--good, #15803d); }
+.en-result li.wrong .mark { color: #b91c1c; }
+.note { padding: .6rem 1rem; border-inline-start: 4px solid var(--accent, #b45309); background: #fff7ed; }
+.en-table { border-collapse: collapse; inline-size: 100%; }
+.en-table th, .en-table td { border-block-end: 1px solid var(--line, #ddd); padding: .4rem; text-align: start; vertical-align: top; }
+.en-table .small { font-size: .85rem; }
+.en-sounds { border-collapse: collapse; font-size: 1.3rem; }
+.en-sounds th, .en-sounds td { padding: .5rem .8rem; border-block-end: 1px solid var(--line, #ddd); text-align: start; }
+.en-sounds .sound { font-size: 1.8rem; }
+.en-words { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.en-words li { padding: .6rem .8rem; border: 1px solid var(--line, #ddd); border-radius: .5rem; font-size: 1.2rem; }
+.en-words .pic { font-size: 1.6rem; margin-inline-end: .4rem; }
+.en-words .example { font-size: .95rem; color: var(--muted, #555); }
+.en-rule p { font-size: 1.2rem; margin-block: .3rem; }

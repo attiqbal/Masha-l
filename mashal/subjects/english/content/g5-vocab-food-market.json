@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 5,
+  "language": "en",
+  "title": "Words: food and the market",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🍞 bread | ډوډۍ | We eat bread every day.\n🍚 rice | وریجې | Rice and meat are on the plate.\n🥛 milk | شیدې | The cow gives milk.\n💧 water | اوبه | Drink clean water.\n🍎 apple | مڼه | This apple is red.\n🥚 egg | هګۍ | The hen lays an egg.\n🍖 meat | غوښه | Meat is expensive.\n🍵 tea | چای | Grandfather drinks green tea.\n🏪 shop | دوکان | The shop opens at eight.\n💰 money | پیسې | Keep your money safe.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🛒",
+    "words": [
+      {
+        "en": "bread",
+        "ps": "ډوډۍ",
+        "picture": "🍞",
+        "example": "We eat bread every day."
+      },
+      {
+        "en": "rice",
+        "ps": "وریجې",
+        "picture": "🍚",
+        "example": "Rice and meat are on the plate."
+      },
+      {
+        "en": "milk",
+        "ps": "شیدې",
+        "picture": "🥛",
+        "example": "The cow gives milk."
+      },
+      {
+        "en": "water",
+        "ps": "اوبه",
+        "picture": "💧",
+        "example": "Drink clean water."
+      },
+      {
+        "en": "apple",
+        "ps": "مڼه",
+        "picture": "🍎",
+        "example": "This apple is red."
+      },
+      {
+        "en": "egg",
+        "ps": "هګۍ",
+        "picture": "🥚",
+        "example": "The hen lays an egg."
+      },
+      {
+        "en": "meat",
+        "ps": "غوښه",
+        "picture": "🍖",
+        "example": "Meat is expensive."
+      },
+      {
+        "en": "tea",
+        "ps": "چای",
+        "picture": "🍵",
+        "example": "Grandfather drinks green tea."
+      },
+      {
+        "en": "shop",
+        "ps": "دوکان",
+        "picture": "🏪",
+        "example": "The shop opens at eight."
+      },
+      {
+        "en": "money",
+        "ps": "پیسې",
+        "picture": "💰",
+        "example": "Keep your money safe."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S1: vocabulary; synonyms, dictionary and glossary use (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «ډوډۍ» in English?",
+        "options": [
+          "bread",
+          "apple",
+          "tea"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «اوبه» in English?",
+        "options": [
+          "water",
+          "tea",
+          "bread"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «غوښه» in English?",
+        "options": [
+          "meat",
+          "bread",
+          "water"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: The cow gives ___.",
+        "options": [
+          "egg",
+          "milk",
+          "shop"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

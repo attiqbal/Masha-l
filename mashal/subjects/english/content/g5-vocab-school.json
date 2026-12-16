@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 5,
+  "language": "en",
+  "title": "Words: at school",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🧑‍🏫 teacher | ښوونکی | The teacher writes on the board.\n🧒 pupil | زده کوونکی | Every pupil has a book.\n📖 book | کتاب | Open your book, please.\n🖊️ pen | قلم | I write with a pen.\n📓 notebook | کتابچه | My notebook is green.\n🏫 classroom | ټولګی | Our classroom is big.\n🪑 desk | مېز | The book is on the desk.\n⬛ board | تخته | Look at the board.\n🎒 bag | کڅوړه | My bag is heavy.\n📝 lesson | لوست | Today's lesson is about animals.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🏫",
+    "words": [
+      {
+        "en": "teacher",
+        "ps": "ښوونکی",
+        "picture": "🧑‍🏫",
+        "example": "The teacher writes on the board."
+      },
+      {
+        "en": "pupil",
+        "ps": "زده کوونکی",
+        "picture": "🧒",
+        "example": "Every pupil has a book."
+      },
+      {
+        "en": "book",
+        "ps": "کتاب",
+        "picture": "📖",
+        "example": "Open your book, please."
+      },
+      {
+        "en": "pen",
+        "ps": "قلم",
+        "picture": "🖊️",
+        "example": "I write with a pen."
+      },
+      {
+        "en": "notebook",
+        "ps": "کتابچه",
+        "picture": "📓",
+        "example": "My notebook is green."
+      },
+      {
+        "en": "classroom",
+        "ps": "ټولګی",
+        "picture": "🏫",
+        "example": "Our classroom is big."
+      },
+      {
+        "en": "desk",
+        "ps": "مېز",
+        "picture": "🪑",
+        "example": "The book is on the desk."
+      },
+      {
+        "en": "board",
+        "ps": "تخته",
+        "picture": "⬛",
+        "example": "Look at the board."
+      },
+      {
+        "en": "bag",
+        "ps": "کڅوړه",
+        "picture": "🎒",
+        "example": "My bag is heavy."
+      },
+      {
+        "en": "lesson",
+        "ps": "لوست",
+        "picture": "📝",
+        "example": "Today's lesson is about animals."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S1: vocabulary; synonyms, dictionary and glossary use (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «ښوونکی» in English?",
+        "options": [
+          "teacher",
+          "notebook",
+          "board"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «قلم» in English?",
+        "options": [
+          "pen",
+          "board",
+          "teacher"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «مېز» in English?",
+        "options": [
+          "desk",
+          "teacher",
+          "pen"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: Every ___ has a book.",
+        "options": [
+          "notebook",
+          "pupil",
+          "board"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

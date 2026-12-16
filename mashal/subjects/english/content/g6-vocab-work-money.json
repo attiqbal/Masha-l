@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 6,
+  "language": "en",
+  "title": "Words: work and money",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🧑‍🌾 farmer | بزګر | The farmer plants wheat.\n🧑‍💼 shopkeeper | دوکاندار | The shopkeeper counts the money.\n🧵 tailor | خیاط | The tailor makes a new shirt.\n🚌 driver | موټروان | The driver stops the bus.\n🏷️ price | بیه | What is the price of this pen?\n🛍️ buy | اخیستل | I buy two eggs.\n💵 sell | پلورل | They sell apples at the market.\n🐖 save | سپمول | I save five rupees every week.\n🪙 rupee | روپۍ | This book costs fifty rupees.\n🏬 market | بازار | The market is busy on Friday.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🧾",
+    "words": [
+      {
+        "en": "farmer",
+        "ps": "بزګر",
+        "picture": "🧑‍🌾",
+        "example": "The farmer plants wheat."
+      },
+      {
+        "en": "shopkeeper",
+        "ps": "دوکاندار",
+        "picture": "🧑‍💼",
+        "example": "The shopkeeper counts the money."
+      },
+      {
+        "en": "tailor",
+        "ps": "خیاط",
+        "picture": "🧵",
+        "example": "The tailor makes a new shirt."
+      },
+      {
+        "en": "driver",
+        "ps": "موټروان",
+        "picture": "🚌",
+        "example": "The driver stops the bus."
+      },
+      {
+        "en": "price",
+        "ps": "بیه",
+        "picture": "🏷️",
+        "example": "What is the price of this pen?"
+      },
+      {
+        "en": "buy",
+        "ps": "اخیستل",
+        "picture": "🛍️",
+        "example": "I buy two eggs."
+      },
+      {
+        "en": "sell",
+        "ps": "پلورل",
+        "picture": "💵",
+        "example": "They sell apples at the market."
+      },
+      {
+        "en": "save",
+        "ps": "سپمول",
+        "picture": "🐖",
+        "example": "I save five rupees every week."
+      },
+      {
+        "en": "rupee",
+        "ps": "روپۍ",
+        "picture": "🪙",
+        "example": "This book costs fifty rupees."
+      },
+      {
+        "en": "market",
+        "ps": "بازار",
+        "picture": "🏬",
+        "example": "The market is busy on Friday."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-6-8-2022",
+      "outcome": "C3 S1: vocabulary, word families and dictionary skills (Grade 6)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «بزګر» in English?",
+        "options": [
+          "farmer",
+          "price",
+          "save"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «موټروان» in English?",
+        "options": [
+          "driver",
+          "save",
+          "farmer"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «پلورل» in English?",
+        "options": [
+          "sell",
+          "farmer",
+          "driver"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: The ___ counts the money.",
+        "options": [
+          "price",
+          "shopkeeper",
+          "save"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

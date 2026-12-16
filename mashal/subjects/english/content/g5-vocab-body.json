@@ -1,0 +1,119 @@
+{
+  "kind": "knowledge_page",
+  "grade": 5,
+  "language": "en",
+  "title": "Words: my body",
+  "body": "Say the English word, then the Pashto, then read the sentence.\n\n🙂 head | سر | I wear a cap on my head.\n👁️ eye | سترګه | I see with my eyes.\n👂 ear | غوږ | I hear with my ears.\n👃 nose | پوزه | I smell with my nose.\n👄 mouth | خوله | I eat with my mouth.\n✋ hand | لاس | Wash your hands.\n🦶 foot | پښه | I walk on my feet.\n💇 hair | وېښتان | Her hair is long.\n🦷 tooth | غاښ | Brush your teeth.\n🫃 stomach | خېټه | My stomach is full.",
+  "data": {
+    "strand": "vocabulary",
+    "icon": "🧍",
+    "words": [
+      {
+        "en": "head",
+        "ps": "سر",
+        "picture": "🙂",
+        "example": "I wear a cap on my head."
+      },
+      {
+        "en": "eye",
+        "ps": "سترګه",
+        "picture": "👁️",
+        "example": "I see with my eyes."
+      },
+      {
+        "en": "ear",
+        "ps": "غوږ",
+        "picture": "👂",
+        "example": "I hear with my ears."
+      },
+      {
+        "en": "nose",
+        "ps": "پوزه",
+        "picture": "👃",
+        "example": "I smell with my nose."
+      },
+      {
+        "en": "mouth",
+        "ps": "خوله",
+        "picture": "👄",
+        "example": "I eat with my mouth."
+      },
+      {
+        "en": "hand",
+        "ps": "لاس",
+        "picture": "✋",
+        "example": "Wash your hands."
+      },
+      {
+        "en": "foot",
+        "ps": "پښه",
+        "picture": "🦶",
+        "example": "I walk on my feet."
+      },
+      {
+        "en": "hair",
+        "ps": "وېښتان",
+        "picture": "💇",
+        "example": "Her hair is long."
+      },
+      {
+        "en": "tooth",
+        "ps": "غاښ",
+        "picture": "🦷",
+        "example": "Brush your teeth."
+      },
+      {
+        "en": "stomach",
+        "ps": "خېټه",
+        "picture": "🫃",
+        "example": "My stomach is full."
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S1: vocabulary; synonyms, dictionary and glossary use (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "What is «سر» in English?",
+        "options": [
+          "head",
+          "mouth",
+          "hair"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «پوزه» in English?",
+        "options": [
+          "nose",
+          "hair",
+          "head"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "What is «پښه» in English?",
+        "options": [
+          "foot",
+          "head",
+          "nose"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Finish the sentence: I smell with my ___.",
+        "options": [
+          "foot",
+          "nose",
+          "stomach"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

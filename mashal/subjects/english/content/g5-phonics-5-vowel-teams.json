@@ -1,0 +1,98 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "language": "en",
+  "title": "Phonics 5: vowel teams",
+  "body": "ee, ea, ai, ay, oa, oo.\n\nSay each sound, then read the words with your finger under each letter.\n\nee — tree, see, green, sheep (اوږد «ي»)\nea — tea, eat, read, sea (اکثره اوږد «ي»)\nai / ay — rain, train, day, play (لکه «اې»)\noa — boat, road, goat, coat (اوږد «و»)\noo — moon, food, school, book (اوږد یا لنډ «و»)",
+  "data": {
+    "strand": "phonics",
+    "sounds": [
+      {
+        "sound": "ee",
+        "words": [
+          "tree",
+          "see",
+          "green",
+          "sheep"
+        ],
+        "ps_hint": "اوږد «ي»"
+      },
+      {
+        "sound": "ea",
+        "words": [
+          "tea",
+          "eat",
+          "read",
+          "sea"
+        ],
+        "ps_hint": "اکثره اوږد «ي»"
+      },
+      {
+        "sound": "ai / ay",
+        "words": [
+          "rain",
+          "train",
+          "day",
+          "play"
+        ],
+        "ps_hint": "لکه «اې»"
+      },
+      {
+        "sound": "oa",
+        "words": [
+          "boat",
+          "road",
+          "goat",
+          "coat"
+        ],
+        "ps_hint": "اوږد «و»"
+      },
+      {
+        "sound": "oo",
+        "words": [
+          "moon",
+          "food",
+          "school",
+          "book"
+        ],
+        "ps_hint": "اوږد یا لنډ «و»"
+      }
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C1 S1: long vowels and diphthongs (Grade V outcome)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which word has the same sound as rain?",
+        "options": [
+          "play",
+          "ran",
+          "rich"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "Which word has the ee sound?",
+        "options": [
+          "sheep",
+          "shop",
+          "ship"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "The goat walks on the ___.",
+        "options": [
+          "road",
+          "rod",
+          "red"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

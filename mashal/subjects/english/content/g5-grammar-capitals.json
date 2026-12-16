@@ -1,0 +1,49 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "language": "en",
+  "title": "Grammar: capital letters and full stops",
+  "body": "Start every sentence with a capital letter. End it with a full stop (.) or a question mark (?).\nNames of people, places, days and months start with a capital: Gul, Peshawar, Friday, March.\nThe word I is always a capital.\n\nExamples:\nMy name is Zarghuna.\nWe go to Peshawar on Monday.\nWhere is your book?",
+  "data": {
+    "strand": "grammar",
+    "ps_note": "جمله په لویو تورو پیلېږي او په ټکي (.) پای ته رسېږي.",
+    "examples": [
+      "My name is Zarghuna.",
+      "We go to Peshawar on Monday.",
+      "Where is your book?"
+    ],
+    "curriculum": {
+      "source": "dcte-english-1-5-2020",
+      "outcome": "C3 S2: punctuation and capitalisation (Grade V)"
+    },
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Which sentence is written correctly?",
+        "options": [
+          "my name is ali.",
+          "My name is Ali.",
+          "My Name is ali"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "Which needs a question mark?",
+        "options": [
+          "Where do you live",
+          "I live in Khyber",
+          "This is my house"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "short",
+        "prompt": "Write the day correctly: friday",
+        "answers": [
+          "Friday"
+        ]
+      }
+    ]
+  }
+}
