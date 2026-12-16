@@ -11,8 +11,12 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/` | pupil | Shelf: published stories and money stories, the pupil's grade first |
 | `/library/read/<version>` | pupil | Reader: tap a word to hear it from there; text size buttons; questions |
 | `/library/letters` | pupil | Letter chart: tap a letter to see its four shapes and an example word |
+| `/library/money` | pupil | Money path: eight steps of everyday money, each with its money stories, next step marked |
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
+| `/library/teacher/money` | teacher | Money path: put published money stories on steps; class pages count girls and boys per step |
+| `/library/teacher/voices` | teacher | Talking buttons: record (HTTPS) or upload each screen label |
+| `/library/teacher/practice` | teacher | Practice word and letter sets: what pupils get, skipped lines, start a new set |
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 | `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
 | `/library/teacher/pupils/<id>` | teacher | One pupil: reading, listening, practice by kind, items still being learned |
@@ -33,6 +37,36 @@ Pupils sign in by picking their name on a device a teacher opened for the class
   can be compared for girls and boys. Teachers see counts per pupil, listed by name and never
   ranked; "learned" means an item reached box 4.
 - Nothing leaves the hub. Children's voices are never recorded here.
+
+## Reading comfort (accessibility)
+
+For children who struggle to read the screen (`mashal/library/comfort.py`):
+
+- **Text size**: normal, large (125%) or larger (150%), for the whole page, not just the
+  story. Every size in the library styles is in rem so everything grows together.
+- **High contrast**: black on white, thick borders, underlined links (7:1 or better). The
+  normal colours meet WCAG AA (4.5:1); a test checks both.
+- **Talking buttons**: a speaker next to each screen label plays a teacher's recording of
+  it, and practice reads every question aloud (and "well done"). Cheap tablets have no Pashto
+  text-to-speech, so teachers record the labels at `/library/teacher/voices` (in the browser
+  over HTTPS, or by uploading a file). A recording is tied to the label's text; if the label
+  changes it stops playing until re-recorded. Labels with no recording get no speaker.
+- Nav links carry pictures (📚 🪙 ✏️ 🔤) as well as words; focus is always visible.
+
+The pupil sets these from the "Aa" button on every page; a teacher can set them on the
+pupil's page. They are kept on the hub (`library_pupil_prefs`) so they follow the child to
+any tablet; a change made with no Wi-Fi shows at once and is sent with the next page.
+
+## Money path (financial inclusion)
+
+`content/money_track.json` (`money-track-v1`) sets eight steps: needs and wants, prices and
+change, saving, earning, planning, keeping records, borrowing (an interest-free loan between
+neighbours, written down) and keeping money safe (never share a secret number). Each step is
+taught by the published money stories on it: a sample story's `data.money_topic`, or a
+teacher's choice at `/library/teacher/money` (stored per school in `library_money_topic`, so
+it needs no new story version). Pupils see the steps that have a story, with the next one
+marked; a step is done once they finish one of its stories. Nothing is locked or scored. The
+stories feature girls earning, keeping the shop book and protecting the family's money.
 
 ## Offline
 
@@ -63,14 +97,22 @@ The hub is on the school Wi-Fi, but the Wi-Fi drops. So:
 
 ## Content
 
-- `content/stories/*.json`: five **sample stories** (three stories, two money stories), CC BY
-  4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
+- `content/stories/*.json`: eleven **sample stories** (three stories, eight money stories, one
+  for each step of the money path), CC BY 4.0. They are not shown directly. `python -m mashal.library.samples` imports them as
   district-wide drafts; teachers then review and publish them through the core workflow like
   anything else.
 - `content/audio/`: teacher recordings. A story's `data.audio` names the file and gives one
   start time per word (make them with `/library/timing/<version>`). If the text is edited and
   the timings no longer fit, the recording is left out rather than highlighting wrong words.
-- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words.
+- `content/letters.json`, `content/words.json`: the letter chart and the 66 practice words,
+  grouped into six themed sets. They are not used directly either: the same command imports
+  them as **practice sets** (content kind `exercise`, `data.practice` = `words` or `letters`),
+  which teachers check and publish like stories (`mashal/library/exercises.py`). Pupils
+  practise only with published sets, and the letter chart shows the published letters. A set's
+  text is one entry per line, `Pashto word | English | picture` or `letter | example | English`,
+  so teachers edit it on the ordinary content page; a line that doesn't fit is skipped and shown
+  on `/library/teacher/practice`. A word's id comes from its English name, so a pupil's practice
+  history survives edits.
 - Font: Noto Naskh Arabic (SIL OFL), cut down to Arabic-script and Pashto letters, in
   `mashal/web/static/fonts/` (47 KB per weight) and linked from `base.html` for every page.
 
@@ -113,17 +155,21 @@ text (a hash), so editing the text makes it unchecked again. Nobody checks their
 
 - A story that needs a fix is hidden from pupils until a corrected version is published (core
   content workflow) and checked.
-- A practice word or letter that needs a fix leaves practice.
-- Suggested fixes to bundled words, letters and labels download as JSON for the developers.
+- A practice word or letter that needs a fix leaves practice until a teacher edits its set
+  (a new version, approved and published) or a checker marks it ok.
+- Suggested fixes to words, letters and labels download as JSON (labels are fixed by the
+  developers).
 
 ## Needs a native Pashto speaker
 
 Everything in Pashto here was written by the developer and is **unchecked**:
 
-- the five sample stories and their questions (spelling, grammar, grade level);
+- the eleven sample stories and their questions (spelling, grammar, grade level), including
+  the use of ي versus ی in verb endings and names;
+- the eight money path step titles in `content/money_track.json`;
 - the example word for each letter in `letters.json` (some, such as ذره, ظرف and راشئ, are
   weak choices for children), and the use of ی versus ي;
-- the 66 practice words and the picture chosen for each;
+- the 66 practice words, the picture chosen for each, and the six set titles;
 - every screen label in `strings.py`.
 
 Each sample is marked `native_speaker_checked: false` and shows "sample · not yet checked"

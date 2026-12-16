@@ -12,9 +12,11 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Resp
 from sqlalchemy.orm import Session
 
 from mashal.core import auth
+from mashal.core import content as wf
+from mashal.core.content_models import ContentItem
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import elders, language, progress
+from mashal.library import comfort, elders, exercises, language, money, progress, strings
 from mashal.web import templates
 
 router = APIRouter(prefix="/teacher")
@@ -63,7 +65,13 @@ def class_progress(request: Request, class_id: int, teacher: CurrentTeacher, db:
     cls = db.get(SchoolClass, class_id)
     if cls is None or not progress.may_see(teacher, cls):
         raise HTTPException(404, "Class not found")
-    return _page(request, "class.html", teacher, cu=progress.class_use(db, cls))
+    return _page(
+        request,
+        "class.html",
+        teacher,
+        cu=progress.class_use(db, cls),
+        money_steps=money.class_steps(db, cls),
+    )
 
 
 @router.get("/pupils/{pupil_id}", response_class=HTMLResponse)
@@ -71,7 +79,42 @@ def pupil_progress(request: Request, pupil_id: int, teacher: CurrentTeacher, db:
     pupil = db.get(Pupil, pupil_id)
     if pupil is None or not progress.may_see(teacher, pupil.school_class):
         raise HTTPException(404, "Pupil not found")
-    return _page(request, "pupil.html", teacher, pupil=pupil, **progress.pupil_detail(db, pupil))
+    return _page(
+        request,
+        "pupil.html",
+        teacher,
+        pupil=pupil,
+        prefs=comfort.prefs_of(db, pupil),
+        **progress.pupil_detail(db, pupil),
+    )
+
+
+@router.post("/pupils/{pupil_id}/prefs")
+def pupil_prefs(
+    pupil_id: int,
+    teacher: CurrentTeacher,
+    db: Db,
+    text_size: Annotated[int, Form()] = 0,
+    high_contrast: Annotated[bool, Form()] = False,
+    talking: Annotated[bool, Form()] = False,
+):
+    """A teacher sets reading comfort for a pupil they teach (it follows them to any tablet)."""
+    pupil = db.get(Pupil, pupil_id)
+    if pupil is None or not progress.may_see(teacher, pupil.school_class):
+        raise HTTPException(404, "Pupil not found")
+    try:
+        comfort.set_prefs(
+            db,
+            pupil,
+            text_size=text_size,
+            high_contrast=high_contrast,
+            talking=talking,
+            by="teacher",
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    db.commit()
+    return _go(f"/library/teacher/pupils/{pupil_id}?saved=1")
 
 
 @router.get("/language", response_class=HTMLResponse)
@@ -158,8 +201,131 @@ def language_check(
 
 @router.get("/language/fixes.json")
 def language_fixes(teacher: CurrentTeacher, db: Db):
-    """Suggested fixes to the bundled words, letters and labels, for the developers."""
-    return Response(language.export_fixes(db), media_type="application/json")
+    """Suggested fixes to practice words, letters and labels."""
+    return Response(language.export_fixes(db, teacher.school_id), media_type="application/json")
+
+
+# ---- talking buttons: recordings of screen labels ----------------------------------------------
+
+
+@router.get("/voices", response_class=HTMLResponse)
+def voices(request: Request, teacher: CurrentTeacher, db: Db, error: str = ""):
+    have = comfort.all_clips(db)
+    current = comfort.clips(db)
+    rows = [(key, ps, en, have.get(key), key in current) for key, (ps, en) in strings.UI.items()]
+    done = sum(1 for r in rows if r[4])
+    return _page(request, "voices.html", teacher, rows=rows, done=done, error=error)
+
+
+@router.get("/voices/{key}/audio")
+def voice_audio(request: Request, key: str, teacher: CurrentTeacher, db: Db):
+    clip = comfort.all_clips(db).get(key)
+    found = clip and comfort.clip_path(db, _data_dir(request), clip.file)
+    if not found:
+        raise HTTPException(404)
+    path, mime = found
+    return FileResponse(path, media_type=mime, headers={"Cache-Control": "private, no-store"})
+
+
+@router.post("/voices/{key}")
+async def voice_save(
+    request: Request,
+    key: str,
+    teacher: CurrentTeacher,
+    db: Db,
+    audio: Annotated[UploadFile, File()],
+):
+    data = await audio.read()
+    try:
+        comfort.save_clip(db, _data_dir(request), teacher, key, audio.filename or "", data)
+    except ValueError as exc:
+        return _go(f"/library/teacher/voices?error={quote(str(exc))}#{quote(key)}")
+    db.commit()
+    return _go(f"/library/teacher/voices#{quote(key)}")
+
+
+@router.post("/voices/{key}/delete")
+def voice_delete(request: Request, key: str, teacher: CurrentTeacher, db: Db):
+    comfort.delete_clip(db, _data_dir(request), key)
+    db.commit()
+    return _go(f"/library/teacher/voices#{quote(key)}")
+
+
+# ---- money path ------------------------------------------------------------------------------
+
+
+@router.get("/money", response_class=HTMLResponse)
+def money_page(request: Request, teacher: CurrentTeacher, db: Db, saved: int = 0):
+    overrides = money.topic_overrides(db, teacher.school_id)
+    stories = [
+        (v, money.topic_of(v, overrides)) for v in money.published_money(db, teacher.school_id)
+    ]
+    return _page(
+        request,
+        "money.html",
+        teacher,
+        steps=money.steps(),
+        stories=stories,
+        path=money.path(db, teacher.school_id),
+        saved=saved,
+    )
+
+
+@router.post("/money")
+def money_set(
+    teacher: CurrentTeacher,
+    db: Db,
+    item_id: Annotated[int, Form()],
+    topic: Annotated[str, Form()] = "",
+):
+    item = db.get(ContentItem, item_id)
+    if item is None:
+        raise HTTPException(404, "No such story")
+    try:
+        money.set_topic(db, teacher, item, topic or None)
+    except PermissionError as exc:
+        raise HTTPException(404, "No such story") from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    db.commit()
+    return _go("/library/teacher/money?saved=1")
+
+
+# ---- practice sets ---------------------------------------------------------------------------
+
+
+@router.get("/practice", response_class=HTMLResponse)
+def practice_sets(request: Request, teacher: CurrentTeacher, db: Db):
+    """Every practice set not retired, with what pupils get from it and any lines skipped."""
+    rows = [
+        (v, exercises.parse_version(v))
+        for v in exercises.sets(db, teacher.school_id, status=None)
+        if v.status != "retired"
+    ]
+    pool = exercises.pool(db, teacher.school_id)
+    return _page(
+        request,
+        "practice_sets.html",
+        teacher,
+        rows=rows,
+        words=len(pool.words),
+        letters=len(pool.letters),
+    )
+
+
+@router.post("/practice/new")
+def practice_new(
+    teacher: CurrentTeacher,
+    db: Db,
+    practice: Annotated[str, Form()],
+    title: Annotated[str, Form()],
+    title_en: Annotated[str, Form()] = "",
+):
+    if practice not in exercises.PRACTICE_KINDS or not title.strip():
+        raise HTTPException(400, "A word or letter set needs a title")
+    v = exercises.new_set(db, wf.Actor.of(teacher), practice, title.strip(), title_en.strip())
+    db.commit()
+    return _go(f"/teacher/content/{v.id}")
 
 
 # ---- elders' stories ------------------------------------------------------------------------

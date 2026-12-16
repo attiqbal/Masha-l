@@ -1,0 +1,38 @@
+{
+  "id": "a-loan-and-a-promise",
+  "title": "پور او ژمنه",
+  "title_en": "A loan and a promise",
+  "grade": 6,
+  "kind": "money_story",
+  "money_topic": "borrowing",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Bilal's father lends their sick neighbour Naeem 500 rupees for medicine. Bilal writes down the date, the name and the amount, and both sign. A month later Naeem returns exactly 500 rupees.",
+  "paragraphs": [
+    "د بلال ګاونډی نعیم ناروغ و. هغه د درملو لپاره پنځه سوه روپۍ ته اړتیا درلوده.",
+    "د بلال پلار هغه ته پنځه سوه روپۍ پور ورکړې. نعیم ژمنه وکړه چې په یوه میاشت کې به یې بېرته ورکړي.",
+    "بلال په یوه کاغذ ولیکل: نېټه، د نعیم نوم، او پنځه سوه روپۍ. دواړو لاسلیک وکړ.",
+    "یوه میاشت وروسته نعیم راغی او پنځه سوه روپۍ یې بېرته ورکړې، نه کمې او نه زیاتې.",
+    "پلار وویل: لیکل ښه کار دی، ځکه چې هیڅوک یې نه هېروي. ژمنه پوره کول د باور نښه ده."
+  ],
+  "questions": [
+    {
+      "ps": "نعیم ته پیسې د څه لپاره پکار وې؟",
+      "en": "What did Naeem need the money for?"
+    },
+    {
+      "ps": "نعیم څو روپۍ بېرته ورکړې؟",
+      "en": "How many rupees did Naeem give back?"
+    },
+    {
+      "ps": "ولې ښه ده چې پور ولیکل شي؟",
+      "en": "Why is it good to write a loan down?"
+    }
+  ]
+}

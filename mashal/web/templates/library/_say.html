@@ -1,0 +1,5 @@
+{# Talking buttons: a speaker next to a label plays a teacher's recording of it. Shown only
+   when the pupil has talking buttons on and the label has been recorded. #}
+{% macro say(key) -%}
+{%- if voices and voices.get(key) %}<button type="button" class="say" data-say="{{ voices[key] }}" aria-label="Listen: {{ t_en(key) }}">🔊</button>{% endif -%}
+{%- endmacro %}

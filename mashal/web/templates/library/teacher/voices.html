@@ -1,0 +1,32 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Talking buttons · Masha'l{% endblock %}
+{% block head %}{{ super() }}<script src="/static/library/voice_record.js" defer></script>{% endblock %}
+{% block content %}
+<h1>Talking buttons</h1>
+<p class="muted">Children who cannot yet read the screen can turn on talking buttons: a speaker next to each label
+plays a teacher saying it, and practice reads each question aloud. Tablets have no Pashto voice of their own, so
+please record each label, saying exactly the Pashto shown, clearly and a little slowly. {{ done }} of {{ rows|length }}
+are recorded. A label whose wording changes needs recording again.</p>
+<p class="muted" data-recorder-off>Recording in the browser needs the hub's HTTPS address. Over plain HTTP, record on
+a phone and upload the file.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<table class="checks">
+  <tr><th>Label</th><th>English</th><th>Recording</th><th></th></tr>
+  {% for key, ps, en, clip, current in rows %}
+  <tr id="{{ key }}">
+    <td class="ps" dir="rtl" lang="ps">{{ ps }}</td><td>{{ en }}</td>
+    <td>{% if clip %}<audio controls preload="none" src="/library/teacher/voices/{{ key }}/audio"></audio>
+      {% if not current %}<div class="error">The label changed since this was recorded.</div>{% endif %}
+      {% else %}<span class="muted">not yet</span>{% endif %}</td>
+    <td>
+      <form method="post" action="/library/teacher/voices/{{ key }}" enctype="multipart/form-data" class="inline" data-voice-form>
+        <button type="button" data-rec hidden>● Record</button>
+        <input type="file" name="audio" accept="audio/*" required data-file>
+        <button type="submit" data-upload>Upload</button>
+      </form>
+      {% if clip %}<form method="post" action="/library/teacher/voices/{{ key }}/delete" class="inline"><button type="submit" class="secondary">Delete</button></form>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

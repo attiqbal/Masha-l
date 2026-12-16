@@ -24,7 +24,8 @@ import random
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from mashal.library.content import Letter, Word, letters, words
+from mashal.library.content import Letter, Word
+from mashal.library.exercises import Pool, bundled_pool
 
 RULES_VERSION = "practice-rules-v2"
 SCHEDULE_VERSION = "leitner-v1"
@@ -90,16 +91,16 @@ def _lookalikes(letter: str) -> str:
     return ""
 
 
-def _first(word: Word, item_id: str) -> Item:
+def _first(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
     first = word.letters[0]
-    choices = _letter_choices(rng, first, final=len(word.letters) == 1)
+    choices = _letter_choices(pool, rng, first, final=len(word.letters) == 1)
     return Item(item_id, "first", word.id, word.word, tuple(choices), first)
 
 
-def _picture(word: Word, item_id: str) -> Item:
+def _picture(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
-    others = [w.word for w in words().values() if w.id != word.id]
+    others = [w.word for w in pool.words.values() if w.id != word.id]
     rng.shuffle(others)
     choices = [word.word, *others[:2]]
     rng.shuffle(choices)
@@ -111,7 +112,7 @@ def _picture(word: Word, item_id: str) -> Item:
 YE = "یيېۍئ"
 
 
-def _letter_choices(rng: random.Random, right: str, final: bool = False) -> list[str]:
+def _letter_choices(pool: Pool, rng: random.Random, right: str, final: bool = False) -> list[str]:
     """The right letter and three others, mostly look-alikes. Away from the end of a word,
     no other ye letter is offered next to a ye letter, since they would look the same."""
     clash = set(YE) if (right in YE and not final) else set()
@@ -119,7 +120,7 @@ def _letter_choices(rng: random.Random, right: str, final: bool = False) -> list
     rng.shuffle(near)
     pool = [
         x.letter
-        for x in letters()
+        for x in pool.letters
         if x.letter != right and x.letter not in near and x.letter not in clash
     ]
     rng.shuffle(pool)
@@ -128,35 +129,37 @@ def _letter_choices(rng: random.Random, right: str, final: bool = False) -> list
     return choices
 
 
-def _match(word: Word, item_id: str) -> Item:
+def _match(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
-    others = [w.picture for w in words().values() if w.id != word.id and w.picture]
+    others = [w.picture for w in pool.words.values() if w.id != word.id and w.picture]
     rng.shuffle(others)
     choices = [word.picture, *others[:2]]
     rng.shuffle(choices)
     return Item(item_id, "match", word.id, word.word, tuple(choices), word.picture)
 
 
-def _missing(word: Word, item_id: str) -> Item:
+def _missing(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
     pos = _rng(item_id + "#pos").randrange(len(word.letters))
     right = word.letters[pos]
     final = pos == len(word.letters) - 1
     shown = "".join(TATWEEL if i == pos else c for i, c in enumerate(word.letters))
-    choices = _letter_choices(rng, right, final=final)
+    choices = _letter_choices(pool, rng, right, final=final)
     return Item(item_id, "missing", word.id, shown, tuple(choices), right)
 
 
-def _shape(letter: Letter, item_id: str) -> Item:
+def _shape(pool: Pool, letter: Letter, item_id: str) -> Item:
     rng = _rng(item_id)
     l_ = letter.letter
     # Ye letters are shown in their end shape, the only one that tells them apart.
     middle = letter.joins_left and l_ not in YE
     joined = ZWJ + l_ + ZWJ if middle else ZWJ + l_
-    return Item(item_id, "shape", "", joined, tuple(_letter_choices(rng, l_, final=not middle)), l_)
+    return Item(
+        item_id, "shape", "", joined, tuple(_letter_choices(pool, rng, l_, final=not middle)), l_
+    )
 
 
-def _build(word: Word, item_id: str) -> Item:
+def _build(pool: Pool, word: Word, item_id: str) -> Item:
     rng = _rng(item_id)
     tiles = list(word.letters)
     for _ in range(10):  # avoid handing over the answer already in order
@@ -176,22 +179,24 @@ def eligible(kind: str, word: Word) -> bool:
     return True
 
 
-def _letter(ch: str) -> Letter | None:
-    return next((x for x in letters() if x.letter == ch), None)
-
-
-def item(item_id: str, hidden: frozenset[str] = frozenset()) -> Item | None:
+def item(
+    item_id: str, hidden: frozenset[str] = frozenset(), pool: Pool | None = None
+) -> Item | None:
     """The item with this id, or None if no such item exists (any more).
+
+    ``pool`` is what the pupil's school has published (``exercises.pool``); the bundled words
+    and letters when not given.
 
     ``hidden`` holds word ids and letters a Pashto reviewer has said need a fix; items built
     from them are withdrawn until the fix is made."""
+    pool = pool if pool is not None else bundled_pool()
     kind, _, key = item_id.partition(":")
     if key in hidden:
         return None
     if kind == "shape":
-        letter = _letter(key)
-        return _shape(letter, item_id) if letter is not None else None
-    word = words().get(key)
+        letter = pool.letter(key)
+        return _shape(pool, letter, item_id) if letter is not None else None
+    word = pool.words.get(key)
     if word is None or kind not in WORD_KINDS or not eligible(kind, word):
         return None
     makers = {
@@ -201,14 +206,15 @@ def item(item_id: str, hidden: frozenset[str] = frozenset()) -> Item | None:
         "missing": _missing,
         "build": _build,
     }
-    return makers[kind](word, item_id)
+    return makers[kind](pool, word, item_id)
 
 
-def curriculum(hidden: frozenset[str] = frozenset()) -> list[str]:
+def curriculum(hidden: frozenset[str] = frozenset(), pool: Pool | None = None) -> list[str]:
     """Every item id in the order new items are introduced: word by word, easiest kind first,
     with one letter-shape item after each word, in alphabet order."""
-    words_ = [w for w in words().values() if w.id not in hidden]
-    shapes = [f"shape:{x.letter}" for x in letters() if x.letter not in hidden]
+    pool = pool if pool is not None else bundled_pool()
+    words_ = [w for w in pool.words.values() if w.id not in hidden]
+    shapes = [f"shape:{x.letter}" for x in pool.letters if x.letter not in hidden]
     out: list[str] = []
     for i, w in enumerate(words_):
         out += [f"{kind}:{w.id}" for kind in WORD_KINDS if eligible(kind, w)]

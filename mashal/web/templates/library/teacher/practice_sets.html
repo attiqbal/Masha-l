@@ -1,0 +1,44 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Practice words and letters · Masha'l{% endblock %}
+{% block content %}
+<h1>Practice words and letters</h1>
+<p class="muted">Pupils practise with the words and letters of <strong>published</strong> sets only: now
+{{ words }} words and {{ letters }} letters. A set goes through the same review as a story: one teacher sends it
+for review, another approves it, then it is published. To change a published set, open it and choose
+“Edit (makes a new version)”; pupils keep the old version until the new one is published, and their practice
+history is kept for words whose English name stays the same.</p>
+
+<h2>How to write a set</h2>
+<p>One entry per line, parts separated by <code>|</code>:</p>
+<ul>
+  <li>Word set: <code dir="ltr">Pashto word | English | picture</code>, for example <code dir="ltr">مڼه | apple | 🍎</code>.
+    The picture (an emoji) is optional; words without one get no picture questions.</li>
+  <li>Letter set: <code dir="ltr">letter | example word | English</code>, for example <code dir="ltr">ب | باران | rain</code>.</li>
+</ul>
+<p class="muted">Lines that do not fit, or that use Arabic or Urdu look-alike letters, are skipped and listed
+below, so nobody practises a guess.</p>
+
+<table class="checks">
+  <tr><th>Set</th><th></th><th>Kind</th><th>Status</th><th>Entries</th><th>Skipped lines</th><th></th></tr>
+  {% for v, p in rows %}
+  <tr>
+    <td class="ps" dir="rtl" lang="ps">{{ v.title }}</td>
+    <td>{{ (v.data or {}).get("title_en", "") }}</td>
+    <td>{{ "Words" if v.data.practice == "words" else "Letters" }}</td>
+    <td><span class="state state-{{ v.status }}">{{ v.status.replace("_", " ") }}</span> (v{{ v.version }})</td>
+    <td>{{ p.words|length + p.letters|length }}</td>
+    <td>{% for pr in p.problems %}<div>Line {{ pr.line }}: <span dir="auto">{{ pr.text }}</span> ({{ pr.why }})</div>{% else %}<span class="muted">none</span>{% endfor %}</td>
+    <td><a href="/teacher/content/{{ v.id }}">Open</a></td>
+  </tr>
+  {% else %}<tr><td class="muted" colspan="7">No practice sets yet. Ask the hub keeper to import the bundled ones, or start one below.</td></tr>{% endfor %}
+</table>
+
+<h2>Start a new set</h2>
+<form method="post" action="/library/teacher/practice/new" class="stack">
+  <label>Kind
+    <select name="practice"><option value="words">Words</option><option value="letters">Letters</option></select></label>
+  <label>Title in Pashto <input name="title" dir="rtl" lang="ps" required></label>
+  <label>Title in English <input name="title_en"></label>
+  <button type="submit">Create draft</button>
+</form>
+{% endblock %}

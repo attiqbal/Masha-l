@@ -1,0 +1,58 @@
+{
+  "version": "money-track-v1",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Step titles written by the developer. A native Pashto speaker must check them."
+  },
+  "note": "The money path for Grades 5 and 6 (financial inclusion). Each step is one everyday money idea, taught through a short money story. Nothing here is about interest-bearing credit; borrowing means an interest-free loan between neighbours, written down.",
+  "steps": [
+    {
+      "topic": "needs-wants",
+      "title": "اړتیا او غوښتنه",
+      "title_en": "Needs and wants",
+      "skill_en": "Tell what we need from what we would like to have."
+    },
+    {
+      "topic": "prices-change",
+      "title": "بیه او پاتې پیسې",
+      "title_en": "Prices and change",
+      "skill_en": "Add up prices and work out the change."
+    },
+    {
+      "topic": "saving",
+      "title": "سپما",
+      "title_en": "Saving",
+      "skill_en": "Put a little aside often, for something later."
+    },
+    {
+      "topic": "earning",
+      "title": "ګټل",
+      "title_en": "Earning",
+      "skill_en": "Money comes from work; keep some back for the next round of materials."
+    },
+    {
+      "topic": "planning",
+      "title": "پلان",
+      "title_en": "Planning",
+      "skill_en": "Plan spending before spending, and keep some for emergencies."
+    },
+    {
+      "topic": "records",
+      "title": "لیکل او حساب",
+      "title_en": "Keeping records",
+      "skill_en": "Write down money in and out, and check it against what is in the box."
+    },
+    {
+      "topic": "borrowing",
+      "title": "پور او ژمنه",
+      "title_en": "Borrowing and promises",
+      "skill_en": "Write a loan down, and pay back what was promised."
+    },
+    {
+      "topic": "keeping-safe",
+      "title": "پیسې خوندي ساتل",
+      "title_en": "Keeping money safe",
+      "skill_en": "Never share a secret number or PIN, whoever asks."
+    }
+  ]
+}

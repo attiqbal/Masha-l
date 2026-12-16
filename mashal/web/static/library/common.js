@@ -130,8 +130,112 @@
     document.documentElement.style.setProperty("--read-scale", String(1 + size * 0.15));
   }
 
+  // ---- reading comfort: text size, high contrast, talking buttons ----------------------------
+  // The hub renders the pupil's choices on <html>. A change applies at once and is sent to
+  // the hub; with no Wi-Fi it waits on this tablet and is sent with the next page.
+  const html = document.documentElement;
+
+  function pendingKey() {
+    const p = pupil.get();
+    return p ? "mashal.prefs.pending." + p.id : null;
+  }
+
+  function showPrefs(prefs) {
+    if ("text_size" in prefs) html.dataset.size = String(prefs.text_size);
+    if ("high_contrast" in prefs) {
+      if (prefs.high_contrast) html.dataset.contrast = "high";
+      else delete html.dataset.contrast;
+    }
+    document.querySelectorAll("[data-pref-size]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.prefSize === html.dataset.size)));
+    document.querySelectorAll("[data-pref-toggle]").forEach((b) => {
+      const on = b.dataset.prefToggle === "high_contrast" ? html.dataset.contrast === "high" : "talking" in html.dataset;
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  async function sendPrefs(change) {
+    const key = pendingKey();
+    if (!key) return false;
+    const all = Object.assign(readJson(key, {}), change);
+    writeJson(key, all);
+    try {
+      const res = await fetch("/library/api/prefs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(all),
+      });
+      if (!res.ok) return false;
+      localStorage.removeItem(key);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setupComfort() {
+    const key = pendingKey();
+    const waiting = key ? readJson(key, null) : null;
+    if (waiting) {
+      // A change made offline: show it now and send it again.
+      showPrefs(waiting);
+      sendPrefs({});
+    }
+    document.querySelectorAll("[data-pref-size]").forEach((b) => b.addEventListener("click", () => {
+      const change = { text_size: Number(b.dataset.prefSize) };
+      showPrefs(change);
+      sendPrefs(change);
+    }));
+    document.querySelectorAll("[data-pref-toggle]").forEach((b) => b.addEventListener("click", async () => {
+      const name = b.dataset.prefToggle;
+      if (name === "high_contrast") {
+        const change = { high_contrast: html.dataset.contrast !== "high" };
+        showPrefs(change);
+        sendPrefs(change);
+      } else {
+        // Talking buttons are drawn by the hub, so the page reloads to show or hide them.
+        const change = { talking: !("talking" in html.dataset) };
+        if (change.talking) html.dataset.talking = "";
+        else delete html.dataset.talking;
+        showPrefs({});
+        if (await sendPrefs(change)) location.reload();
+      }
+    }));
+  }
+
+  // One player for every talking button, so two labels never talk at once.
+  const voice = new Audio();
+  let playingButton = null;
+
+  function say(url, button) {
+    if (!url) return;
+    if (playingButton) playingButton.classList.remove("playing");
+    voice.pause();
+    voice.src = url;
+    playingButton = button || null;
+    if (playingButton) playingButton.classList.add("playing");
+    voice.play().catch(() => {}); // autoplay may be blocked until the child taps once
+  }
+  voice.addEventListener("ended", () => {
+    if (playingButton) playingButton.classList.remove("playing");
+    playingButton = null;
+  });
+
+  function talking() {
+    return "talking" in html.dataset;
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button.say");
+    if (b) {
+      e.preventDefault();
+      say(b.dataset.say, b);
+    }
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     applySize(0);
+    setupComfort();
     document.querySelectorAll("[data-size]").forEach((b) => {
       b.addEventListener("click", () => applySize(Number(b.dataset.size)));
     });
@@ -166,7 +270,7 @@
       const keep = Array.from(document.querySelectorAll("[data-keep]"));
       if (keep.length && navigator.onLine) {
         navigator.serviceWorker.ready.then((reg) => {
-          const urls = ["/library/practice", "/library/letters"];
+          const urls = ["/library/practice", "/library/letters", "/library/money"];
           keep.forEach((a) => {
             urls.push(a.getAttribute("href"));
             if (a.dataset.audio) urls.push(a.dataset.audio);
@@ -177,5 +281,5 @@
     }
   });
 
-  window.Mashal = { pupil, outbox, flush, newKey, readJson, writeJson };
+  window.Mashal = { pupil, outbox, flush, newKey, readJson, writeJson, say, talking };
 })();
