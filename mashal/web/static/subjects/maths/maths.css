@@ -1,0 +1,21 @@
+/* Maths pages. Numbers stay left to right inside Pashto sentences. */
+.maths-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.maths-prompt { font-size: 1.4rem; line-height: 1.9; }
+.maths-chart, .maths-steps { font-size: 1.2rem; line-height: 1.5; text-align: left; background: #f9fafb;
+  padding: .5rem .75rem; border-radius: .5rem; }
+.maths input[name^="q"]:not([type]) { font-size: 1.4rem; width: 10rem; text-align: left; }
+.level { margin-inline-start: .4rem; }
+.level-secure { background: #dcfce7; }
+.level-developing { background: #fef9c3; }
+.level-needs_help { background: #fee2e2; }
+.level-started { background: #f3f4f6; }
+.maths-progress td, .maths-progress th { padding: .4rem .6rem; }
+.table-scroll { overflow-x: auto; }
+.maths-grid th.skill { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: normal;
+  font-size: .8rem; white-space: nowrap; }
+.maths-grid td { text-align: center; }
+.maths-sets td { vertical-align: top; }
+.maths-sets .problem { color: #b91c1c; }
+.maths-sets .sample { margin-bottom: .3rem; }
+tr.right td { background: #f0fdf4; }
+tr.wrong td { background: #fef2f2; }

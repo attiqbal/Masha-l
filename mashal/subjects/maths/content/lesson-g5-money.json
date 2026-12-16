@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "پیسې: بیې، پاتې پیسې او سپما",
+  "body": "کله چې سودا اخلو، د ټولو شیانو بیې جمع کوو: 95 + 370 + 495 = 960 روپۍ.\n\nپاتې پیسې = هغه نوټ چې ورکوو − ټوله بیه. که د 500 روپیو نوټ ورکړو او سودا 365 روپۍ وي، 135 روپۍ بېرته اخلو. دوکاندار ته د ورکولو مخکې یې په ذهن کې حساب کړئ.\n\nسپما: که هره اونۍ 20 روپۍ کېږدو، د 5 اونیو وروسته 20 × 5 = 100 روپۍ لرو. لږې پیسې خو هره اونۍ، وروسته ډېرې کېږي.\n\nدا درس د کتابتون له «بیه او پاتې پیسې» او «سپما» کیسو سره یو ځای ولولئ.",
+  "data": {
+    "strand": "money",
+    "skills": [
+      "g5-money-total",
+      "g5-money-change",
+      "g5-money-saving"
+    ],
+    "en": {
+      "title": "Money: prices, change and saving",
+      "body": "Add up prices to find the total. Change = the note you give − the total. Saving a little every week adds up: 20 rupees for 5 weeks is 100 rupees. Read this with the library's money stories on prices and change, and on saving."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "prices-change"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: متمم او مکمل زاویې",
+  "body": "د «متمم او مکمل زاویې» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nAngles that add up practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U7.",
+  "data": {
+    "maths": {
+      "skill": "g5-angle-pair",
+      "count": 10
+    },
+    "prompt_ps": "دوه زاویې یو ځای {total}° کېږي. یوه یې {a}° ده. بله څو درجې ده؟",
+    "prompt_en": "Two angles add up to {total}°. One is {a}°. What is the other?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

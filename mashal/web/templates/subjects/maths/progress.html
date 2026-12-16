@@ -1,0 +1,19 @@
+{% extends "subjects/_layout.html" %}
+{% import "subjects/maths/_levels.html" as lv %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1>📈 زما پرمختګ <span class="en">My maths progress</span></h1>
+<p class="muted">له وروستیو لسو ځوابونو. <span class="en">From your last ten answers on each skill.</span></p>
+<table class="maths-progress">
+{% for strand, group in rows | groupby("skill.strand") %}
+  <tr><th colspan="3">{{ strands[strand][1] }} <span class="en">{{ strands[strand][0] }}</span></th></tr>
+  {% for r in group %}
+  <tr class="level-{{ r.level }}">
+    <td>{{ r.skill.name_ps }} <span class="en">{{ r.skill.name_en }}</span></td>
+    <td>{{ lv.level_words[r.level][0] }} {{ lv.level_words[r.level][1] }}</td>
+    <td><bdi dir="ltr">{% if r.answered %}{{ r.right }}/{{ r.answered }}{% endif %}</bdi></td>
+  </tr>
+  {% endfor %}
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "subjects/_layout.html" %}
+{% import "subjects/maths/_levels.html" as lv %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1>{{ subject.icon }} {{ subject.name_ps }} <span class="en">{{ subject.name_en }}</span></h1>
+<p><a class="button" href="/subjects/maths/progress">📈 زما پرمختګ <span class="en">My progress</span></a></p>
+{% if empty %}
+<p class="muted">لا څه نشته. <span class="en">Nothing here yet: your teacher has not published any maths for your class.</span></p>
+{% endif %}
+{% if checks %}
+<section class="subject-group">
+  <h2>✅ د پیل ازموینه <span class="en">Check-up</span></h2>
+  <ul class="cards">{% for v in checks %}<li><a class="card" dir="auto" href="/subjects/maths/check/{{ v.id }}">{{ v.title }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% for key, g in by_strand.items() %}
+<section class="subject-group">
+  <h2>{{ strands[key][1] }} <span class="en">{{ strands[key][0] }}</span></h2>
+  <ul class="cards">
+  {% for v in g.lessons %}<li><a class="card" dir="auto" href="/subjects/maths/lesson/{{ v.id }}">📖 {{ v.title }}</a></li>{% endfor %}
+  {% for v, skill, level in g.sets %}
+    <li><a class="card" dir="auto" href="/subjects/maths/practice/{{ v.id }}">✏️ {{ skill.name_ps }}
+      {% if level %}<span class="level level-{{ level }}" title="{{ lv.level_words[level][2] }}">{{ lv.level_words[level][0] }}</span>{% endif %}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

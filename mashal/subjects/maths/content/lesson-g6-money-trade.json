@@ -1,0 +1,22 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "ګټه، تاوان او تخفیف",
+  "body": "دوکاندار یو شی په یوه بیه اخلي (د اخیستو بیه) او په بله بیه یې خرڅوي (د خرڅلاو بیه).\n\nکه د خرڅلاو بیه لوړه وي، ګټه = د خرڅلاو بیه − د اخیستو بیه. که ټیټه وي، تاوان = د اخیستو بیه − د خرڅلاو بیه.\n\nتخفیف د بیې کمول دي: 20٪ تخفیف پر 500 روپیو 100 روپۍ کېږي، نو 400 روپۍ ورکوو.\n\nدا درس د کتابتون له «ګټل» کیسو سره ولولئ: ګټه ټوله نه لګوو، یوه برخه یې د راتلونکي مال لپاره ساتو.",
+  "data": {
+    "strand": "money",
+    "skills": [
+      "g6-profit",
+      "g6-discount"
+    ],
+    "en": {
+      "title": "Profit, loss and discount",
+      "body": "Profit = selling price − cost price; loss = cost price − selling price. A discount takes a percentage off the price: 20% off 500 rupees is 100, so you pay 400. Read with the library's money stories on earning: keep some profit back for the next stock."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "earning"
+  }
+}

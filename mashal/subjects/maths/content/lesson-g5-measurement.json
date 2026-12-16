@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "اوږدوالی، وخت او یو واحد طریقه",
+  "body": "1 کیلومتر = 1000 متره، 1 متر = 100 سانتي متره، 1 سانتي متر = 10 ملي متره.\n\n1 ساعت = 60 دقیقې، 1 دقیقه = 60 ثانیې، 1 اونۍ = 7 ورځې، 1 کال = 12 میاشتې.\n\nد وخت جمع: 3:46 + 1:26. دقیقې: 46 + 26 = 72 دقیقې = 1 ساعت او 12 دقیقې. ساعتونه: 3 + 1 + 1 = 5. ځواب: 5:12.\n\nیو واحد طریقه: که 3 قلمونه 66 روپۍ وي، یو قلم 66 ÷ 3 = 22 روپۍ دی، او 18 قلمونه 22 × 18 = 396 روپۍ کېږي.",
+  "data": {
+    "strand": "measurement",
+    "skills": [
+      "g5-length",
+      "g5-time-units",
+      "g5-time-add",
+      "g5-unitary"
+    ],
+    "en": {
+      "title": "Length, time and the unitary method",
+      "body": "1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm; 1 hour = 60 minutes, 1 week = 7 days, 1 year = 12 months. When adding times, 60 minutes make an hour. Unitary method: find the value of one, then of many."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

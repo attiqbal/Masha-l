@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "subjects/maths/_levels.html" as lv %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a> <a href="/subjects/maths/teacher/sets">Maths content</a>{% endblock %}
+{% block content %}
+<h1>🔢 Maths progress</h1>
+<form method="get" class="inline">
+  <label>Class <select name="class_id">
+    {% for c in classes %}<option value="{{ c.id }}" {% if chosen and c.id == chosen.id %}selected{% endif %}>Grade {{ c.grade }} {{ c.name }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Show</button>
+</form>
+{% if grid %}
+<p class="muted">Levels by fixed rules (maths-mastery-1) from each pupil's last ten answers on a skill:
+  {% for l in levels %}{{ lv.level_words[l][0] }} {{ lv.level_words[l][2] }}{% if not loop.last %} · {% endif %}{% endfor %}.
+  They are for planning lessons, not for ranking children.</p>
+<div class="table-scroll">
+<table class="maths-grid">
+  <thead>
+    <tr><th>Pupil</th><th>Check-up</th>
+      {% for s in grid.skills %}<th class="skill" title="{{ s.name_en }} ({{ s.ref }})"><span>{{ s.name_en }}</span></th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+  {% for p in grid.pupils %}
+    <tr>
+      <td dir="auto"><a href="/subjects/maths/teacher/pupil/{{ p.id }}">{{ p.display_name }}</a></td>
+      <td>{% set d = grid.diags[p.id] %}{% if d %}{{ d.score }}/{{ d.total }}{% else %}—{% endif %}</td>
+      {% for s in grid.skills %}{% set l = grid.levels[p.id][s.key] %}
+      <td class="level-{{ l }}" title="{{ lv.level_words[l][2] }}">{{ lv.level_words[l][0] }}</td>{% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th colspan="2">Pupils needing help</th>
+      {% for s in grid.skills %}<td>{{ grid.need[s.key] or "" }}</td>{% endfor %}</tr>
+  </tfoot>
+</table>
+</div>
+{% elif classes %}
+<p>Choose a class.</p>
+{% endif %}
+{% endblock %}

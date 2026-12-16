@@ -1,0 +1,19 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: ګټه او تاوان",
+  "body": "د «ګټه او تاوان» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nProfit and loss practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Financial arithmetic.",
+  "data": {
+    "maths": {
+      "skill": "g6-profit",
+      "count": 10
+    },
+    "prompt_ps": "یو دوکاندار یو شی په {cost} روپۍ اخلي او په {sell} روپۍ یې خرڅوي. څو روپۍ ګټه یا تاوان یې وکړ؟",
+    "prompt_en": "A shopkeeper buys something for Rs {cost} and sells it for Rs {sell}. How many rupees of profit or loss is that?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "earning"
+  }
+}

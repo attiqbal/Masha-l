@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د مستطیل محیط",
+  "body": "د «د مستطیل محیط» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nPerimeter of a rectangle practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U8.",
+  "data": {
+    "maths": {
+      "skill": "g5-perimeter",
+      "count": 10
+    },
+    "prompt_ps": "د یوه مستطیل شکله باغ اوږدوالی {l} متره او پلنوالی یې {w} متره دی. محیط یې څو متره دی؟",
+    "prompt_en": "A rectangular garden is {l} m long and {w} m wide. What is its perimeter in metres?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

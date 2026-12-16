@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: د مثلث درېیمه زاویه",
+  "body": "د «د مثلث درېیمه زاویه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nThird angle of a triangle practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Geometry.",
+  "data": {
+    "maths": {
+      "skill": "g6-tri-angle",
+      "count": 10
+    },
+    "prompt_ps": "د یوه مثلث دوه زاویې {a}° او {b}° دي. درېیمه زاویه څو درجې ده؟",
+    "prompt_en": "Two angles of a triangle are {a}° and {b}°. What is the third angle?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

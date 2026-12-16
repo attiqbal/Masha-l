@@ -1,0 +1,64 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د وخت واحدونه",
+  "body": "د «د وخت واحدونه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nChanging time units practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U5.",
+  "data": {
+    "maths": {
+      "skill": "g5-time-units",
+      "count": 10
+    },
+    "prompt_ps": "{big} {big_unit} او {small} {small_unit} ټول څو {small_unit} کېږي؟",
+    "prompt_en": "How many {small_unit} are {big} {big_unit} and {small} {small_unit}?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "labels": {
+      "km": {
+        "ps": "کیلومتره",
+        "en": "km"
+      },
+      "m": {
+        "ps": "متره",
+        "en": "m"
+      },
+      "cm": {
+        "ps": "سانتي متره",
+        "en": "cm"
+      },
+      "mm": {
+        "ps": "ملي متره",
+        "en": "mm"
+      },
+      "hours": {
+        "ps": "ساعته",
+        "en": "hours"
+      },
+      "minutes": {
+        "ps": "دقیقې",
+        "en": "minutes"
+      },
+      "seconds": {
+        "ps": "ثانیې",
+        "en": "seconds"
+      },
+      "weeks": {
+        "ps": "اونۍ",
+        "en": "weeks"
+      },
+      "days": {
+        "ps": "ورځې",
+        "en": "days"
+      },
+      "years": {
+        "ps": "کاله",
+        "en": "years"
+      },
+      "months": {
+        "ps": "میاشتې",
+        "en": "months"
+      }
+    }
+  }
+}

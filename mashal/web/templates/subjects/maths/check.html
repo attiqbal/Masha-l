@@ -1,0 +1,23 @@
+{% extends "subjects/_layout.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ v.title }}</h1>
+{% for p in v.body.split("\n\n") if p.strip() %}<p dir="auto">{{ p }}</p>{% endfor %}
+<form method="post" class="quiz maths">
+  {% for it in items %}
+  <fieldset>
+    <legend>{{ it.number }}.</legend>
+    {% if it.picture %}<img src="{{ it.picture }}" alt="" class="lesson-picture">{% endif %}
+    <p class="maths-prompt" dir="auto">{{ it.prompt }}</p>
+    {% if it.kind == "choice" %}
+      {% for o in it.options %}
+      <label><input type="radio" name="q{{ it.number }}" value="{{ loop.index0 }}"> <span dir="auto">{{ o }}</span></label>
+      {% endfor %}
+    {% else %}
+      <input name="q{{ it.number }}" dir="ltr" autocomplete="off" aria-label="ځواب {{ it.number }}">
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+  <button type="submit" class="button">پای <span class="en">Finish</span></button>
+</form>
+{% endblock %}

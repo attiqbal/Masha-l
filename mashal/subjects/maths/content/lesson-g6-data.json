@@ -1,0 +1,21 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "اوسط او د کلچې ګراف",
+  "body": "اوسط: ټولې شمېرې جمع کړئ او د شمېرو پر تعداد یې ووېشئ.\n\nد کلچې ګراف یوه دایره ده چې 360° ده. هره برخه د ټولو یوه برخه ښيي. که په 20 زده کوونکو کې 5 پلي راځي، د دوی برخه 5/20 = 1/4 ده، او زاویه یې 1/4 × 360 = 90° ده.",
+  "data": {
+    "strand": "data",
+    "skills": [
+      "g6-mean",
+      "g6-pie"
+    ],
+    "en": {
+      "title": "Mean and pie graphs",
+      "body": "The mean is the total divided by how many. A pie graph is a circle of 360°; each part's angle is its fraction of the whole times 360. 5 of 20 pupils is 1/4, so 90°."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

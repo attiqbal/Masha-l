@@ -1,0 +1,179 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "د ریاضي ازموینه: پنځم ټولګی (د پیل معلومول)",
+  "body": "دا ازموینه نمره نه ده. ښوونکي ته ښيي چې له کوم ځای نه پیل وکړو. هره پوښتنه په ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
+  "data": {
+    "maths_diagnostic": true,
+    "questions": [
+      {
+        "type": "number",
+        "prompt": "په 352,718 کې د 5 رقم ارزښت څو دی؟",
+        "prompt_en": "In 352,718, what is the value of the digit 5?",
+        "answer": 50000,
+        "skill": "g5-place-value"
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم عدد لوی دی؟",
+        "prompt_en": "Which number is bigger?",
+        "options": [
+          "409,870",
+          "490,078"
+        ],
+        "answer": 1,
+        "skill": "g5-compare"
+      },
+      {
+        "type": "number",
+        "prompt": "6,482 تر ټولو نږدې 100 ته نږدې کړئ.",
+        "prompt_en": "Round 6,482 to the nearest 100.",
+        "answer": 6500,
+        "skill": "g5-round"
+      },
+      {
+        "type": "number",
+        "prompt": "245,368 + 132,457 = ؟",
+        "prompt_en": "245,368 + 132,457 = ?",
+        "answer": 377825,
+        "skill": "g5-add"
+      },
+      {
+        "type": "number",
+        "prompt": "600,000 − 254,316 = ؟",
+        "prompt_en": "600,000 − 254,316 = ?",
+        "answer": 345684,
+        "skill": "g5-sub"
+      },
+      {
+        "type": "number",
+        "prompt": "346 × 27 = ؟",
+        "prompt_en": "346 × 27 = ?",
+        "answer": 9342,
+        "skill": "g5-mul"
+      },
+      {
+        "type": "number",
+        "prompt": "8,136 ÷ 24 = ؟",
+        "prompt_en": "8,136 ÷ 24 = ?",
+        "answer": 339,
+        "skill": "g5-div"
+      },
+      {
+        "type": "number",
+        "prompt": "د 18 او 24 تر ټولو لوی ګډ عامل (HCF) څو دی؟",
+        "prompt_en": "What is the HCF of 18 and 24?",
+        "answer": 6,
+        "skill": "g5-hcf"
+      },
+      {
+        "type": "short",
+        "prompt": "2/3 + 1/4 = ؟ ځواب په ساده کسر ولیکئ.",
+        "prompt_en": "2/3 + 1/4 = ? Simplest form.",
+        "answers": [
+          "11/12"
+        ],
+        "skill": "g5-frac-add",
+        "maths_kind": "fraction",
+        "simplest": true
+      },
+      {
+        "type": "short",
+        "prompt": "3/5 × 5/6 = ؟ ځواب په ساده کسر ولیکئ.",
+        "prompt_en": "3/5 × 5/6 = ? Simplest form.",
+        "answers": [
+          "1/2"
+        ],
+        "skill": "g5-frac-mul",
+        "maths_kind": "fraction",
+        "simplest": true
+      },
+      {
+        "type": "number",
+        "prompt": "12.5 + 3.75 = ؟",
+        "prompt_en": "12.5 + 3.75 = ?",
+        "answer": 16.25,
+        "skill": "g5-dec-add"
+      },
+      {
+        "type": "number",
+        "prompt": "د 60 سلنه 25 څو کېږي؟",
+        "prompt_en": "What is 25% of 60?",
+        "answer": 15,
+        "skill": "g5-percent-of"
+      },
+      {
+        "type": "number",
+        "prompt": "3 کیلومتره او 250 متره ټول څو متره کېږي؟",
+        "prompt_en": "How many metres are 3 km and 250 m?",
+        "answer": 3250,
+        "skill": "g5-length"
+      },
+      {
+        "type": "short",
+        "prompt": "2:45 + 1:30 = ؟ (ساعتونه:دقیقې)",
+        "prompt_en": "2:45 + 1:30 = ? (hours:minutes)",
+        "answers": [
+          "4:15"
+        ],
+        "skill": "g5-time-add",
+        "maths_kind": "time"
+      },
+      {
+        "type": "number",
+        "prompt": "4 کتابچې 120 روپۍ کېږي. 7 کتابچې به څو روپۍ شي؟",
+        "prompt_en": "4 notebooks cost Rs 120. How much do 7 cost?",
+        "answer": 210,
+        "skill": "g5-unitary"
+      },
+      {
+        "type": "choice",
+        "prompt": "130° زاویه کوم ډول ده؟",
+        "prompt_en": "What kind of angle is 130°?",
+        "options": [
+          "حاده",
+          "قایمه",
+          "منفرجه",
+          "منعکسه"
+        ],
+        "answer": 2,
+        "skill": "g5-angle-type"
+      },
+      {
+        "type": "number",
+        "prompt": "د یوې کوټې اوږدوالی 6 متره او پلنوالی یې 4 متره دی. مساحت یې څو مربع متره دی؟",
+        "prompt_en": "A room is 6 m by 4 m. What is its area in square metres?",
+        "answer": 24,
+        "skill": "g5-area"
+      },
+      {
+        "type": "number",
+        "prompt": "د 12، 15 او 18 اوسط څو دی؟",
+        "prompt_en": "What is the average of 12, 15 and 18?",
+        "answer": 15,
+        "skill": "g5-average"
+      },
+      {
+        "type": "number",
+        "prompt": "ګلالۍ د 365 روپیو سودا واخیسته او د 500 روپیو نوټ یې ورکړ. څو روپۍ به بېرته واخلي؟",
+        "prompt_en": "Rs 365 of shopping paid with a Rs 500 note. How much change?",
+        "answer": 135,
+        "skill": "g5-money-change"
+      },
+      {
+        "type": "number",
+        "prompt": "زرغونه هره اونۍ 25 روپۍ سپموي. د 8 اونیو وروسته به یې څو روپۍ وي؟",
+        "prompt_en": "Rs 25 saved each week for 8 weeks. How much?",
+        "answer": 200,
+        "skill": "g5-money-saving"
+      }
+    ],
+    "en": {
+      "title": "Maths check-up: Grade 5"
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "kind": "quiz",
+  "grade": 6,
+  "title": "د ریاضي ازموینه: شپږم ټولګی (د پیل معلومول)",
+  "body": "دا ازموینه نمره نه ده. ښوونکي ته ښيي چې له کوم ځای نه پیل وکړو. هره پوښتنه په ارامۍ حل کړئ.\n\nThis check-up is not a grade. It shows the teacher where each pupil should start.",
+  "data": {
+    "maths_diagnostic": true,
+    "questions": [
+      {
+        "type": "number",
+        "prompt": "(−7) + 4 = ؟",
+        "prompt_en": "(−7) + 4 = ?",
+        "answer": -3,
+        "skill": "g6-int-add"
+      },
+      {
+        "type": "number",
+        "prompt": "5 − (−6) = ؟",
+        "prompt_en": "5 − (−6) = ?",
+        "answer": 11,
+        "skill": "g6-int-sub"
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم عدد اولي دی؟",
+        "prompt_en": "Which number is prime?",
+        "options": [
+          "21",
+          "27",
+          "29",
+          "33"
+        ],
+        "answer": 2,
+        "skill": "g6-prime"
+      },
+      {
+        "type": "number",
+        "prompt": "18 − 3 × 4 = ؟",
+        "prompt_en": "18 − 3 × 4 = ?",
+        "answer": 6,
+        "skill": "g6-bodmas"
+      },
+      {
+        "type": "number",
+        "prompt": "(7 + 5) ÷ 3 = ؟",
+        "prompt_en": "(7 + 5) ÷ 3 = ?",
+        "answer": 4,
+        "skill": "g6-bodmas"
+      },
+      {
+        "type": "short",
+        "prompt": "نسبت 24:16 په ساده بڼه ولیکئ.",
+        "prompt_en": "Write 24:16 in simplest form.",
+        "answers": [
+          "3:2"
+        ],
+        "skill": "g6-ratio",
+        "maths_kind": "ratio"
+      },
+      {
+        "type": "number",
+        "prompt": "5 کیلو وړه 600 روپۍ کېږي. 8 کیلو به څو روپۍ شي؟",
+        "prompt_en": "5 kg of flour costs Rs 600. How much is 8 kg?",
+        "answer": 960,
+        "skill": "g6-proportion"
+      },
+      {
+        "type": "number",
+        "prompt": "که x = 3 وي، د 5x − 4 ارزښت څو دی؟",
+        "prompt_en": "If x = 3, what is 5x − 4?",
+        "answer": 11,
+        "skill": "g6-evaluate"
+      },
+      {
+        "type": "number",
+        "prompt": "3x + 7 = 31. x څو دی؟",
+        "prompt_en": "3x + 7 = 31. What is x?",
+        "answer": 8,
+        "skill": "g6-equation"
+      },
+      {
+        "type": "number",
+        "prompt": "3/5 په سلنه ولیکئ.",
+        "prompt_en": "Write 3/5 as a percentage.",
+        "answer": 60,
+        "skill": "g6-percent"
+      },
+      {
+        "type": "short",
+        "prompt": "3/4 ÷ 3/8 = ؟",
+        "prompt_en": "3/4 ÷ 3/8 = ?",
+        "answers": [
+          "2"
+        ],
+        "skill": "g5-frac-div",
+        "maths_kind": "fraction"
+      },
+      {
+        "type": "number",
+        "prompt": "4.25 × 100 = ؟",
+        "prompt_en": "4.25 × 100 = ?",
+        "answer": 425,
+        "skill": "g5-dec-pow10"
+      },
+      {
+        "type": "number",
+        "prompt": "د یوه مثلث دوه زاویې 65° او 45° دي. درېیمه زاویه څو درجې ده؟",
+        "prompt_en": "Two angles of a triangle are 65° and 45°. The third?",
+        "answer": 70,
+        "skill": "g6-tri-angle"
+      },
+      {
+        "type": "number",
+        "prompt": "د یوه مثلث قاعده 10 سانتي متره او لوړوالی یې 6 سانتي متره دی. مساحت یې څو دی؟",
+        "prompt_en": "Triangle with base 10 cm and height 6 cm. Area?",
+        "answer": 30,
+        "skill": "g6-tri-area"
+      },
+      {
+        "type": "number",
+        "prompt": "د یوې صندوقچې اوږدوالی 5، پلنوالی 4 او لوړوالی 3 سانتي متره دی. حجم یې څو دی؟",
+        "prompt_en": "A box 5 × 4 × 3 cm. Volume?",
+        "answer": 60,
+        "skill": "g6-volume"
+      },
+      {
+        "type": "number",
+        "prompt": "د 20، 30، 40 او 50 اوسط څو دی؟",
+        "prompt_en": "What is the mean of 20, 30, 40 and 50?",
+        "answer": 35,
+        "skill": "g6-mean"
+      },
+      {
+        "type": "number",
+        "prompt": "په 24 زده کوونکو کې 6 پلي راځي. د کلچې په ګراف کې د دوی زاویه څو درجې ده؟",
+        "prompt_en": "6 of 24 pupils walk. Pie graph angle?",
+        "answer": 90,
+        "skill": "g6-pie"
+      },
+      {
+        "type": "number",
+        "prompt": "یو شی په 400 روپۍ اخیستل شوی او په 460 روپۍ خرڅ شوی. ګټه څو روپۍ ده؟",
+        "prompt_en": "Bought for Rs 400, sold for Rs 460. Profit?",
+        "answer": 60,
+        "skill": "g6-profit"
+      },
+      {
+        "type": "number",
+        "prompt": "بیه 800 روپۍ ده او 25٪ تخفیف پرې دی. څو روپۍ ورکول کېږي؟",
+        "prompt_en": "Price Rs 800 with 25% off. What do you pay?",
+        "answer": 600,
+        "skill": "g6-discount"
+      },
+      {
+        "type": "number",
+        "prompt": "کورنۍ 5000 روپۍ ګټي او 1200، 1500 او 900 روپۍ لګوي. څو روپۍ پاتې کېږي؟",
+        "prompt_en": "Income Rs 5000; spends 1200, 1500 and 900. Left?",
+        "answer": 1400,
+        "skill": "g6-budget"
+      }
+    ],
+    "en": {
+      "title": "Maths check-up: Grade 6"
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

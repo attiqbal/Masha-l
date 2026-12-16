@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: کسر په سلنه",
+  "body": "د «کسر په سلنه» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nFraction to percent practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Financial arithmetic.",
+  "data": {
+    "maths": {
+      "skill": "g6-percent",
+      "count": 10
+    },
+    "prompt_ps": "{a} په سلنه ولیکئ.",
+    "prompt_en": "Write {a} as a percentage.",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}
