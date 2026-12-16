@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name">Masha\'l</string>
+
+    <!-- Seen by pupils (also in values-ps). -->
+    <string name="hub_unreachable">The school hub cannot be reached. Trying again…</string>
+    <string name="hub_untrusted">This tablet is not set up for the school hub yet. Ask your teacher.</string>
+    <string name="other_hub">This tablet belongs to another school hub. Ask your teacher.</string>
+    <string name="blocked">Only the school\'s own pages open here.</string>
+    <string name="ask_teacher">Ask your teacher.</string>
+
+    <!-- Seen by the operator only. -->
+    <string name="setup_title">Set up this tablet</string>
+    <string name="pin_intro">Choose an operator PIN (4 to 8 digits). It is needed to leave the kiosk or to change the hub. Keep it from pupils.</string>
+    <string name="pin_hint">PIN</string>
+    <string name="pin_again_hint">PIN again</string>
+    <string name="pin_mismatch">The two PINs are not the same.</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="finding">Looking for the school hub on this Wi-Fi…</string>
+    <string name="none_found">No hub found yet. Check that the tablet is on the school Wi-Fi, or type the hub\'s address.</string>
+    <string name="typed_hint">Hub address, for example 192.168.4.1</string>
+    <string name="use_address">Use this address</string>
+    <string name="contacting">Contacting the hub…</string>
+    <string name="cannot_reach">Could not reach a Masha\'l hub there: %1$s</string>
+    <string name="mismatch_advert">The certificate does not match what the hub announced. Something else on the Wi-Fi may be pretending to be the hub. Do not go on; call the district hub.</string>
+    <string name="compare_title">Compare with the hub\'s label</string>
+    <string name="compare_intro">The code below must be exactly the same as the fingerprint written on the hub\'s label (or printed by: mashal-ops tls show).</string>
+    <string name="they_match">They are the same</string>
+    <string name="they_differ">They are different</string>
+    <string name="differ_stop">Do not use this hub. Something else on the Wi-Fi may be pretending to be it. Call the district hub.</string>
+    <string name="no_https_title">This hub has no HTTPS</string>
+    <string name="no_https_intro">Pages will work, but not when the Wi-Fi drops. The operator can switch HTTPS on with: sudo mashal-ops tls init (docs/operations/HTTPS.md), then set this tablet up again.</string>
+    <string name="use_without_https">Use it without HTTPS</string>
+    <string name="trust_title">Trust the hub\'s certificate</string>
+    <string name="trust_owner">Installing the certificate…</string>
+    <string name="trust_manual">1. Tap \"Save certificate\".\n2. In Settings, search for \"CA certificate\", tap Install anyway, and choose mashal-hub-ca.crt from Downloads.\n3. Come back here and tap \"Check\".</string>
+    <string name="trust_old">Tap \"Install certificate\" and confirm. If the tablet asks for a screen lock, set one.</string>
+    <string name="save_cert">Save certificate</string>
+    <string name="install_cert">Install certificate</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="check">Check</string>
+    <string name="not_trusted_yet">The tablet does not trust the hub yet. Follow the steps above, then check again.</string>
+    <string name="saved_to_downloads">Saved to Downloads as mashal-hub-ca.crt</string>
+    <string name="done">The tablet is set up.</string>
+
+    <string name="admin_pin_title">Operator PIN</string>
+    <string name="wrong_pin">Wrong PIN.</string>
+    <string name="too_many">Too many wrong tries. Wait a minute.</string>
+    <string name="admin_reload">Reload</string>
+    <string name="admin_epaper">Screen: e-paper</string>
+    <string name="admin_lcd">Screen: normal</string>
+    <string name="admin_auto">Screen: automatic</string>
+    <string name="admin_change_hub">Change hub</string>
+    <string name="admin_leave">Leave kiosk (open Settings)</string>
+    <string name="admin_release">Remove kiosk control (to uninstall)</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="downloads_off">Downloads are off on pupils\' tablets.</string>
+</resources>

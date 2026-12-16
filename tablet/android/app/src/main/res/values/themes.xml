@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mashal_amber">#B45309</color>
+    <color name="mashal_cream">#FFFBF5</color>
+    <color name="ic_launcher_background">#B45309</color>
+
+    <style name="Kiosk" parent="android:Theme.Material.Light.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/mashal_cream</item>
+        <item name="android:colorPrimary">@color/mashal_amber</item>
+        <item name="android:colorAccent">@color/mashal_amber</item>
+    </style>
+
+    <style name="Setup" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/mashal_amber</item>
+        <item name="android:colorPrimaryDark">@color/mashal_amber</item>
+        <item name="android:colorAccent">@color/mashal_amber</item>
+    </style>
+</resources>
