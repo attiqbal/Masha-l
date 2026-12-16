@@ -234,3 +234,17 @@ def test_kolibri_import_skips_zip_bombs(db, demo, tmp_path):
         w.writerow(["c/bomb.zip", "Bomb"])
     report = kolibri.import_channel(db, tmp_path, grade=6)
     assert report.drafts == [] and "too large" in report.skipped[0]
+
+
+def test_reading_checks_only_for_own_classes(client, db, demo):
+    from mashal.core.models import Pupil, SchoolClass
+    from mashal.reading_check import roster
+
+    a, head = _teacher(db, "Teacher A"), _teacher(db, "Head Teacher")
+    g6 = db.scalars(select(SchoolClass).where(SchoolClass.name == "Grade 6")).one()
+    g6_pupil = db.scalars(select(Pupil).where(Pupil.class_id == g6.id)).first()
+    assert [c.name for c in roster.list_classes(db, a)] == ["Grade 5"]
+    assert roster.get_class(db, a, g6.id) is None and roster.get_pupil(db, a, g6_pupil.id) is None
+    assert roster.get_class(db, head, g6.id) is not None
+    _signin(client, a)
+    assert client.get(f"/reading-check/classes/{g6.id}").status_code == 404

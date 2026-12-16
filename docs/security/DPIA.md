@@ -94,7 +94,7 @@ Likelihood and severity: Low / Medium / High, before and after measures.
 | R9 | Evaluation data re-identified | Low / Medium | Pseudonymous codes linkable only on the hub; research consent required; medians blank for n<5 | Low / Low |
 | R10 | Software flaw exposes data | Medium / Medium | Code review, tests, dependency and static scanning in CI, signed updates, outside review before pilot | Low / Medium |
 | R11 | AI produces harmful content for children | Medium / Medium | Off by default; release test per model; teacher approval by two teachers | Low / Low |
-| R12 | Insider (teacher) browses or copies records | Low / Medium | Role limits (see AUDIT.md A9), training, signed undertaking; access log is a follow-up | Low / Medium |
+| R12 | Insider (teacher) browses or copies records | Low / Medium | Teachers see only their own classes; head teacher sees the school, training, signed undertaking; access log is a follow-up | Low / Medium |
 
 ## 6. Measures in place
 
@@ -112,13 +112,12 @@ Likelihood and severity: Low / Medium / High, before and after measures.
 
 1. Translate and test the privacy notice and consent forms in Pashto; train teachers to explain
    them aloud.
-2. Decide finding A9 (who may see reading results).
-3. Decide whether `sex` is recorded per pupil or only as class totals entered by the teacher.
-4. Agree retention periods with each school and switch the clean-up on.
-5. An outside security review of a hub as installed.
-6. Teacher and operator confidentiality undertaking.
-7. An access log of teacher views of pupil records.
-8. Legal review (section 9).
+2. Decide whether `sex` is recorded per pupil or only as class totals entered by the teacher.
+3. Agree retention periods with each school and switch the clean-up on.
+4. An outside security review of a hub as installed.
+5. Teacher and operator confidentiality undertaking.
+6. An access log of teacher views of pupil records.
+7. Legal review (section 9).
 
 ## 8. Sign-off
 

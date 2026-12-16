@@ -20,7 +20,7 @@ Severity: **High** = children's data exposed or teacher powers taken with modest
 | A6 | No cross-site request check beyond SameSite | Medium | Fixed |
 | A7 | No security headers; teacher pages cacheable | Medium | Fixed |
 | A8 | Uploads checked by file name only; no request size limit | Medium | Fixed |
-| A9 | Reading checks and term reports open to every teacher in the school | Medium | Open: needs a decision |
+| A9 | Reading checks and term reports open to every teacher in the school | Medium | Fixed (own classes plus head teacher) |
 | A10 | Restored deletion list could delete files outside the data folder | High | Fixed |
 | A11 | Kolibri import could unpack a zip bomb | Low | Fixed |
 | A12 | Backups on USB sticks unencrypted and unauthenticated | High | Fixed (school key) |
@@ -74,10 +74,10 @@ bodies.
 
 **A9. Who sees reading results.** Library progress, class pages and opening a device check the
 teacher teaches that class (or is the head teacher). Reading checks (`reading_check/roster.py`)
-and term reports only check the school, so any teacher can see and add results for any pupil in
-the school. This may be intended in small schools where teachers cover for each other, so it is
-left for a decision: either keep it and say so in the privacy notice, or limit it to the
-teacher's own classes plus the head teacher.
+and term reports only check the school, so any teacher could see and add results for any pupil in
+the school. Decided by Atif on 16 Dec 2026: a teacher sees reading checks, results and term
+reports only for the classes they teach; the head teacher sees the whole school. A teacher who
+covers another class is added to it by the head teacher. `reading_check/roster.py`.
 
 **A10. Ledger replay.** After a restore, `retention.replay` deleted every file named in the
 backup's deletion list. It refused `..` but not absolute paths, and restore runs as root, so a
