@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b45309">
+  <meta name="theme-color" content="#8a3c08">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/static/tablet/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/static/tablet/icon-192.png">
@@ -15,7 +15,16 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  <header class="top"><a href="/">مشعل</a> {% block nav %}{% endblock %}</header>
-  <main>{% block content %}{% endblock %}</main>
+  {% set _en = (lang | default('ps')) == 'en' %}
+  <a class="skip" href="#main">{{ "Skip to content" if _en else "مخ ته ورشه" }}</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/static/tablet/icon.svg" alt="" width="32" height="32"><span lang="ps">مشعل</span></a>
+    <div class="nav">{% block nav %}{% endblock %}</div>
+  </header>
+  <p class="offline-note" role="status" data-offline-note hidden>
+    {%- if _en %}No Wi-Fi: this tablet cannot reach the school hub. Answers already saved stay on the tablet until Wi-Fi is back.
+    {%- else %}وای فای نشته. ټابلېټ هب ته نۀ رسی. ستا ځوابونه پۀ ټابلېټ کښې خوندی دی. <span class="en" lang="en" dir="ltr">No Wi-Fi: your answers stay on this tablet.</span>{% endif -%}
+  </p>
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
 </body>
 </html>

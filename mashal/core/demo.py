@@ -1,11 +1,13 @@
 """A small made-up school for trying the hub and for tests. Names are invented."""
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from mashal.core import admin
 from mashal.core.models import School
 
 DEMO_PIN = "1234"
+DEMO_SCHOOL = "Demo Primary School"
 DEMO_PUPILS = [
     ("ملالۍ", "girl"),
     ("زرغونه", "girl"),
@@ -19,7 +21,7 @@ DEMO_PUPILS = [
 
 
 def create_demo_school(db: Session) -> School:
-    school = admin.add_school(db, "Demo Primary School", "Khyber")
+    school = admin.add_school(db, DEMO_SCHOOL, "Khyber")
     head = admin.add_teacher(db, school, "Head Teacher", DEMO_PIN, role="head")
     t1 = admin.add_teacher(db, school, "Teacher A", DEMO_PIN)
     t2 = admin.add_teacher(db, school, "Teacher B", DEMO_PIN)
@@ -31,6 +33,11 @@ def create_demo_school(db: Session) -> School:
         admin.add_pupil(db, c6, name, sex)
     db.flush()
     return school
+
+
+def is_demo_hub(db: Session) -> bool:
+    """True on a hub built by ``mashal demo``: pages then explain sample data calmly."""
+    return db.scalar(select(School.id).where(School.name == DEMO_SCHOOL).limit(1)) is not None
 
 
 # --- the full demo hub ------------------------------------------------------------------

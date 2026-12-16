@@ -4,10 +4,14 @@
 <form method="post" action="/signout" class="inline"><button type="submit">✕ {{ pupil.display_name }}</button></form>
 {% endblock %}
 {% block content %}
-<h1>{{ pupil.display_name }}</h1>
+<div class="hello">
+  <span class="avatar" aria-hidden="true">👋</span>
+  <h1>{{ pupil.display_name }}</h1>
+</div>
+<p class="lead">نن څۀ زده کوې؟ <span class="en" lang="en" dir="ltr">What will you learn today?</span></p>
 <nav class="tiles" aria-label="Subjects">
   {% for s in subjects %}
-  <a class="tile subject-{{ s.key }}" href="{{ s.url }}">{{ s.icon }}<span class="tile-name">{{ s.name_ps }}</span></a>
+  <a class="tile subject-{{ s.key }}" href="{{ s.url }}"><span>{{ s.icon }}</span><span class="tile-name">{{ s.name_ps }}</span></a>
   {% endfor %}
 </nav>
 {% endblock %}

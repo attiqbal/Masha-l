@@ -4,7 +4,7 @@
 .grades a[aria-current="page"] { font-weight: bold; text-decoration: underline; }
 .en-strand h2 { margin-block: 1.5rem .5rem; }
 .en-tiles { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
-.en-tiles a { display: block; padding: .9rem 1rem; border: 1px solid var(--line, #ddd); border-radius: .6rem; text-decoration: none; font-size: 1.1rem; }
+.en-tiles a { display: flex; align-items: center; min-height: 3.5rem; padding: .9rem 1rem; border: 1px solid var(--line, #ddd); border-inline-start: 5px solid #7e22ce; border-radius: .75rem; text-decoration: none; font-size: 1.1rem; font-weight: 600; background: var(--surface, #fff); }
 .button.big { font-size: 1.2rem; padding: .8rem 1.2rem; }
 .en-reader .story-text { font-size: 1.4rem; line-height: 1.8; }
 .glossary dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .4rem 1rem; }
@@ -14,11 +14,12 @@
 .en-questions li { margin-block-end: 1rem; }
 .en-questions .q { font-size: 1.15rem; margin-block-end: .3rem; }
 .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
-.opt { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border: 1px solid var(--line, #ccc); border-radius: .5rem; min-block-size: 2.75rem; }
+.opt { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 2px solid var(--line, #ccc); border-radius: .75rem; min-block-size: 3.25rem; background: var(--surface, #fff); font-size: 1.15rem; font-weight: 400; cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--brand, #b45309); background: var(--brand-soft, #fff7ed); font-weight: 700; }
 .en-questions input:not([type]) , .en-questions input[inputmode] { font-size: 1.1rem; padding: .4rem; min-inline-size: 10rem; }
 .en-result .score { font-size: 2rem; font-weight: bold; }
 .en-result li.right .mark { color: var(--good, #15803d); }
-.en-result li.wrong .mark { color: #b91c1c; }
+.en-result li.wrong .mark { color: var(--attn, #8a4b00); }
 .note { padding: .6rem 1rem; border-inline-start: 4px solid var(--accent, #b45309); background: #fff7ed; }
 .en-table { border-collapse: collapse; inline-size: 100%; }
 .en-table th, .en-table td { border-block-end: 1px solid var(--line, #ddd); padding: .4rem; text-align: start; vertical-align: top; }

@@ -105,6 +105,7 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Monthly maintenance cycle, troubleshooting, and how hubs keep running after the fellowship |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | How reading gains are measured: rounds, target gain, analysis, ethics |
 | [docs/DESIGN.md](docs/DESIGN.md) | Product design: users, screens, rules, AI release tests |
+| [docs/UI.md](docs/UI.md) | Look and feel: design tokens, components, right-to-left, touch and e-paper rules |
 | [docs/COST.md](docs/COST.md) | Cost per pupil: school hub versus cloud AI |
 | [docs/security/](docs/security/THREAT_MODEL.md) | Threat model, security audit, privacy notice for families, data protection impact assessment |
 | [docs/teachers/](docs/teachers/) | Teacher materials: reading catch-up scope and sequence, co-design workshop kit, quick start, content style guide |
