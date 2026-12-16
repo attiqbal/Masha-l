@@ -15,3 +15,7 @@
 .words li { background: #fff; border-radius: .5rem; padding: .5rem .75rem; box-shadow: 0 1px 2px #0002; }
 .words b { font-size: 1.2em; }
 .note { font-size: .85rem; color: var(--muted); direction: ltr; text-align: left; }
+h1 .en, h2 .en, h3 .en { font-size: .6em; font-weight: normal; }
+.button, .sci-card h2 a { text-decoration: none; }
+.button .en, button .en { display: inline; color: inherit; opacity: .85; font-size: .8em; }
+.sci-card .acts .button { padding: .4rem .8rem; }
