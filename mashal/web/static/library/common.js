@@ -166,7 +166,7 @@
       const keep = Array.from(document.querySelectorAll("[data-keep]"));
       if (keep.length && navigator.onLine) {
         navigator.serviceWorker.ready.then((reg) => {
-          const urls = ["/library/practice", "/library/letters"];
+          const urls = ["/library/practice", "/library/letters", "/library/money"];
           keep.forEach((a) => {
             urls.push(a.getAttribute("href"));
             if (a.dataset.audio) urls.push(a.dataset.audio);

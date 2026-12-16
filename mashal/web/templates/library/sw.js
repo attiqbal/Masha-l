@@ -21,7 +21,7 @@ const PRECACHE = [
   "/static/library/reader.js?v={{ v }}", "/static/library/practice.js?v={{ v }}",
   "/static/library/letters.js?v={{ v }}",
 ];
-const PUPIL_PAGE = /^\/library\/(|practice|letters|read\/\d+)$/;
+const PUPIL_PAGE = /^\/library\/(|practice|letters|money|read\/\d+)$/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

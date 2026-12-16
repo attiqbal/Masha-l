@@ -1,4 +1,5 @@
-"""Import the bundled CC BY sample stories and levelled passages as drafts for teachers to review.
+"""Import the bundled CC BY sample stories, levelled passages, practice words and letter
+chart as drafts for teachers to review.
 
     python -m mashal.library.samples
 
@@ -13,6 +14,7 @@ from sqlalchemy.orm import Session
 from mashal.core import content as wf
 from mashal.core.content_models import ContentItem, ContentVersion
 from mashal.library import content
+from mashal.library.exercises import import_sets
 
 
 def imported_source_ids(db: Session) -> set[str]:
@@ -52,10 +54,11 @@ def main() -> None:
     create_app(settings)  # creates the tables if this is a new hub
     with make_sessionmaker(make_engine(settings.database_url))() as db:
         made = import_samples(db)
+        sets = import_sets(db)
         db.commit()
     print(
-        f"Imported {len(made)} samples (stories and passages) as drafts. "
-        "Teachers review them under /teacher."
+        f"Imported {len(made)} sample stories and passages and {len(sets)} practice sets as "
+        "drafts. Teachers review them under /teacher/content."
     )
 
 

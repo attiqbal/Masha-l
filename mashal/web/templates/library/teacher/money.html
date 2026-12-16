@@ -1,0 +1,38 @@
+{% extends "library/teacher/_layout.html" %}
+{% block title %}Money path · Masha'l{% endblock %}
+{% block content %}
+<h1>Money path</h1>
+<p class="muted">Eight steps of everyday money for Grades 5 and 6. Pupils see the steps that have a published
+money story, in this order, with the next one marked; nothing is locked and nothing is scored. Borrowing means an
+interest-free loan between neighbours, written down.</p>
+{% if saved %}<p class="ok">Saved.</p>{% endif %}
+
+<table class="checks">
+  <tr><th>Step</th><th>What pupils learn</th><th>Stories now</th></tr>
+  {% for s in steps %}
+  {% set on = path | selectattr("step.topic", "equalto", s.topic) | first %}
+  <tr><td>{{ s.number }}. <span class="ps" dir="rtl" lang="ps">{{ s.title }}</span> {{ s.title_en }}</td>
+    <td>{{ s.skill_en }}</td>
+    <td>{% if on %}{% for v in on.stories %}<div class="ps" dir="rtl" lang="ps">{{ v.title }}</div>{% endfor %}{% else %}<span class="muted">none published</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Published money stories</h2>
+<p class="muted">Put a story on a step, or take it off the path. This does not change the story, so it needs no review.
+New money stories are written and approved under <a href="/teacher/content">Content</a>.</p>
+<table class="checks">
+  {% for v, topic in stories %}
+  <tr>
+    <td class="ps" dir="rtl" lang="ps">{{ v.title }}</td><td>{{ (v.data or {}).get("title_en", "") }}</td>
+    <td>Grade {{ v.item.grade or "any" }}</td>
+    <td><form method="post" action="/library/teacher/money" class="inline">
+      <input type="hidden" name="item_id" value="{{ v.item_id }}">
+      <select name="topic" aria-label="Step for {{ (v.data or {}).get('title_en') or v.title }}">
+        <option value="">Not on the path</option>
+        {% for s in steps %}<option value="{{ s.topic }}"{% if s.topic == topic %} selected{% endif %}>{{ s.number }}. {{ s.title_en }}</option>{% endfor %}
+      </select>
+      <button type="submit">Save</button></form></td>
+  </tr>
+  {% else %}<tr><td class="muted">No money stories are published yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

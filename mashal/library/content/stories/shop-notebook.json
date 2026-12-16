@@ -1,0 +1,38 @@
+{
+  "id": "shop-notebook",
+  "title": "د شبنم کتابچه",
+  "title_en": "Shabnam's notebook",
+  "grade": 6,
+  "kind": "money_story",
+  "money_topic": "records",
+  "licence": "CC-BY-4.0",
+  "author": "Masha'l contributors",
+  "status": "sample",
+  "review": {
+    "native_speaker_checked": false,
+    "note": "Written by the developer as a sample. A native Pashto speaker and a teacher must check spelling, grammar and grade level before pupils see it."
+  },
+  "audio": null,
+  "summary_en": "Shabnam helps in her uncle's shop and writes down every sale. In the evening the 200 rupees in the cash box match the 200 rupees in her notebook.",
+  "paragraphs": [
+    "د شبنم تره یو کوچنی دوکان لري. شبنم له ښوونځي وروسته ورسره مرسته کوي.",
+    "هر کله چې څوک یو شی اخلي، شبنم یې په کتابچه کې لیکي: کوم شی، او په څو روپیو.",
+    "نن یې ولیکل: صابون شل روپۍ، چای اتیا روپۍ، بوره سل روپۍ.",
+    "ماښام تره پیسې شمېري. په صندوق کې دوه سوه روپۍ دي. شبنم په کتابچه کې جمع کوي: دوه سوه روپۍ.",
+    "تره خوشحاله کېږي او وايي: کتابچه راته ښيي چې هره روپۍ له کومه راغلې ده."
+  ],
+  "questions": [
+    {
+      "ps": "شبنم په کتابچه کې څه لیکي؟",
+      "en": "What does Shabnam write in the notebook?"
+    },
+    {
+      "ps": "نن د څو روپیو سودا وشوه؟",
+      "en": "How many rupees' worth was sold today?"
+    },
+    {
+      "ps": "که کتابچه او صندوق برابر نه وي، څه به وکړې؟",
+      "en": "If the notebook and the cash box don't match, what would you do?"
+    }
+  ]
+}

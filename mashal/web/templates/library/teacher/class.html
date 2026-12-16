@@ -18,6 +18,19 @@ may differ in size.</p>
 <p class="row">{% for w, en, n in cu.hard_words %}<span class="tag"><span class="ps" dir="rtl" lang="ps">{{ w }}</span> {{ en }} ({{ n }})</span>{% endfor %}</p>
 {% endif %}
 
+{% if money_steps %}
+<h2>Money path</h2>
+<p class="muted">How many pupils have finished a story on each step. <a href="/library/teacher/money">Choose which stories go on each step</a>.</p>
+<table class="progress">
+  <tr><th>Step</th><th>Girls</th><th>Boys</th>{% if money_steps[0].of.unrecorded %}<th>Not recorded</th>{% endif %}</tr>
+  {% for su in money_steps %}
+  <tr><td>{{ su.step.number }}. {{ su.step.title_en }}</td>
+    <td>{{ su.done.girl }} of {{ su.of.girl }}</td><td>{{ su.done.boy }} of {{ su.of.boy }}</td>
+    {% if su.of.unrecorded %}<td>{{ su.done.unrecorded }} of {{ su.of.unrecorded }}</td>{% endif %}</tr>
+  {% endfor %}
+</table>
+{% endif %}
+
 <h2>Pupils</h2>
 <table class="progress">
   <tr><th>Name</th><th>Stories opened</th><th>Finished</th><th>Reading</th><th>Listening</th>

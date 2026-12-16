@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from mashal.core.models import Pupil, SchoolClass, Teacher
-from mashal.library import content, practice
+from mashal.library import exercises, practice
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 
 LEARNED_BOX = 4  # right four times in a row, the last after a week's wait
@@ -141,7 +141,9 @@ def _week_seconds(db: Session, ids: list[int], since: datetime) -> dict[int, flo
     return out
 
 
-def hard_words(db: Session, ids: list[int], top: int = 8) -> list[tuple[str, str, int]]:
+def hard_words(
+    db: Session, ids: list[int], school_id: int, top: int = 8
+) -> list[tuple[str, str, int]]:
     """Practice words this class missed most often (all kinds of item on that word)."""
     if not ids:
         return []
@@ -155,7 +157,7 @@ def hard_words(db: Session, ids: list[int], top: int = 8) -> list[tuple[str, str
         kind, _, key = a.item_id.partition(":")
         if kind != "shape":
             misses[key] += 1
-    words = content.words()
+    words = exercises.pool(db, school_id).words
     return [(words[k].word, words[k].en, n) for k, n in misses.most_common(top) if k in words]
 
 
@@ -170,7 +172,7 @@ def class_use(db: Session, cls: SchoolClass, now: datetime | None = None) -> Cla
         pupils=ordered,
         access=_access(ordered, lambda u: u.device_seconds),
         access_week=_access(ordered, lambda u: week[u.pupil.id]),
-        hard_words=hard_words(db, list(uses)),
+        hard_words=hard_words(db, list(uses), cls.school_id),
     )
 
 
@@ -195,7 +197,7 @@ def pupil_detail(db: Session, pupil: Pupil) -> dict:
         (s for s in states if s.misses and s.box < LEARNED_BOX),
         key=lambda s: -s.misses,
     )[:10]
-    words = content.words()
+    words = exercises.pool(db, pupil.school_class.school_id).words
 
     def label(item_id: str) -> str:
         kind, _, key = item_id.partition(":")

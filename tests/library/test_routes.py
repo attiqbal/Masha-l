@@ -3,7 +3,7 @@ from sqlalchemy import select
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, Teacher
-from mashal.library import practice
+from mashal.library import exercises, practice
 from mashal.library.models import PracticeState, ReadingEvent
 from mashal.library.samples import import_samples
 
@@ -96,7 +96,7 @@ def test_service_worker_keeps_only_pupil_pages_and_forgets_on_sign_out(client):
     assert 'msg.type === "signed-out"' in sw
     assert "opaqueredirect" in sw  # sent back to sign-in: forget the pupil's pages
     # Only the shelf, practice, letters and stories are kept as pages.
-    assert r"^\/library\/(|practice|letters|read\/\d+)$" in sw
+    assert r"^\/library\/(|practice|letters|money|read\/\d+)$" in sw
 
 
 def test_story_with_recording_gets_player_and_timings(
@@ -140,10 +140,12 @@ def test_timing_tool_is_for_teachers(client, db, published):
     assert r.status_code == 200 and "data-words=" in r.text
 
 
-def test_deck_starts_with_new_items_in_curriculum_order(client, pupil):
+def test_deck_starts_with_new_items_in_curriculum_order(client, db, pupil):
     d = client.get("/library/api/deck").json()
     assert d["pupil"] == pupil.id
-    assert [i["id"] for i in d["items"]] == practice.curriculum()[:4]
+    pool = exercises.pool(db, pupil.school_class.school_id)
+    assert [i["id"] for i in d["items"]] == practice.curriculum(pool=pool)[:4]
+    assert d["items"][0]["id"] == "picture:house"  # the first published set: home and family
     assert d["rules_version"] == practice.RULES_VERSION
 
 

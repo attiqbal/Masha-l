@@ -121,3 +121,17 @@ class ElderStoryEvent(Base):
     teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"))
     note: Mapped[str] = mapped_column(Text, default="")
     at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class MoneyTopic(Base):
+    """A teacher's choice of money-path step for a money story, at their school. ``topic``
+    None takes the story off the path. Without a row, the story's own ``data.money_topic``
+    counts (bundled samples carry one)."""
+
+    __tablename__ = "library_money_topic"
+
+    school_id: Mapped[int] = mapped_column(ForeignKey("schools.id"), primary_key=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("content_items.id"), primary_key=True)
+    topic: Mapped[str | None] = mapped_column(String(40))
+    set_by_teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id"))
+    set_at: Mapped[datetime | None] = mapped_column(DateTime)
