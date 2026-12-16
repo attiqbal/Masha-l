@@ -15,7 +15,9 @@ incident.
 ## Level 1: children's data at risk
 
 1. **Stop it.** If a device or account is misused, switch the hub's Wi-Fi off. If a stick is
-   lost, note which backups were on it (the file names give the dates).
+   lost, note which backups were on it (the file names give the dates) and whether they were
+   encrypted (`.tar.enc`). If a PIN may have been seen, or the hub was stolen, the head teacher
+   resets every teacher's PIN on the new or recovered hub: that also ends their sessions.
 2. **Keep the evidence.** Do not wipe anything. Take a USB backup if the hub still works.
 3. **Tell the head teacher and the district hub the same day.** The district hub tells the
    project lead and the district steering group.

@@ -57,4 +57,8 @@ The installer sets the Mac mini never to sleep and to switch itself back on afte
 and the school website starts by itself at boot. The nightly job runs at 02:30; if the hub was
 off then, it runs the next night, and the health page shows the gap.
 
+The installer also asks whether to turn on disk encryption (the school decides; see
+[the threat model](../security/THREAT_MODEL.md)) and makes the backup key: write down the
+recovery code it shows ([BACKUP_RESTORE.md](BACKUP_RESTORE.md)).
+
 With `--https`, tablets need a one-time set-up: [HTTPS.md](HTTPS.md).
