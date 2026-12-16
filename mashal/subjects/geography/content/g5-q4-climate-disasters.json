@@ -1,0 +1,93 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: هوا، اقلیم او خوندیتوب",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q4-climate-disasters",
+    "lessons": [
+      "g5-08-weather-climate",
+      "g5-10-natural-disasters"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)",
+      "NDMA Pakistan"
+    ],
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "د ډېرو کلونو منځنۍ هوا ته څه وايي؟",
+        "options": [
+          "موسم",
+          "اقلیم",
+          "باد",
+          "باران"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د مون سون باران کله ورېږي؟",
+        "options": [
+          "جنوري-مارچ",
+          "جولای-سپتمبر",
+          "اکتوبر-دسمبر",
+          "اپرېل-مۍ"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "هر څومره چې پورته ځې، هوا څنګه کېږي؟",
+        "options": [
+          "ګرمه",
+          "سړه",
+          "یو شان",
+          "لونده"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د زلزلې پر مهال څه وکړو؟",
+        "options": [
+          "منډه کړو د زینو په لور",
+          "کېناستل، ځان پټول، ټینګ نیول",
+          "کړکۍ ته ودرېږو",
+          "پورته پوړ ته لاړ شو"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "د سیلاب پر مهال چېرته لاړ شو؟",
+        "options": [
+          "د سیند غاړې ته",
+          "لوړ ځای ته",
+          "په اوبو کې",
+          "ټیټ ځای ته"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "number",
+        "prompt": "لویه زلزله په کوم کال کې زموږ صوبې ته راغله؟",
+        "answer": 2005
+      },
+      {
+        "type": "choice",
+        "prompt": "کوم کار د سیلاب زیان کموي؟",
+        "options": [
+          "ونې پرې کول",
+          "ونې کرل",
+          "ناوې بندول",
+          "د سیند په غاړه کور جوړول"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{% if map and map.questions %}
+<section class="geo-quiz" aria-label="د نقشې تمرین">
+  <h2>🎯 د نقشې تمرین <span class="en">Map practice (not saved)</span></h2>
+  {% if marked %}<p class="geo-score"><strong>{{ marked.score }} / {{ marked.total }}</strong></p>{% endif %}
+  <form method="post" action="{{ action or '' }}">
+  {% for q in map.questions %}{% set i = loop.index0 %}
+    <div class="geo-quiz-q{% if marked %} {{ 'right' if marked.right[i] else 'wrong' }}{% endif %}" data-q="{{ i }}">
+      <label for="m{{ i }}">{{ loop.index }}. {{ q.prompt }}</label>
+      <select name="m{{ i }}" id="m{{ i }}" class="geo-answer" {% if not action %}disabled{% endif %}>
+        <option value="">—</option>
+        {% for key, h in map.hotspots.items() %}<option value="{{ key }}" {% if taps and taps[i] == key %}selected{% endif %}>{{ h.name }}</option>{% endfor %}
+      </select>
+      <button type="button" class="geo-pick" data-q="{{ i }}">👆 په نقشه یې وټاکه</button>
+      {% if marked and not marked.right[i] %}<p class="small">✔ {{ map.hotspots[q.answer].name }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  {% if action %}<button type="submit">وګوره <span class="en">Check</span></button>{% endif %}
+  </form>
+</section>
+{% endif %}

@@ -1,0 +1,84 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "د نړۍ اقلیمي سیمې او مون سون",
+  "body": "هوا د یوې ورځې حال دی؛ اقلیم د ډېرو کلونو منځنی حال دی.\nد اقلیم عوامل: له استوا نه لرې والی، لوړوالی، سمندر ته نږدې والی او بادونه.\nاستوا ته نږدې ګرم او لوند اقلیم دی؛ قطبونو ته نږدې ډېر سوړ دی؛ تر منځ یې معتدل اقلیم دی.\nپه اوړي کې وچه ګرمېږي او له هند سمندر نه لوند باد راکاږي. دا باد د مون سون باران راوړي (جولای تر سپتمبر).\nپاکستان ډېری وچ اقلیم لري؛ شمالي غرونه ساړه او ساحل معتدل دی.\nد نړۍ تودوخه بدلون راولي: ډېر ګرم اوړي، کم یا ډېر باران، او ویلي کېدونکي ګلیشیرونه.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g6-03-climate-regions-monsoon",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+        "grade": 6,
+        "outcome": "Unit 3: Climatic regions of the world; weather vs climate; factors; Pakistan's climatic zones; monsoon"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+        "grade": 6,
+        "outcome": "A-05 to A-09: weather and climate, climate distribution, climate change"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+      "Natural Earth (public domain), https://www.naturalearthdata.com",
+      "Pakistan Meteorological Department, https://www.pmd.gov.pk"
+    ],
+    "text_en": "Weather is the state of one day; climate is the long-term average. Climate depends on latitude, height,\ndistance from the sea and winds. Near the equator it is hot and wet; near the poles very cold; between is\ntemperate. In summer the land heats up and draws moist wind from the Indian Ocean: the monsoon (July to\nSeptember). Most of Pakistan is dry; the northern mountains are cold and the coast mild. Global warming is\nchanging this: hotter summers, irregular rain and melting glaciers.",
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "map": {
+      "id": "world",
+      "hotspots": {
+        "equator": {
+          "name": "استوا",
+          "fact": "استوا ته نږدې ځایونه ټول کال ګرم او لوند وي. باراني ځنګلونه دلته دي."
+        },
+        "arctic": {
+          "name": "شمالي قطب سیمه",
+          "fact": "ډېر سوړ؛ ځمکه ټول کال کنګل وي."
+        },
+        "antarctica": {
+          "name": "انټارکټیکا",
+          "fact": "په نړۍ کې تر ټولو سړه ځای."
+        },
+        "africa": {
+          "name": "افریقا",
+          "fact": "د صحرا لویه دښته ګرمه او وچه ده؛ استوا ته نږدې باراني ځنګلونه دي."
+        },
+        "europe": {
+          "name": "اروپا",
+          "fact": "معتدل اقلیم: نه ډېر ګرم، نه ډېر سوړ."
+        },
+        "south-america": {
+          "name": "جنوبي امریکا",
+          "fact": "د امازون باراني ځنګل د نړۍ تر ټولو لوی باراني ځنګل دی."
+        },
+        "pakistan": {
+          "name": "پاکستان",
+          "fact": "پاکستان په ګرمه او وچه سیمه کې دی، خو په شمال کې سوړ غرنی اقلیم لري. د مون سون باران د اوړي په پای کې راځي."
+        },
+        "indian": {
+          "name": "هند سمندر",
+          "fact": "په اوړي کې له دې سمندر نه لوند باد راځي او د مون سون باران راوړي."
+        }
+      },
+      "notes": []
+    },
+    "map_questions": [
+      {
+        "prompt": "تر ټولو سړه وچه کومه ده؟",
+        "answer": "antarctica"
+      },
+      {
+        "prompt": "د مون سون لوند باد له کوم سمندر نه راځي؟",
+        "answer": "indian"
+      },
+      {
+        "prompt": "امازون باراني ځنګل په کومه وچه کې دی؟",
+        "answer": "south-america"
+      }
+    ]
+  }
+}

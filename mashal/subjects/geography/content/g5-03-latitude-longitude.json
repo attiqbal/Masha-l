@@ -1,0 +1,86 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "عرض البلد او طول البلد",
+  "body": "ګلوب د ځمکې کوچنۍ ګرده بڼه ده. په ګلوب او نقشه باندې فرضي کرښې دي.\nهغه کرښې چې له لوېدیځ نه ختیځ ته ځي، د عرض البلد کرښې دي. منځنۍ یې استوا کرښه ده (۰ درجې).\nهغه کرښې چې له شمالي قطب نه جنوبي قطب ته ځي، د طول البلد کرښې دي. لومړۍ یې د ګرینویچ کرښه ده (۰ درجې).\nد دې کرښو په مرسته موږ د هر ځای پته موندلی شو، لکه په کلي کې د کور پته.\nپاکستان نږدې د ۲۴ او ۳۷ درجو شمالي عرض البلد او د ۶۱ او ۷۷ درجو ختیځ طول البلد تر منځ پروت دی.\nنړۍ د وخت په سیمو وېشل شوې ده. پاکستان د ګرینویچ نه پنځه ساعته مخکې دی.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-03-latitude-longitude",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Recognize latitudes, longitudes and time zones; use latitude and longitude for grid references"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Natural Earth (public domain), https://www.naturalearthdata.com"
+    ],
+    "text_en": "Lines of latitude run west-east; the equator is 0 degrees. Lines of longitude run pole to pole; the\nprime meridian through Greenwich is 0 degrees. Together they give every place an address. Pakistan lies\nroughly between 24 and 37 degrees north and 61 and 77 degrees east. Pakistan time is five hours ahead of\nGreenwich.",
+    "review_flags": [
+      "pashto_native_review"
+    ],
+    "map": {
+      "id": "world",
+      "hotspots": {
+        "equator": {
+          "name": "استوا کرښه",
+          "fact": "استوا کرښه ځمکه په دوو نیمو وېشي: شمالي او جنوبي. عرض البلد یې ۰ درجې دی."
+        },
+        "prime-meridian": {
+          "name": "لومړنۍ نیمروځ کرښه",
+          "fact": "دا کرښه له ګرینویچ (لندن) نه تېرېږي. طول البلد یې ۰ درجې دی."
+        },
+        "pakistan": {
+          "name": "پاکستان",
+          "fact": "پاکستان په آسیا کې دی، د استوا شمال ته او د لومړنۍ نیمروځ کرښې ختیځ ته."
+        },
+        "asia": {
+          "name": "آسیا",
+          "fact": "آسیا تر ټولو لویه وچه ده. پاکستان په آسیا کې دی."
+        },
+        "africa": {
+          "name": "افریقا",
+          "fact": "افریقا دویمه لویه وچه ده. استوا کرښه یې له منځه تېرېږي."
+        },
+        "europe": {
+          "name": "اروپا",
+          "fact": "اروپا د آسیا لوېدیځ ته ده. دواړه په یوه وچه نښتي دي."
+        },
+        "north-america": {
+          "name": "شمالي امریکا",
+          "fact": "شمالي امریکا د اتلانتیک او ارام سمندر تر منځ ده."
+        },
+        "south-america": {
+          "name": "جنوبي امریکا",
+          "fact": "جنوبي امریکا د شمالي امریکا جنوب ته ده."
+        },
+        "australia": {
+          "name": "آسټرالیا",
+          "fact": "آسټرالیا تر ټولو کوچنۍ وچه ده. دا یو هېواد هم دی."
+        },
+        "antarctica": {
+          "name": "انټارکټیکا",
+          "fact": "انټارکټیکا په جنوبي قطب کې ده او ټوله یې واوره او یخ دی."
+        }
+      },
+      "notes": []
+    },
+    "map_questions": [
+      {
+        "prompt": "په استوا کرښه ټک ووهه.",
+        "answer": "equator"
+      },
+      {
+        "prompt": "په لومړنۍ نیمروځ کرښه ټک ووهه.",
+        "answer": "prime-meridian"
+      },
+      {
+        "prompt": "پاکستان چېرته دی؟ ټک یې کړه.",
+        "answer": "pakistan"
+      }
+    ]
+  }
+}

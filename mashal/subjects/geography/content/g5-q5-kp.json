@@ -1,0 +1,86 @@
+{
+  "kind": "quiz",
+  "grade": 5,
+  "title": "ازموینه: خیبر پښتونخوا",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-q5-kp",
+    "lessons": [
+      "g5-09-our-province-kp"
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020)"
+    ],
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "د خیبر پښتونخوا پلازمېنه کومه ده؟",
+        "options": [
+          "مردان",
+          "پېښور",
+          "سوات",
+          "ایبټ اباد"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choice",
+        "prompt": "خیبر درّه پاکستان له کوم هېواد سره نښلوي؟",
+        "options": [
+          "ایران",
+          "چین",
+          "افغانستان",
+          "هند"
+        ],
+        "answer": 2,
+        "picture": "/static/subjects/geography/maps/kp.svg"
+      },
+      {
+        "type": "choice",
+        "prompt": "ترچ میر په کومه غرنۍ لړۍ کې دی؟",
+        "options": [
+          "همالیه",
+          "قراقرم",
+          "هندوکش",
+          "سلیمان"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choice",
+        "prompt": "تربېله بند پر کوم سیند جوړ دی؟",
+        "options": [
+          "اباسین",
+          "د سوات سیند",
+          "د کابل سیند",
+          "چناب"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choice",
+        "prompt": "پخوانۍ قبایلي سیمې په کوم کال له خیبر پښتونخوا سره یو شوې؟",
+        "options": [
+          "۲۰۰۵",
+          "۲۰۱۰",
+          "۲۰۱۸",
+          "۲۰۲۲"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "short",
+        "prompt": "د سوات تر ټولو لوی ښار نوم ولیکه.",
+        "answers": [
+          "مینګوره",
+          "منګوره",
+          "mingora"
+        ]
+      }
+    ]
+  }
+}

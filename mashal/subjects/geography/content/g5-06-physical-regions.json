@@ -1,0 +1,125 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "د پاکستان طبیعي سیمې",
+  "body": "پاکستان ډول ډول ځمکه لري: غرونه، سطح مرتفع، میدانونه، دښتې او ساحل.\n۱. شمالي غرونه: قراقرم، همالیه او هندوکش. د نړۍ ډېرې لوړې څوکې دلته دي، لکه K2.\n۲. لوېدیځ غرونه: سلیمان غرونه او نور غرونه چې له افغانستان سره نږدې دي.\n۳. سطح مرتفع: د بلوچستان سطح مرتفع او پوټوهار.\n۴. د اباسین میدان: سمه او زرخېزه ځمکه چې ډېری خلک او کرنه پکې ده.\n۵. دښتې: تهر، چولستان، تهل او خاران.\n۶. ساحل: د عربي بحیرې غاړه، له کراچۍ نه تر ګوادر پورې.\nپه غرونو کې ژوند سخت دی او خلک پسونه او غواګانې ساتي؛ په میدان کې بزګري ډېره ده.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g5-06-physical-regions",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Identify the main physical regions of Pakistan and describe their distinctive features"
+      },
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+        "grade": 5,
+        "outcome": "Compare the lives of people in different regions of Pakistan"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Curriculum: Social Studies Grade IV-V (2020, notified 8 Feb 2021)",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020); reported by Dawn, 5 Aug 2020, https://www.dawn.com/news/1572590",
+      "Natural Earth (public domain), https://www.naturalearthdata.com",
+      "Heights: Survey of Pakistan / Encyclopaedia Britannica (K2 8,611 m; Nanga Parbat 8,126 m; Tirich Mir 7,708 m)"
+    ],
+    "text_en": "Pakistan has mountains, plateaus, plains, deserts and a coast: the northern mountains (Karakoram,\nHimalaya, Hindu Kush), the western mountains (Sulaiman), the Balochistan and Potohar plateaus, the Indus\nplain, the deserts (Thar, Cholistan, Thal, Kharan) and the coast. Life differs: herding in the mountains,\nfarming on the plain.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "pakistan",
+      "hotspots": {
+        "karakoram": {
+          "name": "قراقرم",
+          "fact": "قراقرم د نړۍ تر ټولو لوړو غرونو یوه لړۍ ده."
+        },
+        "himalaya": {
+          "name": "همالیه",
+          "fact": "همالیه د نړۍ تر ټولو لوړه غرنۍ لړۍ ده. نانګا پربت په دې کې دی."
+        },
+        "hindu-kush": {
+          "name": "هندوکش",
+          "fact": "هندوکش زموږ په صوبه کې دی. ترچ میر یې تر ټولو لوړه څوکه ده."
+        },
+        "sulaiman": {
+          "name": "سلیمان غرونه",
+          "fact": "سلیمان غرونه د اباسین د میدان لوېدیځ ته دي."
+        },
+        "balochistan-plateau": {
+          "name": "د بلوچستان سطح مرتفع",
+          "fact": "لوړه او وچه ځمکه، باران یې لږ دی."
+        },
+        "potohar": {
+          "name": "پوټوهار سطح مرتفع",
+          "fact": "د اسلام اباد سویل ته لوړه ځمکه. تېل او ګاز ترې وځي."
+        },
+        "indus-plain": {
+          "name": "د اباسین میدان",
+          "fact": "سمه او زرخېزه ځمکه. ډېری کرنه دلته کېږي."
+        },
+        "thar": {
+          "name": "تهر دښته",
+          "fact": "د سند په ختیځ کې ګرمه دښته."
+        },
+        "cholistan": {
+          "name": "چولستان دښته",
+          "fact": "د پنجاب په جنوب کې دښته."
+        },
+        "thal": {
+          "name": "تهل دښته",
+          "fact": "د سند (اباسین) او جهلم سیندونو تر منځ دښته."
+        },
+        "kharan": {
+          "name": "خاران دښته",
+          "fact": "د بلوچستان په لوېدیځ کې شګلنه دښته."
+        },
+        "coast": {
+          "name": "ساحل",
+          "fact": "د پاکستان ساحل له کراچۍ نه تر ګوادر پورې غځېدلی دی."
+        },
+        "k2": {
+          "name": "K2 (چوغوري)",
+          "fact": "د پاکستان تر ټولو لوړه څوکه، ۸۶۱۱ متره. په نړۍ کې دویمه."
+        },
+        "nanga-parbat": {
+          "name": "نانګا پربت",
+          "fact": "۸۱۲۶ متره لوړ، په همالیه کې."
+        },
+        "tirich-mir": {
+          "name": "ترچ میر",
+          "fact": "د هندوکش تر ټولو لوړه څوکه، ۷۷۰۸ متره، په چترال کې."
+        },
+        "jk-disputed": {
+          "name": "جموں او کشمیر (شخړه لرونکې سیمه)",
+          "fact": "دا سیمه شخړه لرونکې ده. د پاکستان د رسمي نقشې له مخې وروستی حیثیت به یې د امنیت شورا د پرېکړو سره سم ټاکل کېږي."
+        }
+      },
+      "notes": [
+        "دا نقشه د پاکستان د رسمي سیاسي نقشې (۴ اګست ۲۰۲۰) په څېر ده. جموں او کشمیر شخړه لرونکې سیمه ده: وروستی حیثیت به یې د ملګرو ملتونو د امنیت شورا د اړوندو پرېکړو سره سم ټاکل کېږي. سره ټکي لرونکې کرښه نږدې د کنټرول کرښه ښيي.",
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "په تهر دښته ټک ووهه.",
+        "answer": "thar"
+      },
+      {
+        "prompt": "د پاکستان تر ټولو لوړه څوکه چېرته ده؟",
+        "answer": "k2"
+      },
+      {
+        "prompt": "په هندوکش ټک ووهه.",
+        "answer": "hindu-kush"
+      },
+      {
+        "prompt": "په پوټوهار سطح مرتفع ټک ووهه.",
+        "answer": "potohar"
+      }
+    ]
+  }
+}

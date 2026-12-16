@@ -1,0 +1,99 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "غرونه، سطح مرتفع او درې",
+  "body": "د ځمکې پاسنۍ برخه (قشر) په لویو تختو وېشل شوې ده. کله چې تختې یو بل ته ټېل وهي، ځمکه پورته کېږي او غرونه جوړېږي. دې ته قات شوي غرونه وايي.\nهمالیه، قراقرم او هندوکش داسې غرونه دي. تختې لا هم حرکت کوي، ځکه زموږ په سیمه کې زلزلې راځي.\nسطح مرتفع لوړه ځمکه ده چې سر یې پلن دی، لکه پوټوهار او د بلوچستان سطح مرتفع.\nدره د دوو غرونو تر منځ ټیټه ځمکه ده. سیند V بڼې دره جوړوي، ګلیشیر U بڼې دره جوړوي.\nسوات، کاغان او چترال زموږ مشهورې درې دي. د درو خلک کرنه، مالداري او ګرځندوي کوي.",
+  "data": {
+    "subject": "geography",
+    "geo_id": "g6-02-mountains-plateaus-valleys",
+    "rules": "geo-lesson-1",
+    "curriculum": [
+      {
+        "doc": "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+        "grade": 6,
+        "outcome": "Unit 2: Mountains, plateaus and valleys; formation of mountains; major mountains, plateaus and valleys of Pakistan; earthquakes in Pakistan"
+      }
+    ],
+    "sources": [
+      "DCTE Khyber Pakhtunkhwa, Single National Curriculum: Geography Grades VI-VIII (2022)",
+      "Survey of Pakistan, Political Map of Pakistan (4 August 2020); reported by Dawn, 5 Aug 2020, https://www.dawn.com/news/1572590",
+      "Natural Earth (public domain), https://www.naturalearthdata.com"
+    ],
+    "text_en": "The Earth's crust is broken into plates. Where plates push together, the land folds up into fold\nmountains, such as the Himalaya, Karakoram and Hindu Kush. The plates still move, so earthquakes happen\nhere. A plateau is high land with a flat top (Potohar, Balochistan). A valley is low land between\nmountains: rivers cut V-shaped valleys, glaciers U-shaped ones. Swat, Kaghan and Chitral are our\nwell-known valleys.",
+    "review_flags": [
+      "pashto_native_review",
+      "sensitive_border"
+    ],
+    "map": {
+      "id": "pakistan",
+      "hotspots": {
+        "karakoram": {
+          "name": "قراقرم",
+          "fact": "ځوان او لوړ غرونه، د ځمکې د تختو د ټکر نه جوړ شوي. ډېر ګلیشیرونه لري."
+        },
+        "himalaya": {
+          "name": "همالیه",
+          "fact": "د هند تخته شمال ته ټېلوي، ځکه همالیه لا هم لوړېږي او زلزلې راځي."
+        },
+        "hindu-kush": {
+          "name": "هندوکش",
+          "fact": "په چترال کې لوړه غرنۍ لړۍ."
+        },
+        "sulaiman": {
+          "name": "سلیمان غرونه",
+          "fact": "د لوېدیځ غرونو برخه؛ تر شمالي غرونو ټیټ دي."
+        },
+        "potohar": {
+          "name": "پوټوهار سطح مرتفع",
+          "fact": "سطح مرتفع: لوړه ځمکه چې سر یې پلن دی. اوبو په کې ژورې ناوې جوړې کړې دي."
+        },
+        "balochistan-plateau": {
+          "name": "د بلوچستان سطح مرتفع",
+          "fact": "د پاکستان تر ټولو لویه سطح مرتفع؛ وچه ده."
+        },
+        "k2": {
+          "name": "K2",
+          "fact": "۸۶۱۱ متره؛ د نړۍ دویمه لوړه څوکه."
+        },
+        "nanga-parbat": {
+          "name": "نانګا پربت",
+          "fact": "۸۱۲۶ متره."
+        },
+        "tirich-mir": {
+          "name": "ترچ میر",
+          "fact": "۷۷۰۸ متره."
+        },
+        "indus-plain": {
+          "name": "د اباسین میدان",
+          "fact": "سیند خټه راوړې او سمه زرخېزه ځمکه یې جوړه کړې ده."
+        },
+        "gilgit": {
+          "name": "ګلګت",
+          "fact": "په دره کې ښار، د غرونو په منځ کې."
+        },
+        "jk-disputed": {
+          "name": "جموں او کشمیر (شخړه لرونکې سیمه)",
+          "fact": "دا سیمه شخړه لرونکې ده. د پاکستان د رسمي نقشې له مخې وروستی حیثیت به یې د امنیت شورا د پرېکړو سره سم ټاکل کېږي."
+        }
+      },
+      "notes": [
+        "دا نقشه د پاکستان د رسمي سیاسي نقشې (۴ اګست ۲۰۲۰) په څېر ده. جموں او کشمیر شخړه لرونکې سیمه ده: وروستی حیثیت به یې د ملګرو ملتونو د امنیت شورا د اړوندو پرېکړو سره سم ټاکل کېږي. سره ټکي لرونکې کرښه نږدې د کنټرول کرښه ښيي.",
+        "دا یوه ساده نقشه ده؛ پولې او سیندونه نږدې دي، دقیق نه دي."
+      ]
+    },
+    "map_questions": [
+      {
+        "prompt": "په پوټوهار ټک ووهه.",
+        "answer": "potohar"
+      },
+      {
+        "prompt": "په همالیه ټک ووهه.",
+        "answer": "himalaya"
+      },
+      {
+        "prompt": "په نانګا پربت ټک ووهه.",
+        "answer": "nanga-parbat"
+      }
+    ]
+  }
+}
