@@ -202,6 +202,9 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setTextZoom(100); // the hub's pages have their own text size buttons
+        // Marks this as a pupil tablet, so the hub never opens its AI tools or help desk here,
+        // even after cookies are cleared (mashal/ai/routes.py, on_pupil_device).
+        s.setUserAgentString(s.getUserAgentString() + " MashalTablet/1");
         s.setMediaPlaybackRequiresUserGesture(true);
         if (Build.VERSION.SDK_INT >= 26) s.setSafeBrowsingEnabled(false);
         CookieManager.getInstance().setAcceptCookie(true);

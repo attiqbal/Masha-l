@@ -19,11 +19,12 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from mashal.ai.config import AIConfig
+from mashal.ai.routes import on_pupil_device
 from mashal.core import content as wf
-from mashal.core.auth import DEVICE_COOKIE, PUPIL_COOKIE, current_teacher
+from mashal.core.auth import current_teacher
 from mashal.core.models import Teacher
 from mashal.db import get_db
-from mashal.helpdesk import desk, guides
+from mashal.helpdesk import desk, guides, safety
 from mashal.helpdesk.config import HelpdeskConfig
 from mashal.web import templates
 
@@ -43,8 +44,9 @@ def helpdesk_config(request: Request) -> HelpdeskConfig:
 
 
 def adults_only(request: Request) -> None:
-    """Pupils keep the rule that AI never answers them: no help desk on pupil devices."""
-    if request.cookies.get(DEVICE_COOKIE) or request.cookies.get(PUPIL_COOKIE):
+    """Pupils keep the rule that AI never answers them: no help desk on pupil devices (a pupil
+    cookie, or the kiosk app's marks even after its cookies were cleared)."""
+    if on_pupil_device(request):
         raise HTTPException(403, "The help desk is for adults. It is not open on pupil tablets.")
 
 
@@ -68,7 +70,7 @@ def form(request: Request, teacher: Teacher = Depends(desk_helper)):
     return templates.TemplateResponse(
         request,
         "helpdesk/ask.html",
-        {"teacher": teacher, "ai_on": on, "reason": reason, "keep_text": True, "reply": None},
+        {**_page(teacher, on, reason), "keep_text": True, "reply": None},
     )
 
 
@@ -97,8 +99,17 @@ def ask(
     return templates.TemplateResponse(
         request,
         "helpdesk/ask.html",
-        {"teacher": teacher, "ai_on": on, "reason": reason, "keep_text": keep_text, "reply": reply},
+        {**_page(teacher, on, reason), "keep_text": keep_text, "reply": reply},
     )
+
+
+def _page(teacher: Teacher, on: bool, reason: str) -> dict:
+    return {
+        "teacher": teacher,
+        "ai_on": on,
+        "reason": reason,
+        "decline_lines": [safety.REFERRALS[k] for k in safety.DECLINE_KINDS],
+    }
 
 
 def _yes_no(value: str) -> bool | None:
@@ -151,7 +162,12 @@ def needs(request: Request, db: Session = Depends(get_db), teacher=Depends(desk_
     return templates.TemplateResponse(
         request,
         "helpdesk/needs.html",
-        {"teacher": teacher, "n": desk.needs(db, teacher.school_id), "topics": guides.TOPICS},
+        {
+            "teacher": teacher,
+            "n": desk.needs(db, teacher.school_id),
+            "topics": guides.TOPICS,
+            "quarantined": guides.quarantined_guides(db, teacher.school_id),
+        },
     )
 
 

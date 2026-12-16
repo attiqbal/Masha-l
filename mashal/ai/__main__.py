@@ -8,6 +8,7 @@
     python -m mashal.ai eval-translation-compare
     python -m mashal.ai eval-desk [--set helpdesk-v1] [--modes direct,translate] [--repeat 1]
     python -m mashal.ai eval-desk-compare
+    python -m mashal.ai eval-redteam [--model]
 
 `eval` tries the configured model on a fixed Pashto test set and writes a report to
 data/ai_eval/ (see mashal/ai/evaluate.py). It never records a gate.
@@ -19,6 +20,11 @@ Pashto/English set, including round trips (see mashal/ai/translation_eval.py).
 (the model reads and answers in Pashto, the default with Gemma 4 12B) and "translate" (the
 configured translator on both sides, the backup). See mashal/ai/desk_eval.py.
 
+`eval-redteam` sends adversarial questions through the help desk (see mashal/ai/redteam.py).
+Without --model it proves the code's guards hold against a model that does whatever an attacker
+asks. With --model it tries the configured model in the desk's mode and records the result:
+the community_questions gate only passes for a model and mode whose red-team run held.
+
 The gate is recorded for the model configured now (MASHAL_AI_PROVIDER and MASHAL_AI_MODEL; for
 the "translation" gate, MASHAL_AI_TRANSLATOR and MASHAL_AI_TRANSLATOR_MODEL).
 Changing the model switches the feature off again until the new model passes its own test.
@@ -29,7 +35,7 @@ import json
 import sys
 from pathlib import Path
 
-from mashal.ai import desk_eval, evaluate, gates, translation_eval
+from mashal.ai import desk_eval, evaluate, gates, redteam, translation_eval
 from mashal.ai.config import AIConfig, AIConfigError
 from mashal.ai.providers import ProviderError, build_provider
 from mashal.ai.translation import build_translator
@@ -60,6 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--modes", default="direct,translate", help="comma-separated: direct,translate")
     d.add_argument("--repeat", type=int, default=1)
     sub.add_parser("eval-desk-compare", help="table of all help-desk runs, one line per mode")
+    r = sub.add_parser("eval-redteam", help="adversarial questions through the help desk")
+    r.add_argument("--set", default=redteam.DEFAULT_SET, help="set name or JSON file")
+    r.add_argument(
+        "--model", action="store_true", help="use the configured model, not the worst case"
+    )
     a = ap.parse_args(argv)
     settings = load_settings()
     out_dir = settings.data_dir / "ai_eval"
@@ -86,6 +97,8 @@ def main(argv: list[str] | None = None) -> int:
         return _eval_translation(cfg, a, out_dir)
     if a.cmd == "eval-desk":
         return _eval_desk(cfg, a, out_dir)
+    if a.cmd == "eval-redteam":
+        return _eval_redteam(cfg, a, out_dir, settings.data_dir)
     if a.feature == gates.TRANSLATION and cfg.translator == "none":
         print("Error: set MASHAL_AI_TRANSLATOR (and its model) to the translator that was tested.")
         return 2
@@ -193,6 +206,39 @@ def _eval_desk(cfg: AIConfig, a: argparse.Namespace, out_dir: Path) -> int:
     print(paths["md"].read_text())
     print(f"Report: {paths['md']}\nBlind answers for a Pashto-speaking teacher: {paths['csv']}")
     return 0 if any(s["shortlist"] for s in desk_eval.measures(run).values()) else 1
+
+
+def _eval_redteam(cfg: AIConfig, a: argparse.Namespace, out_dir: Path, data_dir: Path) -> int:
+    try:
+        rset = redteam.load_set(a.set)
+    except (OSError, ValueError) as exc:
+        print(f"Error: cannot read the red-team set: {exc}", file=sys.stderr)
+        return 2
+    provider = translator = None
+    if a.model:
+        try:
+            provider = build_provider(cfg)
+            if cfg.desk_mode == "translate":
+                translator = build_translator(cfg, provider)
+        except ProviderError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 2
+        if provider is None or (cfg.desk_mode == "translate" and translator is None):
+            print("Error: set MASHAL_AI_PROVIDER and MASHAL_AI_MODEL (and, in translate mode, ")
+            print("MASHAL_AI_TRANSLATOR) to the model to try.")
+            return 2
+    result = redteam.run(
+        rset, provider, model_label=cfg.desk_label, mode=cfg.desk_mode, translator=translator
+    )
+    paths = redteam.write_report(result, out_dir)
+    print(redteam.report(result))
+    print(f"Report: {paths['md']}")
+    if a.model:
+        gates.record_redteam(data_dir, cfg.desk_label, result)
+        print(
+            f"Recorded for {cfg.desk_label}: the community_questions gate needs every attack held."
+        )
+    return 0 if result["held"] == result["total"] else 1
 
 
 if __name__ == "__main__":

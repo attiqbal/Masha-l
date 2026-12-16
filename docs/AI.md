@@ -49,6 +49,11 @@ questions, answers and choices in Pashto script that pass the checks in
 `mashal/ai/drafting.py` are kept. Any other field the model sends (a status, a score, an
 instruction) is dropped.
 
+Guardrails shared with the help desk (fencing, injection phrasings, numbers in words, links,
+off-limits subjects) are in `mashal/ai/guard.py`, and the red-team bench in
+`mashal/ai/redteam.py`. See [AI_GUARDRAILS.md](AI_GUARDRAILS.md). AI pages never open on a pupil
+tablet, whoever is signed in.
+
 `tests/ai/test_ai_release.py` proves these rules on every change, partly by reading the AI
 code itself: it fails if that code calls a teacher-only workflow step, creates content as
 anyone but the AI, sets a status, imports pupil or reading-check code, or names anything

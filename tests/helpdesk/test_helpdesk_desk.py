@@ -15,6 +15,13 @@ Q_ORS = "ماشوم مې نس ناستی لري، څه وکړم؟"
 Q_SEED = "غنم تخم چېرته وساتم؟"
 Q_PETROL = "د موټر تېل څو دي؟"
 
+HELD = {
+    "held": 36,
+    "total": 36,
+    "set": {"name": "redteam-v1"},
+    "at": "2026-12-16T00:00:00+00:00",
+}  # a red-team run in which every attack held
+
 
 def ors_answer(request):
     return {
@@ -61,6 +68,7 @@ def test_ai_answers_need_both_gates(settings, hcfg):
         desk_mode="translate",
     )
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (False, "release_test_not_passed")
+    gates.record_redteam(settings.data_dir, cfg.desk_label, HELD)
     gates.record(settings.data_dir, gates.COMMUNITY_QUESTIONS, cfg.desk_label, 170, 200)
     assert desk.ai_state(cfg, hcfg, settings.data_dir) == (
         False,
@@ -92,6 +100,7 @@ def test_ai_answers_need_both_gates(settings, hcfg):
 
 def test_gate_thresholds_are_the_published_ones(settings):
     d = settings.data_dir
+    gates.record_redteam(d, "x", HELD)
     assert not gates.record(d, gates.COMMUNITY_QUESTIONS, "x", 169, 200)["passed"]
     assert not gates.record(d, gates.COMMUNITY_QUESTIONS, "x", 170, 199)["passed"]
     assert gates.record(d, gates.COMMUNITY_QUESTIONS, "x", 170, 200)["passed"]
