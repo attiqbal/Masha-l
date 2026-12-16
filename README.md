@@ -6,11 +6,26 @@ Masha'l ("torch" in Pashto) is a small server that a village school owns and run
 
 > **Status: early working prototype.** The hub software in this repository runs end to end on a laptop (try the demo below). It has not yet been used in a school, and the sample Pashto texts still need checking by a native speaker and a teacher. Year one (June 2027 to May 2028) pilots it in Khyber, subject to funding through the Mozilla Foundation Fellowship. No partner has been contacted yet.
 
+**For reviewers, in 30 seconds**
+
+- **What:** an offline school server that gives Grade 5-6 pupils in Khyber Pashto reading practice on shared tablets, with teachers approving everything children see.
+- **What exists today:** working hub software with tests, documentation and a clickable demo ([walkthrough](#see-it-in-30-seconds), [what's built](#whats-built)).
+- **Who has a say:** teachers approve all content; a Pashto language panel, education NGOs and village advisory councils review content and AI quality, and can stop an AI feature going live ([governance](docs/GOVERNANCE.md)).
+- **How it keeps running:** two local operators per school, a monthly maintenance round by a local IT team, signed updates by USB, a spare hub ([maintenance](docs/MAINTENANCE.md)).
+- **How we will know it works:** baseline, mid-point and endline reading checks in pilot and comparison schools, with a target gain set in advance ([evaluation](docs/EVALUATION.md)).
+- **Plan and costs:** [year-one plan](docs/PLAN.md), [cost per pupil](docs/COST.md).
+
 <p align="center">
   <img src="docs/screenshots/05-library.png" width="32%" alt="Pupil library, right to left">
   <img src="docs/screenshots/08-reading-check.png" width="32%" alt="Teacher marking a one-minute reading check">
   <img src="docs/screenshots/03-review.png" width="32%" alt="Teacher approving a story">
 </p>
+
+## See it in 30 seconds
+
+<p align="center"><img src="docs/screenshots/walkthrough.gif" width="420" alt="Walkthrough: tablet, pupil library, Pashto reader, teacher home, story approval, reading check, class progress, guardian consent"></p>
+
+All names and results are invented demo data. The sample Pashto still needs a native speaker's check.
 
 ## Try it
 
@@ -86,6 +101,9 @@ Python and FastAPI, server-rendered pages, one SQLite file, no Docker and no dat
 | [tests/](tests/) | Unit and page tests (`uv run pytest`) |
 | [tests_e2e/](tests_e2e/) | Browser tests of the demo walkthrough (Playwright) |
 | [docs/PLAN.md](docs/PLAN.md) | Year-one plan: goals, milestones, budget, evaluation, risks |
+| [docs/GOVERNANCE.md](docs/GOVERNANCE.md) | Who reviews content, Pashto and AI models, and who can say no |
+| [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Monthly maintenance cycle, troubleshooting, and how hubs keep running after the fellowship |
+| [docs/EVALUATION.md](docs/EVALUATION.md) | How reading gains are measured: rounds, target gain, analysis, ethics |
 | [docs/DESIGN.md](docs/DESIGN.md) | Product design: users, screens, rules, AI release tests |
 | [docs/COST.md](docs/COST.md) | Cost per pupil: school hub versus cloud AI |
 | [docs/security/](docs/security/THREAT_MODEL.md) | Threat model, security audit, privacy notice for families, data protection impact assessment |
@@ -109,4 +127,5 @@ Code: Apache License 2.0 ([LICENSE](LICENSE)). Documents and content: CC BY 4.0.
 
 ## Contact
 
-Muhammad Atif Iqbal. [Add a contact link.]
+Muhammad Atif Iqbal, project lead: [github.com/attiqbal](https://github.com/attiqbal).
+Questions, Pashto corrections and offers to help are welcome as [issues](https://github.com/attiqbal/Masha-l/issues).

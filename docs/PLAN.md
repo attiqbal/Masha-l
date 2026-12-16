@@ -61,7 +61,7 @@ No partner has been contacted yet. After shortlisting, the project will approach
 
 ## Governance
 
-A village advisory council of elders, religious scholars, women and parents gives trust and advice; it cannot restrict a child's access or see records. A district steering group meets quarterly. Each school signs a one-page charter.
+A village advisory council of elders, religious scholars, women and parents gives trust and advice; it cannot restrict a child's access or see records. A district steering group meets quarterly. Each school signs a one-page charter. Teachers approve all content, and a Pashto language panel (planned: the University of Peshawar Pashto department) and education NGOs review content and AI model quality. Details: [GOVERNANCE.md](GOVERNANCE.md); hub upkeep: [MAINTENANCE.md](MAINTENANCE.md); measurement: [EVALUATION.md](EVALUATION.md).
 
 ## Open outputs (by May 2028)
 
