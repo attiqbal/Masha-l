@@ -173,3 +173,7 @@ def test_another_subject_with_a_starter_tag_is_ignored(db, teachers, decks):
         store.DECK_TYPES
     )
     assert len(store.latest_versions(db, a.school_id)) == len(decks)
+
+
+def test_teachers_find_the_starter_page_from_their_home(teacher_client):
+    assert 'href="/subjects/starter/teacher"' in teacher_client.get("/teacher").text
