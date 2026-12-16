@@ -1,0 +1,22 @@
+/* E-paper and low-end screens (docs/TABLET.md). Applies when <html> has class "epaper"
+   (set by display.js). E-paper redraws slowly and shows 16 greys at most, so: no motion,
+   no shadows, no pale greys, black on white, thicker borders, larger touch targets. */
+html.epaper *, html.epaper *::before, html.epaper *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.epaper { --ink: #000; --accent: #000; --bg: #fff; --muted: #333; }
+html.epaper body { background: #fff; color: #000; }
+html.epaper header.top { background: #000; border-bottom: 2px solid #000; }
+html.epaper .card, html.epaper .tile { border: 2px solid #000; }
+html.epaper button, html.epaper .button { background: #000; color: #fff; min-height: 48px; }
+html.epaper header.top button { background: #fff; color: #000; }
+html.epaper .names button { border-width: 3px; }
+html.epaper a { color: #000; text-decoration-thickness: 2px; }
+html.epaper .badge { border: 1px solid #000; background: #fff; }
+html.epaper .badge.ok, html.epaper .badge.warn, html.epaper .badge.ai { background: #fff; }
+html.epaper th, html.epaper td { border-bottom-color: #000; }
+html.epaper img { filter: grayscale(1) contrast(1.2); }

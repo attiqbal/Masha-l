@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Tells tablets on the school Wi-Fi where the hub is (Bonjour, _mashal._tcp). -->
+  <key>Label</key><string>org.mashal.mdns</string>
+  <key>UserName</key><string>@USER@</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string><string>-c</string>
+    <string>set -a; . @HOME@/mashal.env; set +a; exec @HOME@/current/venv/bin/python -m mashal.ops.mdns --port @PORT@</string>
+  </array>
+  <key>WorkingDirectory</key><string>@HOME@</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>@HOME@/data/logs/mdns.log</string>
+  <key>StandardErrorPath</key><string>@HOME@/data/logs/mdns.log</string>
+</dict>
+</plist>

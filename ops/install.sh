@@ -147,7 +147,7 @@ if [ "$service" = 1 ]; then
     # A hub must come back by itself: never sleep, and power on again after a power cut.
     pmset -a sleep 0 disksleep 0 autorestart 1 womp 1 || echo "Note: could not set power options."
     mkdir -p "$home/data/logs" && chown "$user" "$home/data/logs"
-    for name in org.mashal.hub org.mashal.nightly; do
+    for name in org.mashal.hub org.mashal.nightly org.mashal.mdns; do
       sed -e "s#@HOME@#$home#g" -e "s#@USER@#$user#g" -e "s#@PORT@#$port#g" \
         "$here/service/$name.plist" > "/Library/LaunchDaemons/$name.plist"
       chmod 644 "/Library/LaunchDaemons/$name.plist"
@@ -155,12 +155,18 @@ if [ "$service" = 1 ]; then
       launchctl bootstrap system "/Library/LaunchDaemons/$name.plist"
     done
   else
-    for unit in mashal.service mashal-nightly.service mashal-nightly.timer; do
+    for unit in mashal.service mashal-nightly.service mashal-nightly.timer mashal-mdns.service; do
       sed -e "s#@HOME@#$home#g" -e "s#@USER@#$user#g" -e "s#@PORT@#$port#g" \
         "$here/service/$unit" > "/etc/systemd/system/$unit"
     done
     systemctl daemon-reload
     systemctl enable --now mashal.service mashal-nightly.timer
+    # Tablets find the hub by mDNS; needs Avahi (avahi-utils). Without it, type the address.
+    if command -v avahi-publish-service >/dev/null 2>&1; then
+      systemctl enable --now mashal-mdns.service
+    else
+      echo "Note: avahi-publish-service is missing; tablets will not find the hub by themselves."
+    fi
   fi
   sleep 3
 fi

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Display test · Masha'l{% endblock %}
+{% block head %}
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+  .ramp { display: flex; border: 1px solid #000; }
+  .ramp span { flex: 1; height: 3rem; }
+  .targets { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .targets button { padding: 0; min-height: 0; }
+  #flash { position: fixed; inset: 0; background: #000; display: none; z-index: 9; }
+  .sample { margin: .25rem 0; }
+  td.k { font-weight: bold; white-space: nowrap; }
+</style>
+{% endblock %}
+{% block content %}
+<h1>Display test</h1>
+<p class="muted">For choosing and setting up pupils' tablets (docs/TABLET.md). Nothing on this page
+is sent to the hub.</p>
+
+<section class="card">
+  <h2>This screen</h2>
+  <table id="facts"><tbody></tbody></table>
+  <p>
+    Screen mode on this tablet:
+    <button type="button" data-mode="auto">Automatic</button>
+    <button type="button" data-mode="epaper">E-paper</button>
+    <button type="button" data-mode="lcd">Normal</button>
+  </p>
+</section>
+
+<section class="card">
+  <h2>Pashto text</h2>
+  <p class="muted">Every size should be easy to read at arm's length, with dots and the letters
+  ټ ډ ړ ږ ښ ګ ڼ ې ۍ ئ clearly apart.</p>
+  {% for s in sizes %}
+  <p class="sample" lang="ps" dir="rtl" style="font-size: {{ s }}px">
+    <span class="ltr muted">{{ s }}px</span>
+    ښوونځی ته ځو، کتاب لولو. ټول ماشومان ګډ لوستل کوي ــ ډېر ښه!
+  </p>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Greys</h2>
+  <p class="muted">Eight steps from black to white. On a good e-paper screen you can tell all
+  eight apart; if two neighbours look the same, keep to black and white.</p>
+  <div class="ramp">
+    {% for g in greys %}<span style="background: rgb({{ g }},{{ g }},{{ g }})"></span>{% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Touch</h2>
+  <p class="muted">Tap each square with a child's finger. Pages use 44 px or larger;
+  e-paper mode 48 px.</p>
+  <div class="targets">
+    {% for px in [32, 40, 44, 48, 56] %}
+    <button type="button" class="target" style="width: {{ px }}px; height: {{ px }}px">{{ px }}</button>
+    {% endfor %}
+    <span>Taps: <b id="taps">0</b></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Redraw and sound</h2>
+  <p class="muted">"Ghosting": the screen goes black for half a second. Afterwards, faint shadows
+  of the text are normal on e-paper; heavy shadows that stay mean the device needs a fuller
+  refresh setting.</p>
+  <p>
+    <button type="button" id="ghost">Black flash</button>
+    <button type="button" id="tone">Play a tone</button>
+  </p>
+</section>
+<div id="flash"></div>
+
+<script>
+(function () {
+  function mq(q) { return window.matchMedia ? window.matchMedia(q).matches : "?"; }
+  var facts = [
+    ["Screen (CSS px)", screen.width + " × " + screen.height],
+    ["Window", window.innerWidth + " × " + window.innerHeight],
+    ["Pixel ratio", String(window.devicePixelRatio)],
+    ["Slow screen (update: slow)", String(mq("(update: slow)"))],
+    ["Grey screen (monochrome)", String(mq("(monochrome)"))],
+    ["E-paper mode now", String(document.documentElement.classList.contains("epaper"))],
+    ["Secure page (needed for offline)", String(window.isSecureContext)],
+    ["Offline pages supported", String("serviceWorker" in navigator)],
+    ["Memory (GB, approx.)", String(navigator.deviceMemory || "not told")],
+    ["Processor cores", String(navigator.hardwareConcurrency || "not told")],
+    ["Browser", navigator.userAgent]
+  ];
+  var body = document.querySelector("#facts tbody");
+  facts.forEach(function (f) {
+    var tr = document.createElement("tr");
+    var k = document.createElement("td"); k.className = "k"; k.textContent = f[0];
+    var v = document.createElement("td"); v.textContent = f[1];
+    tr.appendChild(k); tr.appendChild(v); body.appendChild(tr);
+  });
+  if (navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(function (e) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="k">Storage for offline pages (MB)</td><td></td>';
+      tr.lastChild.textContent = Math.round((e.quota || 0) / 1e6) + " (used " +
+        Math.round((e.usage || 0) / 1e6) + ")";
+      body.appendChild(tr);
+    });
+  }
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      try {
+        if (b.dataset.mode === "auto") localStorage.removeItem("mashal.display");
+        else localStorage.setItem("mashal.display", b.dataset.mode);
+      } catch (e) { /* storage blocked */ }
+      location.reload();
+    });
+  });
+  var taps = 0;
+  document.querySelectorAll(".target").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById("taps").textContent = String(++taps);
+    });
+  });
+  document.getElementById("ghost").addEventListener("click", function () {
+    var f = document.getElementById("flash");
+    f.style.display = "block";
+    setTimeout(function () { f.style.display = "none"; }, 500);
+  });
+  document.getElementById("tone").addEventListener("click", function () {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    var ctx = new Ctx(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 440; g.gain.value = 0.2;
+    o.connect(g); g.connect(ctx.destination); o.start();
+    setTimeout(function () { o.stop(); ctx.close(); }, 600);
+  });
+})();
+</script>
+{% endblock %}
