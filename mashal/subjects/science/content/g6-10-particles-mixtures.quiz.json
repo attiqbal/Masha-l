@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: ذرې او ګډونې",
+ "body": "",
+ "data": {
+  "key": "g6-particles-mixtures-quiz",
+  "lesson": "g6-particles-mixtures",
+  "title_en": "Quiz: Particles and mixtures",
+  "picture": "/static/subjects/science/particles.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "په کوم حالت کې ذرې تر ټولو لرې وي؟",
+    "prompt_en": "In which state are particles furthest apart?",
+    "options": [
+     "ګاز",
+     "جامد",
+     "مایع"
+    ],
+    "options_en": [
+     "gas",
+     "solid",
+     "liquid"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "شګه له اوبو څنګه جلا کوو؟",
+    "prompt_en": "How do we separate sand from water?",
+    "options": [
+     "په ټوکر یې چاڼ کوو",
+     "مقناطیس",
+     "نه شي جلا کیدای"
+    ],
+    "options_en": [
+     "filter through cloth",
+     "with a magnet",
+     "it cannot be done"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "مالګه په اوبو کې حل کیږي.",
+    "prompt_en": "Salt dissolves in water.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کوم یو ګډونه ده؟",
+    "prompt_en": "Which one is a mixture?",
+    "options": [
+     "شګه او اوبه",
+     "یوازې اوبه",
+     "یوازې اوسپنه"
+    ],
+    "options_en": [
+     "sand and water",
+     "only water",
+     "only iron"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "کله چې اوبه وچیږي، مالګه هم ورسره ځي.",
+    "prompt_en": "When the water dries up, the salt goes with it.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

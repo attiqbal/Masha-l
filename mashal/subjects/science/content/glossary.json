@@ -1,0 +1,815 @@
+{
+ "kind": "knowledge_page",
+ "grade": null,
+ "title": "د ساینس لغتونه",
+ "body": "ژوندی (living): هغه څه چې خوري، ساه اخلي او لویږي\nبې‌ژوندی (non-living): هغه څه چې نه خوري، نه ساه اخلي او نه لویږي\nډلبندي (classify): شیان د ورته والي له مخې په ډلو ویشل\nد ملا تیر لرونکی (vertebrate): هغه ځناور چې د ملا تیر لري\nبې د ملا تیره (invertebrate): هغه ځناور چې د ملا تیر نه لري\nتي لرونکی (mammal): هغه ځناور چې بچو ته شیدې ورکوي\nخزنده (reptile): وچ پوستکی او پوستکي پاڼې لري، لکه مار او کربوړی\nاوبه‌وچه‌ژوی (amphibian): په اوبو او وچه دواړو کې ژوند کوي، لکه چونګښه\nریښه (root): د بوټي هغه برخه چې له خاورې اوبه اخلي\nډډ (stem): د بوټي هغه برخه چې اوبه پاڼو ته وړي\nپاڼه (leaf): د بوټي شینه برخه چې خواړه جوړوي\nګل (flower): د بوټي هغه برخه چې تخم جوړوي\nتخم (seed): له دې نه نوی بوټی زرغونیږي\nګرده (pollen): د ګل ژیړ نرم پوډر\nزرغونیدل (germinate): د تخم نه د نوي بوټي راوتل\nضیایي ترکیب (photosynthesis): په لمر کې د پاڼو له خوا د خوړو جوړول\nماده (matter): هر هغه څه چې ځای نیسي او وزن لري\nجامد (solid): کلک شی چې خپله بڼه ساتي، لکه یخ\nمایع (liquid): بهیدونکی شی چې د لوښي بڼه نیسي، لکه اوبه\nګاز (gas): هغه شی چې هر ځای ته خپریږي، لکه هوا یا بړاس\nویلې کیدل (melt): د جامد په مایع بدلیدل\nجوشیدل (boil): کله چې مایع ډیره تودیږي او بړاس کیږي\nبړاس کیدل (evaporate): د اوبو ورو ورو په بړاس بدلیدل\nڅاڅکي کیدل (condense): د بړاس په سړیدو بیا اوبه کیدل\nرڼا (light): هغه څه چې د لیدو توان راکوي\nسیوری (shadow): تیاره ځای چې یو شی د رڼا مخه نیسي\nسیده کرښه (straight line): هغه لار چې نه کږیږي\nغږ (sound): هغه څه چې په غوږونو اوریدل کیږي\nرپیدل (vibration): ډیر ګړندی پورته ښکته خوځیدل\nقوه (force): ټیله یا کش\nټیله (push): یو شی له ځانه لرې کول\nکش (pull): یو شی ځان ته را نږدې کول\nاصطکاک (friction): هغه قوه چې حرکت ورو کوي\nمقناطیس (magnet): هغه شی چې اوسپنه ځان ته راکاږي\nبریښنا (electricity): انرژي چې په سیمونو کې بهیږي\nدایره (سرکټ) (circuit): تړلې لار چې بریښنا پکې ګرځي\nبیټرۍ (سیل) (battery): کوچنۍ سرچینه چې بریښنا ورکوي\nپوستکی (crust): د ځمکې بهرنی پوړ چې موږ پرې اوسیږو\nګوشته (mantle): د ځمکې منځنی تود پوړ\nزړه (هسته) (core): د ځمکې تر ټولو تود منځنی برخه\nهوا (موسم) (weather): د یوې ورځې لمر، باران، باد یا واوره\nد اوبو دوره (water cycle): د اوبو تګ له ځمکې وریځو ته او بیرته\nوریځ (cloud): په هوا کې د اوبو کوچني څاڅکي\nباران (rain): له وریځو د اوبو لویدل\nحجره (cell): د ژوندیو شیانو تر ټولو کوچنۍ برخه\nهسته (nucleus): د حجرې هغه برخه چې کار یې سموي\nپرده (membrane): د حجرې نرۍ بهرنۍ پوښ\nد حجرې دیوال (cell wall): د نباتي حجرې کلک بهرنی پوښ\nکلوروپلاست (chloroplast): د نباتي حجرې شینه برخه چې خواړه جوړوي\nنسج (tissue): د ورته حجرو یوه ډله\nغړی (organ): د بدن یوه برخه چې ځانګړی کار کوي، لکه زړه\nهاضمه (digestion): د خوړو په کوچنیو برخو بدلول\nغاښونه (teeth): خواړه ژوي او ټوټه کوي\nلاړې (saliva): د خولې اوبه چې خواړه نرموي\nمعده (stomach): هغه غړی چې خواړه ګډوي\nکولمه (intestine): اوږد نل چې ګټور شیان وینې ته ورکوي\nپاکوالی (hygiene): د بدن او شاوخوا پاک ساتل\nمتوازن خواړه (balanced diet): خواړه چې ټولې ډلې لري\nانرژي ورکوونکي خواړه (energy food): ډوډۍ او وریجې چې ځواک راکوي\nپروټین (protein): د ودې خواړه، لکه دال، هګۍ او شیدې\nویټامین (vitamin): په میوه او سبزي کې ساتونکي توکي\nپاکې اوبه (clean water): اوبه چې جوش شوې یا چاڼ شوې وي\nذره (particle): د مادې ډیره کوچنۍ ټوټه\nګډونه (mixture): دوه یا ډیر شیان چې سره ګډ وي\nحل کیدل (dissolve): کله چې جامد په مایع کې ورک شي، لکه مالګه په اوبو کې\nچاڼ کول (filter): د ټوکر له لارې د جامد او مایع جلا کول\nانرژي (energy): د کار کولو توان\nتودوخه (heat): هغه انرژي چې شیان تودوي\nلمریز (solar): د لمر پورې اړوند\nحرکت (movement): له یوه ځای بل ځای ته تلل\nسرچینه (source): هغه ځای چې یو څه ترې راځي\nستوری (star): د اور یوه لویه ګرده چې رڼا ورکوي، لکه لمر\nسیاره (planet): لوی جسم چې د ستوري شاوخوا ګرځي، لکه ځمکه\nمدار (orbit): هغه لار چې یو جسم پرې د بل شاوخوا ګرځي\nمحور (axis): خیالي کرښه چې ځمکه پرې څرخي\nسپوږمۍ (moon): د ځمکې شاوخوا ګرځي او د لمر رڼا راګرځوي\nورځ او شپه (day and night): د ځمکې د څرخیدو له امله راځي\nتجربه (experiment): یوه ازموینه چې پوښتنې ته ځواب ومومو\nکتل (observe): په پام سره لیدل او یادول\nاټکل (predict): مخکې له مخکې ویل چې څه به وشي",
+ "data": {
+  "key": "science-glossary",
+  "title_en": "Science words",
+  "glossary": [
+   {
+    "key": "living",
+    "ps": "ژوندی",
+    "en": "living",
+    "meaning_ps": "هغه څه چې خوري، ساه اخلي او لویږي",
+    "meaning_en": "something that eats, breathes and grows",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "non_living",
+    "ps": "بې‌ژوندی",
+    "en": "non-living",
+    "meaning_ps": "هغه څه چې نه خوري، نه ساه اخلي او نه لویږي",
+    "meaning_en": "something that does not eat, breathe or grow",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "classify",
+    "ps": "ډلبندي",
+    "en": "classify",
+    "meaning_ps": "شیان د ورته والي له مخې په ډلو ویشل",
+    "meaning_en": "to sort things into groups by what they share",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "vertebrate",
+    "ps": "د ملا تیر لرونکی",
+    "en": "vertebrate",
+    "meaning_ps": "هغه ځناور چې د ملا تیر لري",
+    "meaning_en": "an animal with a backbone",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "invertebrate",
+    "ps": "بې د ملا تیره",
+    "en": "invertebrate",
+    "meaning_ps": "هغه ځناور چې د ملا تیر نه لري",
+    "meaning_en": "an animal without a backbone",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "mammal",
+    "ps": "تي لرونکی",
+    "en": "mammal",
+    "meaning_ps": "هغه ځناور چې بچو ته شیدې ورکوي",
+    "meaning_en": "an animal that feeds its young on milk",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "reptile",
+    "ps": "خزنده",
+    "en": "reptile",
+    "meaning_ps": "وچ پوستکی او پوستکي پاڼې لري، لکه مار او کربوړی",
+    "meaning_en": "has dry scaly skin, like a snake or lizard",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "amphibian",
+    "ps": "اوبه‌وچه‌ژوی",
+    "en": "amphibian",
+    "meaning_ps": "په اوبو او وچه دواړو کې ژوند کوي، لکه چونګښه",
+    "meaning_en": "lives in water and on land, like a frog",
+    "lessons": [
+     "g5-living-things"
+    ]
+   },
+   {
+    "key": "root",
+    "ps": "ریښه",
+    "en": "root",
+    "meaning_ps": "د بوټي هغه برخه چې له خاورې اوبه اخلي",
+    "meaning_en": "the part of a plant that takes water from the soil",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "stem",
+    "ps": "ډډ",
+    "en": "stem",
+    "meaning_ps": "د بوټي هغه برخه چې اوبه پاڼو ته وړي",
+    "meaning_en": "the part of a plant that carries water to the leaves",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "leaf",
+    "ps": "پاڼه",
+    "en": "leaf",
+    "meaning_ps": "د بوټي شینه برخه چې خواړه جوړوي",
+    "meaning_en": "the green part of a plant that makes food",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "flower",
+    "ps": "ګل",
+    "en": "flower",
+    "meaning_ps": "د بوټي هغه برخه چې تخم جوړوي",
+    "meaning_en": "the part of a plant that makes seeds",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "seed",
+    "ps": "تخم",
+    "en": "seed",
+    "meaning_ps": "له دې نه نوی بوټی زرغونیږي",
+    "meaning_en": "a new plant grows from it",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "pollen",
+    "ps": "ګرده",
+    "en": "pollen",
+    "meaning_ps": "د ګل ژیړ نرم پوډر",
+    "meaning_en": "the soft yellow powder of a flower",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "germinate",
+    "ps": "زرغونیدل",
+    "en": "germinate",
+    "meaning_ps": "د تخم نه د نوي بوټي راوتل",
+    "meaning_en": "when a seed starts to grow",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "photosynthesis",
+    "ps": "ضیایي ترکیب",
+    "en": "photosynthesis",
+    "meaning_ps": "په لمر کې د پاڼو له خوا د خوړو جوړول",
+    "meaning_en": "how leaves make food using sunlight",
+    "lessons": [
+     "g5-plants"
+    ]
+   },
+   {
+    "key": "matter",
+    "ps": "ماده",
+    "en": "matter",
+    "meaning_ps": "هر هغه څه چې ځای نیسي او وزن لري",
+    "meaning_en": "anything that takes up space and has weight",
+    "lessons": [
+     "g5-matter-changes"
+    ]
+   },
+   {
+    "key": "solid",
+    "ps": "جامد",
+    "en": "solid",
+    "meaning_ps": "کلک شی چې خپله بڼه ساتي، لکه یخ",
+    "meaning_en": "a hard thing that keeps its shape, like ice",
+    "lessons": [
+     "g5-matter-changes",
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "liquid",
+    "ps": "مایع",
+    "en": "liquid",
+    "meaning_ps": "بهیدونکی شی چې د لوښي بڼه نیسي، لکه اوبه",
+    "meaning_en": "something that flows and takes the shape of its container, like water",
+    "lessons": [
+     "g5-matter-changes"
+    ]
+   },
+   {
+    "key": "gas",
+    "ps": "ګاز",
+    "en": "gas",
+    "meaning_ps": "هغه شی چې هر ځای ته خپریږي، لکه هوا یا بړاس",
+    "meaning_en": "something that spreads everywhere, like air or steam",
+    "lessons": [
+     "g5-matter-changes",
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "melt",
+    "ps": "ویلې کیدل",
+    "en": "melt",
+    "meaning_ps": "د جامد په مایع بدلیدل",
+    "meaning_en": "a solid turning into a liquid",
+    "lessons": [
+     "g5-matter-changes"
+    ]
+   },
+   {
+    "key": "boil",
+    "ps": "جوشیدل",
+    "en": "boil",
+    "meaning_ps": "کله چې مایع ډیره تودیږي او بړاس کیږي",
+    "meaning_en": "when a liquid gets very hot and turns to gas",
+    "lessons": [
+     "g5-matter-changes"
+    ]
+   },
+   {
+    "key": "evaporate",
+    "ps": "بړاس کیدل",
+    "en": "evaporate",
+    "meaning_ps": "د اوبو ورو ورو په بړاس بدلیدل",
+    "meaning_en": "water slowly turning into vapour",
+    "lessons": [
+     "g5-matter-changes",
+     "g5-earth-weather",
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "condense",
+    "ps": "څاڅکي کیدل",
+    "en": "condense",
+    "meaning_ps": "د بړاس په سړیدو بیا اوبه کیدل",
+    "meaning_en": "vapour cooling back into water",
+    "lessons": [
+     "g5-matter-changes",
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "light",
+    "ps": "رڼا",
+    "en": "light",
+    "meaning_ps": "هغه څه چې د لیدو توان راکوي",
+    "meaning_en": "what lets us see",
+    "lessons": [
+     "g5-light-sound"
+    ]
+   },
+   {
+    "key": "shadow",
+    "ps": "سیوری",
+    "en": "shadow",
+    "meaning_ps": "تیاره ځای چې یو شی د رڼا مخه نیسي",
+    "meaning_en": "the dark shape where an object blocks light",
+    "lessons": [
+     "g5-light-sound"
+    ]
+   },
+   {
+    "key": "straight_line",
+    "ps": "سیده کرښه",
+    "en": "straight line",
+    "meaning_ps": "هغه لار چې نه کږیږي",
+    "meaning_en": "a path that does not bend",
+    "lessons": [
+     "g5-light-sound"
+    ]
+   },
+   {
+    "key": "sound",
+    "ps": "غږ",
+    "en": "sound",
+    "meaning_ps": "هغه څه چې په غوږونو اوریدل کیږي",
+    "meaning_en": "what we hear with our ears",
+    "lessons": [
+     "g5-light-sound"
+    ]
+   },
+   {
+    "key": "vibration",
+    "ps": "رپیدل",
+    "en": "vibration",
+    "meaning_ps": "ډیر ګړندی پورته ښکته خوځیدل",
+    "meaning_en": "a very fast back-and-forth movement",
+    "lessons": [
+     "g5-light-sound"
+    ]
+   },
+   {
+    "key": "force",
+    "ps": "قوه",
+    "en": "force",
+    "meaning_ps": "ټیله یا کش",
+    "meaning_en": "a push or a pull",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "push",
+    "ps": "ټیله",
+    "en": "push",
+    "meaning_ps": "یو شی له ځانه لرې کول",
+    "meaning_en": "moving something away from you",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "pull",
+    "ps": "کش",
+    "en": "pull",
+    "meaning_ps": "یو شی ځان ته را نږدې کول",
+    "meaning_en": "moving something towards you",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "friction",
+    "ps": "اصطکاک",
+    "en": "friction",
+    "meaning_ps": "هغه قوه چې حرکت ورو کوي",
+    "meaning_en": "a force that slows movement",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "magnet",
+    "ps": "مقناطیس",
+    "en": "magnet",
+    "meaning_ps": "هغه شی چې اوسپنه ځان ته راکاږي",
+    "meaning_en": "something that pulls iron towards it",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "electricity",
+    "ps": "بریښنا",
+    "en": "electricity",
+    "meaning_ps": "انرژي چې په سیمونو کې بهیږي",
+    "meaning_en": "energy that flows through wires",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "circuit",
+    "ps": "دایره (سرکټ)",
+    "en": "circuit",
+    "meaning_ps": "تړلې لار چې بریښنا پکې ګرځي",
+    "meaning_en": "a closed path that electricity flows round",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "battery",
+    "ps": "بیټرۍ (سیل)",
+    "en": "battery",
+    "meaning_ps": "کوچنۍ سرچینه چې بریښنا ورکوي",
+    "meaning_en": "a small source of electricity",
+    "lessons": [
+     "g5-forces-magnets"
+    ]
+   },
+   {
+    "key": "crust",
+    "ps": "پوستکی",
+    "en": "crust",
+    "meaning_ps": "د ځمکې بهرنی پوړ چې موږ پرې اوسیږو",
+    "meaning_en": "the Earth's outer layer, where we live",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "mantle",
+    "ps": "ګوشته",
+    "en": "mantle",
+    "meaning_ps": "د ځمکې منځنی تود پوړ",
+    "meaning_en": "the hot middle layer of the Earth",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "core",
+    "ps": "زړه (هسته)",
+    "en": "core",
+    "meaning_ps": "د ځمکې تر ټولو تود منځنی برخه",
+    "meaning_en": "the hottest centre of the Earth",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "weather",
+    "ps": "هوا (موسم)",
+    "en": "weather",
+    "meaning_ps": "د یوې ورځې لمر، باران، باد یا واوره",
+    "meaning_en": "the sun, rain, wind or snow on a day",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "water_cycle",
+    "ps": "د اوبو دوره",
+    "en": "water cycle",
+    "meaning_ps": "د اوبو تګ له ځمکې وریځو ته او بیرته",
+    "meaning_en": "water moving from the ground to clouds and back",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "cloud",
+    "ps": "وریځ",
+    "en": "cloud",
+    "meaning_ps": "په هوا کې د اوبو کوچني څاڅکي",
+    "meaning_en": "tiny drops of water in the sky",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "rain",
+    "ps": "باران",
+    "en": "rain",
+    "meaning_ps": "له وریځو د اوبو لویدل",
+    "meaning_en": "water falling from clouds",
+    "lessons": [
+     "g5-earth-weather"
+    ]
+   },
+   {
+    "key": "cell",
+    "ps": "حجره",
+    "en": "cell",
+    "meaning_ps": "د ژوندیو شیانو تر ټولو کوچنۍ برخه",
+    "meaning_en": "the smallest living part of a living thing",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "nucleus",
+    "ps": "هسته",
+    "en": "nucleus",
+    "meaning_ps": "د حجرې هغه برخه چې کار یې سموي",
+    "meaning_en": "the part of a cell that controls it",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "membrane",
+    "ps": "پرده",
+    "en": "membrane",
+    "meaning_ps": "د حجرې نرۍ بهرنۍ پوښ",
+    "meaning_en": "the thin outer cover of a cell",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "cell_wall",
+    "ps": "د حجرې دیوال",
+    "en": "cell wall",
+    "meaning_ps": "د نباتي حجرې کلک بهرنی پوښ",
+    "meaning_en": "the stiff outer layer of a plant cell",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "chloroplast",
+    "ps": "کلوروپلاست",
+    "en": "chloroplast",
+    "meaning_ps": "د نباتي حجرې شینه برخه چې خواړه جوړوي",
+    "meaning_en": "the green part of a plant cell that makes food",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "tissue",
+    "ps": "نسج",
+    "en": "tissue",
+    "meaning_ps": "د ورته حجرو یوه ډله",
+    "meaning_en": "a group of similar cells",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "organ",
+    "ps": "غړی",
+    "en": "organ",
+    "meaning_ps": "د بدن یوه برخه چې ځانګړی کار کوي، لکه زړه",
+    "meaning_en": "a body part with a job, like the heart",
+    "lessons": [
+     "g6-cells"
+    ]
+   },
+   {
+    "key": "digestion",
+    "ps": "هاضمه",
+    "en": "digestion",
+    "meaning_ps": "د خوړو په کوچنیو برخو بدلول",
+    "meaning_en": "breaking food into tiny useful parts",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "teeth",
+    "ps": "غاښونه",
+    "en": "teeth",
+    "meaning_ps": "خواړه ژوي او ټوټه کوي",
+    "meaning_en": "they chew and cut food",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "saliva",
+    "ps": "لاړې",
+    "en": "saliva",
+    "meaning_ps": "د خولې اوبه چې خواړه نرموي",
+    "meaning_en": "the water in the mouth that softens food",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "stomach",
+    "ps": "معده",
+    "en": "stomach",
+    "meaning_ps": "هغه غړی چې خواړه ګډوي",
+    "meaning_en": "the organ that churns food",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "intestine",
+    "ps": "کولمه",
+    "en": "intestine",
+    "meaning_ps": "اوږد نل چې ګټور شیان وینې ته ورکوي",
+    "meaning_en": "a long tube that passes food into the blood",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "hygiene",
+    "ps": "پاکوالی",
+    "en": "hygiene",
+    "meaning_ps": "د بدن او شاوخوا پاک ساتل",
+    "meaning_en": "keeping the body and surroundings clean",
+    "lessons": [
+     "g6-digestion"
+    ]
+   },
+   {
+    "key": "balanced_diet",
+    "ps": "متوازن خواړه",
+    "en": "balanced diet",
+    "meaning_ps": "خواړه چې ټولې ډلې لري",
+    "meaning_en": "food with every food group",
+    "lessons": [
+     "g6-balanced-diet"
+    ]
+   },
+   {
+    "key": "energy_food",
+    "ps": "انرژي ورکوونکي خواړه",
+    "en": "energy food",
+    "meaning_ps": "ډوډۍ او وریجې چې ځواک راکوي",
+    "meaning_en": "bread and rice, which give strength",
+    "lessons": [
+     "g6-balanced-diet"
+    ]
+   },
+   {
+    "key": "protein",
+    "ps": "پروټین",
+    "en": "protein",
+    "meaning_ps": "د ودې خواړه، لکه دال، هګۍ او شیدې",
+    "meaning_en": "body-building food, like lentils, eggs and milk",
+    "lessons": [
+     "g6-balanced-diet"
+    ]
+   },
+   {
+    "key": "vitamin",
+    "ps": "ویټامین",
+    "en": "vitamin",
+    "meaning_ps": "په میوه او سبزي کې ساتونکي توکي",
+    "meaning_en": "protective things in fruit and vegetables",
+    "lessons": [
+     "g6-balanced-diet"
+    ]
+   },
+   {
+    "key": "clean_water",
+    "ps": "پاکې اوبه",
+    "en": "clean water",
+    "meaning_ps": "اوبه چې جوش شوې یا چاڼ شوې وي",
+    "meaning_en": "water that is boiled or filtered",
+    "lessons": [
+     "g6-balanced-diet"
+    ]
+   },
+   {
+    "key": "particle",
+    "ps": "ذره",
+    "en": "particle",
+    "meaning_ps": "د مادې ډیره کوچنۍ ټوټه",
+    "meaning_en": "a very tiny piece of matter",
+    "lessons": [
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "mixture",
+    "ps": "ګډونه",
+    "en": "mixture",
+    "meaning_ps": "دوه یا ډیر شیان چې سره ګډ وي",
+    "meaning_en": "two or more things mixed together",
+    "lessons": [
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "dissolve",
+    "ps": "حل کیدل",
+    "en": "dissolve",
+    "meaning_ps": "کله چې جامد په مایع کې ورک شي، لکه مالګه په اوبو کې",
+    "meaning_en": "when a solid disappears into a liquid, like salt in water",
+    "lessons": [
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "filter",
+    "ps": "چاڼ کول",
+    "en": "filter",
+    "meaning_ps": "د ټوکر له لارې د جامد او مایع جلا کول",
+    "meaning_en": "separating solid from liquid through a cloth",
+    "lessons": [
+     "g6-particles-mixtures"
+    ]
+   },
+   {
+    "key": "energy",
+    "ps": "انرژي",
+    "en": "energy",
+    "meaning_ps": "د کار کولو توان",
+    "meaning_en": "the ability to do work",
+    "lessons": [
+     "g6-energy"
+    ]
+   },
+   {
+    "key": "heat",
+    "ps": "تودوخه",
+    "en": "heat",
+    "meaning_ps": "هغه انرژي چې شیان تودوي",
+    "meaning_en": "energy that makes things warm",
+    "lessons": [
+     "g6-energy"
+    ]
+   },
+   {
+    "key": "solar",
+    "ps": "لمریز",
+    "en": "solar",
+    "meaning_ps": "د لمر پورې اړوند",
+    "meaning_en": "to do with the sun",
+    "lessons": [
+     "g6-energy"
+    ]
+   },
+   {
+    "key": "movement",
+    "ps": "حرکت",
+    "en": "movement",
+    "meaning_ps": "له یوه ځای بل ځای ته تلل",
+    "meaning_en": "going from one place to another",
+    "lessons": [
+     "g6-energy"
+    ]
+   },
+   {
+    "key": "source",
+    "ps": "سرچینه",
+    "en": "source",
+    "meaning_ps": "هغه ځای چې یو څه ترې راځي",
+    "meaning_en": "where something comes from",
+    "lessons": [
+     "g6-energy"
+    ]
+   },
+   {
+    "key": "star",
+    "ps": "ستوری",
+    "en": "star",
+    "meaning_ps": "د اور یوه لویه ګرده چې رڼا ورکوي، لکه لمر",
+    "meaning_en": "a huge ball of fire that gives light, like the sun",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "planet",
+    "ps": "سیاره",
+    "en": "planet",
+    "meaning_ps": "لوی جسم چې د ستوري شاوخوا ګرځي، لکه ځمکه",
+    "meaning_en": "a large body that travels round a star, like the Earth",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "orbit",
+    "ps": "مدار",
+    "en": "orbit",
+    "meaning_ps": "هغه لار چې یو جسم پرې د بل شاوخوا ګرځي",
+    "meaning_en": "the path one body takes round another",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "axis",
+    "ps": "محور",
+    "en": "axis",
+    "meaning_ps": "خیالي کرښه چې ځمکه پرې څرخي",
+    "meaning_en": "the imaginary line the Earth spins round",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "moon",
+    "ps": "سپوږمۍ",
+    "en": "moon",
+    "meaning_ps": "د ځمکې شاوخوا ګرځي او د لمر رڼا راګرځوي",
+    "meaning_en": "travels round the Earth and reflects sunlight",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "day_night",
+    "ps": "ورځ او شپه",
+    "en": "day and night",
+    "meaning_ps": "د ځمکې د څرخیدو له امله راځي",
+    "meaning_en": "caused by the Earth spinning",
+    "lessons": [
+     "g6-solar-system"
+    ]
+   },
+   {
+    "key": "experiment",
+    "ps": "تجربه",
+    "en": "experiment",
+    "meaning_ps": "یوه ازموینه چې پوښتنې ته ځواب ومومو",
+    "meaning_en": "a test to find the answer to a question",
+    "lessons": []
+   },
+   {
+    "key": "observe",
+    "ps": "کتل",
+    "en": "observe",
+    "meaning_ps": "په پام سره لیدل او یادول",
+    "meaning_en": "to look carefully and note what you see",
+    "lessons": []
+   },
+   {
+    "key": "predict",
+    "ps": "اټکل",
+    "en": "predict",
+    "meaning_ps": "مخکې له مخکې ویل چې څه به وشي",
+    "meaning_en": "to say what you think will happen",
+    "lessons": []
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

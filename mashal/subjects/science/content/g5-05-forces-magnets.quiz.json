@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 5,
+ "title": "پوښتنې: قوه، مقناطیس او بریښنا",
+ "body": "",
+ "data": {
+  "key": "g5-forces-magnets-quiz",
+  "lesson": "g5-forces-magnets",
+  "title_en": "Quiz: Forces, magnets and electricity",
+  "picture": "/static/subjects/science/magnet.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "دروازه پرانیستل څه ډول قوه ده؟",
+    "prompt_en": "Opening a door is what kind of force?",
+    "options": [
+     "ټیله",
+     "کش",
+     "هیڅ"
+    ],
+    "options_en": [
+     "a push",
+     "a pull",
+     "none"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "مقناطیس کوم شی راکاږي؟",
+    "prompt_en": "Which object does a magnet pull?",
+    "options": [
+     "میخ",
+     "کاغذ",
+     "لرګی"
+    ],
+    "options_en": [
+     "a nail",
+     "paper",
+     "wood"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "اصطکاک حرکت ورو کوي.",
+    "prompt_en": "Friction slows movement down.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "د دیوال ساکټ ته لاس وړل خوندي دي.",
+    "prompt_en": "Touching a wall socket is safe.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "بلب کله بلیږي؟",
+    "prompt_en": "When does a bulb light?",
+    "options": [
+     "کله چې دایره تړلې وي",
+     "کله چې سیم پرې وي",
+     "بې بیټرۍ"
+    ],
+    "options_en": [
+     "when the circuit is closed",
+     "when the wire is cut",
+     "without a battery"
+    ],
+    "answer": 0
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

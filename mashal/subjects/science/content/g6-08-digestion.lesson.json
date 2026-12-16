@@ -1,0 +1,77 @@
+{
+ "kind": "lesson",
+ "grade": 6,
+ "title": "زموږ بدن: هاضمه",
+ "body": "هاضمه خواړه په داسې کوچنیو برخو بدلوي چې بدن یې کارولی شي.\n\nخوله: غاښونه خواړه ژوي او لاړې یې نرموي. مری: خواړه معدې ته ښکته ځي.\n\nمعده خواړه اړوي او ګډوي. کوچنۍ کولمه ګټور شیان وینې ته ورکوي. لویه کولمه اوبه بیرته اخلي.\n\nله خوړو مخکې او له تشناب وروسته لاسونه په صابون ومینځئ. دا موږ له اسهال ساتي.",
+ "data": {
+  "key": "g6-digestion",
+  "order": 8,
+  "title_en": "Our body: digestion",
+  "picture": "/static/subjects/science/digestion.svg",
+  "sections": [
+   {
+    "ps": "هاضمه خواړه په داسې کوچنیو برخو بدلوي چې بدن یې کارولی شي.",
+    "en": "Digestion breaks food into tiny parts the body can use."
+   },
+   {
+    "ps": "خوله: غاښونه خواړه ژوي او لاړې یې نرموي. مری: خواړه معدې ته ښکته ځي.",
+    "en": "Mouth: teeth chew the food and saliva softens it. Food pipe: food goes down to the stomach."
+   },
+   {
+    "ps": "معده خواړه اړوي او ګډوي. کوچنۍ کولمه ګټور شیان وینې ته ورکوي. لویه کولمه اوبه بیرته اخلي.",
+    "en": "The stomach churns and mixes food. The small intestine passes the useful parts into the blood. The large intestine takes back water."
+   },
+   {
+    "ps": "له خوړو مخکې او له تشناب وروسته لاسونه په صابون ومینځئ. دا موږ له اسهال ساتي.",
+    "en": "Wash hands with soap before eating and after the toilet. This protects us from diarrhoea."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "ډوډۍ ژوول",
+    "en": "Chewing bread"
+   },
+   "materials": [
+    {
+     "ps": "یوه کوچنۍ ټوټه ډوډۍ",
+     "en": "a small piece of bread"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "ډوډۍ ډیره وخت (شل ځله) وژوئ.",
+     "en": "Chew the bread for a long time (twenty times)."
+    },
+    {
+     "ps": "پام وکړئ چې خوند یې څنګه بدلیږي.",
+     "en": "Notice how the taste changes."
+    }
+   ],
+   "result": {
+    "ps": "ډوډۍ یو څه خوږه کیږي، ځکه لاړې نشایسته په بوره بدلوي. هاضمه په خوله کې پیلیږي.",
+    "en": "The bread starts to taste a little sweet, because saliva turns starch into sugar. Digestion starts in the mouth."
+   },
+   "safety": {
+    "ps": "مخکې لاسونه ومینځئ. که د خوړو حساسیت لرئ، مه یې کوئ.",
+    "en": "Wash hands first. Skip this if you have a food allergy."
+   }
+  },
+  "vocab": [
+   "digestion",
+   "stomach",
+   "intestine",
+   "saliva",
+   "teeth",
+   "hygiene"
+  ],
+  "quiz": "g6-digestion-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 6, Unit 4: Human digestive system"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

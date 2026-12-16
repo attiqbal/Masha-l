@@ -1,0 +1,22 @@
+{% extends "subjects/science/_layout.html" %}
+{% block content %}
+  <h1>ساینس <span class="en">Science, Grade {{ pupil.school_class.grade }}</span></h1>
+  {% if not lessons %}
+    <p class="muted">لا تر اوسه درس نشته. ستاسو ښوونکی به یې ژر خپاره کړي. <span class="en">No lessons yet. Your teacher will publish them soon.</span></p>
+  {% endif %}
+  <ol class="sci-list">
+  {% for L in lessons %}
+    <li class="sci-card">
+      {% if L.picture %}<img src="{{ L.picture }}" alt="" loading="lazy">{% endif %}
+      <div class="in">
+        <h2><a href="/subjects/science/topic/{{ L.version_id }}">{{ L.title }}</a></h2>
+        <span class="en">{{ L.title_en }}</span>
+        <div class="acts">
+          <a class="button" href="/subjects/science/topic/{{ L.version_id }}">📘 لوست <span class="en">Read</span></a>
+          {% if L.quiz_version_id %}<a class="button" href="/subjects/science/quiz/{{ L.quiz_version_id }}">✅ پوښتنې <span class="en">Quiz</span></a>{% endif %}
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+{% endblock %}

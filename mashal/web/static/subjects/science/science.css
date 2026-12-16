@@ -1,0 +1,21 @@
+.sci-nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.sci-list { list-style: none; padding: 0; display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.sci-card { background: #fff; border-radius: .75rem; box-shadow: 0 1px 3px #0002; overflow: hidden; }
+.sci-card img { width: 100%; display: block; background: #f4f4f4; }
+.sci-card .in { padding: .75rem 1rem; }
+.sci-card h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+.sci-card .acts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.sci-figure { width: 100%; max-width: 32rem; display: block; margin: 0 auto 1rem; border-radius: .75rem; }
+.sci-section p { margin: .25rem 0; }
+.en { color: var(--muted); font-size: .9em; direction: ltr; unicode-bidi: isolate; display: block; }
+.experiment { background: #fff7e6; border-radius: .75rem; padding: 1rem; margin: 1rem 0; }
+.safety { background: #fee2e2; border-radius: .5rem; padding: .5rem .75rem; font-weight: bold; }
+.words { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); padding: 0; list-style: none; }
+.words li { background: #fff; border-radius: .5rem; padding: .5rem .75rem; box-shadow: 0 1px 2px #0002; }
+.words b { font-size: 1.2em; }
+.note { font-size: .85rem; color: var(--muted); direction: ltr; text-align: left; }
+h1 .en, h2 .en, h3 .en { font-size: .6em; font-weight: normal; }
+.button, .sci-card h2 a { text-decoration: none; }
+.button .en, button .en { display: inline; color: inherit; opacity: .85; font-size: .8em; }
+.sci-card .acts .button { padding: .4rem .8rem; }

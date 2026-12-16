@@ -1,0 +1,96 @@
+{
+ "kind": "lesson",
+ "grade": 5,
+ "title": "ځمکه او هوا",
+ "body": "ځمکه درې پوړونه لري: پوستکی چې موږ پرې اوسیږو، منځنی پوړ (ګوشته) او زړه (هسته).\n\nهوا ورځ په ورځ بدلیږي: لمر، وریځ، باران، واوره او باد. د خیبر غرونو کې ژمی سوړ او اوړی تود وي.\n\nد اوبو دوره: لمر اوبه تودوي او بړاس کیږي، بړاس پورته ځي او وریځې جوړوي، بیا باران یا واوره کیږي او بیرته سیندونو ته راځي.\n\nونې خاوره ټینګه ساتي او سیلاب کموي. ونې کرل ځمکه ساتي.",
+ "data": {
+  "key": "g5-earth-weather",
+  "order": 6,
+  "title_en": "The Earth and weather",
+  "picture": "/static/subjects/science/water-cycle.svg",
+  "sections": [
+   {
+    "ps": "ځمکه درې پوړونه لري: پوستکی چې موږ پرې اوسیږو، منځنی پوړ (ګوشته) او زړه (هسته).",
+    "en": "The Earth has three layers: the crust we live on, the mantle and the core."
+   },
+   {
+    "ps": "هوا ورځ په ورځ بدلیږي: لمر، وریځ، باران، واوره او باد. د خیبر غرونو کې ژمی سوړ او اوړی تود وي.",
+    "en": "Weather changes day by day: sun, cloud, rain, snow and wind. In the hills of Khyber winters are cold and summers hot."
+   },
+   {
+    "ps": "د اوبو دوره: لمر اوبه تودوي او بړاس کیږي، بړاس پورته ځي او وریځې جوړوي، بیا باران یا واوره کیږي او بیرته سیندونو ته راځي.",
+    "en": "The water cycle: the sun warms water and it evaporates, the vapour rises and makes clouds, then it falls as rain or snow and flows back to rivers."
+   },
+   {
+    "ps": "ونې خاوره ټینګه ساتي او سیلاب کموي. ونې کرل ځمکه ساتي.",
+    "en": "Trees hold the soil and reduce floods. Planting trees protects the land."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "په لوښي کې د اوبو دوره",
+    "en": "A water cycle in a pot"
+   },
+   "materials": [
+    {
+     "ps": "تودې اوبه (ښوونکی یې اچوي)",
+     "en": "warm water (the teacher pours it)"
+    },
+    {
+     "ps": "لوښی",
+     "en": "a pot"
+    },
+    {
+     "ps": "سرپوښ",
+     "en": "a lid"
+    },
+    {
+     "ps": "یخ",
+     "en": "ice"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "ښوونکی په لوښي کې تودې اوبه اچوي.",
+     "en": "The teacher pours warm water into a pot."
+    },
+    {
+     "ps": "سرپوښ پرې کېږدئ او پر سرپوښ یخ کېږدئ.",
+     "en": "Put the lid on and put ice on the lid."
+    },
+    {
+     "ps": "لس دقیقې وروسته د سرپوښ لاندې وګورئ.",
+     "en": "After ten minutes look under the lid."
+    }
+   ],
+   "result": {
+    "ps": "د سرپوښ لاندې څاڅکي جوړیږي او بیرته اوبو ته لویږي، لکه باران.",
+    "en": "Drops form under the lid and fall back into the water, like rain."
+   },
+   "safety": {
+    "ps": "تودې اوبه یوازې ښوونکی وړي.",
+    "en": "Only the teacher carries the hot water."
+   }
+  },
+  "vocab": [
+   "crust",
+   "mantle",
+   "core",
+   "weather",
+   "water_cycle",
+   "cloud",
+   "rain",
+   "evaporate",
+   "condense"
+  ],
+  "quiz": "g5-earth-weather-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 5, Unit 8: Structure of the Earth (with weather)"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "kind": "lesson",
+ "grade": 6,
+ "title": "لمریز نظام",
+ "body": "لمر یو ستوری دی. ځمکه او اته واړه سیارې د لمر شاوخوا ګرځي.\n\nځمکه په خپل محور څرخي. هغه نیمه چې لمر ته مخامخ وي، ورځ لري؛ بله نیمه شپه لري.\n\nځمکه په یوه کال کې د لمر شاوخوا یو ځل ګرځي. سپوږمۍ د ځمکې شاوخوا په یوه میاشت کې ګرځي او د لمر رڼا بیرته راګرځوي.",
+ "data": {
+  "key": "g6-solar-system",
+  "order": 12,
+  "title_en": "The solar system",
+  "picture": "/static/subjects/science/solar-system.svg",
+  "sections": [
+   {
+    "ps": "لمر یو ستوری دی. ځمکه او اته واړه سیارې د لمر شاوخوا ګرځي.",
+    "en": "The sun is a star. The Earth and all eight planets travel round the sun."
+   },
+   {
+    "ps": "ځمکه په خپل محور څرخي. هغه نیمه چې لمر ته مخامخ وي، ورځ لري؛ بله نیمه شپه لري.",
+    "en": "The Earth spins on its axis. The half facing the sun has day; the other half has night."
+   },
+   {
+    "ps": "ځمکه په یوه کال کې د لمر شاوخوا یو ځل ګرځي. سپوږمۍ د ځمکې شاوخوا په یوه میاشت کې ګرځي او د لمر رڼا بیرته راګرځوي.",
+    "en": "The Earth goes round the sun once a year. The moon goes round the Earth about once a month and reflects the sun's light."
+   }
+  ],
+  "experiment": {
+   "title": {
+    "ps": "ورځ او شپه د څراغ او توپ سره",
+    "en": "Day and night with a torch and a ball"
+   },
+   "materials": [
+    {
+     "ps": "څراغ یا ټارچ",
+     "en": "a torch or lamp"
+    },
+    {
+     "ps": "توپ یا ګرده میوه",
+     "en": "a ball or round fruit"
+    },
+    {
+     "ps": "قلم",
+     "en": "a pen"
+    }
+   ],
+   "steps": [
+    {
+     "ps": "په توپ باندې د کلي ځای په قلم نښه کړئ.",
+     "en": "Mark your village on the ball with a pen."
+    },
+    {
+     "ps": "یو ماشوم څراغ ونیسي (لمر). بل یې توپ ورو ورو وڅرخوي.",
+     "en": "One child holds the torch (the sun). Another slowly spins the ball."
+    },
+    {
+     "ps": "وګورئ نښه کله په رڼا او کله په تیاره کې ده.",
+     "en": "Watch when the mark is in light and when it is in dark."
+    }
+   ],
+   "result": {
+    "ps": "کله چې نښه څراغ ته مخامخ وي، ورځ ده؛ کله چې شاته شي، شپه ده.",
+    "en": "When the mark faces the torch it is day; when it turns away it is night."
+   },
+   "safety": {
+    "ps": "هیڅکله لمر ته مستقیم مه ګورئ.",
+    "en": "Never look straight at the sun."
+   }
+  },
+  "vocab": [
+   "star",
+   "planet",
+   "orbit",
+   "axis",
+   "moon",
+   "day_night"
+  ],
+  "quiz": "g6-solar-system-quiz",
+  "curriculum": {
+   "framework": "National Curriculum of Pakistan, General Science (SNC 2020, adopted in Khyber Pakhtunkhwa)",
+   "unit": "Grade 6, Unit 11: Solar system"
+  },
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

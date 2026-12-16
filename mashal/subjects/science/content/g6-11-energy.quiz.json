@@ -1,0 +1,94 @@
+{
+ "kind": "quiz",
+ "grade": 6,
+ "title": "پوښتنې: انرژي",
+ "body": "",
+ "data": {
+  "key": "g6-energy-quiz",
+  "lesson": "g6-energy",
+  "title_en": "Quiz: Energy",
+  "picture": "/static/subjects/science/energy.svg",
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "د ډیری انرژۍ سرچینه څه ده؟",
+    "prompt_en": "What is the source of most energy?",
+    "options": [
+     "لمر",
+     "سپوږمۍ",
+     "ډبره"
+    ],
+    "options_en": [
+     "the sun",
+     "the moon",
+     "a stone"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "بلب بریښنا په څه بدلوي؟",
+    "prompt_en": "A bulb turns electricity into ...",
+    "options": [
+     "رڼا",
+     "خواړه",
+     "اوبه"
+    ],
+    "options_en": [
+     "light",
+     "food",
+     "water"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "تور رنګ د لمر ډیره انرژي جذبوي.",
+    "prompt_en": "Black takes in more of the sun's energy.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "خواړه موږ ته انرژي نه راکوي.",
+    "prompt_en": "Food does not give us energy.",
+    "options": [
+     "سمه ده",
+     "سمه نه ده"
+    ],
+    "options_en": [
+     "true",
+     "false"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "کوم یو د انرژۍ ډول دی؟",
+    "prompt_en": "Which one is a kind of energy?",
+    "options": [
+     "تودوخه",
+     "میز",
+     "کتاب"
+    ],
+    "options_en": [
+     "heat",
+     "a table",
+     "a book"
+    ],
+    "answer": 0
+   }
+  ],
+  "language_review": {
+   "status": "needed",
+   "note": "Developer-written Pashto. A native speaker and a science teacher must check it before publishing."
+  }
+ }
+}

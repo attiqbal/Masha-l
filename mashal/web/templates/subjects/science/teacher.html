@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Science plan · مشعل{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/science/science.css">{% endblock %}
+{% block content %}
+<div dir="ltr" lang="en">
+  <h1>Science, Grades 5 and 6</h1>
+  <p>Twelve lessons following the {{ framework }}. Each lesson and quiz is a draft until a teacher who did not write it approves it in <a href="/teacher/content">Content</a>. The Pashto was written by a developer: please read it as a native speaker before you approve.</p>
+  <table>
+    <tr><th>Grade</th><th>Lesson</th><th>Curriculum unit</th><th>Lesson state</th><th>Quiz state</th></tr>
+    {% for row in plan %}
+    <tr>
+      <td>{{ row.grade }}</td>
+      <td><span dir="rtl" lang="ps">{{ row.title }}</span><br><span class="muted">{{ row.title_en }}</span></td>
+      <td>{{ row.unit }}</td>
+      {% for v in (row.lesson, row.quiz) %}
+      <td>{% if v %}<a href="/teacher/content/{{ v.id }}"><span class="badge{% if v.status == 'published' %} ok{% endif %}">{{ v.status | replace('_', ' ') }}</span></a>{% else %}<span class="badge warn">not loaded</span>{% endif %}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+    <tr><td>5, 6</td><td>Science words (glossary)</td><td>All units</td>
+      <td colspan="2">{% if glossary %}<a href="/teacher/content/{{ glossary.id }}"><span class="badge{% if glossary.status == 'published' %} ok{% endif %}">{{ glossary.status | replace('_', ' ') }}</span></a>{% else %}<span class="badge warn">not loaded</span>{% endif %}</td></tr>
+  </table>
+  <p class="muted">"Not loaded" means the bundled pack has not been imported on this hub yet: run <code>mashal subjects load</code>.</p>
+  <h2>Experiment materials</h2>
+  <p>Everything the twelve experiments use. Most of it is free or found at home.</p>
+  <table>
+    <tr><th>Material</th><th>Pashto</th><th>Used in</th></tr>
+    {% for ps, en, used in materials %}<tr><td>{{ en }}</td><td dir="rtl" lang="ps">{{ ps }}</td><td>{{ used | join(', ') }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

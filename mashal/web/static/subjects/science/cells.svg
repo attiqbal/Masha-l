@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="An animal cell, round with a nucleus, and a plant cell, box-shaped with green chloroplasts">
+<title>Animal and plant cells</title>
+<rect width="320" height="200" fill="#fdf8fb"/>
+<ellipse cx="85" cy="100" rx="65" ry="55" fill="#ffd9c9" stroke="#d98a6c" stroke-width="3"/><circle cx="95" cy="95" r="18" fill="#a05ea8"/><circle cx="60" cy="120" r="4" fill="#d98a6c"/><circle cx="120" cy="125" r="4" fill="#d98a6c"/>
+<rect x="180" y="35" width="120" height="130" rx="6" fill="#e3f5d8" stroke="#3f8f3a" stroke-width="6"/>
+<rect x="186" y="41" width="108" height="118" rx="3" fill="none" stroke="#9ccf8f" stroke-width="2"/>
+<circle cx="255" cy="85" r="16" fill="#a05ea8"/>
+<g fill="#4caf50"><ellipse cx="205" cy="60" rx="9" ry="5"/><ellipse cx="280" cy="140" rx="9" ry="5"/><ellipse cx="210" cy="140" rx="9" ry="5"/><ellipse cx="280" cy="55" rx="9" ry="5"/><ellipse cx="230" cy="120" rx="9" ry="5"/></g>
+</svg>
