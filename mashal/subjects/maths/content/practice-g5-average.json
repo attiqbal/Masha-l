@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: اوسط",
+  "body": "د «اوسط» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nAverage practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U9.",
+  "data": {
+    "maths": {
+      "skill": "g5-average",
+      "count": 10
+    },
+    "prompt_ps": "د دې شمېرو اوسط څو دی؟ {values}",
+    "prompt_en": "What is the average of these numbers? {values}",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

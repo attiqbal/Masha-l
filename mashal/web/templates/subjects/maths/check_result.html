@@ -1,0 +1,29 @@
+{% extends "subjects/_layout.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ v.title }}</h1>
+<p class="score"><bdi dir="ltr">{{ row.score }} / {{ row.total }}</bdi></p>
+{% if nexts %}
+<h2>بیا یې تمرین کړئ <span class="en">Practise these next</span></h2>
+<ul>
+{% for strand, skills in nexts.items() %}
+  <li>{{ strands[strand][1] }}: {% for s in skills %}{{ s.name_ps }}{% if not loop.last %}، {% endif %}{% endfor %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>🌟 ټول سم دي! <span class="en">All right!</span></p>
+{% endif %}
+<div class="quiz maths">
+{% for it, a in results %}
+  <fieldset class="{{ 'right' if a and a.correct else 'wrong' }}">
+    <legend>{{ it.number }}. {{ '✓' if a and a.correct else '✗' }}</legend>
+    <p class="maths-prompt" dir="auto">{{ it.prompt }}</p>
+    {% if not (a and a.correct) %}
+    <p>سم ځواب <span class="en">right answer</span>:
+      <bdi dir="{{ 'auto' if it.kind == 'choice' else 'ltr' }}"><strong>{{ it.options[it.expected | int] if it.kind == "choice" else it.expected }}</strong></bdi></p>
+    {% endif %}
+  </fieldset>
+{% endfor %}
+</div>
+<p><a class="button" href="/subjects/maths/home">🔢 ریاضي <span class="en">Maths</span></a></p>
+{% endblock %}

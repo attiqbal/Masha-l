@@ -1,0 +1,22 @@
+{
+  "kind": "lesson",
+  "grade": 6,
+  "title": "د پیسو حساب او پلان",
+  "body": "د پیسو د حساب کتاب کې هره ورځ لیکو چې څومره پیسې راغلې (+) او څومره لاړې (−).\n\nبېلګه: په صندوق کې 130 روپۍ وې. +95، +45، −80. اوس: 130 + 95 + 45 − 80 = 190 روپۍ. بیا یې صندوق سره پرتله کوو.\n\nپلان: مخکې له لګښت څخه، د میاشتې ګټه او لګښتونه ولیکئ. پاتې پیسې = ګټه − ټول لګښتونه. یوه برخه د ناڅاپي اړتیا لپاره وساتئ.\n\nدا درس د کتابتون له «لیکل او حساب» او «پلان» کیسو سره ولولئ.",
+  "data": {
+    "strand": "money",
+    "skills": [
+      "g6-records",
+      "g6-budget"
+    ],
+    "en": {
+      "title": "Keeping records and planning",
+      "body": "A money record lists money in (+) and out (−); the balance is the start plus ins minus outs, checked against the box. To plan, write income and spending first: left over = income − spending, and keep some for emergencies. Read with the library's money stories on records and planning."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "records"
+  }
+}

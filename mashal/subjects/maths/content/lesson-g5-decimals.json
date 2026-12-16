@@ -1,0 +1,24 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "اعشاریه او سلنه",
+  "body": "اعشاریه هم کسر دی: 0.5 = 5/10 = 1/2 او 0.25 = 25/100 = 1/4.\n\nد اعشاریو جمع: ټکي یو د بل لاندې ولیکئ.\n\nپه 10 ضرب: ټکی یو ځای ښي خوا ته ځي (2.38 × 10 = 23.8). په 100 ضرب: دوه ځایه. په 10 تقسیم: ټکی یو ځای کیڼ خوا ته ځي.\n\nنږدې کول: 18.67 تر یوه اعشاري ځای پورې 18.7 کېږي، ځکه 7 له 5 لوی دی.\n\nسلنه (٪) یعنې په سلو کې: 25٪ = 25/100. د 80 سلنه 25: 25/100 × 80 = 20.",
+  "data": {
+    "strand": "decimals",
+    "skills": [
+      "g5-dec-add",
+      "g5-dec-pow10",
+      "g5-dec-round",
+      "g5-frac-to-dec",
+      "g5-percent-of"
+    ],
+    "en": {
+      "title": "Decimals and percentages",
+      "body": "A decimal is a fraction: 0.5 = 1/2, 0.25 = 1/4. Line up the points to add. Times 10 moves the point one place right; divide by 10 moves it left. Round 18.67 to one place: 18.7. Percent means out of a hundred: 25% of 80 = 25/100 × 80 = 20."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

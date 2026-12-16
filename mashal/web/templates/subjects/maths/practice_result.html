@@ -1,0 +1,28 @@
+{% extends "subjects/_layout.html" %}
+{% import "subjects/maths/_levels.html" as lv %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ v.title }}</h1>
+<p class="score"><bdi dir="ltr">{{ row.score }} / {{ row.total }}</bdi></p>
+{% if skill_progress %}
+<p>{{ lv.level_words[skill_progress.level][0] }} {{ lv.level_words[skill_progress.level][1] }}
+  <span class="en">{{ lv.level_words[skill_progress.level][2] }}</span></p>
+{% endif %}
+<div class="quiz maths">
+{% for i, prompt, answer, right, steps in results %}
+  <fieldset class="{{ 'right' if answer and answer.correct else 'wrong' }}">
+    <legend>{{ i }}. {{ '✓' if answer and answer.correct else '✗' }}</legend>
+    <p class="maths-prompt">{{ prompt }}</p>
+    <p>ستاسو ځواب <span class="en">your answer</span>:
+      <bdi dir="ltr">{{ (option_label(answer.given) if answer and answer.given else '—') }}</bdi></p>
+    {% if not (answer and answer.correct) %}
+    <p>سم ځواب <span class="en">right answer</span>: <bdi dir="ltr"><strong>{{ right }}</strong></bdi></p>
+    {% if answer and not answer.readable and answer.given %}<p class="muted">دا ځواب د شمېرې په بڼه نه و. <span class="en">That answer was not written as a number.</span></p>{% endif %}
+    {% if steps %}<pre class="maths-steps" dir="ltr">{{ steps | join("\n") }}</pre>{% endif %}
+    {% endif %}
+  </fieldset>
+{% endfor %}
+</div>
+<p><a class="button" href="/subjects/maths/practice/{{ v.id }}">🔁 بیا تمرین <span class="en">Practise again</span></a>
+   <a class="button" href="/subjects/maths/home">🔢 ریاضي <span class="en">Maths</span></a></p>
+{% endblock %}

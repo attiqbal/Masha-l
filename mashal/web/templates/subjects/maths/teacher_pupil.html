@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "subjects/maths/_levels.html" as lv %}
+{% set dir = "ltr" %}{% set lang = "en" %}
+{% block head %}<link rel="stylesheet" href="/static/subjects/maths/maths.css">{% endblock %}
+{% block nav %}<a href="/teacher">{{ teacher.name }}</a> <a href="/subjects/maths/teacher?class_id={{ pupil.class_id }}">Class progress</a>{% endblock %}
+{% block content %}
+<h1 dir="auto">{{ pupil.display_name }}: maths</h1>
+{% if check %}
+<h2>Latest check-up: {{ check.row.score }}/{{ check.row.total }}</h2>
+{% if check.nexts %}
+<p>Practise next:
+{% for strand, skills in check.nexts.items() %}<strong>{{ strands[strand][0] }}</strong>: {% for s in skills %}{{ s.name_en }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</p>
+{% endif %}
+<table>
+  <thead><tr><th>#</th><th>Skill</th><th>Question</th><th>Answer given</th><th>Right answer</th></tr></thead>
+  <tbody>
+  {% for it, a in check.results %}
+  <tr class="{{ 'right' if a and a.correct else 'wrong' }}">
+    <td>{{ it.number }}</td><td>{{ it.skill }}</td>
+    <td dir="auto">{{ it.prompt }}</td>
+    <td dir="ltr">{% if a %}{% if it.kind == "choice" and a.given.isdigit() and a.given | int < it.options | length %}{{ it.options[a.given | int] }}{% else %}{{ a.given or "—" }}{% endif %}{% else %}—{% endif %}</td>
+    <td dir="auto">{{ it.options[it.expected | int] if it.kind == "choice" else it.expected }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No check-up yet.</p>
+{% endif %}
+<h2>Skills</h2>
+<table>
+  <thead><tr><th>Strand</th><th>Skill</th><th>Curriculum</th><th>Level</th><th>Last answers</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr class="level-{{ r.level }}">
+    <td>{{ strands[r.skill.strand][0] }}</td><td>{{ r.skill.name_en }}</td><td>{{ r.skill.ref }}</td>
+    <td>{{ lv.level_words[r.level][0] }} {{ lv.level_words[r.level][2] }}</td>
+    <td>{% if r.answered %}{{ r.right }}/{{ r.answered }} right{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

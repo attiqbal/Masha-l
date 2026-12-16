@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "کسرونه: جمع، تفریق، ضرب او تقسیم",
+  "body": "کسر د یوه شي برخه ښيي. په 3/4 کې 4 مخرج دی (شی په څو برخو ویشل شوی) او 3 صورت دی (څو برخې مو اخیستې).\n\nد جمع او تفریق لپاره ګډ مخرج پیدا کړئ: 3/4 + 1/6 = 9/12 + 2/12 = 11/12.\n\nضرب: صورت په صورت او مخرج په مخرج ضرب کړئ: 2/3 × 3/4 = 6/12 = 1/2.\n\nتقسیم: دویم کسر سرچپه کړئ او ضرب یې کړئ: 3/4 ÷ 2/3 = 3/4 × 3/2 = 9/8 = 1 1/8.\n\nځواب تل په ساده کسر ولیکئ: صورت او مخرج دواړه د دوی په HCF ووېشئ.",
+  "data": {
+    "strand": "fractions",
+    "skills": [
+      "g5-frac-add",
+      "g5-frac-sub",
+      "g5-frac-mul",
+      "g5-frac-div"
+    ],
+    "en": {
+      "title": "Fractions: the four operations",
+      "body": "To add or subtract, use a common denominator: 3/4 + 1/6 = 9/12 + 2/12 = 11/12. To multiply, multiply tops and bottoms. To divide, flip the second fraction and multiply. Always simplify by dividing top and bottom by their HCF."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د شمېرو لړۍ",
+  "body": "د «د شمېرو لړۍ» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nNumber patterns practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U1.",
+  "data": {
+    "maths": {
+      "skill": "g5-pattern",
+      "count": 10
+    },
+    "prompt_ps": "بل عدد څو دی؟ {sequence}، ...",
+    "prompt_en": "What comes next? {sequence}, ...",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

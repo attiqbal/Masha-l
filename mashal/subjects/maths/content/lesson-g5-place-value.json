@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "تر یو میلیون پورې شمېرې",
+  "body": "په 456,789 کې هر رقم خپل ځای لري.\n\n9 یووونه دي، 8 لسیزې دي (80)، 7 سلګونه دي (700)، 6 زرګونه دي (6,000)، 5 لس زرګونه دي (50,000) او 4 سل زرګونه دي (400,000).\n\nد یوه رقم ارزښت = رقم × د هغه ځای ارزښت. بېلګه: په 456,789 کې د 5 ارزښت 5 × 10,000 = 50,000 دی.\n\nد دوو شمېرو د پرتلې لپاره له کیڼ اړخه رقمونه یو یو پرتله کړئ. لومړی ځای چې توپیر ولري، هغه ښيي چې کوم عدد لوی دی.",
+  "data": {
+    "strand": "number",
+    "skills": [
+      "g5-place-value",
+      "g5-compare",
+      "g5-round",
+      "g5-pattern"
+    ],
+    "en": {
+      "title": "Numbers up to a million",
+      "body": "In 456,789 every digit has its place: 9 ones, 8 tens (80), 7 hundreds (700), 6 thousands (6,000), 5 ten-thousands (50,000), 4 hundred-thousands (400,000). The value of a digit is the digit times the value of its place. To compare two numbers, compare digits from the left; the first place that differs decides."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

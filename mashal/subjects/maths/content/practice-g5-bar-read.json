@@ -1,0 +1,18 @@
+{
+  "kind": "exercise",
+  "grade": 5,
+  "title": "تمرین: د میلې ګراف لوستل",
+  "body": "د «د میلې ګراف لوستل» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nReading a bar graph practice: ten questions, new numbers every time. Curriculum: SNC 2020 G5 U9.",
+  "data": {
+    "maths": {
+      "skill": "g5-bar-read",
+      "count": 10
+    },
+    "prompt_ps": "دا ګراف وګورئ: {chart} د {x} او {y} ترمنځ څومره توپیر دی؟",
+    "prompt_en": "Look at the graph: {chart} What is the difference between {x} and {y}?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}

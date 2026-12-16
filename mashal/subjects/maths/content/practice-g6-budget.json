@@ -1,0 +1,19 @@
+{
+  "kind": "exercise",
+  "grade": 6,
+  "title": "تمرین: د لګښت پلان",
+  "body": "د «د لګښت پلان» تمرین: لس پوښتنې. هره ځل نوې شمېرې راځي.\n\nPlanning a budget practice: ten questions, new numbers every time. Curriculum: NC 2006 G6 Financial arithmetic.",
+  "data": {
+    "maths": {
+      "skill": "g6-budget",
+      "count": 10
+    },
+    "prompt_ps": "یوه کورنۍ په میاشت کې {income} روپۍ ګټي. لګښتونه یې دا دي: {spends}. څو روپۍ پاتې کېږي؟",
+    "prompt_en": "A family earns Rs {income} a month. It spends {spends}. How much is left?",
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    },
+    "money_topic": "planning"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "lesson",
+  "grade": 5,
+  "title": "زاویې، محیط او مساحت",
+  "body": "زاویه په درجو (°) اندازه کېږي. حاده زاویه له 90° کمه ده، قایمه زاویه 90° ده، منفرجه له 90° او 180° ترمنځ ده، مستقیمه 180° ده او منعکسه له 180° زیاته ده.\n\nمتممې زاویې یو ځای 90° کېږي، مکملې زاویې یو ځای 180° کېږي.\n\nد مستطیل محیط د شاوخوا ټول اوږدوالی دی: 2 × (اوږدوالی + پلنوالی).\n\nد مستطیل مساحت هغه ځای دی چې دننه یې دی: اوږدوالی × پلنوالی، په مربع متر کې.",
+  "data": {
+    "strand": "geometry",
+    "skills": [
+      "g5-angle-type",
+      "g5-angle-pair",
+      "g5-perimeter",
+      "g5-area"
+    ],
+    "en": {
+      "title": "Angles, perimeter and area",
+      "body": "Angles are measured in degrees: acute under 90°, right 90°, obtuse between 90° and 180°, straight 180°, reflex over 180°. Complementary angles add to 90°, supplementary to 180°. Perimeter of a rectangle = 2 × (length + width); area = length × width, in square units."
+    },
+    "review": {
+      "native_speaker_checked": false,
+      "note": "Pashto written by the developer. A native speaker and a maths teacher must check it before approval."
+    }
+  }
+}
