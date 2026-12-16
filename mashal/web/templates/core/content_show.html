@@ -39,7 +39,7 @@
 
 <h2>History</h2>
 <ul class="history">
-{% for e in v.events %}<li>{{ e.at.strftime("%Y-%m-%d %H:%M") }}: {{ e.from_status or "new" }} → {{ e.to_status }} ({{ e.actor_kind }}){% if e.note %}: {{ e.note }}{% endif %}</li>{% endfor %}
+{% for e in v.events %}<li>{{ (e.at | local("%Y-%m-%d %H:%M")) }}: {{ e.from_status or "new" }} → {{ e.to_status }} ({{ e.actor_kind }}){% if e.note %}: {{ e.note }}{% endif %}</li>{% endfor %}
 {% for r in v.reviews if r.decision == "request_changes" %}<li>{{ r.teacher.name }} asked for changes: {{ r.note }}</li>{% endfor %}
 </ul>
 {% endblock %}

@@ -24,7 +24,7 @@ phone and upload the file.</p>
     <td>
       <form method="post" action="/subjects/starter/teacher/deck/{{ version.id }}/audio/{{ c.key | urlencode }}" enctype="multipart/form-data" class="inline" data-voice-form>
         <button type="button" data-rec hidden>● Record</button>
-        <input type="file" name="audio" accept="audio/*" required data-file>
+        <input type="file" name="audio" accept="audio/*" required data-file aria-label="Recording for card {{ c.face }}">
         <button type="submit" data-upload>Upload</button>
       </form>
       {% if clip %}<form method="post" action="/subjects/starter/teacher/deck/{{ version.id }}/audio/{{ c.key | urlencode }}/delete" class="inline"><button type="submit" class="secondary">Delete</button></form>{% endif %}

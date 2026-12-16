@@ -132,6 +132,8 @@ MASHAL_AI_ENABLED=0
 # The nightly clean-up only reports until the school agrees the retention periods.
 MASHAL_RETENTION_APPLY=0
 MASHAL_APP_URL=http://127.0.0.1:$port/healthz
+# Times on teacher pages are shown in this zone (stored in UTC).
+MASHAL_TIMEZONE=Asia/Karachi
 ENV
   umask 022
 fi

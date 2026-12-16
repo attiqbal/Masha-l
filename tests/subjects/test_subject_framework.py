@@ -260,3 +260,16 @@ def test_teacher_home_links_subject_pages(client, db, demo, monkeypatch):
     page = client.get("/teacher").text
     assert 'href="/subjects/demosci/teacher"' in page
     assert "subject=demosci" in page
+
+
+def test_every_subject_teacher_page_is_linked_and_opens(client, db, demo):
+    """Teachers find each subject's own teacher page from the teacher home."""
+    a = _one(db, Teacher, name="Teacher A")
+    client.post("/teacher/signin", data={"teacher_id": a.id, "pin": "1234"})
+    page = client.get("/teacher").text
+    for key, spec in registry.subjects().items():
+        if key in ("pashto", "starter"):
+            continue
+        assert spec.teacher_url, key
+        assert f'href="{spec.teacher_url}"' in page, key
+        assert client.get(spec.teacher_url).status_code == 200, key

@@ -133,7 +133,10 @@ def check_clock(p: Paths, t: datetime) -> dict:
             latest = when if latest is None or when > latest else latest
     if t.year < 2026 or (latest and t < latest):
         return _check("Clock", "fail", "The hub's clock looks wrong. Set the date and time.")
-    return _check("Clock", "ok", t.strftime("%Y-%m-%d %H:%M UTC."))
+    from mashal.web import local
+
+    # Shown in the school's own time, so an operator can compare it with a wall clock.
+    return _check("Clock", "ok", f"{local(t)} school time ({t:%H:%M} UTC).")
 
 
 def check_version(p: Paths) -> dict:

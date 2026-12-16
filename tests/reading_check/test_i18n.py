@@ -131,3 +131,13 @@ def test_translations_page_lists_drafts(signed_in):
 
 def test_translations_page_needs_a_teacher(client):
     assert client.get("/reading-check/translations").headers["location"] == "/teacher/signin"
+
+
+def test_language_switch_keeps_the_page_it_was_on(signed_in, pupils5, passage):
+    """Switching language while marking a check comes back to the same pupil and passage."""
+    page = f"/reading-check/run?pupil_id={pupils5[0].id}&passage_id={passage.id}"
+    html = signed_in.get(page).text
+    link = re.search(r'href="([^"]*/reading-check/lang\?[^"]*)"', html).group(1)
+    r = signed_in.get(link.replace("&amp;", "&"), follow_redirects=False)
+    assert r.headers["location"] == page
+    assert signed_in.get(r.headers["location"]).status_code == 200

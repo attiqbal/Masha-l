@@ -31,3 +31,20 @@ def test_static_demo_is_self_contained(tmp_path):
         for url in re.findall(r'(?:href|src|action)="(/[^"]*)"', text):
             assert url.startswith("/Masha-l/"), (html, url)
     assert not (out / "library" / "sw.js").exists()
+
+    # The web app manifest stays a file, not a page.
+    assert (out / "manifest.webmanifest").is_file()
+    # The language switch is not followed: the teacher pages stay in one language.
+    assert not (out / "reading-check" / "lang").exists()
+    for html in (out / "reading-check").rglob("index.html"):
+        text = html.read_text(encoding="utf-8")
+        assert "/reading-check/lang" not in text, html
+        assert '<html lang="en"' in text, html
+    # Every page link leads somewhere that exists in the copy.
+    missing = set()
+    for html in out.rglob("*.html"):
+        for url in re.findall(r'href="/Masha-l/([^"#?]*)', html.read_text(encoding="utf-8")):
+            target = out / url
+            if not (target.is_file() or (target / "index.html").is_file()):
+                missing.add(url)
+    assert not missing, sorted(missing)[:20]

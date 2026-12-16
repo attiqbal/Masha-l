@@ -30,7 +30,7 @@
 <div class="card">
   <h2>{{ t("Level a new text") }}</h2>
   <form method="post" action="{{ url_for('rc_measure') }}">
-    <textarea name="text" rows="5" dir="rtl" lang="ps" class="ps" style="width:100%;font-size:22px">{{ text }}</textarea>
+    <textarea name="text" aria-label="{{ t('Passage') }}" rows="5" dir="rtl" lang="ps" class="ps" style="width:100%;font-size:22px">{{ text }}</textarea>
     <button class="btn dark" type="submit">{{ t("Work out the level") }}</button>
   </form>
   {% if measured %}

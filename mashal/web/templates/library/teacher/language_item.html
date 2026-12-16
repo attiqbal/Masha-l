@@ -4,7 +4,7 @@
 <p><a href="/library/teacher/language">← All checks</a></p>
 <h1>{{ GROUPS[s.target.group] }}: {{ s.target.label }}</h1>
 <p><span class="state state-{{ s.state }}">{{ STATE_LABELS[s.state] }}</span>
-  {% if s.last %}<span class="muted">Last checked by {{ checker.name if checker else "a teacher" }}, {{ s.last.checked_at.strftime("%d %b %Y") }}.</span>{% endif %}</p>
+  {% if s.last %}<span class="muted">Last checked by {{ checker.name if checker else "a teacher" }}, {{ (s.last.checked_at | local("%d %b %Y")) }}.</span>{% endif %}</p>
 {% if s.last and s.last.verdict == "needs_fix" %}
   <div class="fix"><strong>Suggested fix:</strong>
     {% if s.last.suggestion %}<div class="ps" dir="rtl" lang="ps">{{ s.last.suggestion }}</div>{% endif %}

@@ -32,7 +32,7 @@ Every change is kept: to withdraw consent, record "No".</p>
 <h2>History</h2>
 <ul class="history">
 {% for h in history %}
-<li>{{ h.recorded_at.strftime("%Y-%m-%d") }}: {{ consent_labels[h.kind] }}: <strong>{{ "yes" if h.granted else "no" }}</strong>
+<li>{{ (h.recorded_at | local("%Y-%m-%d")) }}: {{ consent_labels[h.kind] }}: <strong>{{ "yes" if h.granted else "no" }}</strong>
   ({{ method_labels[h.method] }}{% if h.guardian_name %}, {{ h.guardian_name }}{% endif %}), recorded by {{ recorders.get(h.recorded_by_teacher_id, "?") }}{% if h.note %}: {{ h.note }}{% endif %}</li>
 {% else %}<li class="muted">Nothing recorded yet.</li>{% endfor %}
 </ul>

@@ -41,7 +41,7 @@ may differ in size.</p>
     <td>{{ u.stories_opened | length }}</td><td>{{ u.stories_finished | length }}</td>
     <td>{{ mins(u.reading_seconds) }}</td><td>{{ mins(u.listening_seconds) }}</td><td>{{ mins(u.practice_seconds) }}</td>
     <td>{{ u.answers_week }}</td><td>{{ u.words_learned }}</td><td>{{ u.letters_learned }}</td>
-    <td>{{ u.last_active.strftime("%d %b") if u.last_active else "Not yet" }}</td>
+    <td>{{ (u.last_active | local("%d %b")) if u.last_active else "Not yet" }}</td>
   </tr>
   {% else %}<tr><td colspan="10" class="muted">No pupils in this class.</td></tr>{% endfor %}
 </table>

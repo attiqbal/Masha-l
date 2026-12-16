@@ -37,7 +37,7 @@
     <tbody>
     {% for r in results %}
       <tr>
-        <td><bdi>{{ r.checked_at.strftime('%Y-%m-%d') }}</bdi></td><td>{{ r.wcpm }}</td>
+        <td><bdi>{{ (r.checked_at | local('%Y-%m-%d')) }}</bdi></td><td>{{ r.wcpm }}</td>
         <td><bdi>{{ "%.1f%%"|format(r.accuracy_pct) if r.accuracy_pct is not none else "–" }}</bdi></td>
         <td><bdi>{{ r.errors }} / {{ r.words_attempted }}</bdi></td><td>{{ r.seconds }}</td>
         <td>{{ band(r.band) }}</td>
