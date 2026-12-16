@@ -15,6 +15,7 @@ vanilla JavaScript, no build step. Made for cheap tablets on the school's own Wi
 | `/library/practice` | pupil | Practice: pick the word for a picture, the first letter, build a word |
 | `/library/timing/<version>` | teacher | Tap along with a recording to make the read-along word timings |
 | `/library/teacher/money` | teacher | Money path: put published money stories on steps; class pages count girls and boys per step |
+| `/library/teacher/voices` | teacher | Talking buttons: record (HTTPS) or upload each screen label |
 | `/library/teacher/practice` | teacher | Practice word and letter sets: what pupils get, skipped lines, start a new set |
 | `/library/teacher/language` | teacher | Pashto checks: a native speaker clears or flags each piece of text |
 | `/library/teacher/classes/<id>` | teacher | Class use: per pupil counts, equal access for girls and boys, hard words |
@@ -36,6 +37,25 @@ Pupils sign in by picking their name on a device a teacher opened for the class
   can be compared for girls and boys. Teachers see counts per pupil, listed by name and never
   ranked; "learned" means an item reached box 4.
 - Nothing leaves the hub. Children's voices are never recorded here.
+
+## Reading comfort (accessibility)
+
+For children who struggle to read the screen (`mashal/library/comfort.py`):
+
+- **Text size**: normal, large (125%) or larger (150%), for the whole page, not just the
+  story. Every size in the library styles is in rem so everything grows together.
+- **High contrast**: black on white, thick borders, underlined links (7:1 or better). The
+  normal colours meet WCAG AA (4.5:1); a test checks both.
+- **Talking buttons**: a speaker next to each screen label plays a teacher's recording of
+  it, and practice reads every question aloud (and "well done"). Cheap tablets have no Pashto
+  text-to-speech, so teachers record the labels at `/library/teacher/voices` (in the browser
+  over HTTPS, or by uploading a file). A recording is tied to the label's text; if the label
+  changes it stops playing until re-recorded. Labels with no recording get no speaker.
+- Nav links carry pictures (📚 🪙 ✏️ 🔤) as well as words; focus is always visible.
+
+The pupil sets these from the "Aa" button on every page; a teacher can set them on the
+pupil's page. They are kept on the hub (`library_pupil_prefs`) so they follow the child to
+any tablet; a change made with no Wi-Fi shows at once and is sent with the next page.
 
 ## Money path (financial inclusion)
 

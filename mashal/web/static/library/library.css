@@ -2,16 +2,52 @@
    Pashto text, right-to-left, logical properties only. */
 :root { --read-scale: 1; --good: #15803d; --bad: #b91c1c; --hi: #fde68a; --card: #fff; --line: #e5ddd0; }
 
-.lib-nav { display: inline-flex; gap: 1rem; margin-inline-start: 1rem; flex-wrap: wrap; }
+.lib-nav { display: inline-flex; gap: 1rem; margin-inline-start: 1rem; flex-wrap: wrap; align-items: center; }
+.nav-item { display: inline-flex; align-items: center; gap: .25rem; }
 .lib-nav a { color: #fff; }
 .lib-nav .who { margin: 0; }
 .lib-nav .who button { background: rgb(255 255 255 / .2); min-height: 0; padding: .1rem .7rem; border-radius: 1rem; }
 
-.en { font: 14px/1.4 system-ui, sans-serif; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+.en { font: .875rem/1.4 system-ui, sans-serif; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
 h1 .en, h2 .en { display: block; }
-.tag { font: 12px system-ui, sans-serif; border: 1px solid var(--line); border-radius: 1rem; padding: 0 .5rem; }
+.tag { font: .8rem system-ui, sans-serif; border: 1px solid var(--line); border-radius: 1rem; padding: 0 .5rem; }
 .tag.warn { border-color: #f59e0b; color: #92400e; }
 button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+/* Reading comfort: text size, high contrast, talking buttons (mashal/library/comfort.py).
+   Every size here is in rem, so the whole page grows with the pupil's text size. */
+body { font-size: 1.125rem; }
+html[data-size="1"] { font-size: 125%; }
+html[data-size="2"] { font-size: 150%; }
+html[data-contrast="high"] { --ink: #000; --bg: #fff; --card: #fff; --muted: #1f1f1f; --line: #000;
+  --accent: #7c2d12; --good: #14532d; --bad: #7f1d1d; --hi: #ffe600; }
+html[data-contrast="high"] a { text-decoration: underline; }
+html[data-contrast="high"] .book, html[data-contrast="high"] .path-step,
+html[data-contrast="high"] button.choice, html[data-contrast="high"] .tag { border-width: 2px; border-color: #000; }
+html[data-contrast="high"] .path-banner { background: #fff; border: 3px solid #000; }
+html[data-contrast="high"] .path-mark { background: #fff; color: #000; border: 3px solid #000; }
+html[data-contrast="high"] .path-step.done .path-mark, html[data-contrast="high"] .path-step.next .path-mark { background: #000; color: #fff; }
+html[data-contrast="high"] button.choice.right { background: #fff; border-width: 4px; }
+html[data-contrast="high"] button.choice.wrong { background: #fff; border-width: 4px; border-style: dashed; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.comfort { position: relative; }
+.comfort summary { list-style: none; cursor: pointer; color: #fff; font: 700 1.1rem system-ui, sans-serif;
+                   border: 2px solid #fff; border-radius: .5rem; padding: .1rem .6rem; min-height: 44px;
+                   display: inline-flex; align-items: center; }
+.comfort summary::-webkit-details-marker { display: none; }
+.comfort-panel { position: absolute; inset-inline-end: 0; z-index: 10; min-width: 16rem; padding: 1rem;
+                 background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: .5rem;
+                 box-shadow: 0 4px 16px #0003; }
+.comfort-title { margin-block: 0 .5rem; font-weight: 700; }
+.comfort-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-block: .5rem; }
+.comfort-row > span:first-child { flex: 1 1 8rem; }
+.comfort-row.sizes > span:first-child { flex-basis: 100%; }
+.comfort-panel button { background: var(--card); color: var(--ink); border: 2px solid var(--line); min-width: 48px; min-height: 48px; }
+.comfort-panel button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.say { background: transparent; border: 0; padding: 0 .25rem; min-height: 0; min-width: 2.75rem;
+             font-size: 1.2em; line-height: 1; color: inherit; }
+button.say.playing { outline: 3px solid var(--hi); border-radius: .5rem; }
+.lib-nav button.say { min-height: 44px; }
 
 /* Shelf */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin-block-end: 2rem; }
@@ -48,7 +84,7 @@ button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--
 .story-text .w.on { background: var(--hi); }
 .questions { margin-block: 1.5rem; font-size: calc(1.25rem * var(--read-scale)); }
 .questions summary { cursor: pointer; font-weight: 700; }
-.credit { font: 13px/1.5 system-ui, sans-serif; color: var(--muted); border-block-start: 1px solid var(--line);
+.credit { font: .85rem/1.5 system-ui, sans-serif; color: var(--muted); border-block-start: 1px solid var(--line);
           padding-block-start: .5rem; margin-block-start: 2rem; text-align: start; }
 
 /* Letter chart */

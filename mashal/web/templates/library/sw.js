@@ -162,7 +162,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.startsWith("/static/") || url.pathname.startsWith("/library/audio/")) {
+  if (url.pathname.startsWith("/static/") || url.pathname.startsWith("/library/audio/") ||
+      url.pathname.startsWith("/library/voice/")) {
     e.respondWith(cacheFirst(req));
   } else if (req.mode === "navigate" && PUPIL_PAGE.test(url.pathname)) {
     e.respondWith(page(req));

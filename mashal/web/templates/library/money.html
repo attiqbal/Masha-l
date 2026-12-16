@@ -1,17 +1,18 @@
 {% extends "library/_layout.html" %}
+{% from "library/_say.html" import say with context %}
 {% block title %}{{ t("money_path") }} · مشعل{% endblock %}
 {% block content %}
-  <h1>🪙 {{ t("money_path") }} <span class="en">{{ t_en("money_path") }}</span></h1>
-  <p>{{ t("money_path_intro") }} <span class="en">{{ t_en("money_path_intro") }}</span></p>
+  <h1>🪙 {{ t("money_path") }} {{ say("money_path") }} <span class="en">{{ t_en("money_path") }}</span></h1>
+  <p>{{ t("money_path_intro") }} {{ say("money_path_intro") }} <span class="en">{{ t_en("money_path_intro") }}</span></p>
   {% if not steps %}<p class="muted">{{ t("no_stories") }} <span class="en">{{ t_en("no_stories") }}</span></p>{% endif %}
-  {% if steps and not (steps | selectattr("is_next") | list) %}<p class="well-done">✓ {{ t("all_steps_done") }} <span class="en">{{ t_en("all_steps_done") }}</span></p>{% endif %}
+  {% if steps and not (steps | selectattr("is_next") | list) %}<p class="well-done">✓ {{ t("all_steps_done") }} {{ say("all_steps_done") }} <span class="en">{{ t_en("all_steps_done") }}</span></p>{% endif %}
   <ol class="path">
     {% for ps in steps %}
     <li class="path-step{% if ps.done %} done{% endif %}{% if ps.is_next %} next{% endif %}">
       <span class="path-mark" aria-hidden="true">{% if ps.done %}✓{% else %}{{ loop.index }}{% endif %}</span>
       <div>
         <h2>{{ ps.step.title }} <span class="en">{{ ps.step.title_en }}</span></h2>
-        {% if ps.is_next %}<span class="tag">{{ t("next_step") }} <span class="en">{{ t_en("next_step") }}</span></span>{% endif %}
+        {% if ps.is_next %}<span class="tag">{{ t("next_step") }} <span class="en">{{ t_en("next_step") }}</span></span>{{ say("next_step") }}{% endif %}
         {% if ps.done %}<span class="tag">✓ {{ t("step_done") }} <span class="en">{{ t_en("step_done") }}</span></span>{% endif %}
         <div class="path-stories">
           {% for v in ps.stories %}<a class="button" href="/library/read/{{ v.id }}" data-keep>{{ v.title }}</a>{% endfor %}

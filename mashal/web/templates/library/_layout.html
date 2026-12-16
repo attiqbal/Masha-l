@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% from "library/_say.html" import say with context %}
+{% block html_attrs %}{% if prefs %} data-size="{{ prefs.text_size }}"{% if prefs.high_contrast %} data-contrast="high"{% endif %}{% if prefs.talking %} data-talking{% endif %}{% endif %}{% endblock %}
 {% block head %}
   {% if pupil %}<meta name="mashal-pupil" content="{{ pupil.id }}">{% endif %}
   <link rel="stylesheet" href="/static/library/library.css?v={{ v }}">
@@ -7,11 +9,33 @@
 {% endblock %}
 {% block nav %}
   <nav class="lib-nav">
-    <a href="/library/">{{ t("library") }}</a>
-    <a href="/library/money">{{ t("money_path") }}</a>
-    <a href="/library/practice">{{ t("practice") }}</a>
-    <a href="/library/letters">{{ t("letters") }}</a>
+    <span class="nav-item"><a href="/library/"><span aria-hidden="true">📚</span> {{ t("library") }}</a>{{ say("library") }}</span>
+    <span class="nav-item"><a href="/library/money"><span aria-hidden="true">🪙</span> {{ t("money_path") }}</a>{{ say("money_path") }}</span>
+    <span class="nav-item"><a href="/library/practice"><span aria-hidden="true">✏️</span> {{ t("practice") }}</a>{{ say("practice") }}</span>
+    <span class="nav-item"><a href="/library/letters"><span aria-hidden="true">🔤</span> {{ t("letters") }}</a>{{ say("letters") }}</span>
     {% if pupil %}
+      <details class="comfort" data-comfort>
+        <summary aria-label="{{ t_en('comfort') }}"><span aria-hidden="true">Aa</span></summary>
+        <div class="comfort-panel">
+          <p class="comfort-title">{{ t("comfort") }} {{ say("comfort") }} <span class="en">{{ t_en("comfort") }}</span></p>
+          <div class="comfort-row sizes" role="group" aria-label="{{ t_en('text_size') }}">
+            <span>{{ t("text_size") }} {{ say("text_size") }}</span>
+            {% for n in (0, 1, 2) %}<button type="button" class="size-choice" data-pref-size="{{ n }}"
+              aria-pressed="{{ 'true' if prefs and prefs.text_size == n else 'false' }}"
+              aria-label="{{ t_en('text_size') }} {{ n + 1 }}"><span style="font-size: {{ 1 + n * 0.35 }}em">آ</span></button>{% endfor %}
+          </div>
+          <div class="comfort-row">
+            <span>{{ t("high_contrast") }} {{ say("high_contrast") }}</span>
+            <button type="button" data-pref-toggle="high_contrast" aria-pressed="{{ 'true' if prefs and prefs.high_contrast else 'false' }}"
+              aria-label="{{ t_en('high_contrast') }}">🌓</button>
+          </div>
+          <div class="comfort-row">
+            <span>{{ t("talking") }} {{ say("talking") }}</span>
+            <button type="button" data-pref-toggle="talking" aria-pressed="{{ 'true' if prefs and prefs.talking else 'false' }}"
+              aria-label="{{ t_en('talking') }}">🔊</button>
+          </div>
+        </div>
+      </details>
       <form method="post" action="/signout" class="who"><button type="submit">✕ {{ pupil.display_name }}</button></form>
     {% endif %}
   </nav>

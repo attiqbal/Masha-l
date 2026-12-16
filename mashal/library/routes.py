@@ -20,14 +20,23 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Resp
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.dialects.sqlite import insert
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from mashal.core import auth
 from mashal.core import content as wf
 from mashal.core.content_models import ContentVersion
 from mashal.core.models import Pupil, SchoolClass, Teacher
 from mashal.db import get_db
-from mashal.library import content, elders, exercises, language, money, practice, strings
+from mashal.library import (
+    comfort,
+    content,
+    elders,
+    exercises,
+    language,
+    money,
+    practice,
+    strings,
+)
 from mashal.library.models import PracticeAnswer, PracticeState, ReadingEvent
 from mashal.web import STATIC_DIR, templates
 
@@ -55,10 +64,22 @@ def asset_version() -> str:
 
 
 def _page(request: Request, name: str, pupil: Pupil | None = None, **ctx) -> HTMLResponse:
+    db = object_session(pupil) if pupil is not None else None
+    prefs = comfort.prefs_of(db, pupil) if db is not None and pupil is not None else None
+    # Talking buttons: label key -> recording, only when this pupil has them on.
+    voices = comfort.voice_urls(db) if db is not None and prefs and prefs.talking else {}
     response = templates.TemplateResponse(
         request,
         f"library/{name}",
-        {"t": strings.ps, "t_en": strings.en, "v": asset_version(), "pupil": pupil, **ctx},
+        {
+            "t": strings.ps,
+            "t_en": strings.en,
+            "v": asset_version(),
+            "pupil": pupil,
+            "prefs": prefs,
+            "voices": voices,
+            **ctx,
+        },
     )
     if pupil is not None:
         # One pupil's page: never kept by a shared browser cache. The offline cache (sw.js)
@@ -136,6 +157,19 @@ def elder_audio(request: Request, story_id: int, db: Db, pupil: CurrentPupil):
     # Not kept by the browser or the offline cache: the recording belongs to the village.
     return FileResponse(
         path, media_type=story.audio_type, headers={"Cache-Control": "private, no-store"}
+    )
+
+
+@router.get("/voice/{file}")
+def voice_clip(request: Request, file: str, db: Db, pupil: CurrentPupil):
+    """A teacher's recording of a screen label. A new recording gets a new file name, so this
+    one never changes and may be kept for good."""
+    found = comfort.clip_path(db, request.app.state.settings.data_dir, file)
+    if found is None:
+        raise HTTPException(404)
+    path, mime = found
+    return FileResponse(
+        path, media_type=mime, headers={"Cache-Control": "private, max-age=31536000, immutable"}
     )
 
 
@@ -239,6 +273,27 @@ def deck(db: Db, pupil: CurrentPupil, limit: Annotated[int, Query(ge=1, le=40)] 
         "schedule_version": practice.SCHEDULE_VERSION,
         "items": items,
     }
+
+
+class PrefsIn(BaseModel):
+    text_size: Literal[0, 1, 2] | None = None
+    high_contrast: bool | None = None
+    talking: bool | None = None
+
+
+@router.post("/api/prefs")
+def save_prefs(body: PrefsIn, db: Db, pupil: CurrentPupil):
+    """The pupil changed text size, contrast or talking buttons in the "Aa" panel."""
+    row = comfort.set_prefs(
+        db,
+        pupil,
+        text_size=body.text_size,
+        high_contrast=body.high_contrast,
+        talking=body.talking,
+        by="pupil",
+    )
+    db.commit()
+    return {"text_size": row.text_size, "high_contrast": row.high_contrast, "talking": row.talking}
 
 
 class AnswerIn(BaseModel):
